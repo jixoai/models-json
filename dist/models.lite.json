@@ -44,7 +44,7 @@
     },
     {
       "id": "openrouter-models-json",
-      "url": "https://cdn.jsdelivr.net/gh/kj-9/openrouter-models-json@main/models.json",
+      "url": "https://raw.githubusercontent.com/kj-9/openrouter-models-json/main/models.json",
       "status": "available",
       "sha256": "8de147aee03b4741aa298909f4eb3b503f5bd1a6398cefe6ed7beb3f537054c2",
       "bytes": 1383874,

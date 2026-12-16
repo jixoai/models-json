@@ -525,7 +525,11 @@ function buildSources(modelsDevSource, openRouterSource) {
   if (openRouterSource) {
     sources.push({
       id: SOURCE_OPENROUTER.id,
-      url: openRouterSource.url,
+      // Record the canonical upstream endpoint, not the mirror that happened
+      // to answer: the bytes (and their sha256) are identical across the raw
+      // and jsDelivr mirrors, and a network-dependent URL would make a fixed
+      // upstream snapshot differ between CI runners and local builds.
+      url: SOURCE_OPENROUTER.url,
       status: 'available',
       sha256: openRouterSource.sha256,
       bytes: openRouterSource.bytes,

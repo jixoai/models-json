@@ -266,10 +266,14 @@ Validation checks (in `scripts/validate.mjs` and tests):
 
 ## Upstreams and field provenance
 
-The build records, for every input, the URL that actually answered and the
+The build records, for every input, its canonical upstream URL and the
 SHA-256 of the exact bytes in `sources[]`. Digests are the change signal for
 the daily job; the full snapshot has no wall-clock timestamps, so the same
-upstream bytes always produce byte-identical full output.
+upstream bytes always produce byte-identical full output. If the OpenRouter
+primary endpoint is unreachable, the builder transparently fetches the
+documented jsDelivr mirror of the same repository file; `sources[].url` stays
+the canonical primary URL so the snapshot does not vary with network routing,
+and `sha256`/`bytes` cover the exact fetched bytes.
 
 ### 1. models.dev (primary)
 
@@ -357,7 +361,9 @@ in `pricing.raw.openrouter`. OpenRouter `overrides` that are time-window based
   build still succeeds from models.dev alone, logs the failure, and records
   `{"status": "unavailable"}` for that source in `sources[]`. No values are
   fabricated and no stale copy is silently reused.
-- The URL actually used is recorded in `sources[].url`.
+- `sources[].url` records the canonical upstream URL (a documented mirror may
+  serve the same bytes when the primary is unreachable), while `sha256`/`bytes`
+  always cover the exact fetched bytes.
 
 ## Taxonomy
 
