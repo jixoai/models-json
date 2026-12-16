@@ -4,7 +4,8 @@ import { ModelCard } from "@/components/model-card";
 import { SearchTrigger } from "@/components/search/search-provider";
 import { ErrorPanel, LoadingPanel } from "@/components/state-panel";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { loadMeta } from "@/data/catalog";
 import { formatCount } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
@@ -46,8 +47,8 @@ export function HomePage() {
             Inspect context tiers, capabilities and published prices, then calculate the cost of a turn.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <SearchTrigger className="h-10 w-full justify-start sm:max-w-xs" />
-            <Link to="/models/" className={buttonVariants({ size: "lg", variant: "secondary" })}>
+            <div className="w-full sm:max-w-xs"><SearchTrigger variant="hero" /></div>
+            <Link to="/models/" className={buttonVariants({ size: "lg", variant: "secondary", className: "h-11" })}>
               Browse models
               <ArrowRightIcon aria-hidden="true" />
             </Link>
@@ -58,38 +59,23 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Card className="bg-card/70 sm:col-span-2">
-            <CardHeader>
-              <CardDescription>Snapshot totals</CardDescription>
-              <CardTitle className="text-lg">Catalog at a glance</CardTitle>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Snapshot</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 gap-4">
               <Stat label="Models" value={formatCount(meta.counts.models)} />
               <Stat label="Providers" value={formatCount(meta.counts.providers)} />
               <Stat label="With baseline price" value={formatCount(meta.counts.withBaseline)} />
               <Stat label="With price tiers" value={formatCount(meta.counts.withTiers)} />
-            </CardContent>
-          </Card>
-          <Card className="bg-card/60">
-            <CardHeader>
-              <CardDescription>Lite catalog</CardDescription>
-              <CardTitle className="text-base">{formatCount(meta.counts.liteModels)} models</CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">
-              Mainstream or recently released, ready for fast local loading.
-            </CardContent>
-          </Card>
-          <Card className="bg-card/60">
-            <CardHeader>
-              <CardDescription>Schema</CardDescription>
-              <CardTitle className="text-base">v{meta.catalogSchemaVersion}</CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">
-              Catalog JSON and CSV stay byte-compatible with the public schema.
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
+              <span>Lite catalog: {formatCount(meta.counts.liteModels)} models</span>
+              <span>Catalog schema v{meta.catalogSchemaVersion}</span>
+            </div>
+          </CardContent>
+        </Card>
       </section>
 
       <section aria-labelledby="featured-heading" className="space-y-5">
@@ -113,7 +99,7 @@ export function HomePage() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <Card className="bg-card/60">
+        <Card>
           <CardHeader>
             <LayersIcon className="size-5 text-muted-foreground" aria-hidden="true" />
             <CardTitle className="mt-2">Browse the catalog</CardTitle>
@@ -128,7 +114,7 @@ export function HomePage() {
             </Link>
           </CardContent>
         </Card>
-        <Card className="bg-card/60">
+        <Card>
           <CardHeader>
             <LineChartIcon className="size-5 text-muted-foreground" aria-hidden="true" />
             <CardTitle className="mt-2">Calculate a token bill</CardTitle>
@@ -145,7 +131,7 @@ export function HomePage() {
         </Card>
       </section>
 
-      <section className="rounded-2xl border border-border bg-card/40 p-6 md:p-8">
+      <section className="glass-panel rounded-2xl p-6 md:p-8">
         <p className="section-label">Open data</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>

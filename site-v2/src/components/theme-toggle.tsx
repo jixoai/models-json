@@ -10,6 +10,7 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="icon"
+      className="size-11"
       onClick={toggle}
       aria-label={"Switch to " + next + " theme"}
       title={"Switch to " + next + " theme"}

@@ -3,7 +3,7 @@ import { GITHUB_URL, RELEASE_ASSETS, RELEASE_BASE } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-card/30">
+    <footer className="glass-panel mt-20">
       <div className="page-wrap grid gap-8 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="space-y-2">
           <p className="flex items-center gap-2 text-sm font-semibold">

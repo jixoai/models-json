@@ -1,4 +1,4 @@
-import { ChevronRightIcon, SearchIcon } from "lucide-react";
+import { ChevronRightIcon, SearchIcon, XIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import {
@@ -85,10 +85,21 @@ export function SearchModel({
     if (state.status === "idle") load();
   }, [open, state.status]);
 
+  const hasQuery = debouncedQuery.trim().length > 0;
   const { results, total } = useMemo(
-    () => searchNamesWithTotal(state.models, debouncedQuery, 50),
-    [state.models, debouncedQuery],
+    () => (hasQuery ? searchNamesWithTotal(state.models, debouncedQuery, 50) : { results: [], total: 0 }),
+    [state.models, debouncedQuery, hasQuery],
   );
+
+  useEffect(() => {
+    if (!open) return;
+    if (!hasQuery) {
+      controller.setValue(null, { reason: "imperative" });
+      return;
+    }
+    const first = results[0]?.model;
+    if (first) controller.setValue(first.provider + "/" + first.id, { reason: "imperative" });
+  }, [open, hasQuery, debouncedQuery, state.status, controller]);
 
   const moveToEnd = (edge: "first" | "last") => {
     const model = edge === "first" ? results[0]?.model : results[results.length - 1]?.model;
@@ -96,10 +107,17 @@ export function SearchModel({
   };
   const moveToEndRef = useRef(moveToEnd);
   moveToEndRef.current = moveToEnd;
+  const hasQueryRef = useRef(hasQuery);
+  hasQueryRef.current = hasQuery;
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" && !hasQueryRef.current) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       if (event.key !== "Home" && event.key !== "End") return;
       const content = document.querySelector('[data-slot="dialog-content"]');
       const target = event.target;
@@ -117,14 +135,30 @@ export function SearchModel({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogBackdrop />
-      <DialogContent finalFocus={finalFocus} className="m-auto max-sm:m-0">
-        <div>
-          <DialogTitle>Search models</DialogTitle>
-          <DialogDescription>
-            Name search across the public catalog. Select a result to open its model page.
-          </DialogDescription>
+      <DialogContent
+        finalFocus={finalFocus}
+        className="m-auto p-5 max-sm:inset-0 max-sm:m-0 max-sm:h-dvh max-sm:max-h-dvh max-sm:w-full max-sm:rounded-none max-sm:border-0 max-sm:p-4"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <DialogTitle>Search models</DialogTitle>
+            <DialogDescription>
+              Name search across the public catalog. Select a result to open its model page.
+            </DialogDescription>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-11 shrink-0"
+            onClick={() => onOpenChange(false)}
+            aria-label="Close search"
+          >
+            <XIcon aria-hidden="true" />
+          </Button>
         </div>
         <Command
+          className="max-sm:min-h-0 max-sm:flex-1"
           query={query}
           onQueryChange={setQuery}
           filter={false}
@@ -136,7 +170,7 @@ export function SearchModel({
             navigate(modelPath(model.provider, model.id));
           }}
         >
-          <div className="flex items-center gap-3 border-b border-border px-3">
+          <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-card px-3">
             <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <CommandInput
               aria-label="Search models by name"
@@ -157,18 +191,21 @@ export function SearchModel({
               </Button>
             </div>
           ) : null}
-          {state.status === "success" ? (
+          {state.status === "success" && !hasQuery ? (
+            <p className="px-1 py-8 text-sm text-muted-foreground">Type to search model names.</p>
+          ) : null}
+          {state.status === "success" && hasQuery ? (
             <>
               <CommandEmpty>
-                {query.trim() ? "No model name matches “" + query.trim() + "”." : "Type to search model names."}
+                {"No model name matches “" + debouncedQuery.trim() + "”."}
               </CommandEmpty>
-              <CommandList>
+              <CommandList className="max-sm:min-h-0 max-sm:flex-1">
                 <CommandGroup>
                   <CommandGroupLabel>
                     {results.length < total
                       ? "Showing " + results.length + " of " + total + " matches"
                       : total + (total === 1 ? " match" : " matches")}
-                    {debouncedQuery.trim() ? " for “" + debouncedQuery.trim() + "”" : ""}
+                    {" for “" + debouncedQuery.trim() + "”"}
                   </CommandGroupLabel>
                   <p role="status" aria-live="polite" className="sr-only">
                     {total} {total === 1 ? "model" : "models"} found

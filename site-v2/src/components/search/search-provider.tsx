@@ -89,10 +89,17 @@ export function useSearch(): SearchContextValue {
   return value;
 }
 
-export function SearchTrigger({ className }: { className?: string }) {
+export function SearchTrigger({
+  className,
+  variant = "header",
+}: {
+  className?: string;
+  variant?: "header" | "hero";
+}) {
   const { openSearch, registerTrigger } = useSearch();
   const ref = useRef<HTMLButtonElement>(null);
   const isApple = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+  const hero = variant === "hero";
 
   useEffect(() => {
     if (ref.current) return registerTrigger(ref.current);
@@ -105,11 +112,17 @@ export function SearchTrigger({ className }: { className?: string }) {
       type="button"
       variant="outline"
       onClick={() => openSearch(ref.current)}
-      className={cn("justify-start gap-2 text-muted-foreground", className)}
+      className={cn(
+        "h-11 justify-start gap-2 px-2.5 text-muted-foreground",
+        hero ? "w-full px-3" : "w-11 justify-center px-0 sm:w-56 sm:justify-start",
+        className,
+      )}
       aria-label="Search models"
     >
       <SearchIcon aria-hidden="true" />
-      <span className="hidden flex-1 text-start font-normal sm:block">Search models</span>
+      <span className={cn("flex-1 text-start font-normal", hero ? "block" : "hidden sm:block")}>
+        Search models
+      </span>
       <span className="kbd hidden sm:inline-flex" aria-hidden="true">{isApple ? "⌘K" : "Ctrl K"}</span>
     </Button>
   );
