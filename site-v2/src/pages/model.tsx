@@ -88,7 +88,7 @@ export function ModelPage() {
 
       <Card>
         <CardHeader>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
             <div className="flex min-w-0 flex-1 items-start gap-3">
               <span className="monogram size-12 shrink-0 text-sm" aria-hidden="true">{monogram(model.displayName)}</span>
               <div className="min-w-0 flex-1">

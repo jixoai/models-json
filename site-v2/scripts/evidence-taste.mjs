@@ -46,6 +46,14 @@ const VIEWPORTS = [
 
 const THEMES = ["light", "dark"];
 
+const LONG_ID_DETAIL = {
+  path: "/models/amazon-bedrock/global.anthropic.claude-haiku-4-5-20251001-v1~3A0/",
+  ready: () =>
+    Boolean(document.querySelector("main h1")?.textContent?.includes("Claude Haiku 4.5 (Global)")),
+};
+
+const LONG_ID_WIDTHS = [390, 360, 320];
+
 function git(args) {
   return execFileSync("git", args, { cwd: REPO_ROOT, encoding: "utf8" }).trim();
 }
@@ -172,6 +180,113 @@ async function captureRoutes(browser, results, errors, overflows) {
       await context.close();
     }
   }
+}
+
+async function captureLongDetail(browser, results, errors, overflows) {
+  phase("long-id detail");
+  const measurements = [];
+  for (const width of LONG_ID_WIDTHS) {
+    const viewport = { width, height: width === 390 ? 844 : 800 };
+    const context = await newContext(browser, viewport, "light");
+    const page = await context.newPage();
+    page.on("console", (message) => {
+      if (message.type() === "error") {
+        errors.push({ scope: "long-id", width, text: message.text() });
+      }
+    });
+    page.on("pageerror", (error) => {
+      errors.push({ scope: "long-id", width, text: String(error) });
+    });
+    await page.goto(BASE_URL + LONG_ID_DETAIL.path, { waitUntil: "domcontentloaded" });
+    await waitForReady(page, LONG_ID_DETAIL.ready);
+    const metrics = await page.evaluate(() => {
+      const card = document.querySelector("main [data-slot='card']");
+      const heading = document.querySelector("main h1");
+      const button = [...document.querySelectorAll("main a")].find((anchor) =>
+        anchor.textContent?.includes("Calculate cost"),
+      );
+      const idLine = [...document.querySelectorAll("main p")].find((paragraph) =>
+        paragraph.textContent?.includes("global.anthropic.claude-haiku-4-5-20251001"),
+      );
+      const textRight = (node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rects = [...range.getClientRects()];
+        return rects.length ? Math.max(...rects.map((rect) => rect.right)) : node.getBoundingClientRect().right;
+      };
+      const cardRect = card.getBoundingClientRect();
+      const headingRect = heading.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      const idStyle = getComputedStyle(idLine);
+      const headingLineHeight = Number.parseFloat(getComputedStyle(heading).lineHeight);
+      const headingTextRight = textRight(heading);
+      const buttonTextRight = textRight(button);
+      const noClipping =
+        headingRect.right <= cardRect.right + 0.5 &&
+        headingTextRight <= cardRect.right + 0.5 &&
+        heading.scrollWidth <= heading.clientWidth + 1 &&
+        buttonRect.right <= cardRect.right + 0.5 &&
+        buttonTextRight <= cardRect.right + 0.5 &&
+        button.scrollWidth <= button.clientWidth + 1 &&
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
+      const idEllipsis =
+        idStyle.textOverflow === "ellipsis" &&
+        idStyle.whiteSpace === "nowrap" &&
+        idStyle.overflow === "hidden" &&
+        idLine.scrollWidth > idLine.clientWidth + 1;
+      return {
+        cardRight: cardRect.right,
+        cardWidth: cardRect.width,
+        headingText: heading.textContent,
+        headingTextRight,
+        headingRectRight: headingRect.right,
+        headingWidth: headingRect.width,
+        headingHeight: headingRect.height,
+        headingLines: headingRect.height / headingLineHeight,
+        headingScrollWidth: heading.scrollWidth,
+        headingClientWidth: heading.clientWidth,
+        buttonText: button.textContent?.trim() ?? "",
+        buttonTextRight,
+        buttonRectRight: buttonRect.right,
+        buttonScrollWidth: button.scrollWidth,
+        buttonClientWidth: button.clientWidth,
+        idTextOverflow: idStyle.textOverflow,
+        idWhiteSpace: idStyle.whiteSpace,
+        idOverflow: idStyle.overflow,
+        idScrollWidth: idLine.scrollWidth,
+        idClientWidth: idLine.clientWidth,
+        documentScrollWidth: document.documentElement.scrollWidth,
+        documentClientWidth: document.documentElement.clientWidth,
+        noClipping,
+        idEllipsis,
+      };
+    });
+    metrics.width = width;
+    measurements.push(metrics);
+    if (metrics.documentScrollWidth > metrics.documentClientWidth + 1) {
+      overflows.push({
+        route: "detail-long",
+        width,
+        scrollWidth: metrics.documentScrollWidth,
+        clientWidth: metrics.documentClientWidth,
+      });
+    }
+    const file = "detail-long-light-" + width + ".png";
+    await page.screenshot({ path: path.join(SHOTS, file), fullPage: true });
+    const bytes = await readFile(path.join(SHOTS, file));
+    results.push({
+      kind: "long-detail",
+      route: "detail-long",
+      path: LONG_ID_DETAIL.path,
+      theme: "light",
+      width,
+      file: "screenshots/" + file,
+      bytes: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+    });
+    await context.close();
+  }
+  return measurements;
 }
 
 async function captureSearch(browser, results, errors) {
@@ -483,8 +598,39 @@ async function measure(browser) {
   return out;
 }
 
+function verifyBuildTests() {
+  const relative = "scripts/build-site-v2.test.mjs";
+  const command = "node --test " + relative;
+  try {
+    const output = execFileSync(process.execPath, ["--test", relative], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    });
+    const match = output.match(/tests\s+(\d+)[\s\S]*?pass\s+(\d+)[\s\S]*?fail\s+(\d+)/);
+    if (!match) throw new Error("Could not parse build test output.");
+    return {
+      command,
+      tests: Number(match[1]),
+      pass: Number(match[2]),
+      fail: Number(match[3]),
+    };
+  } catch (error) {
+    return {
+      command,
+      tests: null,
+      pass: null,
+      fail: null,
+      error: String(error.stdout || error.stderr || error.message).slice(-4000),
+    };
+  }
+}
+
 async function main() {
   assertCleanWorktree();
+  const verification = verifyBuildTests();
+  if (verification.tests === null || verification.fail !== 0 || verification.pass !== verification.tests) {
+    throw new Error("build-site-v2 tests failed:\n" + JSON.stringify(verification, null, 2));
+  }
   await mkdir(SHOTS, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: chromePath() });
   const screenshots = [];
@@ -492,6 +638,7 @@ async function main() {
   const overflows = [];
 
   await captureRoutes(browser, screenshots, errors, overflows);
+  const longId = await captureLongDetail(browser, screenshots, errors, overflows);
   await captureSearch(browser, screenshots, errors);
   const state = await captureStates(browser, screenshots, errors);
   const measured = await measure(browser);
@@ -569,6 +716,28 @@ async function main() {
         measured.p1_3.headingHeight / measured.p1_3.headingLineHeight <= 2 &&
         measured.p1_3.cardHeight <= 340 &&
         measured.p1_3.buttonHeight >= 44,
+    },
+    {
+      id: "P1-3b",
+      title: "Long-id detail header at 390/360/320",
+      before:
+        "Review: 520/10,387 long-id H1s and 71 Calculate buttons clipped at 390; 938/234 at 360; 1,925/978 at 320. The amazon-bedrock sample showed “Calculate cos” and a cut-off H1.",
+      after:
+        longId
+          .map(
+            (entry) =>
+              entry.width + ": H1 text right " + entry.headingTextRight.toFixed(1) +
+              " <= card right " + entry.cardRight.toFixed(1) +
+              ", button text right " + entry.buttonTextRight.toFixed(1) +
+              " <= " + entry.cardRight.toFixed(1) +
+              ", ID ellipsis " + entry.idEllipsis +
+              ", " + Math.round(entry.headingLines) + " line(s)",
+          )
+          .join("; ") + ".",
+      pass:
+        longId.length === LONG_ID_WIDTHS.length &&
+        longId.every((entry) => entry.noClipping && entry.idEllipsis) &&
+        longId.some((entry) => entry.width === 390 && entry.headingLines < 1.5),
     },
     {
       id: "P1-4",
@@ -659,12 +828,18 @@ async function main() {
     baseUrl: BASE_URL,
     buildCommand: BUILD_COMMAND,
     artifactHash: await artifactHash(),
+    nodeVersion: process.version,
+    platform: process.platform,
+    arch: process.arch,
+    verification,
     deviceScaleFactor: DPR,
     generatedAt: new Date().toISOString(),
     browser: chromePath(),
     matrix,
+    longDetailMeasurements: longId,
     searchScreenshots: screenshots.filter((shot) => shot.kind.startsWith("search")).length,
     stateScreenshots: screenshots.filter((shot) => shot.kind === "state").length,
+    longDetailScreenshots: screenshots.filter((shot) => shot.kind === "long-detail").length,
     checks,
     consoleErrors: errors,
     overflows,
@@ -675,8 +850,11 @@ async function main() {
     JSON.stringify(
       {
         codeHead: manifest.codeHead,
+        nodeVersion: manifest.nodeVersion,
         artifactHash: manifest.artifactHash,
+        buildTests: verification.pass + "/" + verification.tests,
         routeScreenshots: matrix.covered,
+        longDetailScreenshots: manifest.longDetailScreenshots,
         uncovered: matrix.uncovered,
         checks: checks.map((check) => ({ id: check.id, pass: check.pass })),
         consoleErrors: errors.length,
@@ -700,6 +878,14 @@ function renderReport(manifest, screenshots) {
     "P1-1": { before: ["annotated-03-search-dialog.png", "annotated-04-search-mobile.png"], after: ["search-light-1280.png", "search-light-390.png"] },
     "P1-2": { before: ["annotated-09-search-empty-enter.png"], after: ["search-empty-light-1280.png"] },
     "P1-3": { before: ["annotated-05-mobile-detail-header.png"], after: ["detail-light-390.png"] },
+    "P1-3b": {
+      before: [],
+      after: [
+        "detail-long-light-390.png",
+        "detail-long-light-360.png",
+        "detail-long-light-320.png",
+      ],
+    },
     "P1-4": { before: ["annotated-06-mobile-nav-targets.png"], after: ["home-light-390.png"] },
     "P1-5": { before: ["annotated-07-solid-glass-override.png"], after: ["home-light-1280.png"] },
     "P2-1": { before: ["home-light-1280.png"], after: ["home-light-1280.png"] },
@@ -744,7 +930,7 @@ function renderReport(manifest, screenshots) {
 body{font:15px/1.55 system-ui,sans-serif;margin:0;background:#f4f4f5;color:#18181b}main{max-width:1180px;margin:auto;padding:2rem}h1{font-size:1.6rem}table{border-collapse:collapse;width:100%;background:#fff;font-size:.82rem}th,td{border:1px solid #d4d4d8;padding:.5rem;text-align:left;vertical-align:top}th{background:#fafafa}.pass{color:#166534;font-weight:700}.fail{color:#b91c1c;font-weight:700}.finding{background:#fff;border:1px solid #d4d4d8;border-radius:12px;margin:1.5rem 0;padding:1rem 1.25rem}.finding.fail{border-color:#b91c1c}.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}.pairs figure{margin:0}.pairs img{display:block;width:100%;height:auto;border:1px solid #d4d4d8;border-radius:8px;background:#e4e4e7}.pairs figcaption{font-size:.72rem;color:#52525b;text-transform:uppercase;letter-spacing:.08em}.status{margin:.2rem 0 1rem}code{background:#f4f4f5;padding:.1rem .3rem;border-radius:4px}.meta{color:#52525b}
 </style></head><body><main>
 <h1>models-json site v2 — taste review fixes</h1>
-<p class="meta">Code head <code>${manifest.codeHead}</code> · artifact <code>${manifest.artifactHash.slice(0, 16)}</code> · ${manifest.matrix.covered}/${manifest.matrix.expected} route screenshots · UNCOVERED=${manifest.matrix.uncovered} · search ${manifest.searchScreenshots} · states ${manifest.stateScreenshots} · console errors ${manifest.consoleErrors.length} · overflows ${manifest.overflows.length}</p>
+<p class="meta">Code head <code>${manifest.codeHead}</code> · Node <code>${manifest.nodeVersion}</code> (${manifest.platform}/${manifest.arch}) · artifact <code>${manifest.artifactHash.slice(0, 16)}</code> · build tests ${manifest.verification.pass}/${manifest.verification.tests} · ${manifest.matrix.covered}/${manifest.matrix.expected} route screenshots · UNCOVERED=${manifest.matrix.uncovered} · search ${manifest.searchScreenshots} · states ${manifest.stateScreenshots} · long-id ${manifest.longDetailScreenshots} · console errors ${manifest.consoleErrors.length} · overflows ${manifest.overflows.length}</p>
 <table><thead><tr><th>ID</th><th>Finding</th><th>Status</th><th>Before</th><th>After</th></tr></thead><tbody>${checkRows}</tbody></table>
 ${sections}
 </main></body></html>`;
