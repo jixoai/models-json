@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/v1/models-catalog.schema.json",
+  "title": "jixoai/models-json catalog v1",
+  "description": "Public structured snapshot of an AI model catalog, built by jixoai/models-json from documented upstream sources. Consumers embed the snapshot and apply local overrides out of band.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sources", "taxonomy", "providers", "models"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional self-reference to this schema document."
+    },
+    "schemaVersion": {
+      "const": "1",
+      "description": "Major schema version. Breaking changes bump this and the schema path."
+    },
+    "sources": {
+      "type": "array",
+      "description": "Upstream inputs and whether they were usable for this build. Digests cover the exact fetched bytes and are the change signal for the daily build.",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "taxonomy": {
+      "description": "The closed Keel provider-taxonomy vocabulary published with the snapshot.",
+      "$ref": "#/$defs/taxonomy"
+    },
+    "providers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/provider" }
+    },
+    "models": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/model" }
+    }
+  },
+  "$defs": {
+    "sourceId": {
+      "enum": ["models.dev", "openrouter-models-json"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/sourceId" },
+        "url": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["available", "unavailable"] },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "license": { "type": ["string", "null"] },
+        "licenseUrl": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "kind": {
+      "enum": ["llm", "realtime", "image", "audio", "embedding", "systemone", "video"]
+    },
+    "subcategory": {
+      "enum": [
+        "chat", "reasoning", "code", "vision",
+        "voice",
+        "t2i", "i2i",
+        "asr", "tts",
+        "text",
+        "moderation", "guardrail", "classification", "rerank", "scoring",
+        "t2v", "i2v"
+      ]
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kinds", "deferredPolicy"],
+      "properties": {
+        "kinds": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "subcategories"],
+            "properties": {
+              "kind": { "$ref": "#/$defs/kind" },
+              "subcategories": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/subcategory" }
+              }
+            }
+          }
+        },
+        "deferredPolicy": {
+          "type": "string",
+          "description": "How vocabulary tokens that are not first-class are handled in snapshots."
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "api": { "type": "string" },
+        "doc": { "type": "string" },
+        "env": { "type": "array", "items": { "type": "string" } },
+        "npm": { "type": "string" }
+      }
+    },
+    "modality": {
+      "enum": ["text", "image", "audio", "video", "pdf"]
+    },
+    "modalities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output"],
+      "properties": {
+        "input": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/modality" }
+        },
+        "output": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/modality" }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modalities", "contextWindow", "maxOutput"],
+      "properties": {
+        "modalities": { "$ref": "#/$defs/modalities" },
+        "contextWindow": { "type": ["integer", "null"], "minimum": 0 },
+        "maxOutput": { "type": ["integer", "null"], "minimum": 0 },
+        "reasoning": { "type": "boolean" },
+        "toolCall": { "type": "boolean" },
+        "structuredOutput": { "type": "boolean" },
+        "attachment": { "type": "boolean" },
+        "temperature": { "type": "boolean" },
+        "openWeights": { "type": "boolean" },
+        "knowledgeCutoff": { "type": ["string", "null"] },
+        "releaseDate": { "type": ["string", "null"] },
+        "lastUpdated": { "type": ["string", "null"] },
+        "status": { "type": ["string", "null"] },
+        "supportedParameters": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "priceLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Token-denominated prices in USD per 1,000,000 tokens. Absent fields are unspecified, not zero.",
+      "properties": {
+        "input": { "type": "number", "minimum": 0 },
+        "output": { "type": "number", "minimum": 0 },
+        "cacheRead": { "type": "number", "minimum": 0 },
+        "cacheWrite": { "type": "number", "minimum": 0 },
+        "reasoning": { "type": "number", "minimum": 0 },
+        "inputAudio": { "type": "number", "minimum": 0 },
+        "outputAudio": { "type": "number", "minimum": 0 }
+      }
+    },
+    "priceTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minContextTokens", "baseline", "source"],
+      "properties": {
+        "minContextTokens": { "type": "integer", "minimum": 0 },
+        "baseline": { "$ref": "#/$defs/priceLine" },
+        "source": { "$ref": "#/$defs/sourceId" }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "unit", "baseline", "tiers", "source"],
+      "properties": {
+        "currency": { "const": "USD" },
+        "unit": { "const": "per_1m_tokens" },
+        "baseline": {
+          "description": "Default token price line (applies below the first tier threshold). null means no usable token price was published by the contributing upstreams; it is never fabricated.",
+          "oneOf": [
+            { "$ref": "#/$defs/priceLine" },
+            { "type": "null" }
+          ]
+        },
+        "tiers": {
+          "type": "array",
+          "description": "Context-size price tiers, ascending by minContextTokens. A tier applies when context size is >= minContextTokens; choose the highest applicable tier and fall back to baseline for fields the tier omits.",
+          "items": { "$ref": "#/$defs/priceTier" }
+        },
+        "source": {
+          "description": "Which upstream supplied the baseline price line; null when baseline is null.",
+          "enum": ["models.dev", "openrouter-models-json", null]
+        },
+        "raw": {
+          "type": "object",
+          "description": "Unmodified upstream pricing objects keyed by upstream id (modelsDev, openrouter) for provenance and non-token facets.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "id", "displayName", "family", "kind", "subcategories", "capabilities", "pricing", "sources"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "family": { "type": ["string", "null"] },
+        "kind": { "$ref": "#/$defs/kind" },
+        "subcategories": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/subcategory" }
+        },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
+        "pricing": { "$ref": "#/$defs/pricing" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/sourceId" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/v1/patch.schema.json",
+  "title": "jixoai/models-json consumer patch v1",
+  "description": "Sparse local override file applied by a consumer over a catalog snapshot. Never committed into dist/models.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["patchVersion", "overrides"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "patchVersion": { "const": "1" },
+    "description": { "type": "string" },
+    "overrides": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/override" }
+    }
+  },
+  "$defs": {
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "id", "set"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "comment": { "type": "string" },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "displayName": { "type": "string", "minLength": 1 },
+            "family": { "type": ["string", "null"] },
+            "kind": {
+              "enum": ["llm", "realtime", "image", "audio", "embedding", "systemone", "video"]
+            },
+            "subcategories": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "chat", "reasoning", "code", "vision",
+                  "voice",
+                  "t2i", "i2i",
+                  "asr", "tts",
+                  "text",
+                  "moderation", "guardrail", "classification", "rerank", "scoring",
+                  "t2v", "i2v"
+                ]
+              }
+            },
+            "capabilities": { "type": "object" },
+            "pricing": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}
