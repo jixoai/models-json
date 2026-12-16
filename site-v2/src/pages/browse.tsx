@@ -2,7 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, XIcon } from "lucide-rea
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ModelCard } from "@/components/model-card";
-import { EmptyPanel, ErrorPanel, LoadingPanel } from "@/components/state-panel";
+import { BrowseLoadingPanel, EmptyPanel, ErrorPanel } from "@/components/state-panel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -65,6 +65,18 @@ function sortRows(rows: SearchIndexRow[], sort: string): SearchIndexRow[] {
     return name !== 0 ? name : a.provider.localeCompare(b.provider);
   });
   return sorted;
+}
+
+function BrowseHeader() {
+  return (
+    <header className="max-w-3xl">
+      <p className="section-label">Browse</p>
+      <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
+      <p className="mt-2 text-muted-foreground">
+        The single browse surface for the catalog. Search by name, provider or id, then filter by kind.
+      </p>
+    </header>
+  );
 }
 
 export function BrowsePage() {
@@ -134,23 +146,27 @@ export function BrowsePage() {
   };
 
   if (state.status === "loading") {
-    return <LoadingPanel label="Loading the model index" rows={5} />;
+    return (
+      <div className="space-y-6">
+        <BrowseHeader />
+        <BrowseLoadingPanel label="Loading the model index" />
+      </div>
+    );
   }
   if (state.status === "error") {
-    return <ErrorPanel title="Could not load the model index" error={state.error ?? new Error("Unknown error")} onRetry={state.retry} />;
+    return (
+      <div className="space-y-6">
+        <BrowseHeader />
+        <ErrorPanel title="Could not load the model index" error={state.error ?? new Error("Unknown error")} onRetry={state.retry} />
+      </div>
+    );
   }
 
   return (
     <div className="space-y-6">
-      <header className="max-w-3xl">
-        <p className="section-label">Browse</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
-        <p className="mt-2 text-muted-foreground">
-          The single browse surface for the catalog. Search by name, provider or id, then filter by kind.
-        </p>
-      </header>
+      <BrowseHeader />
 
-      <Card className="bg-card/60">
+      <Card>
         <CardContent className="grid gap-2 p-3 md:grid-cols-[minmax(0,1fr)_11rem_12rem_auto]">
           <div className="relative">
             <SearchIcon className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" aria-hidden="true" />

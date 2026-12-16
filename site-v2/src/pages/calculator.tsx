@@ -170,7 +170,7 @@ export function CalculatorPage() {
         </p>
       </header>
 
-      <Card className="bg-card/60">
+      <Card>
         <CardHeader>
           <CardTitle>Model</CardTitle>
           <CardDescription>Search the catalog by name, or pick a featured model.</CardDescription>
@@ -244,7 +244,20 @@ export function CalculatorPage() {
 
       {model && result ? (
         <>
-          <Card className="bg-card/60">
+          <div className="sm:hidden">
+            <Card>
+              <CardContent className="flex items-center justify-between gap-3 py-4">
+                <div>
+                  <p className="text-xs text-muted-foreground">Total per turn</p>
+                  <p className="price-figure text-2xl font-semibold">
+                    {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
+                  </p>
+                </div>
+                <Badge variant="outline">{appliedTierLabel(result)}</Badge>
+              </CardContent>
+            </Card>
+          </div>
+          <Card>
             <CardHeader>
               <CardTitle>{model.displayName}</CardTitle>
               <CardDescription className="flex flex-wrap items-center gap-2">
@@ -306,14 +319,14 @@ export function CalculatorPage() {
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <ResultStat label="Total per turn" value={formatCurrency(result.metrics.totalCost, result.displayCurrency)} emphasis />
+            <ResultStat className="hidden sm:block" label="Total per turn" value={formatCurrency(result.metrics.totalCost, result.displayCurrency)} emphasis />
             <ResultStat label="Input cost" value={formatCurrency(result.metrics.inputCost, result.displayCurrency)} />
             <ResultStat label="Output cost" value={formatCurrency(result.metrics.outputCost, result.displayCurrency)} />
             <ResultStat label="Mixed input / 1M" value={formatCurrency(result.metrics.mixedInputPricePer1M, result.displayCurrency)} />
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <Card className="bg-card/60">
+            <Card>
               <CardHeader>
                 <CardTitle>Cost curve</CardTitle>
                 <CardDescription>
@@ -330,7 +343,7 @@ export function CalculatorPage() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card/60">
+            <Card>
               <CardHeader>
                 <CardTitle>Effective prices</CardTitle>
                 <CardDescription>Per 1,000,000 tokens at this context size.</CardDescription>
@@ -346,7 +359,7 @@ export function CalculatorPage() {
             </Card>
           </div>
 
-          <Card className="bg-card/60">
+          <Card>
             <CardHeader>
               <CardTitle>Tier boundaries</CardTitle>
               <CardDescription>Each row applies the same inputs at a tier boundary.</CardDescription>
@@ -402,9 +415,19 @@ function Field({
   );
 }
 
-function ResultStat({ label, value, emphasis = false }: { label: string; value: string; emphasis?: boolean }) {
+function ResultStat({
+  label,
+  value,
+  emphasis = false,
+  className,
+}: {
+  label: string;
+  value: string;
+  emphasis?: boolean;
+  className?: string;
+}) {
   return (
-    <Card className={emphasis ? "bg-card/80" : "bg-card/50"}>
+    <Card className={className}>
       <CardContent className="pt-4">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p className={"price-figure mt-1 " + (emphasis ? "text-2xl font-semibold" : "text-xl font-medium")}>{value}</p>

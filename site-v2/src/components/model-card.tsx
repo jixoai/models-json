@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { Link } from "react-router";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { SearchIndexRow } from "@/data/types";
 import { formatContext, formatCurrency } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
@@ -12,6 +12,11 @@ function monogram(name: string): string {
   return name.slice(0, 2).toUpperCase();
 }
 
+function tierLabel(tierCount: number | null | undefined): string {
+  if (!tierCount) return "Baseline only";
+  return tierCount === 1 ? "1 tier" : tierCount + " tiers";
+}
+
 export function ModelCard({ model }: { model: SearchIndexRow }) {
   const priced = Boolean(model.pricing && (model.pricing.input != null || model.pricing.output != null));
   return (
@@ -19,17 +24,25 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
       to={modelPath(model.provider, model.id)}
       className="group rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
-      <Card className="model-card h-full bg-card/70 transition-shadow group-hover:ring-foreground/20">
+      <Card className="model-card h-full transition-shadow group-hover:ring-foreground/20">
         <CardHeader>
-          <div className="flex items-start gap-3">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
             <span className="monogram" aria-hidden="true">{monogram(model.displayName)}</span>
-            <div className="min-w-0 flex-1">
-              <CardTitle className="truncate text-sm">{model.displayName}</CardTitle>
+            <div className="min-w-0">
+              <CardTitle className="line-clamp-2 text-sm leading-snug">{model.displayName}</CardTitle>
               <p className="mt-0.5 truncate font-mono text-[0.6875rem] text-muted-foreground">
                 {model.provider}/{model.id}
               </p>
             </div>
-            <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{model.kind}</Badge>
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <Badge variant="outline" className="shrink-0 text-[0.625rem] uppercase tracking-wide">
+                {model.kind}
+              </Badge>
+              <ArrowUpRightIcon
+                className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
+                aria-hidden="true"
+              />
+            </div>
           </div>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -39,7 +52,7 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Price tiers</p>
-            <p className="price-figure">{model.pricing?.tierCount ? model.pricing.tierCount : "Baseline only"}</p>
+            <p className="price-figure">{tierLabel(model.pricing?.tierCount)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Input / 1M</p>
@@ -54,13 +67,6 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
             </p>
           </div>
         </CardContent>
-        <CardFooter className="justify-between text-xs text-muted-foreground">
-          <span>{priced ? "Baseline prices" : "Unpriced"}</span>
-          <span className="inline-flex items-center gap-1 transition-colors group-hover:text-foreground">
-            Open model
-            <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
-          </span>
-        </CardFooter>
       </Card>
     </Link>
   );

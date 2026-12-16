@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -20,13 +20,17 @@ async function openSearchByClick(user: ReturnType<typeof userEvent.setup>) {
   const trigger = screen.getAllByRole("button", { name: "Search models" })[0];
   await user.click(trigger);
   await screen.findByText("Search models", { selector: '[data-slot="dialog-title"]' });
-  return { trigger, content: dialogContent() as HTMLElement };
+  const content = dialogContent() as HTMLElement;
+  await within(content).findByText("Type to search model names.");
+  return { trigger, content };
 }
 
 async function openSearchByKeyboard(user: ReturnType<typeof userEvent.setup>) {
   await user.keyboard("{Control>}k{/Control}");
   await screen.findByText("Search models", { selector: '[data-slot="dialog-title"]' });
-  return dialogContent() as HTMLElement;
+  const content = dialogContent() as HTMLElement;
+  await within(content).findByText("Type to search model names.");
+  return content;
 }
 
 let fetchMock: ReturnType<typeof installFetchMock>;
@@ -46,9 +50,9 @@ describe("site routes", () => {
   it("renders the home snapshot from catalog-meta.json", async () => {
     renderApp("/");
     expect(await screen.findByRole("heading", { level: 1, name: /Every model/ })).toBeInTheDocument();
-    expect(await screen.findByText("Catalog at a glance")).toBeInTheDocument();
+    expect(await screen.findByText("Snapshot")).toBeInTheDocument();
     expect((await screen.findAllByText("DeepSeek V4.1 Flash")).length).toBeGreaterThan(0);
-    expect(screen.getByText(/2026-12-16/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/2026-12-16/)).length).toBeGreaterThan(0);
   });
 
   it("filters the browse list from search-index.json", async () => {
@@ -96,16 +100,16 @@ describe("site routes", () => {
 
   it("calculates a turn cost with the ported formula", async () => {
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    expect(await screen.findByText("Total per turn")).toBeInTheDocument();
+    expect((await screen.findAllByText("Total per turn")).length).toBeGreaterThan(0);
     expect(await screen.findByText("Selected: deepseek/deepseek-flash")).toBeInTheDocument();
-    expect(screen.getByText("$0.0036")).toBeInTheDocument();
+    expect((await screen.findAllByText("$0.0036")).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Single-turn cost curve/ })).toBeInTheDocument();
   });
 
   it("does not load the full search index until the calculator picker is used", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findByText("Total per turn");
+    await screen.findAllByText("Total per turn");
     const hasIndexCall = () =>
       fetchMock.mock.calls.some((call) => String(call[0]).includes("search-index.json"));
     expect(hasIndexCall()).toBe(false);
@@ -124,7 +128,7 @@ describe("site routes", () => {
     expect(input).not.toBeNull();
     expect(input?.getAttribute("aria-label")).toBe("Search models by name");
 
-    await user.type(input as HTMLInputElement, "minimax");
+    fireEvent.change(input as HTMLInputElement, { target: { value: "minimax" } });
     const optionText = await within(content).findByText("MiniMax-M3", {
       selector: '[data-slot="command-item"] span span',
     });
@@ -171,9 +175,9 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/");
     const content = await openSearchByClick(user).then((result) => result.content);
-    await within(content).findByText(/34 matches/);
     const input = content.querySelector<HTMLInputElement>('[data-slot="command-input"]');
-    await user.click(input as HTMLInputElement);
+    fireEvent.change(input as HTMLInputElement, { target: { value: "model" } });
+    await waitFor(() => expect(content.querySelectorAll('[data-slot="command-item"]').length).toBeGreaterThan(0));
 
     await user.keyboard("{End}");
     await waitFor(() => {
@@ -186,5 +190,25 @@ describe("site routes", () => {
       const items = content.querySelectorAll('[data-slot="command-item"]');
       expect(items[0]?.getAttribute("aria-selected")).toBe("true");
     });
+  });
+
+  it("does not navigate when Enter is pressed with an empty query", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/");
+    const { content } = await openSearchByClick(user);
+    expect(within(content).getByText("Type to search model names.")).toBeInTheDocument();
+    await user.keyboard("{Enter}");
+    expect(router.state.location.pathname).toBe("/");
+    expect(document.querySelector('[data-slot="dialog-content"]')).toBeInTheDocument();
+  });
+
+  it("closes the search dialog with the visible close button and restores focus", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    const { trigger, content } = await openSearchByClick(user);
+    const close = content.querySelector<HTMLButtonElement>('button[aria-label="Close search"]');
+    expect(close).not.toBeNull();
+    await user.click(close as HTMLButtonElement);
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
   });
 });

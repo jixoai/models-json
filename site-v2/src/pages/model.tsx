@@ -86,28 +86,33 @@ export function ModelPage() {
         </ol>
       </nav>
 
-      <Card className="bg-card/70">
+      <Card>
         <CardHeader>
-          <div className="flex flex-wrap items-start gap-4">
-            <span className="monogram size-12 text-sm" aria-hidden="true">{monogram(model.displayName)}</span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{model.kind}</Badge>
-                {model.family ? <Badge variant="secondary">{model.family}</Badge> : null}
-                {!priced ? <Badge variant="destructive">Unpriced</Badge> : null}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span className="monogram size-12 shrink-0 text-sm" aria-hidden="true">{monogram(model.displayName)}</span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{model.kind}</Badge>
+                  {model.family ? <Badge variant="secondary">{model.family}</Badge> : null}
+                  {!priced ? <Badge variant="destructive">Unpriced</Badge> : null}
+                </div>
+                <h1 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">{model.displayName}</h1>
+                <p className="mt-1 truncate font-mono text-sm text-muted-foreground">{model.provider}/{model.id}</p>
               </div>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{model.displayName}</h1>
-              <p className="mt-1 font-mono text-sm text-muted-foreground">{model.provider}/{model.id}</p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Link to={calculatorPath({ model: model.provider + "/" + model.id })} className={buttonVariants({ variant: "secondary" })}>
+            <div className="flex shrink-0">
+              <Link
+                to={calculatorPath({ model: model.provider + "/" + model.id })}
+                className={buttonVariants({ variant: "secondary", className: "h-11 w-full sm:w-auto" })}
+              >
                 <CalculatorIcon aria-hidden="true" />
                 Calculate cost
               </Link>
             </div>
           </div>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <CardContent className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Fact label="Context window" value={formatContext(caps.contextWindow)} />
           <Fact label="Max output" value={caps.maxOutput ? formatTokens(caps.maxOutput) + " tokens" : "—"} />
           <Fact label="Released" value={formatDate(caps.releaseDate)} />
@@ -116,7 +121,7 @@ export function ModelPage() {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <Card className="bg-card/60">
+        <Card>
           <CardHeader>
             <CardTitle>Capabilities</CardTitle>
             <CardDescription>Published capabilities from the catalog snapshot.</CardDescription>
@@ -147,7 +152,7 @@ export function ModelPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card/60">
+        <Card>
           <CardHeader>
             <CardTitle>Provenance</CardTitle>
             <CardDescription>Sources attached to this catalog entry.</CardDescription>
@@ -172,7 +177,7 @@ export function ModelPage() {
         </Card>
       </div>
 
-      <Card className="bg-card/60">
+      <Card>
         <CardHeader>
           <CardTitle>Pricing</CardTitle>
           <CardDescription>

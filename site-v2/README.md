@@ -83,6 +83,17 @@ errors, overflow counts and `UNCOVERED=0`. The script refuses to run when the
 worktree is dirty, so evidence is always generated from a committed revision and
 committed separately.
 
+For the #435 taste-review round:
+
+```bash
+pnpm evidence:taste
+```
+
+Writes `evidence/fix-20261217/`: the route matrix, search overlay (open and
+empty query), browse loading/error/empty states, a generated `report.html` with
+before/after images and measured values, plus a manifest bound to `codeHead`
+and the `dist/` hash. It also refuses a dirty worktree.
+
 Model path segments use a reversible `~HH` escape (`:` → `~3A`, `@` → `~40`,
 `+` → `~2B`). The URL text and the static shell directory text are identical, so
 a standard static server resolves them after one URL decode.
