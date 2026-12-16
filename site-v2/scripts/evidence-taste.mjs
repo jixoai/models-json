@@ -108,7 +108,7 @@ async function artifactHash() {
     hash.update(await readFile(file));
     hash.update("\0");
   }
-  return hash.digest("hex");
+  return { hash: hash.digest("hex"), files: files.length };
 }
 
 async function newContext(browser, viewport, theme) {
@@ -823,11 +823,15 @@ async function main() {
   };
   matrix.uncovered = Math.max(0, matrix.expected - matrix.covered);
 
+  const artifact = await artifactHash();
   const manifest = {
     codeHead: git(["rev-parse", "HEAD"]),
     baseUrl: BASE_URL,
     buildCommand: BUILD_COMMAND,
-    artifactHash: await artifactHash(),
+    artifactHash: artifact.hash,
+    artifactHashAlgorithm:
+      "SHA-256 over sorted relative paths and file bytes, each framed with NUL separators",
+    artifactFiles: artifact.files,
     nodeVersion: process.version,
     platform: process.platform,
     arch: process.arch,
@@ -930,7 +934,7 @@ function renderReport(manifest, screenshots) {
 body{font:15px/1.55 system-ui,sans-serif;margin:0;background:#f4f4f5;color:#18181b}main{max-width:1180px;margin:auto;padding:2rem}h1{font-size:1.6rem}table{border-collapse:collapse;width:100%;background:#fff;font-size:.82rem}th,td{border:1px solid #d4d4d8;padding:.5rem;text-align:left;vertical-align:top}th{background:#fafafa}.pass{color:#166534;font-weight:700}.fail{color:#b91c1c;font-weight:700}.finding{background:#fff;border:1px solid #d4d4d8;border-radius:12px;margin:1.5rem 0;padding:1rem 1.25rem}.finding.fail{border-color:#b91c1c}.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}.pairs figure{margin:0}.pairs img{display:block;width:100%;height:auto;border:1px solid #d4d4d8;border-radius:8px;background:#e4e4e7}.pairs figcaption{font-size:.72rem;color:#52525b;text-transform:uppercase;letter-spacing:.08em}.status{margin:.2rem 0 1rem}code{background:#f4f4f5;padding:.1rem .3rem;border-radius:4px}.meta{color:#52525b}
 </style></head><body><main>
 <h1>models-json site v2 — taste review fixes</h1>
-<p class="meta">Code head <code>${manifest.codeHead}</code> · Node <code>${manifest.nodeVersion}</code> (${manifest.platform}/${manifest.arch}) · artifact <code>${manifest.artifactHash.slice(0, 16)}</code> · build tests ${manifest.verification.pass}/${manifest.verification.tests} · ${manifest.matrix.covered}/${manifest.matrix.expected} route screenshots · UNCOVERED=${manifest.matrix.uncovered} · search ${manifest.searchScreenshots} · states ${manifest.stateScreenshots} · long-id ${manifest.longDetailScreenshots} · console errors ${manifest.consoleErrors.length} · overflows ${manifest.overflows.length}</p>
+<p class="meta">Code head <code>${manifest.codeHead}</code> · Node <code>${manifest.nodeVersion}</code> (${manifest.platform}/${manifest.arch}) · artifact <code>${manifest.artifactHash.slice(0, 16)}</code> (${manifest.artifactFiles} files) · build tests ${manifest.verification.pass}/${manifest.verification.tests} · ${manifest.matrix.covered}/${manifest.matrix.expected} route screenshots · UNCOVERED=${manifest.matrix.uncovered} · search ${manifest.searchScreenshots} · states ${manifest.stateScreenshots} · long-id ${manifest.longDetailScreenshots} · console errors ${manifest.consoleErrors.length} · overflows ${manifest.overflows.length}</p>
 <table><thead><tr><th>ID</th><th>Finding</th><th>Status</th><th>Before</th><th>After</th></tr></thead><tbody>${checkRows}</tbody></table>
 ${sections}
 </main></body></html>`;
