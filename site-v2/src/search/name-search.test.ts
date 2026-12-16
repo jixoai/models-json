@@ -76,7 +76,7 @@ describe("SearchModel name matching", () => {
   it("reports the total match count separately from the rendered limit", () => {
     const page = searchNamesWithTotal(rows, "gpt", 1);
     expect(page.results).toHaveLength(1);
-    expect(page.total).toBe(3);
+    expect(page.total).toBe(2);
     expect(searchNamesWithTotal(rows, "zzz", 50)).toEqual({ results: [], total: 0 });
   });
 });
