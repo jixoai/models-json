@@ -44,6 +44,34 @@ jobs:
       - name: Verify static site artifact build (PR has no release)
         run: node scripts/build-site.mjs --out _site
 
+  site-v2:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site-v2/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site-v2/pnpm-lock.yaml
+      - name: Install site-v2 dependencies
+        run: pnpm --prefix site-v2 install --frozen-lockfile
+      - name: Typecheck site-v2
+        run: pnpm --prefix site-v2 typecheck
+      - name: Run site-v2 unit tests
+        run: pnpm --prefix site-v2 test
+      - name: Run site-v2 build and shell validation tests
+        run: node --test scripts/build-site-v2.test.mjs
+      - name: Build site-v2
+        run: pnpm --prefix site-v2 build
+      - name: Validate site-v2 shells, CSP, canonical URLs, external links and data budgets
+        run: node scripts/build-site-v2.mjs --skip-build
+
   update:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

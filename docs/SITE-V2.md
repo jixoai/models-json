@@ -266,7 +266,7 @@ separately so a data regression cannot hide inside a JavaScript budget.
 | Route | JavaScript | CSS | Data on first load | Icons above the fold |
 | --- | --- | --- | --- | --- |
 | Home `/` | 180 KB | 40 KB | 14 KB metadata | 30 KB |
-| Browse `/models/` | 210 KB | 40 KB | 13 KB metadata + 223 KB search index; the 90 KB name index is only for the overlay | 30 KB |
+| Browse `/models/` | 210 KB | 40 KB | 236 KB total: 13 KB metadata + 223 KB search index; the 90 KB name index is only for the overlay | 30 KB |
 | Model `/models/...` | 190 KB | 40 KB | 32 KB: 13 KB metadata + at most 18.9 KB one shard | 10 KB |
 | Vendor `/vendors/<id>/` | 190 KB | 40 KB | 30 KB vendor data | 10 KB |
 | Calculator `/calculator/` | 220 KB | 40 KB | 32 KB initial: 13 KB metadata + at most 18.9 KB one shard; the 90 KB name index loads only when the picker is used | 5 KB |
