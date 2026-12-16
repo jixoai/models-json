@@ -1,0 +1,118 @@
+{
+  "codeHead": "a240682acb89893bfd9af5d989e0adb21ab73bd5",
+  "baseUrl": "http://127.0.0.1:13681",
+  "buildCommand": "pnpm --prefix site-v2 build",
+  "artifactHash": "769fe504a9b2272ef173b9ebeba6e34421b6bd5e731fb8f28d2fc3e75dcde9a6",
+  "deviceScaleFactor": 2,
+  "generatedAt": "2026-12-16T21:01:03.902Z",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "matrix": {
+    "routes": [
+      "home",
+      "browse",
+      "detail",
+      "calculator"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1280,
+      390
+    ],
+    "expected": 16,
+    "covered": 16,
+    "uncovered": 0
+  },
+  "searchScreenshots": 8,
+  "stateScreenshots": 3,
+  "checks": [
+    {
+      "id": "P0-1",
+      "title": "ModelCard header overflow",
+      "before": "Desktop header 471px scrollWidth in a 384px card; LLM badge right 519 > card right 432 (clipped).",
+      "after": "Desktop header 384px / 384px; badge right 416.0 <= card right 432.0; mobile overflow false.",
+      "pass": true
+    },
+    {
+      "id": "P0-2",
+      "title": "Mobile Hero search trigger",
+      "before": "358x40 glass box with the label and shortcut hidden.",
+      "after": "358x44 with visible label: true.",
+      "pass": true
+    },
+    {
+      "id": "P1-1",
+      "title": "Search dialog padding, close button, mobile sheet",
+      "before": "Padding 0px; no visible close button; 390 rect (0,230,390,614).",
+      "after": "Desktop padding 20px/20px/20px/20px; close 44x44; 390 rect (0,0,390,844).",
+      "pass": true
+    },
+    {
+      "id": "P1-2",
+      "title": "Empty query does not select or navigate",
+      "before": "Empty query showed 50 matches, active descendant set, Enter opened an unrelated model.",
+      "after": "Empty active descendant null; Enter URL unchanged true; query Enter path /models/vercel/minimax/minimax-h3/.",
+      "pass": true
+    },
+    {
+      "id": "P1-3",
+      "title": "390 detail header",
+      "before": "H1 108x96 (3 lines); first card 444px; button beside the title.",
+      "after": "H1 266x28 (1 line); card 276px; button 297px top / 44px high.",
+      "pass": true
+    },
+    {
+      "id": "P1-4",
+      "title": "Mobile navigation and touch targets",
+      "before": "Primary nav display none; header actions 32x32.",
+      "after": "Nav flex; links Models 177x44, Calculator 177x44; actions 122x44, 44x44, 44x44, 44x44.",
+      "pass": true
+    },
+    {
+      "id": "P1-5",
+      "title": "solid-glass surface tokens",
+      "before": "21 bg-card/xx overrides and a header background mixed from --background.",
+      "after": "Overrides 0; card bg oklch(0.98 0.004 265 / 0.6); panel bg oklch(0.975 0.004 265 / 0.44); header bg oklch(0.975 0.004 265 / 0.44); blur blur(26px) saturate(1.8).",
+      "pass": true
+    },
+    {
+      "id": "P2-1",
+      "title": "Font tokens match loaded fonts",
+      "before": "Tokens named Geist Variable / Geist Mono Variable; no font assets existed.",
+      "after": "Sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans Arabic\", sans-serif; mono: ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace.",
+      "pass": true
+    },
+    {
+      "id": "P2-2",
+      "title": "Home snapshot hierarchy",
+      "before": "Three cards: duplicated Snapshot totals / Catalog at a glance plus Lite and Schema cards.",
+      "after": "Snapshot cards 1; Snapshot headings 1; old heading 0.",
+      "pass": true
+    },
+    {
+      "id": "P2-3",
+      "title": "ModelCard tier unit and footer duplication",
+      "before": "Price tiers showed a bare 1; footer repeated Baseline prices.",
+      "after": "1 tier present true; Baseline prices footers 0.",
+      "pass": true
+    },
+    {
+      "id": "P2-4",
+      "title": "Calculator mobile result position",
+      "before": "Total per turn top 1186px at 390x844.",
+      "after": "Total per turn top 711.5px.",
+      "pass": true
+    },
+    {
+      "id": "P2-5",
+      "title": "Loading/error shape and error copy",
+      "before": "Loading was a generic stack; error exposed Request failed (500): /site-data/search-index.json.",
+      "after": "Loading skeletons 45; error text contains internal path false.",
+      "pass": true
+    }
+  ],
+  "consoleErrors": [],
+  "overflows": []
+}
