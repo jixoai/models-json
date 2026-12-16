@@ -518,6 +518,19 @@ test('CalVer release tag scheme uses asOf date and increments same-day suffix', 
   assert.equal(nextReleaseTag('2026-12-16', ['v2026.12.16.01']), 'v2026.12.16');
   assert.throws(() => baseReleaseTag('2026-02-30'), /YYYY-MM-DD/);
   assert.deepEqual(parseTagList('v1 v2, v3\nv4'), ['v1', 'v2', 'v3', 'v4']);
+  assert.deepEqual(parseTagList(''), []);
+});
+
+test('release-tag CLI accepts an empty --tags list (first release, no tags yet)', async () => {
+  const { execFile } = await import('node:child_process');
+  const { promisify } = await import('node:util');
+  const run = promisify(execFile);
+  const { stdout } = await run(
+    process.execPath,
+    ['scripts/release-tag.mjs', '--date', '2026-12-16', '--tags', ''],
+    { cwd: ROOT },
+  );
+  assert.equal(stdout.trim(), 'v2026.12.16');
 });
 
 test('checksums are deterministic sha256sum-format lines', async () => {

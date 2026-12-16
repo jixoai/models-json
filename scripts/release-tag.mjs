@@ -55,13 +55,13 @@ function parseArgs(argv) {
     const arg = argv[index];
     if (arg === '--date') {
       index += 1;
-      if (!argv[index]) throw new Error('--date requires YYYY-MM-DD');
+      if (argv[index] === undefined) throw new Error('--date requires YYYY-MM-DD');
       args.date = argv[index];
     } else if (arg.startsWith('--date=')) {
       args.date = arg.slice('--date='.length);
     } else if (arg === '--tags') {
       index += 1;
-      if (!argv[index]) throw new Error('--tags requires a whitespace/comma separated tag list');
+      if (argv[index] === undefined) throw new Error('--tags requires a (possibly empty) tag list');
       args.tags.push(...parseTagList(argv[index]));
     } else if (arg === '--help' || arg === '-h') {
       args.help = true;
