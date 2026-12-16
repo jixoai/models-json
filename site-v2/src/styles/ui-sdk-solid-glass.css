@@ -1,0 +1,136 @@
+/* The two ui-sdk surfaces (SearchModel dialog and command list) mapped onto
+   solid-glass tokens. Everything else in the app uses shadcn components. */
+
+@layer ui-sdk {
+  [data-slot="dialog-backdrop"] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: color-mix(in oklch, var(--background) 62%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  [data-slot="dialog-content"] {
+    position: fixed;
+    inset: 0;
+    z-index: 61;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: min(46rem, calc(100% - 2rem));
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--popover);
+    box-shadow:
+      0 24px 60px -24px oklch(0 0 0 / 55%),
+      inset 0 1px 0 oklch(1 0 0 / 12%);
+    color: var(--popover-foreground);
+    outline: none;
+  }
+
+  [data-slot="dialog-title"] {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  [data-slot="dialog-description"] {
+    margin: -0.5rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  [data-slot="command"] {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklch, var(--card) 40%, transparent);
+  }
+
+  [data-slot="command-input"] {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    outline: none;
+  }
+
+  [data-slot="command-input"]::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  [data-slot="command-list"] {
+    max-height: min(56dvh, 26rem);
+    padding: 0.375rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-slot="command-item"] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--radius-control);
+    outline: none;
+    cursor: default;
+    user-select: none;
+  }
+
+  [data-slot="command-item"][data-highlighted] {
+    background: var(--muted);
+  }
+
+  [data-slot="command-item"][data-disabled] {
+    opacity: 0.55;
+  }
+
+  [data-slot="command-empty"]:not(:empty) {
+    padding: 1.5rem 1rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  [data-slot="command-group-label"] {
+    padding: 0.5rem 0.5rem 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+
+  [data-slot="command-separator"] {
+    height: 1px;
+    margin: 0.25rem -0.25rem;
+    background: var(--border);
+  }
+
+  @media (max-width: 640px) {
+    [data-slot="dialog-content"] {
+      inset: auto 0 0;
+      width: 100%;
+      max-height: 92dvh;
+      margin: 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      padding: 1rem;
+    }
+
+    [data-slot="command-list"] {
+      max-height: 58dvh;
+    }
+  }
+}

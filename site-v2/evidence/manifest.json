@@ -1,0 +1,192 @@
+{
+  "codeHead": "2afdcfad81647915c8ae7d79aeb7c0f3058351c6",
+  "baseUrl": "http://127.0.0.1:13681",
+  "buildCommand": "pnpm --prefix site-v2 build",
+  "artifactHash": "a11f615fe3ad20b799f89ecb7bd084cfa3f5417598497183e4283ecb93b31f92",
+  "deviceScaleFactor": 2,
+  "generatedAt": "2026-12-16T19:39:26.477Z",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "matrix": {
+    "routes": [
+      "home",
+      "browse",
+      "detail",
+      "calculator"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1280,
+      390
+    ],
+    "expected": 16,
+    "covered": 16,
+    "uncovered": 0
+  },
+  "screenshots": [
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "home-light-1280.png",
+      "bytes": 1150318,
+      "sha256": "464ddd76a3ae13bdb14bd5418f05d4de756503073cf23b003d79740629494e7d"
+    },
+    {
+      "route": "browse",
+      "path": "/models/",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "browse-light-1280.png",
+      "bytes": 1099693,
+      "sha256": "001381ff3f8c60fa881e971049d0c999c9cdd77f5e4f387c8fa52fdae0488d43"
+    },
+    {
+      "route": "detail",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "detail-light-1280.png",
+      "bytes": 671493,
+      "sha256": "d1c84425e444532cae6f83ee9d256cbee1d4c040cbd8a5b2b12eecba87977c3c"
+    },
+    {
+      "route": "calculator",
+      "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "calculator-light-1280.png",
+      "bytes": 895765,
+      "sha256": "a704a186c855e16486b84be601ed59cb8d2dc0c80d9093b1bc37360cb795bbfc"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "home-dark-1280.png",
+      "bytes": 842464,
+      "sha256": "25ad099b9aff2e9440cf5a670bb9a329a3083606df735e9f45851d4a05461f0c"
+    },
+    {
+      "route": "browse",
+      "path": "/models/",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "browse-dark-1280.png",
+      "bytes": 791505,
+      "sha256": "6d5f32026d7a31a5d54d12a37cb3fc4e308857d53c80eb605ab1d26062ae7d53"
+    },
+    {
+      "route": "detail",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "detail-dark-1280.png",
+      "bytes": 475100,
+      "sha256": "500c64b15656d8d22f03b63e314f9a7fa0692b7766d5110b895ec10383b65bc9"
+    },
+    {
+      "route": "calculator",
+      "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "calculator-dark-1280.png",
+      "bytes": 650308,
+      "sha256": "263674c782dbf74012b2229c0046c4b5f5d5ee2ecb505e711ecb01fe4d8ee809"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "home-light-390.png",
+      "bytes": 960138,
+      "sha256": "b7ea1b35fbb045e8608983abdf928773bfb50bddb7590c1ed711bcc632e966d0"
+    },
+    {
+      "route": "browse",
+      "path": "/models/",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "browse-light-390.png",
+      "bytes": 1360412,
+      "sha256": "dc79e8ca3cd2dd941a1a68939a0a0fa428ac839df88d0f3c64f936c0c30ac5f7"
+    },
+    {
+      "route": "detail",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "detail-light-390.png",
+      "bytes": 500553,
+      "sha256": "8b1d52d5c79c0259e0de61f8271bb6451faeb65748962c6a1e7540aa389e0d46"
+    },
+    {
+      "route": "calculator",
+      "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "calculator-light-390.png",
+      "bytes": 697908,
+      "sha256": "1e9bd73bdab763e989eb2dfeca1d67efffb6c92d475d469071ff43bb0bb62915"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "home-dark-390.png",
+      "bytes": 763065,
+      "sha256": "4c24b164693a3e8f11e8e08100709f17ed1c954a61563329f4fb77dd241aee2c"
+    },
+    {
+      "route": "browse",
+      "path": "/models/",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "browse-dark-390.png",
+      "bytes": 1117228,
+      "sha256": "79806dd1fb19c694b09cff1183ee837eada31d4a7e89515e43d057b54fca5105"
+    },
+    {
+      "route": "detail",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "detail-dark-390.png",
+      "bytes": 391525,
+      "sha256": "6ed72f443b8efc80d5018eb49defa1ca9ebb54f444bd61a70ec0c015e7746f0e"
+    },
+    {
+      "route": "calculator",
+      "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "calculator-dark-390.png",
+      "bytes": 548828,
+      "sha256": "b7efff9648291c4350222cbb848915d0dafff7b1aba429625a24528486742c87"
+    }
+  ],
+  "consoleErrors": [],
+  "overflows": []
+}
