@@ -1,0 +1,86 @@
+name: Deploy model catalog site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "dist/**"
+      - "schema/**"
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Update model catalog"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate committed artifacts before publishing
+        run: node scripts/validate.mjs
+      - name: Build static site artifact
+        run: node scripts/build-site.mjs --out _site
+      - name: Verify site artifact contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test -f _site/CNAME
+          test -f _site/.nojekyll
+          test "$(tr -d '\r\n' < _site/CNAME)" = "models.jixoai.com"
+          grep -q "models.lite.json" _site/index.html
+          grep -q "models-catalog.schema.json" _site/index.html
+          RELEASE_BASE="https://github.com/jixoai/models-json/releases/latest/download"
+          for asset in \
+            models.json \
+            models.lite.json \
+            models.csv \
+            models.lite.csv \
+            models.csv.columns.json \
+            models-catalog.schema.json \
+            patch.schema.json \
+            SHA256SUMS.txt; do
+            grep -Fq "$RELEASE_BASE/$asset" _site/index.html
+          done
+          if grep -Eq '(href|src)="/releases/' _site/index.html; then
+            echo "root-relative /releases link found in _site/index.html" >&2
+            exit 1
+          fi
+          ls -la _site
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

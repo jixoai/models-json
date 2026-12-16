@@ -1,16 +1,35 @@
 #!/usr/bin/env node
-// Validate a built catalog against the versioned JSON Schema and the semantic
-// invariants the schema cannot express (cross references, taxonomy relations,
-// tier ordering, pricing/source coherence).
+// Validate built catalog artifacts against the versioned JSON Schema, the
+// semantic invariants the schema cannot express, the lite-selection contract,
+// and the RFC 4180 CSV projection.
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate } from './lib/json-schema-lite.mjs';
+import {
+  buildColumnsSidecar,
+  COLUMN_NAMES,
+  validateCsvText,
+} from './lib/csv.mjs';
+import {
+  DEFAULT_CONFIG_PATH,
+  diffLiteSelection,
+  findMissingMainstreamProviders,
+  loadMainstreamConfig,
+} from './lib/lite.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_CATALOG = path.join(ROOT, 'dist', 'models.json');
-const DEFAULT_SCHEMA = path.join(ROOT, 'schema', 'v1', 'models-catalog.schema.json');
+const DIST = path.join(ROOT, 'dist');
+const DEFAULTS = {
+  catalog: path.join(DIST, 'models.json'),
+  schema: path.join(ROOT, 'schema', 'v1', 'models-catalog.schema.json'),
+  lite: path.join(DIST, 'models.lite.json'),
+  csv: path.join(DIST, 'models.csv'),
+  liteCsv: path.join(DIST, 'models.lite.csv'),
+  columns: path.join(DIST, 'models.csv.columns.json'),
+  config: path.join(ROOT, DEFAULT_CONFIG_PATH),
+};
 
 const KINDS = ['llm', 'realtime', 'image', 'audio', 'embedding', 'systemone', 'video'];
 const SUBCATEGORIES_BY_KIND = {
@@ -25,17 +44,22 @@ const SUBCATEGORIES_BY_KIND = {
 const SOURCE_IDS = ['models.dev', 'openrouter-models-json'];
 
 function parseArgs(argv) {
-  const args = { catalog: DEFAULT_CATALOG, schema: DEFAULT_SCHEMA, help: false };
+  const args = { ...DEFAULTS, help: false };
+  const flags = {
+    '--catalog': 'catalog',
+    '--schema': 'schema',
+    '--lite': 'lite',
+    '--csv': 'csv',
+    '--lite-csv': 'liteCsv',
+    '--columns': 'columns',
+    '--config': 'config',
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === '--catalog') {
+    if (Object.prototype.hasOwnProperty.call(flags, arg)) {
       index += 1;
-      if (!argv[index]) throw new Error('--catalog requires a path');
-      args.catalog = path.resolve(argv[index]);
-    } else if (arg === '--schema') {
-      index += 1;
-      if (!argv[index]) throw new Error('--schema requires a path');
-      args.schema = path.resolve(argv[index]);
+      if (!argv[index]) throw new Error(arg + ' requires a path');
+      args[flags[arg]] = path.resolve(argv[index]);
     } else if (arg === '--help' || arg === '-h') {
       args.help = true;
     } else {
@@ -166,19 +190,133 @@ function semanticChecks(catalog, errors) {
   }
 }
 
+function prefixErrors(errors, prefix) {
+  return errors.map((error) => ({
+    path: prefix + (error.path || ''),
+    message: error.message,
+  }));
+}
+
+function displayConfigPath(configPath) {
+  const relative = path.relative(ROOT, configPath);
+  if (relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)) {
+    return relative.split(path.sep).join('/');
+  }
+  return configPath;
+}
+
+function checkLiteSubset(full, lite, errors) {  const fullModels = new Map();
+  for (const model of full.models || []) fullModels.set(model.provider + '/' + model.id, JSON.stringify(model));
+  for (const model of lite.models || []) {
+    const key = model.provider + '/' + model.id;
+    if (!fullModels.has(key)) {
+      errors.push({ path: '/lite/models/' + key, message: 'lite model is not present in the full catalog' });
+    } else if (fullModels.get(key) !== JSON.stringify(model)) {
+      errors.push({ path: '/lite/models/' + key, message: 'lite model differs from the full catalog entry' });
+    }
+  }
+  const fullProviders = new Map();
+  for (const provider of full.providers || []) fullProviders.set(provider.id, JSON.stringify(provider));
+  for (const provider of lite.providers || []) {
+    if (!fullProviders.has(provider.id)) {
+      errors.push({ path: '/lite/providers/' + provider.id, message: 'lite provider is not present in the full catalog' });
+    } else if (fullProviders.get(provider.id) !== JSON.stringify(provider)) {
+      errors.push({ path: '/lite/providers/' + provider.id, message: 'lite provider differs from the full catalog entry' });
+    }
+  }
+  if (JSON.stringify(full.sources) !== JSON.stringify(lite.sources)) {
+    errors.push({ path: '/lite/sources', message: 'lite sources must match the full catalog sources' });
+  }
+  if (JSON.stringify(full.taxonomy) !== JSON.stringify(lite.taxonomy)) {
+    errors.push({ path: '/lite/taxonomy', message: 'lite taxonomy must match the full catalog taxonomy' });
+  }
+}
+
+function addCsvErrors(errors, filename, validation) {
+  for (const issue of validation.errors) {
+    let issuePath = '/' + filename;
+    if (issue.row !== null && issue.row !== undefined) issuePath += '/row/' + issue.row;
+    if (issue.column !== null && issue.column !== undefined) issuePath += '/' + issue.column;
+    errors.push({ path: issuePath, message: issue.message });
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log('Usage: node scripts/validate.mjs [--catalog <path>] [--schema <path>]');
+    console.log(
+      'Usage: node scripts/validate.mjs [--catalog <path>] [--schema <path>] [--lite <path>] ' +
+      '[--csv <path>] [--lite-csv <path>] [--columns <path>] [--config <path>]',
+    );
     return;
   }
-  const schema = JSON.parse(await readFile(args.schema, 'utf8'));
-  const catalog = JSON.parse(await readFile(args.catalog, 'utf8'));
-  const errors = validate(schema, catalog, { pointer: '' }).map((error) => ({
-    path: error.path,
-    message: error.message,
-  }));
+  const [schemaText, catalogText, liteText, csvText, liteCsvText, columnsText] = await Promise.all([
+    readFile(args.schema, 'utf8'),
+    readFile(args.catalog, 'utf8'),
+    readFile(args.lite, 'utf8'),
+    readFile(args.csv, 'utf8'),
+    readFile(args.liteCsv, 'utf8'),
+    readFile(args.columns, 'utf8'),
+  ]);
+  const schema = JSON.parse(schemaText);
+  const catalog = JSON.parse(catalogText);
+  const lite = JSON.parse(liteText);
+  const columnsSidecar = JSON.parse(columnsText);
+  const config = await loadMainstreamConfig(args.config);
+
+  const errors = [];
+  for (const error of validate(schema, catalog, { pointer: '' })) {
+    errors.push({ path: error.path, message: error.message });
+  }
   semanticChecks(catalog, errors);
+  if (Object.prototype.hasOwnProperty.call(catalog, 'asOf') || Object.prototype.hasOwnProperty.call(catalog, 'selection')) {
+    errors.push({ path: '/asOf', message: 'full catalog must not include lite-only asOf/selection metadata' });
+  }
+
+  for (const error of validate(schema, lite, { pointer: '' })) {
+    errors.push({ path: '/lite' + (error.path || ''), message: error.message });
+  }
+  const liteSemanticErrors = [];
+  semanticChecks(lite, liteSemanticErrors);
+  errors.push(...prefixErrors(liteSemanticErrors, '/lite'));
+  if (!Object.prototype.hasOwnProperty.call(lite, 'asOf')) {
+    errors.push({ path: '/lite/asOf', message: 'lite catalog must include an explicit asOf date' });
+  }
+  if (!Object.prototype.hasOwnProperty.call(lite, 'selection')) {
+    errors.push({ path: '/lite/selection', message: 'lite catalog must include selection metadata' });
+  }
+  checkLiteSubset(catalog, lite, errors);
+  if (lite.asOf && lite.selection) {
+    try {
+      const differences = diffLiteSelection(catalog, lite, config, displayConfigPath(args.config));
+      for (const difference of differences) {
+        errors.push({ path: '/lite/selection', message: difference });
+      }
+    } catch (error) {
+      errors.push({ path: '/lite/selection', message: error.message });
+    }
+  }
+  for (const id of findMissingMainstreamProviders(config, catalog)) {
+    errors.push({
+      path: '/config/mainstream-providers.json',
+      message: 'mainstream provider id missing from catalog.providers: ' + id,
+    });
+  }
+
+  if (JSON.stringify(columnsSidecar) !== JSON.stringify(buildColumnsSidecar())) {
+    errors.push({
+      path: '/models.csv.columns.json',
+      message: 'column sidecar differs from the documented column contract (run scripts/build.mjs)',
+    });
+  }
+  if (JSON.stringify(columnsSidecar.columns && columnsSidecar.columns.map((column) => column.name)) !== JSON.stringify(COLUMN_NAMES)) {
+    errors.push({ path: '/models.csv.columns.json/columns', message: 'column names/order drift from scripts/lib/csv.mjs' });
+  }
+
+  const fullCsvValidation = validateCsvText(csvText, catalog);
+  addCsvErrors(errors, path.basename(args.csv), fullCsvValidation);
+  const liteCsvValidation = validateCsvText(liteCsvText, lite);
+  addCsvErrors(errors, path.basename(args.liteCsv), liteCsvValidation);
 
   if (errors.length > 0) {
     console.error('catalog validation failed with ' + errors.length + ' error(s):');
@@ -207,6 +345,16 @@ async function main() {
     ', baselineMissing=' + baselineMissing +
     ', tiered=' + tiered +
     ', sources=' + sources,
+  );
+  console.log(
+    'artifacts ok: liteProviders=' + lite.providers.length +
+    ', liteModels=' + lite.models.length +
+    ', asOf=' + lite.asOf +
+    ', cutoff=' + lite.selection.cutoffDate +
+    ', csvRows=' + fullCsvValidation.rowCount +
+    ', liteCsvRows=' + liteCsvValidation.rowCount +
+    ', csvColumns=' + columnsSidecar.columns.length +
+    ', mainstreamProviders=' + config.ids.length,
   );
 }
 

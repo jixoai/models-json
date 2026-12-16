@@ -6,8 +6,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "b4a3e9e08fc247fc7b04764fc4206b74c0899b0473d1ebec59ad946078c60652",
-      "bytes": 7081907,
+      "sha256": "08379894f2f7a0b7238b76d0ceca6614a78db57c7cd4357aafd69b649acd5d55",
+      "bytes": 7086204,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
     },
@@ -96686,17 +96686,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0
+          "input": 0.07,
+          "output": 0.35,
+          "cacheRead": 0.002
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0,
-            "output": 0,
-            "cache_read": 0
+            "input": 0.07,
+            "output": 0.35,
+            "cache_read": 0.002
           }
         }
       },
@@ -109042,7 +109042,7 @@
           ]
         },
         "contextWindow": 1000000,
-        "maxOutput": 384000,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -113717,8 +113717,8 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 2,
-          "output": 11.2,
-          "cacheRead": 0.24,
+          "output": 10,
+          "cacheRead": 0.2,
           "cacheWrite": 2
         },
         "tiers": [],
@@ -113726,8 +113726,8 @@
         "raw": {
           "modelsDev": {
             "input": 2,
-            "output": 11.2,
-            "cache_read": 0.24,
+            "output": 10,
+            "cache_read": 0.2,
             "cache_write": 2
           }
         }
@@ -115257,7 +115257,6 @@
         "maxOutput": 228000,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": true,
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -115272,7 +115271,7 @@
         "baseline": {
           "input": 0.05,
           "output": 0.2,
-          "cacheRead": 0.03
+          "cacheRead": 0.025
         },
         "tiers": [],
         "source": "models.dev",
@@ -115280,7 +115279,7 @@
           "modelsDev": {
             "input": 0.05,
             "output": 0.2,
-            "cache_read": 0.03
+            "cache_read": 0.025
           }
         }
       },
@@ -117933,16 +117932,16 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.06,
-          "output": 0.36,
+          "input": 0.057,
+          "output": 0.339,
           "cacheRead": 0.003
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.06,
-            "output": 0.36,
+            "input": 0.057,
+            "output": 0.339,
             "cache_read": 0.003
           }
         }
@@ -150053,7 +150052,8 @@
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "pdf"
           ],
           "output": [
             "text"
@@ -150064,7 +150064,7 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
-        "attachment": false,
+        "attachment": true,
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": "2024-07",
@@ -155478,23 +155478,26 @@
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image",
+            "pdf"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 1050000,
+        "contextWindow": 922000,
         "maxOutput": 128000,
         "reasoning": true,
-        "toolCall": false,
-        "structuredOutput": false,
-        "attachment": false,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
         "temperature": true,
         "openWeights": false,
         "knowledgeCutoff": "2026-05-18",
@@ -155910,23 +155913,26 @@
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image",
+            "pdf"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 1050000,
+        "contextWindow": 922000,
         "maxOutput": 128000,
         "reasoning": true,
-        "toolCall": false,
-        "structuredOutput": false,
-        "attachment": false,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
         "temperature": true,
         "openWeights": false,
         "knowledgeCutoff": "2026-06-01",
@@ -156436,23 +156442,27 @@
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image",
+            "pdf",
+            "audio"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 1050000,
+        "contextWindow": 922000,
         "maxOutput": 128000,
         "reasoning": true,
-        "toolCall": false,
-        "structuredOutput": false,
-        "attachment": false,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": "2026-05-18",
@@ -158047,15 +158057,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.64524,
-          "output": 3.226198
+          "input": 0.64398,
+          "output": 3.2199
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.64524,
-            "output": 3.226198
+            "input": 0.64398,
+            "output": 3.2199
           }
         }
       },
@@ -159295,17 +159305,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.075,
-          "output": 0.3,
-          "cacheRead": 0.0075
+          "input": 0.135,
+          "output": 0.54,
+          "cacheRead": 0.015
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.075,
-            "output": 0.3,
-            "cache_read": 0.0075
+            "input": 0.135,
+            "output": 0.54,
+            "cache_read": 0.015
           }
         }
       },
@@ -159571,15 +159581,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.32262,
-          "output": 0.43016
+          "input": 0.32199,
+          "output": 0.42932
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.32262,
-            "output": 0.43016
+            "input": 0.32199,
+            "output": 0.42932
           }
         }
       },
@@ -161900,15 +161910,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.16131,
-          "output": 0.86032
+          "input": 0.160995,
+          "output": 0.85864
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.16131,
-            "output": 0.86032
+            "input": 0.160995,
+            "output": 0.85864
           }
         }
       },
@@ -169189,7 +169199,7 @@
         "knowledgeCutoff": null,
         "releaseDate": "2026-09-16",
         "lastUpdated": "2026-09-20",
-        "status": null
+        "status": "deprecated"
       },
       "pricing": {
         "currency": "USD",
@@ -204822,17 +204832,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.75,
-          "output": 2.3,
-          "cacheRead": 0.025
+          "input": 0.78,
+          "output": 2.34,
+          "cacheRead": 0.02574
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.75,
-            "output": 2.3,
-            "cache_read": 0.025
+            "input": 0.78,
+            "output": 2.34,
+            "cache_read": 0.02574
           }
         }
       },
@@ -207271,17 +207281,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.14,
+          "input": 0.3,
           "output": 0.28,
-          "cacheRead": 0.0028
+          "cacheRead": 0.05
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.14,
+            "input": 0.3,
             "output": 0.28,
-            "cache_read": 0.0028
+            "cache_read": 0.05
           }
         }
       },
@@ -207808,17 +207818,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.62206,
-          "output": 1.5028,
-          "cacheRead": 0.22
+          "input": 0.49024,
+          "output": 1.5027,
+          "cacheRead": 0.23
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.62206,
-            "output": 1.5028,
-            "cache_read": 0.22
+            "input": 0.49024,
+            "output": 1.5027,
+            "cache_read": 0.23
           }
         }
       },
@@ -209696,17 +209706,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.03,
-          "output": 0.15,
-          "cacheRead": 0.006
+          "input": 0.025,
+          "output": 0.1,
+          "cacheRead": 0.005
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.03,
-            "output": 0.15,
-            "cache_read": 0.006
+            "input": 0.025,
+            "output": 0.1,
+            "cache_read": 0.005
           }
         }
       },
@@ -209752,17 +209762,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.45,
-          "cacheRead": 0.02
+          "input": 0.1,
+          "output": 0.4,
+          "cacheRead": 0.08
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.45,
-            "cache_read": 0.02
+            "input": 0.1,
+            "output": 0.4,
+            "cache_read": 0.08
           }
         }
       },
@@ -209966,17 +209976,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.25,
-          "output": 1,
-          "cacheRead": 0.05
+          "input": 0.125,
+          "output": 0.4,
+          "cacheRead": 0.015
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.25,
-            "output": 1,
-            "cache_read": 0.05
+            "input": 0.125,
+            "output": 0.4,
+            "cache_read": 0.015
           }
         }
       },
@@ -210078,17 +210088,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.04,
-          "output": 0.16,
-          "cacheRead": 0.0024
+          "input": 0.035,
+          "output": 0.1405,
+          "cacheRead": 0.0015
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.04,
-            "output": 0.16,
-            "cache_read": 0.0024
+            "input": 0.035,
+            "output": 0.1405,
+            "cache_read": 0.0015
           }
         }
       },
@@ -234927,8 +234937,8 @@
             "text"
           ]
         },
-        "contextWindow": 163840,
-        "maxOutput": 16384,
+        "contextWindow": 128000,
+        "maxOutput": 16000,
         "reasoning": false,
         "toolCall": true,
         "structuredOutput": true,
@@ -234944,15 +234954,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.32,
-          "output": 0.89
+          "input": 0.2574,
+          "output": 1.0287
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.32,
-            "output": 0.89
+            "input": 0.2574,
+            "output": 1.0287
           }
         }
       },
@@ -235585,17 +235595,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.77585,
-          "output": 1.5652,
-          "cacheRead": 0.2
+          "input": 0.49024,
+          "output": 1.5027,
+          "cacheRead": 0.23
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.77585,
-            "output": 1.5652,
-            "cache_read": 0.2
+            "input": 0.49024,
+            "output": 1.5027,
+            "cache_read": 0.23
           }
         }
       },
@@ -235639,17 +235649,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.55,
-          "output": 2,
-          "cacheRead": 0.3
+          "input": 1.32,
+          "output": 3.96,
+          "cacheRead": 0.044
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.55,
-            "output": 2,
-            "cache_read": 0.3
+            "input": 1.32,
+            "output": 3.96,
+            "cache_read": 0.044
           }
         }
       },
@@ -235979,17 +235989,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.003
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.003
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.006
           }
         }
       },
@@ -238596,6 +238606,59 @@
     },
     {
       "provider": "kilo",
+      "id": "google/lyria-4",
+      "displayName": "Google: Lyria 4",
+      "family": "lyria",
+      "kind": "llm",
+      "subcategories": [
+        "chat"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-15",
+        "lastUpdated": "2026-12-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "kilo",
       "id": "gryphe/mythomax-l2-13b",
       "displayName": "MythoMax 13B",
       "family": "mythomax",
@@ -240401,19 +240464,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
+          "input": 0.07,
+          "output": 0.35,
+          "cacheRead": 0.002,
           "reasoning": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0,
-            "output": 0,
+            "input": 0.07,
+            "output": 0.35,
             "reasoning": 0,
-            "cache_read": 0
+            "cache_read": 0.002
           }
         }
       },
@@ -241252,17 +241315,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.015
+          "input": 0.09,
+          "output": 0.45,
+          "cacheRead": 0.0075
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.015
+            "input": 0.09,
+            "output": 0.45,
+            "cache_read": 0.0075
           }
         }
       },
@@ -246239,21 +246302,21 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 8,
-          "output": 40,
-          "cacheRead": 0.8,
-          "cacheWrite": 10,
+          "input": 10,
+          "output": 60,
+          "cacheRead": 1,
+          "cacheWrite": 12.5,
           "reasoning": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 8,
-            "output": 40,
+            "input": 10,
+            "output": 60,
             "reasoning": 0,
-            "cache_read": 0.8,
-            "cache_write": 10
+            "cache_read": 1,
+            "cache_write": 12.5
           }
         }
       },
@@ -250588,7 +250651,7 @@
           ]
         },
         "contextWindow": 262144,
-        "maxOutput": 81920,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -251714,6 +251777,63 @@
     },
     {
       "provider": "kilo",
+      "id": "qwen/qwen3.8-flash-next",
+      "displayName": "Qwen: Qwen3.8 Flash Next",
+      "family": "qwen-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 262144,
+        "maxOutput": 32768,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-08-27",
+        "lastUpdated": "2026-08-27",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.15,
+            "output": 0.5,
+            "cache_read": 0.03
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "kilo",
       "id": "qwen/qwen3.8-max",
       "displayName": "Qwen: Qwen 3.8 Max",
       "family": "qwen-max",
@@ -252319,17 +252439,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.25,
-          "output": 1,
-          "cacheRead": 0.05
+          "input": 0.125,
+          "output": 0.4,
+          "cacheRead": 0.015
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.25,
-            "output": 1,
-            "cache_read": 0.05
+            "input": 0.125,
+            "output": 0.4,
+            "cache_read": 0.015
           }
         }
       },
@@ -253140,6 +253260,57 @@
     },
     {
       "provider": "kilo",
+      "id": "scaledown/toolcall-fast:free",
+      "displayName": "ScaleDown: Toolcall Fast (free)",
+      "family": null,
+      "kind": "llm",
+      "subcategories": [
+        "chat"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 100000,
+        "maxOutput": 90000,
+        "reasoning": false,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-15",
+        "lastUpdated": "2026-12-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "kilo",
       "id": "scaledown/toolcall:free",
       "displayName": "ScaleDown: Toolcall (free)",
       "family": null,
@@ -253320,8 +253491,8 @@
             "text"
           ]
         },
-        "contextWindow": 1000000,
-        "maxOutput": 64000,
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -256059,17 +256230,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 1.4,
-          "output": 4.4,
-          "cacheRead": 0.26
+          "input": 0.9394,
+          "output": 2.9524,
+          "cacheRead": 0.17446
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 1.4,
-            "output": 4.4,
-            "cache_read": 0.26
+            "input": 0.9394,
+            "output": 2.9524,
+            "cache_read": 0.17446
           }
         }
       },
@@ -257073,17 +257244,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.003
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.003
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.006
           }
         }
       },
@@ -257183,17 +257354,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.55,
-          "output": 2,
-          "cacheRead": 0.3
+          "input": 1.32,
+          "output": 3.96,
+          "cacheRead": 0.044
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.55,
-            "output": 2,
-            "cache_read": 0.3
+            "input": 1.32,
+            "output": 3.96,
+            "cache_read": 0.044
           }
         }
       },
@@ -413477,6 +413648,64 @@
     },
     {
       "provider": "opencode-go",
+      "id": "muse-ember-1.1",
+      "displayName": "Muse Ember 1.1",
+      "family": "muse-ember",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 270000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-16",
+        "lastUpdated": "2026-12-16",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.07,
+          "output": 0.35,
+          "cacheRead": 0.002
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.07,
+            "output": 0.35,
+            "cache_read": 0.002
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "opencode-go",
       "id": "muse-ember-1.1-free",
       "displayName": "Muse Ember 1.1 Free",
       "family": "muse-ember-free",
@@ -413509,7 +413738,7 @@
         "knowledgeCutoff": null,
         "releaseDate": "2026-12-09",
         "lastUpdated": "2026-12-09",
-        "status": null
+        "status": "deprecated"
       },
       "pricing": {
         "currency": "USD",
@@ -420266,17 +420495,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.60178,
-          "output": 1.5028,
-          "cacheRead": 0.22
+          "input": 0.49024,
+          "output": 1.5027,
+          "cacheRead": 0.23
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.60178,
-            "output": 1.5028,
-            "cache_read": 0.22
+            "input": 0.49024,
+            "output": 1.5027,
+            "cache_read": 0.23
           },
           "openrouter": {
             "prompt": "0.00000074543",
@@ -420520,17 +420749,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.036,
-          "output": 0.5,
-          "cacheRead": 0.01
+          "input": 0.045,
+          "output": 0.25,
+          "cacheRead": 0.0025
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.036,
-            "output": 0.5,
-            "cache_read": 0.01
+            "input": 0.045,
+            "output": 0.25,
+            "cache_read": 0.0025
           },
           "openrouter": {
             "prompt": "0.000000036",
@@ -425072,17 +425301,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.0765,
-          "output": 0.2295,
-          "cacheRead": 0.03825
+          "input": 0.09,
+          "output": 0.27,
+          "cacheRead": 0.045
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.0765,
-            "output": 0.2295,
-            "cache_read": 0.03825
+            "input": 0.09,
+            "output": 0.27,
+            "cache_read": 0.045
           },
           "openrouter": {
             "prompt": "0.0000000765",
@@ -427672,7 +427901,7 @@
         "knowledgeCutoff": null,
         "releaseDate": "2026-12-08",
         "lastUpdated": "2026-12-08",
-        "status": null,
+        "status": "deprecated",
         "supportedParameters": [
           "include_reasoning",
           "max_tokens",
@@ -432067,6 +432296,102 @@
       "sources": [
         "models.dev",
         "openrouter-models-json"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "id": "nvidia/nemotron-3.5-decision-8b",
+      "displayName": "Nemotron 3.5 Decision 8B",
+      "family": "nemotron-decision",
+      "kind": "systemone",
+      "subcategories": [],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 131072,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-15",
+        "lastUpdated": "2026-12-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.042,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.042,
+            "output": 0
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "id": "nvidia/nemotron-3.5-decision-8b:free",
+      "displayName": "Nemotron 3.5 Decision 8B (free)",
+      "family": "nemotron-decision",
+      "kind": "systemone",
+      "subcategories": [],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 131072,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-15",
+        "lastUpdated": "2026-12-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
       ]
     },
     {
@@ -444099,17 +444424,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.074,
-          "output": 0.109,
-          "cacheRead": 0.067
+          "input": 0.085,
+          "output": 0.125,
+          "cacheRead": 0.0765
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.074,
-            "output": 0.109,
-            "cache_read": 0.067
+            "input": 0.085,
+            "output": 0.125,
+            "cache_read": 0.0765
           },
           "openrouter": {
             "prompt": "0.000000077",
@@ -444646,17 +444971,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.117,
-          "output": 0.878,
-          "cacheRead": 0.105
+          "input": 0.12,
+          "output": 0.9,
+          "cacheRead": 0.108
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.117,
-            "output": 0.878,
-            "cache_read": 0.105
+            "input": 0.12,
+            "output": 0.9,
+            "cache_read": 0.108
           },
           "openrouter": {
             "prompt": "0.000000111",
@@ -445755,7 +446080,7 @@
         "contextWindow": 262144,
         "maxOutput": 32768,
         "reasoning": true,
-        "toolCall": false,
+        "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
         "temperature": true,
@@ -507575,15 +507900,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.62206,
-          "output": 1.5028
+          "input": 0.49024,
+          "output": 1.5027
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.62206,
-            "output": 1.5028
+            "input": 0.49024,
+            "output": 1.5027
           }
         }
       },
@@ -507629,15 +507954,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.06,
-          "output": 0.24
+          "input": 0.12,
+          "output": 0.48
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.06,
-            "output": 0.24
+            "input": 0.12,
+            "output": 0.48
           }
         }
       },
@@ -514380,19 +514705,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 7.725,
-          "output": 38.625,
-          "cacheRead": 0.7725,
-          "cacheWrite": 9.65625
+          "input": 9.27,
+          "output": 46.35,
+          "cacheRead": 0.927,
+          "cacheWrite": 11.5875
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 7.725,
-            "output": 38.625,
-            "cache_read": 0.7725,
-            "cache_write": 9.65625
+            "input": 9.27,
+            "output": 46.35,
+            "cache_read": 0.927,
+            "cache_write": 11.5875
           }
         }
       },
@@ -514439,19 +514764,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 7.725,
-          "output": 38.625,
-          "cacheRead": 0.193125,
-          "cacheWrite": 9.65625
+          "input": 9.27,
+          "output": 46.35,
+          "cacheRead": 0.23175,
+          "cacheWrite": 11.5875
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 7.725,
-            "output": 38.625,
-            "cache_read": 0.193125,
-            "cache_write": 9.65625
+            "input": 9.27,
+            "output": 46.35,
+            "cache_read": 0.23175,
+            "cache_write": 11.5875
           }
         }
       },
@@ -514498,19 +514823,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 7.004,
-          "output": 35.02,
-          "cacheRead": 0.1751,
-          "cacheWrite": 8.755
+          "input": 7.416,
+          "output": 37.08,
+          "cacheRead": 0.1854,
+          "cacheWrite": 9.27
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 7.004,
-            "output": 35.02,
-            "cache_read": 0.1751,
-            "cache_write": 8.755
+            "input": 7.416,
+            "output": 37.08,
+            "cache_read": 0.1854,
+            "cache_write": 9.27
           }
         }
       },
@@ -514557,19 +514882,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.7725,
-          "output": 3.8625,
-          "cacheRead": 0.07725,
-          "cacheWrite": 0.965625
+          "input": 0.824,
+          "output": 4.12,
+          "cacheRead": 0.0824,
+          "cacheWrite": 1.03
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.7725,
-            "output": 3.8625,
-            "cache_read": 0.07725,
-            "cache_write": 0.965625
+            "input": 0.824,
+            "output": 4.12,
+            "cache_read": 0.0824,
+            "cache_write": 1.03
           }
         }
       },
@@ -514616,19 +514941,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.07725,
-          "output": 0.38625,
-          "cacheRead": 0.007725,
-          "cacheWrite": 0.0965625
+          "input": 0.0824,
+          "output": 0.412,
+          "cacheRead": 0.00824,
+          "cacheWrite": 0.103
         },
         "tiers": [
           {
             "minContextTokens": 100000,
             "baseline": {
-              "input": 0.38625,
-              "output": 1.93125,
-              "cacheRead": 0.038625,
-              "cacheWrite": 0.4828125
+              "input": 0.412,
+              "output": 2.06,
+              "cacheRead": 0.0412,
+              "cacheWrite": 0.515
             },
             "source": "models.dev"
           }
@@ -514636,16 +514961,16 @@
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.07725,
-            "output": 0.38625,
-            "cache_read": 0.007725,
-            "cache_write": 0.0965625,
+            "input": 0.0824,
+            "output": 0.412,
+            "cache_read": 0.00824,
+            "cache_write": 0.103,
             "tiers": [
               {
-                "input": 0.38625,
-                "output": 1.93125,
-                "cache_read": 0.038625,
-                "cache_write": 0.4828125,
+                "input": 0.412,
+                "output": 2.06,
+                "cache_read": 0.0412,
+                "cache_write": 0.515,
                 "tier": {
                   "type": "context",
                   "size": 100000
@@ -514698,19 +515023,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 3.8625,
-          "output": 19.3125,
-          "cacheRead": 0.38625,
-          "cacheWrite": 4.828125
+          "input": 4.3775,
+          "output": 21.8875,
+          "cacheRead": 0.43775,
+          "cacheWrite": 5.471875
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 3.8625,
-            "output": 19.3125,
-            "cache_read": 0.38625,
-            "cache_write": 4.828125
+            "input": 4.3775,
+            "output": 21.8875,
+            "cache_read": 0.43775,
+            "cache_write": 5.471875
           }
         }
       },
@@ -514757,19 +515082,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 3.3475,
-          "output": 16.7375,
-          "cacheRead": 0.33475,
-          "cacheWrite": 4.184375
+          "input": 4.3775,
+          "output": 21.8875,
+          "cacheRead": 0.43775,
+          "cacheWrite": 5.471875
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 3.3475,
-            "output": 16.7375,
-            "cache_read": 0.33475,
-            "cache_write": 4.184375
+            "input": 4.3775,
+            "output": 21.8875,
+            "cache_read": 0.43775,
+            "cache_write": 5.471875
           }
         }
       },
@@ -514816,19 +515141,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 3.8625,
-          "output": 19.3125,
-          "cacheRead": 0.38625,
-          "cacheWrite": 4.828125
+          "input": 4.3775,
+          "output": 21.8875,
+          "cacheRead": 0.43775,
+          "cacheWrite": 5.471875
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 3.8625,
-            "output": 19.3125,
-            "cache_read": 0.38625,
-            "cache_write": 4.828125
+            "input": 4.3775,
+            "output": 21.8875,
+            "cache_read": 0.43775,
+            "cache_write": 5.471875
           }
         }
       },
@@ -514875,19 +515200,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 3.09,
-          "output": 15.45,
-          "cacheRead": 0.1545,
-          "cacheWrite": 3.8625
+          "input": 3.502,
+          "output": 17.51,
+          "cacheRead": 0.1751,
+          "cacheWrite": 4.3775
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 3.09,
-            "output": 15.45,
-            "cache_read": 0.1545,
-            "cache_write": 3.8625
+            "input": 3.502,
+            "output": 17.51,
+            "cache_read": 0.1751,
+            "cache_write": 4.3775
           }
         }
       },
@@ -514934,19 +515259,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 2.3175,
-          "output": 11.5875,
-          "cacheRead": 0.23175,
-          "cacheWrite": 2.896875
+          "input": 2.472,
+          "output": 12.36,
+          "cacheRead": 0.2472,
+          "cacheWrite": 3.09
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 2.3175,
-            "output": 11.5875,
-            "cache_read": 0.23175,
-            "cache_write": 2.896875
+            "input": 2.472,
+            "output": 12.36,
+            "cache_read": 0.2472,
+            "cache_write": 3.09
           }
         }
       },
@@ -514993,19 +515318,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 1.545,
-          "output": 7.725,
-          "cacheRead": 0.1545,
-          "cacheWrite": 1.93125
+          "input": 1.648,
+          "output": 8.24,
+          "cacheRead": 0.1648,
+          "cacheWrite": 2.06
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 1.545,
-            "output": 7.725,
-            "cache_read": 0.1545,
-            "cache_write": 1.93125
+            "input": 1.648,
+            "output": 8.24,
+            "cache_read": 0.1648,
+            "cache_write": 2.06
           }
         }
       },
@@ -515052,19 +515377,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 1.545,
-          "output": 7.725,
-          "cacheRead": 0.07725,
-          "cacheWrite": 1.93125
+          "input": 1.751,
+          "output": 8.755,
+          "cacheRead": 0.08755,
+          "cacheWrite": 2.18875
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 1.545,
-            "output": 7.725,
-            "cache_read": 0.07725,
-            "cache_write": 1.93125
+            "input": 1.751,
+            "output": 8.755,
+            "cache_read": 0.08755,
+            "cache_write": 2.18875
           }
         }
       },
@@ -579294,15 +579619,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 0.07,
+          "output": 0.35,
+          "cacheRead": 0.002
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0,
-            "output": 0
+            "input": 0.07,
+            "output": 0.35,
+            "cache_read": 0.002
           }
         }
       },

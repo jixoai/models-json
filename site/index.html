@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>models-json — public AI model catalog snapshot</title>
+  <meta name="description" content="Daily-built public catalog of AI models: providers, capabilities, taxonomy, baseline pricing with context tiers, and upstream provenance.">
+  <link rel="canonical" href="https://models.jixoai.com/">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #5b6472;
+      --border: #e3e7ee;
+      --accent: #0f62fe;
+      --accent-soft: #e8f0ff;
+      --code-bg: #f0f3f8;
+      --radius: 14px;
+      --max: 1040px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116;
+        --panel: #161b23;
+        --text: #eef2f7;
+        --muted: #9aa6b8;
+        --border: #273140;
+        --accent: #6ea8ff;
+        --accent-soft: #17253f;
+        --code-bg: #1d2532;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(circle at 10% 0%, var(--accent-soft), transparent 42%), var(--bg);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.15em; }
+    a:hover { text-decoration-thickness: 0.16em; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    header { padding: 56px 0 28px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin: 0 0 14px; padding: 6px 12px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--panel); color: var(--muted);
+      font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+    h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.08; }
+    .lede { max-width: 760px; margin: 16px 0 0; color: var(--muted); font-size: 18px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .button {
+      display: inline-block; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      font-size: 14px; font-weight: 600; text-decoration: none;
+    }
+    .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .button.primary { color: #0e1116; } }
+    section { padding: 18px 0 26px; }
+    h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; margin: 0;
+    }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat dt { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .stat dd { margin: 6px 0 0; font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
+    .stat small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .card {
+      display: flex; flex-direction: column; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h3 { margin: 0; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: auto; padding-top: 8px; font-size: 14px; }
+    .meta { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .meta li {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
+      padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14px;
+    }
+    .meta span:first-child { color: var(--muted); }
+    code {
+      background: var(--code-bg); border-radius: 5px; padding: 1px 5px;
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    footer { padding: 28px 0 56px; color: var(--muted); font-size: 13px; }
+    footer p { margin: 6px 0; }
+    .note {
+      margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--accent);
+      background: var(--panel); border-radius: 0 10px 10px 0; color: var(--muted); font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Daily-built snapshot · schema v{{SCHEMA_VERSION}}</p>
+    <h1>models-json</h1>
+    <p class="lede">
+      A public, daily-built catalog snapshot of AI models: provider, model id, display name,
+      family, taxonomy, capabilities and modalities, context window, max output, normalized
+      baseline token pricing with context tiers, and upstream provenance.
+    </p>
+    <div class="cta">
+      <a class="button primary" href="https://github.com/jixoai/models-json/releases/latest">Latest release</a>
+      <a class="button" href="https://github.com/jixoai/models-json/releases/latest/download/models.json" download>Download models.json</a>
+      <a class="button" href="https://github.com/jixoai/models-json/releases/latest/download/models.lite.json" download>Download models.lite.json</a>
+      <a class="button" href="https://github.com/jixoai/models-json">GitHub repository</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="snapshot-heading">
+      <h2 id="snapshot-heading">Current snapshot</h2>
+      <dl class="stats">
+        <div class="stat">
+          <dt>Full catalog</dt>
+          <dd>{{FULL_MODELS}}</dd>
+          <small>{{FULL_PROVIDERS}} providers</small>
+        </div>
+        <div class="stat">
+          <dt>Lite catalog</dt>
+          <dd>{{LITE_MODELS}}</dd>
+          <small>{{LITE_PROVIDERS}} providers · {{LITE_PERCENT}}% of full</small>
+        </div>
+        <div class="stat">
+          <dt>Build asOf (UTC)</dt>
+          <dd>{{AS_OF}}</dd>
+          <small>lite window cutoff {{CUTOFF_DATE}} · {{WINDOW_MONTHS}} months</small>
+        </div>
+        <div class="stat">
+          <dt>Mainstream providers</dt>
+          <dd>{{MAINSTREAM_PROVIDERS}}</dd>
+          <small>curated ids in config/mainstream-providers.json</small>
+        </div>
+      </dl>
+      <div class="note">
+        <strong>Full</strong> is the complete upstream catalog. <strong>Lite</strong> contains models from
+        curated mainstream providers plus models whose releaseDate (or lastUpdated when releaseDate is
+        missing) falls inside the trailing {{WINDOW_MONTHS}} months ending {{AS_OF}}.
+      </div>
+    </section>
+
+    <section aria-labelledby="artifacts-heading">
+      <h2 id="artifacts-heading">Artifacts</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>JSON snapshots</h3>
+          <p><code>models.json</code> keeps the schema v1 contract unchanged. <code>models.lite.json</code> adds explicit <code>asOf</code> and <code>selection</code> metadata.</p>
+          <div class="links">
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/models.json">models.json</a>
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/models.lite.json">models.lite.json</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>CSV projections</h3>
+          <p>RFC 4180 CSV, one row per model, documented column order, compact JSON text for non-scalar cells. Empty cells mean null/absent/unspecified.</p>
+          <div class="links">
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/models.csv">models.csv</a>
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/models.lite.csv">models.lite.csv</a>
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/models.csv.columns.json">column contract</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Schemas and checklist</h3>
+          <p>Versioned JSON Schema (draft 2020-12) for snapshots and consumer patches, plus per-release SHA-256 checksums.</p>
+          <div class="links">
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/models-catalog.schema.json">models-catalog.schema.json</a>
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/patch.schema.json">patch.schema.json</a>
+            <a href="https://github.com/jixoai/models-json/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="details-heading">
+      <h2 id="details-heading">Snapshot details</h2>
+      <ul class="meta">
+        <li><span>Schema version</span><span>{{SCHEMA_VERSION}}</span></li>
+        <li><span>Full taxonomy kinds</span><span>{{FULL_KINDS}}</span></li>
+        <li><span>Lite taxonomy kinds</span><span>{{LITE_KINDS}}</span></li>
+        <li><span>Full models without a baseline price</span><span>{{FULL_BASELINE_MISSING}}</span></li>
+        <li><span>Latest release</span><span><a href="https://github.com/jixoai/models-json/releases/latest">github.com/jixoai/models-json/releases/latest</a></span></li>
+        <li><span>All releases (CalVer)</span><span><a href="https://github.com/jixoai/models-json/releases">vYYYY.MM.DD[.N]</a></span></li>
+        <li><span>Documentation</span><span><a href="https://github.com/jixoai/models-json#readme">README: fields, columns, releases, provenance</a></span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>
+      Repository code, schemas, documentation, and example patches are MIT-licensed.
+      Upstream data is not owned or relicensed here; provenance and upstream terms are documented in the
+      <a href="https://github.com/jixoai/models-json#licensing-and-provenance">README</a>.
+    </p>
+    <p>models.jixoai.com · artifact index for github.com/jixoai/models-json</p>
+  </footer>
+</body>
+</html>

@@ -4,6 +4,17 @@ on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+    inputs:
+      force_release:
+        description: "Create a release even when dist artifacts did not change"
+        required: false
+        default: false
+        type: boolean
+      as_of:
+        description: "Explicit UTC asOf date (YYYY-MM-DD); empty means today UTC"
+        required: false
+        default: ""
+        type: string
   pull_request:
 
 permissions:
@@ -17,19 +28,23 @@ jobs:
   verify:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate the committed catalog
+      - name: Validate committed artifacts (full, lite, CSV, sidecar)
         run: node scripts/validate.mjs
       - name: Validate the example consumer patch
         run: node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
       - name: Run unit tests
         run: node --test scripts/test.mjs
-      - name: Build to a temporary file and compare with the committed catalog
+      - name: Check deterministic rebuild against committed artifacts
         run: node scripts/build.mjs --check
+      - name: Verify static site artifact build (PR has no release)
+        run: node scripts/build-site.mjs --out _site
 
   update:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -38,27 +53,138 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Rebuild the catalog from upstream
-        run: node scripts/build.mjs
-      - name: Validate the rebuilt catalog
+      - name: Resolve explicit asOf date
+        id: asof
+        shell: bash
+        run: |
+          set -euo pipefail
+          AS_OF="${{ github.event.inputs.as_of || '' }}"
+          if [ -z "$AS_OF" ]; then
+            AS_OF="$(date -u +%F)"
+          fi
+          node -e 'import("./scripts/lib/lite.mjs").then((m) => { if (!m.isValidIsoDate(process.argv[1])) { console.error("invalid as_of: " + process.argv[1]); process.exit(1); } })' "$AS_OF"
+          echo "value=$AS_OF" >> "$GITHUB_OUTPUT"
+          echo "Using explicit asOf: $AS_OF"
+      - name: Rebuild all catalog artifacts
+        run: node scripts/build.mjs --as-of="${{ steps.asof.outputs.value }}"
+      - name: Validate rebuilt artifacts
         run: node scripts/validate.mjs
       - name: Validate the example consumer patch
         run: node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
       - name: Run unit tests
         run: node --test scripts/test.mjs
-      - name: Commit only when the catalog changed
+      - name: Build static site artifact
+        run: node scripts/build-site.mjs --out _site
+      - name: Detect changed dist artifacts
+        id: change
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- dist/models.json; then
-            echo "Catalog unchanged; nothing to commit."
-            exit 0
+          if [ -n "$(git status --porcelain -- dist/)" ]; then
+            CHANGED=true
+          else
+            CHANGED=false
           fi
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          echo "Catalog artifacts changed: $CHANGED"
+      - name: Commit dist artifacts when changed
+        if: steps.change.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
           git config user.name "jixoai-models-bot"
           git config user.email "jixoai-models-bot@users.noreply.github.com"
-          git add dist/models.json
-          git commit -m "chore(catalog): daily upstream refresh 🤖jixoai/keel@quarry49⌨️"
+          git add dist/
+          git commit -m "chore(catalog): daily snapshot refresh (asOf ${{ steps.asof.outputs.value }}) 🤖jixoai/keel@quarry49⌨️"
           git push origin HEAD:main
+      - name: Decide whether a release is needed
+        id: release
+        shell: bash
+        env:
+          FORCE_RELEASE: ${{ github.event.inputs.force_release || 'false' }}
+        run: |
+          set -euo pipefail
+          SHOULD=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$FORCE_RELEASE" = "true" ] && [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::force_release=true is only allowed on the main branch; refusing to create a release."
+            exit 1
+          fi
+          if [ "${{ steps.change.outputs.changed }}" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            SHOULD=true
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$FORCE_RELEASE" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            SHOULD=true
+          fi
+          echo "should_release=$SHOULD" >> "$GITHUB_OUTPUT"
+          if [ "$SHOULD" != "true" ]; then
+            echo "No release needed (changed=${{ steps.change.outputs.changed }}, ref=${{ github.ref }}, force=$FORCE_RELEASE)."
+          fi
+      - name: Fetch tags and compute CalVer release tag
+        if: steps.release.outputs.should_release == 'true'
+        id: tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force origin
+          EXISTING_TAGS="$(git tag -l 'v*' | tr '\n' ' ')"
+          TAG="$(node scripts/release-tag.mjs --date "${{ steps.asof.outputs.value }}" --tags "$EXISTING_TAGS")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+      - name: Stage release assets and checksums
+        if: steps.release.outputs.should_release == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf release
+          mkdir -p release
+          cp dist/models.json dist/models.lite.json dist/models.csv dist/models.lite.csv dist/models.csv.columns.json release/
+          cp schema/v1/models-catalog.schema.json release/models-catalog.schema.json
+          cp schema/v1/patch.schema.json release/patch.schema.json
+          node scripts/checksums.mjs --out release/SHA256SUMS.txt \
+            release/models.json \
+            release/models.lite.json \
+            release/models.csv \
+            release/models.lite.csv \
+            release/models.csv.columns.json \
+            release/models-catalog.schema.json \
+            release/patch.schema.json
+          ls -l release
+      - name: Generate release notes
+        if: steps.release.outputs.should_release == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/release-notes.mjs \
+            --catalog dist/models.json \
+            --lite dist/models.lite.json \
+            --tag "${{ steps.tag.outputs.tag }}" \
+            --release-dir release \
+            --out release-notes.md
+          cat release-notes.md
+      - name: Create GitHub release
+        if: steps.release.outputs.should_release == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TARGET="$(git rev-parse HEAD)"
+          gh release create "${{ steps.tag.outputs.tag }}" \
+            release/models.json \
+            release/models.lite.json \
+            release/models.csv \
+            release/models.lite.csv \
+            release/models.csv.columns.json \
+            release/models-catalog.schema.json \
+            release/patch.schema.json \
+            release/SHA256SUMS.txt \
+            --target "$TARGET" \
+            --title "models-json ${{ steps.tag.outputs.tag }}" \
+            --notes-file release-notes.md
+          echo "Created release ${{ steps.tag.outputs.tag }} at $TARGET"

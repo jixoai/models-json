@@ -8,8 +8,10 @@ Upstream pricing is preserved verbatim alongside the normalized view.
 
 This repository is a **producer of data**, not a runtime service:
 
-- It builds `dist/models.json` from documented public upstreams once a day.
-- Consumers (Keel and others) embed or vendor a snapshot pinned to a commit.
+- It builds `dist/models.json` (full) and `dist/models.lite.json` (lite) plus
+  RFC 4180 CSV views from documented public upstreams once a day.
+- Consumers (Keel and others) embed or vendor a snapshot pinned to a commit or
+  a GitHub Release; the full snapshot keeps the schema v1 contract unchanged.
 - There is **no network dependency at runtime**: a consumer never has to call
   this repository or any upstream to render a model list.
 - Local differences (negotiated prices, regional catalog edits, capability
@@ -20,25 +22,37 @@ This repository is a **producer of data**, not a runtime service:
 
 | Path | Purpose |
 | --- | --- |
-| `dist/models.json` | Generated catalog snapshot. Commit it; pin a commit or release as needed. |
-| `schema/v1/models-catalog.schema.json` | Versioned JSON Schema (draft 2020-12) for the snapshot. |
+| `dist/models.json` | Generated full catalog snapshot (schema v1, unchanged shape). Commit it; pin a commit or release as needed. |
+| `dist/models.lite.json` | Generated lite snapshot: mainstream providers + models inside the trailing 12-month window ending at its explicit `asOf` date. |
+| `dist/models.csv` | RFC 4180 CSV projection of `dist/models.json` (one row per model). |
+| `dist/models.lite.csv` | RFC 4180 CSV projection of `dist/models.lite.json`. |
+| `dist/models.csv.columns.json` | Machine-readable column contract for both CSV files. |
+| `config/mainstream-providers.json` | Curated, auditable mainstream provider list + selection policy/rationale used for lite. |
+| `schema/v1/models-catalog.schema.json` | Versioned JSON Schema (draft 2020-12) for full and lite snapshots. |
 | `schema/v1/patch.schema.json` | Versioned JSON Schema for consumer patch files. |
 | `patches/example.patch.json` | Example local override file; validated in CI but never applied to `dist`. |
-| `scripts/build.mjs` | Deterministic builder (Node 22, no npm install, no dependencies). |
-| `scripts/validate.mjs` | Schema + semantic validator for the snapshot. |
+| `scripts/build.mjs` | Deterministic builder for all dist artifacts (Node 22, no npm install, no dependencies). |
+| `scripts/validate.mjs` | Schema + semantic + lite-subset + CSV validator for all committed artifacts. |
 | `scripts/validate-patch.mjs` | Patch validator; applies the patch to a snapshot and validates the merged models. |
-| `scripts/lib/` | Dependency-free schema validator, price conversion, and reference merge implementation. |
-| `.github/workflows/update.yml` | Daily build, validation, and commit-if-changed workflow. |
+| `scripts/lib/` | Dependency-free schema validator, price conversion, merge patch, lite selection, and CSV encoder/parser. |
+| `scripts/build-site.mjs` | Builds the static Pages site from `site/index.html` + `site/CNAME` and committed counts. |
+| `scripts/release-tag.mjs` | Computes the next CalVer release tag (`vYYYY.MM.DD[.N]`). |
+| `scripts/checksums.mjs` | Writes deterministic `SHA256SUMS.txt`. |
+| `scripts/release-notes.mjs` | Generates release notes with counts, source revisions, and asset digests. |
+| `site/` | Source template and `CNAME` (`models.jixoai.com`) for the static site. |
+| `.github/workflows/update.yml` | Daily build, validation, commit-if-changed, and release publishing workflow. |
+| `.github/workflows/pages.yml` | Builds the site and deploys it via GitHub Actions Pages (`actions/upload-pages-artifact` + `actions/deploy-pages`). |
 
 ## Quick start
 
 ```bash
 node --version            # v22 or newer
-node scripts/build.mjs    # fetch upstreams and write dist/models.json
+node scripts/build.mjs --as-of=2026-12-16   # all artifacts; asOf defaults to UTC today
 node scripts/validate.mjs
 node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
 node --test scripts/test.mjs
-node scripts/build.mjs --check   # build to a temp file and compare with dist/models.json
+node scripts/build.mjs --check   # deterministic rebuild compared byte-for-byte with dist/
+node scripts/build-site.mjs --out _site
 ```
 
 Nothing is installed and no secrets are needed. The build uses global `fetch`
@@ -49,16 +63,217 @@ For an offline or reproducible build from bytes you already have:
 
 ```bash
 node scripts/build.mjs \
+  --as-of=2026-12-16 \
+  --out-dir /tmp/models-out \
   --models-dev-file /path/to/models.dev.api.json \
   --openrouter-file /path/to/openrouter.models.json
 ```
 
+`--as-of=YYYY-MM-DD` (or `--as-of YYYY-MM-DD`) is explicit and defaults to the
+current UTC date for normal builds. A fixed `asOf` plus fixed upstream bytes
+produces byte-identical outputs: sorted providers/models, fixed field order,
+exact decimal price conversion, no wall-clock timestamps. `--out <path>` still
+overrides the full catalog path; sibling artifacts are written in the same
+directory with the standard names. `--check` defaults to the `asOf` recorded
+in the committed `dist/models.lite.json` (unless `--as-of` is supplied), so a
+PR check stays deterministic across calendar days; with explicit `--as-of` it
+checks that pinned date instead.
+
+## Artifacts
+
+### Full snapshot (`dist/models.json`)
+
+The full snapshot has the same schema v1 shape as before: `$schema`,
+`schemaVersion`, `sources`, `taxonomy`, `providers`, `models`. It has no
+`asOf` or other time-dependent metadata, so its bytes still change only when
+upstream bytes change.
+
+### Lite snapshot (`dist/models.lite.json`)
+
+The lite snapshot shares the schema v1 shape and adds two optional top-level
+fields (both required in the lite file, absent from the full file):
+
+```json
+{
+  "schemaVersion": "1",
+  "asOf": "2026-12-16",
+  "selection": {
+    "policy": "mainstream-or-recent",
+    "windowMonths": 12,
+    "cutoffDate": "2025-12-16",
+    "mainstreamConfig": "config/mainstream-providers.json",
+    "mainstreamProviders": ["alibaba", "alibaba-cn", "..."]
+  },
+  "sources": [],
+  "taxonomy": {},
+  "providers": [],
+  "models": []
+}
+```
+
+Selection rule (deterministic for a fixed `asOf`):
+
+1. **Mainstream provider**: the model's `provider` id is listed in
+   `config/mainstream-providers.json`.
+2. **Recent model**: otherwise, the model is included when its effective date
+   is inside the inclusive window `[cutoffDate, asOf]`, where `cutoffDate` =
+   `asOf` minus 12 calendar months (day clamped to the target month's last day,
+   e.g. `2024-02-29` minus 12 months is `2023-02-28`). The effective date is
+   `capabilities.releaseDate` when it is a complete real `YYYY-MM-DD` date,
+   otherwise `capabilities.lastUpdated` when that is a complete real date.
+   Partial values such as `2026-07`, malformed values, and missing values do
+   not count as dates. Dates in the future relative to `asOf` are outside the
+   window.
+3. Models with no usable date are included only through rule 1.
+4. `providers` in the lite snapshot is the subset of full providers referenced
+   by at least one included model (same order and objects as full);
+   `sources` and `taxonomy` are copied verbatim from full. Every lite model is
+   byte-equivalent (deep-equal) to its full catalog entry; lite is a strict
+   subset of full in the current snapshot.
+5. `asOf` is the explicit UTC build date (CLI `--as-of`, default UTC today) and
+   is recorded in the file along with the derived cutoff and resolved
+   mainstream ids, making the selection auditable and reproducible.
+
+#### Curated mainstream providers
+
+`config/mainstream-providers.json` is the single source of truth. The list is
+auditable and every id must exist in the full snapshot's `providers[]`; a typo
+or a future upstream rename fails `scripts/build.mjs`, `scripts/validate.mjs`,
+and `scripts/test.mjs` loudly (never silently shrinks lite).
+
+| Provider id | Vendor | Group | Note |
+| --- | --- | --- | --- |
+| `alibaba` | Alibaba Cloud / Qwen | china-flagship | Model Studio international endpoint |
+| `alibaba-cn` | Alibaba Cloud / Qwen | china-flagship | Model Studio China endpoint |
+| `anthropic` | Anthropic | frontier-lab | Claude API |
+| `byteplus` | ByteDance / BytePlus | china-flagship | BytePlus ModelArk (international) |
+| `cohere` | Cohere | frontier-lab | Command / Embed API |
+| `deepseek` | DeepSeek | frontier-lab | DeepSeek first-party API |
+| `google` | Google | frontier-lab | Gemini API |
+| `google-vertex` | Google Cloud | first-party-cloud | Vertex AI endpoint (explicitly in scope) |
+| `meta` | Meta | frontier-lab | Meta first-party model API |
+| `minimax` | MiniMax | china-flagship | MiniMax global endpoint |
+| `minimax-cn` | MiniMax | china-flagship | MiniMax China endpoint |
+| `mistral` | Mistral AI | frontier-lab | Mistral platform API |
+| `moonshotai` | Moonshot AI / Kimi | china-flagship | Moonshot global endpoint |
+| `moonshotai-cn` | Moonshot AI / Kimi | china-flagship | Moonshot China endpoint |
+| `openai` | OpenAI | frontier-lab | OpenAI API |
+| `perplexity` | Perplexity | frontier-lab | Sonar API |
+| `stepfun` | StepFun | china-flagship | StepFun China endpoint |
+| `stepfun-ai` | StepFun | china-flagship | StepFun global endpoint |
+| `tencent-tokenhub` | Tencent | china-flagship | Tencent TokenHub model gateway |
+| `volcengine` | ByteDance / Volcengine | china-flagship | Volcengine Ark (China) |
+| `xai` | xAI | frontier-lab | Grok API |
+| `zhipuai` | Zhipu AI | china-flagship | GLM API |
+
+Rationale and product-name mapping (also recorded in the config's
+`rationale` and `ownerRequestMapping`):
+
+- The list is a curated set of model vendors' first-party API catalogs that
+  ordinary consumers recognize as mainstream; regional endpoint variants are
+  included when upstream publishes separate provider entries (for example
+  `alibaba`/`alibaba-cn`, `moonshotai`/`moonshotai-cn`,
+  `minimax`/`minimax-cn`, `stepfun`/`stepfun-ai`).
+- `bytedance` has no provider id with that name in this snapshot. ByteDance is
+  represented by `byteplus` (BytePlus ModelArk, international) and
+  `volcengine` (Volcengine Ark, China).
+- `tencent` is represented by `tencent-tokenhub` (Tencent's main model
+  gateway). Tencent's subscription/plan clones (`tencent-token-plan`,
+  `tencent-token-plan-intl`, `tencent-coding-plan`) are excluded.
+- `alibaba/qwen` maps to `alibaba` + `alibaba-cn`.
+- `baidu` has no `baidu`/`qianfan`/ERNIE provider entry in this snapshot, so
+  it cannot be listed; never add an id that does not exist.
+- Multi-vendor routers and reseller clouds (`openrouter`, `amazon-bedrock`,
+  `azure`, `togetherai`, `fireworks-ai`, `groq`, `siliconflow`, etc.) and
+  coding/token-plan clones (`alibaba-coding-plan*`, `alibaba-token-plan*`,
+  `kimi-code-plan-*`, `minimax*-coding-plan`, `zhipuai-coding-plan`,
+  `stepfun-*-step-plan`, `tencent-*`, `volcengine-coding-plan`) are excluded
+  because they resell or clone catalogs rather than representing a vendor's
+  primary catalog. Their recent models are still picked up by rule 2 when
+  applicable.
+
+### CSV (`dist/models.csv`, `dist/models.lite.csv`)
+
+Both CSV files are RFC 4180-correct, UTF-8 (no BOM), header row + one row per
+model in the same order as `models[]` in the corresponding JSON catalog:
+
+- delimiter `,`; quote `"`; quotes inside a field escaped as `""`; a field is
+  quoted only when it contains `,`, `"`, CR, or LF; records end with CRLF
+  (`\r\n`), including after the last record.
+- No comment lines (`#generated` is intentionally not emitted): the file is
+  machine-first header + rows. `dist/models.csv.columns.json` is the
+  machine-readable sidecar describing the columns; all dialect details are in
+  its `dialect` object.
+- Scalars flatten to text (numbers use canonical JSON decimal text; booleans
+  are `true`/`false`). Empty cell means `null`, an absent optional member, or
+  an unspecified price field. Arrays/objects that do not flatten are compact
+  JSON text (parse with `JSON.parse`).
+- `dist/models.csv` row count equals `models.json` model count; everything
+  above applies identically to `dist/models.lite.csv` against
+  `models.lite.json`.
+
+Column order (34 columns; also emitted in `dist/models.csv.columns.json` with
+`sourcePath`, type, nullability, and description):
+
+| # | Column | Kind | Notes |
+| ---: | --- | --- | --- |
+| 1 | `provider` | string | Catalog provider id |
+| 2 | `id` | string | Provider-scoped model id |
+| 3 | `displayName` | string | Human-readable name |
+| 4 | `family` | string / empty | Empty when null |
+| 5 | `kind` | string | One of the seven Keel kinds |
+| 6 | `subcategories` | JSON array | First-class subcategory tokens |
+| 7 | `capabilities.modalities.input` | JSON array | Input modalities |
+| 8 | `capabilities.modalities.output` | JSON array | Output modalities |
+| 9 | `capabilities.contextWindow` | integer / empty | Nullable |
+| 10 | `capabilities.maxOutput` | integer / empty | Nullable; embedding upstream uses vector dimensions |
+| 11 | `capabilities.reasoning` | boolean / empty | Absent when unknown |
+| 12 | `capabilities.toolCall` | boolean / empty | Absent when unknown |
+| 13 | `capabilities.structuredOutput` | boolean / empty | Absent when unknown |
+| 14 | `capabilities.attachment` | boolean / empty | Absent when unknown |
+| 15 | `capabilities.temperature` | boolean / empty | Absent when unknown |
+| 16 | `capabilities.openWeights` | boolean / empty | Absent when unknown |
+| 17 | `capabilities.knowledgeCutoff` | string / empty | Nullable |
+| 18 | `capabilities.releaseDate` | string / empty | Nullable |
+| 19 | `capabilities.lastUpdated` | string / empty | Nullable |
+| 20 | `capabilities.status` | string / empty | Nullable |
+| 21 | `capabilities.supportedParameters` | JSON array / empty | Optional OpenRouter parameter list |
+| 22 | `pricing.currency` | string | Always `USD` |
+| 23 | `pricing.unit` | string | Always `per_1m_tokens` |
+| 24 | `pricing.baseline.input` | number / empty | Empty when baseline null or unspecified |
+| 25 | `pricing.baseline.output` | number / empty | Same |
+| 26 | `pricing.baseline.cacheRead` | number / empty | Same |
+| 27 | `pricing.baseline.cacheWrite` | number / empty | Same |
+| 28 | `pricing.baseline.reasoning` | number / empty | Same |
+| 29 | `pricing.baseline.inputAudio` | number / empty | Same |
+| 30 | `pricing.baseline.outputAudio` | number / empty | Same |
+| 31 | `pricing.tiers` | JSON array | Context-size tiers (empty array text when none) |
+| 32 | `pricing.source` | string / empty | Nullable; empty when baseline null |
+| 33 | `pricing.raw` | JSON object / empty | Unmodified upstream pricing; empty when absent |
+| 34 | `sources` | JSON array | Provenance source ids |
+
+Validation checks (in `scripts/validate.mjs` and tests):
+
+- `models.lite.json` is schema-valid, has `asOf` + `selection`, is a strict
+  deterministic projection of full (same providers/models objects, same
+  order, no extra/missing models), and every mainstream config id exists in
+  the full snapshot.
+- Both CSV files parse with the strict RFC 4180 parser, header equals the
+  documented column order, row count equals model count, every cell equals the
+  flattened JSON value, JSON cells are compact canonical text, cells decode
+  back to the source values, and re-encoding yields byte-identical text.
+- `dist/models.csv.columns.json` equals the generated column contract.
+
 ## Upstreams and field provenance
 
-The build records, for every input, the URL that actually answered and the
+The build records, for every input, its canonical upstream URL and the
 SHA-256 of the exact bytes in `sources[]`. Digests are the change signal for
-the daily job; there are no wall-clock timestamps in the snapshot, so the same
-upstream bytes always produce byte-identical output.
+the daily job; the full snapshot has no wall-clock timestamps, so the same
+upstream bytes always produce byte-identical full output. If the OpenRouter
+primary endpoint is unreachable, the builder transparently fetches the
+documented jsDelivr mirror of the same repository file; `sources[].url` stays
+the canonical primary URL so the snapshot does not vary with network routing,
+and `sha256`/`bytes` cover the exact fetched bytes.
 
 ### 1. models.dev (primary)
 
@@ -146,7 +361,9 @@ in `pricing.raw.openrouter`. OpenRouter `overrides` that are time-window based
   build still succeeds from models.dev alone, logs the failure, and records
   `{"status": "unavailable"}` for that source in `sources[]`. No values are
   fabricated and no stale copy is silently reused.
-- The URL actually used is recorded in `sources[].url`.
+- `sources[].url` records the canonical upstream URL (a documented mirror may
+  serve the same bytes when the primary is unreachable), while `sha256`/`bytes`
+  always cover the exact fetched bytes.
 
 ## Taxonomy
 
@@ -301,45 +518,151 @@ node scripts/validate-patch.mjs \
 Validation checks the patch schema, duplicate targets, missing targets,
 structural edits, and the schema validity of every merged model.
 
+## Releases
+
+Catalog releases use CalVer independent of `schemaVersion`:
+
+- `vYYYY.MM.DD` for the first release whose artifact `asOf` is that UTC date
+  (for example `v2026.12.16`).
+- `vYYYY.MM.DD.N` for repeats using the same `asOf` date, where `N` starts at
+  `1` and increments (`v2026.12.16.1`, `v2026.12.16.2`, ...). Unrelated tags
+  and invalid suffixes are ignored by `scripts/release-tag.mjs`.
+- The tag date comes from the explicit `asOf` embedded in `dist/models.lite.json`,
+  not from `schemaVersion` and not from an upstream version.
+
+Each release publishes these assets:
+
+- `models.json`, `models.lite.json`, `models.csv`, `models.lite.csv`,
+  `models.csv.columns.json`
+- `models-catalog.schema.json` and `patch.schema.json` (copied from
+  `schema/v1/` and named as release assets)
+- `SHA256SUMS.txt` (sha256sum text format, `<hex>  <basename>`, sorted by name;
+  covers every other asset in the release)
+
+Release notes (`scripts/release-notes.mjs`) include counts (full and lite
+providers/models, kinds, baseline-missing, tiered, CSV rows), the lite
+selection metadata, source revisions (id, status, SHA-256, bytes, URL from
+`sources[]`), and an asset table with bytes and SHA-256.
+
+Workflow behavior:
+
+- Pull requests run only the `verify` job (validate all artifacts, example
+  patch, tests, `node scripts/build.mjs --check`, site artifact build) with
+  `contents: read`. PRs never commit to `main` and never create releases or
+  tags.
+- The daily schedule (`17 4 * * *` UTC) and `workflow_dispatch` run the
+  `update` job (`contents: write`, built-in `GITHUB_TOKEN`, no repository
+  secrets). It rebuilds all artifacts with explicit `asOf` (today UTC by
+  default, or the `as_of` dispatch input), validates, tests, builds the site
+  artifact, and commits `dist/` (explicit path add) only when any artifact
+  changed. Because lite records its `asOf`/window, the snapshot normally
+  refreshes once per UTC day; full `models.json` still changes only when
+  upstream bytes change. After a commit, or when `workflow_dispatch` sets
+  `force_release=true`, it computes the next CalVer tag from existing tags,
+  stages assets, writes `SHA256SUMS.txt` and notes, and creates the release
+  with `gh release create` using the built-in token.
+- To publish the current snapshot manually after merging to `main`, dispatch
+  the workflow with `force_release=true` (optional `as_of`); this is also how
+  the first release can be cut if the artifacts were already committed.
+  `force_release=true` is only allowed on `main`: a dispatch on any other ref
+  fails without creating a tag or release.
+- No secrets are used: `permissions: contents: write` on the update job is
+  sufficient for push and release creation.
+
+## GitHub Pages (`models.jixoai.com`)
+
+The static site lives in `site/`:
+
+- `site/index.html` is a small dependency-free template with placeholders for
+  current counts/selection metadata and links to the latest release page,
+  direct artifact downloads (full/lite JSON and CSV, columns sidecar, schema
+  files, checksums), the schema sources, and the README.
+- `site/CNAME` contains exactly `models.jixoai.com`.
+- `scripts/build-site.mjs` renders `_site/index.html` with live counts from
+  `dist/models.json` + `dist/models.lite.json`, copies `CNAME`, and writes an
+  empty `.nojekyll` so the branch is served as raw static files. The build is
+  deterministic for a fixed snapshot.
+
+Deployment choice: **GitHub Actions Pages artifact deployment**
+(`actions/configure-pages` + `actions/upload-pages-artifact` +
+`actions/deploy-pages`), not a `gh-pages` branch. This matches the repository's
+Pages `build_type: workflow` configuration and binds each deployment to the
+main commit that triggered it. `.github/workflows/pages.yml` checks out `main`,
+builds `_site`, validates the artifact (`index.html`, `CNAME ==
+models.jixoai.com`, `.nojekyll`, required links), uploads it as the Pages
+artifact, and deploys through the `github-pages` environment with `pages:
+write` + `id-token: write` (no `contents: write`, no secrets). It runs on
+pushes to `main` touching site/dist/schema/config/scripts/workflow files, on
+`workflow_run` completion of the successful non-PR main `Update model catalog`
+workflow (so daily bot commits, which do not trigger `push` workflows, still
+deploy), and on `workflow_dispatch`. PRs never deploy.
+
+Pages configuration and DNS:
+
+- Repository Pages is enabled with `build_type: workflow`, custom domain
+  `models.jixoai.com` (`CNAME` file included in the built artifact plus the
+  Pages API custom domain), and `https_enforced` enabled once GitHub's
+  certificate is approved. The first deployment occurs from merged `main`
+  (workflow run on `main`), never from a feature branch.
+- DNS in the `jixoai.com` Cloudflare zone has an explicit `models` CNAME
+  `jixoai.github.io` (DNS-only/unproxied) plus the pre-existing wildcard
+  `*.jixoai.com` CNAME `jixoai.github.io`. Both resolve `models.jixoai.com` to
+  GitHub Pages; keep the explicit record if the wildcard is ever removed.
+- Verification: check `gh api repos/jixoai/models-json/pages` for `cname`,
+  `https_enforced`, and `https_certificate.state` (`approved` is required for
+  valid HTTPS). Until the certificate is approved, `https://models.jixoai.com/`
+  can fail with a certificate name mismatch even when `http://` or the
+  `github.io` host returns 200; verify with curl only after `approved`.
+
 ## Schema versioning
 
 - The snapshot declares `"schemaVersion": "1"` and embeds the schema `$id`
   (`/schema/v1/models-catalog.schema.json`).
 - Additive optional fields can appear within v1; existing consumers ignore
-  them. Removing or changing required fields, types, enum values, or the
+  them. This change adds optional top-level `asOf` and `selection` for
+  `dist/models.lite.json` only; `dist/models.json` omits them and keeps the
+  exact full-catalog shape (required fields, types, enums, model field order
+  unchanged). Removing or changing required fields, types, enum values, or the
   meaning of existing fields is a breaking change and bumps the version to
   `"2"` under a new `/schema/v2/` path.
-- `schemaVersion` is not a data version. Data freshness is the git commit that
-  last changed `dist/models.json`; input freshness is the per-source
-  `sha256`/`bytes` in `sources[]`.
+- `schemaVersion` is not a data version and is independent of release tags.
+  Data freshness is the git commit that last changed `dist/models.json`;
+  input freshness is the per-source `sha256`/`bytes` in `sources[]`; lite
+  freshness is its explicit `asOf`/`cutoffDate`.
+- The CSV column contract is separately versioned in
+  `dist/models.csv.columns.json` (`sidecarVersion: "1"`). Columns are
+  append-only for consumers following the documented sidecar; any breaking
+  column change requires a new sidecar version and documentation.
 
 ## Daily build and CI
 
 `.github/workflows/update.yml`:
 
-- Runs at **04:17 UTC every day** (`cron: "17 4 * * *"`) and on manual
-  `workflow_dispatch`.
-- Fetch upstreams, rebuild, validate the snapshot, validate the example patch,
-  run unit tests, and commit `dist/models.json` **only if its bytes changed**.
-  The commit message carries the bot alias marker
-  `🤖jixoai/keel@quarry49⌨️`.
-- Uses only the default `GITHUB_TOKEN` (`contents: write`); no repository
-  secrets are required.
-- Pull requests run the same validation plus
-  `node scripts/build.mjs --check`, which builds to a temporary file and
-  compares it byte-for-byte with the committed snapshot. If upstream changed
-  since the last daily commit, the check reports a difference; rebuild and
-  commit the snapshot (or let the daily job do it) and rebase the PR.
+- Runs at **04:17 UTC every day** (`cron: "17 4 * * *"`), on manual
+  `workflow_dispatch` (inputs `force_release` and optional `as_of`), and on
+  `pull_request`.
+- The `verify` job (PR only) validates committed artifacts, validates the
+  example patch, runs unit tests, runs `node scripts/build.mjs --check` with
+  the committed lite `asOf` pinned (all five dist artifacts compared
+  byte-for-byte), and verifies the site artifact build. It has read-only
+  permissions and never releases.
+- The `update` job (schedule/dispatch) rebuilds from upstream with explicit
+  `asOf`, validates, tests, and commits `dist/` only if artifacts changed,
+  then creates the CalVer release with staged assets, `SHA256SUMS.txt`, and
+  notes. `contents: write` is granted only to this job and only the built-in
+  `GITHUB_TOKEN` is used; there are no repository secrets.
 
-The build is deterministic for the same upstream bytes: sorted providers and
-models, a fixed field order, exact decimal conversion, and no timestamps.
+The build is deterministic for fixed upstream bytes and fixed `asOf`: sorted
+providers and models, fixed field order, exact decimal conversion, explicit
+`asOf` in lite, and no wall-clock timestamps.
 
 ## Licensing and provenance
 
 - **Code, schemas, documentation, and example patches authored here** are
   licensed under the MIT License (`LICENSE`).
 - **Upstream data is not owned or relicensed by this repository.**
-  `dist/models.json` is a compilation of upstream facts; the upstream terms
+  `dist/models.json`, `dist/models.lite.json`, their CSV projections, and the
+  generated site stats are compilations of upstream facts; the upstream terms
   continue to apply to those facts.
 - models.dev is MIT-licensed:
   `https://github.com/anomalyco/models.dev` (LICENSE in that repository).
@@ -350,12 +673,14 @@ models, a fixed field order, exact decimal conversion, and no timestamps.
   repository records the provenance and does not claim ownership; consumers
   should review OpenRouter's terms before redistributing derived data.
 - The snapshot records source URLs and SHA-256 digests so provenance is
-  auditable per build.
+  auditable per build; release notes repeat the source revisions and asset
+  digests. The site links to the latest release and this README rather than
+  implying ownership of upstream data.
 
 ## Known gaps
 
 - Some models publish no token price upstream; their `baseline` is `null`
-  (447 of 10,381 models in the initial snapshot). Image/video/speech catalogs
+  (447 of 10,387 models in the current snapshot). Image/video/speech catalogs
   often price per image/second/request instead; look in `pricing.raw` or apply
   a patch. No price is invented to fill the gap.
 - OpenRouter-only entries have no `family`, no normalized knowledge cutoff, and
@@ -367,5 +692,16 @@ models, a fixed field order, exact decimal conversion, and no timestamps.
 - Taxonomy subcategories are derived only from explicit upstream signals.
   Anything the upstream does not state (for example `code`, or a specific
   `systemone` subcategory for `decision` models) is left empty.
+- Lite window dates accept only complete `YYYY-MM-DD` dates; partial upstream
+  values such as `YYYY-MM` are treated as no date for non-mainstream providers
+  (they remain in full and remain in lite only when their provider is
+  mainstream). The epoch sentinel `1970-01-01` is a valid date but far outside
+  the window, so it behaves the same way.
+- Lite is defined solely by "mainstream provider OR within 12 months"; because
+  most upstream entries are recent, lite can be a large fraction of full (not
+  a hand-picked short list). Use the mainstream list alone or a consumer patch
+  if a smaller list is needed.
+- `baidu` is absent from the upstream provider list, so the curated mainstream
+  config has no Baidu id; do not add a placeholder id.
 - If an upstream changes shape in a way this builder cannot interpret, the
   build or validation fails loudly instead of guessing.
