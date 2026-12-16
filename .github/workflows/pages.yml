@@ -52,9 +52,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f _site/index.html
+          for page in \
+            index.html \
+            search/index.html \
+            models/index.html \
+            calculator/index.html \
+            404.html; do
+            test -f "_site/$page"
+            grep -Fq "/assets/app.js" "_site/$page"
+          done
           test -f _site/CNAME
           test -f _site/.nojekyll
+          test -f _site/site-data/search-index.json
+          test -f _site/site-data/catalog-meta.json
+          test -f _site/site-data/models/00.json
+          test -f _site/assets/app.js
+          test -f _site/assets/styles.css
           test "$(tr -d '\r\n' < _site/CNAME)" = "models.jixoai.com"
           grep -q "models.lite.json" _site/index.html
           grep -q "models-catalog.schema.json" _site/index.html
@@ -74,7 +87,43 @@ jobs:
             echo "root-relative /releases link found in _site/index.html" >&2
             exit 1
           fi
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const pages = ["index.html", "search/index.html", "models/index.html", "calculator/index.html", "404.html"];
+            for (const page of pages) {
+              const html = fs.readFileSync(path.join("_site", page), "utf8");
+              if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
+                throw new Error("inline script found in " + page);
+              }
+              if (/\{\{[A-Z0-9_]+\}\}/.test(html)) {
+                throw new Error("unreplaced template token in " + page);
+              }
+            }
+            const search = JSON.parse(fs.readFileSync("_site/site-data/search-index.json", "utf8"));
+            const meta = JSON.parse(fs.readFileSync("_site/site-data/catalog-meta.json", "utf8"));
+            if (!Array.isArray(search.models) || search.count !== search.models.length) {
+              throw new Error("search index count mismatch");
+            }
+            if (search.count !== meta.counts.models) {
+              throw new Error("search index and metadata counts disagree");
+            }
+            let detailCount = 0;
+            for (let shard = 0; shard < meta.shards.count; shard += 1) {
+              const name = shard.toString(16).padStart(2, "0") + ".json";
+              const chunk = JSON.parse(fs.readFileSync(path.join("_site/site-data/models", name), "utf8"));
+              if (chunk.shard !== shard || !Array.isArray(chunk.models)) {
+                throw new Error("bad detail shard " + name);
+              }
+              detailCount += chunk.models.length;
+            }
+            if (detailCount !== search.count) {
+              throw new Error("detail shard coverage " + detailCount + " != " + search.count);
+            }
+            console.log("site data verified: " + search.count + " models, " + meta.shards.count + " shards");
+          '
           ls -la _site
+          du -sh _site/site-data _site/site-data/models _site/assets
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

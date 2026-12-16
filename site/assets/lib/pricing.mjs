@@ -1,0 +1,566 @@
+// Price-calculation kernel for the models-json site.
+//
+// This is a direct implementation of the Owner-supplied price chart
+// `models-price-chart.html` (functions getEffectivePrices, calcMetrics and
+// toDisplayCurrency). Do not "improve" the arithmetic: the attachment's
+// conventions are the contract.
+//
+// Units, exactly as in the attachment:
+//   - prices are money per 1,000,000 tokens;
+//   - contextK and outPerTurnK are in thousands of tokens (1000 = 1M);
+//   - a context-size tier applies when context is strictly greater than the
+//     threshold in multiplier mode (attachment `useLongCtx`), while catalog
+//     tiers apply at or above their minContextTokens (catalog schema).
+//
+// The site adds two things on top of the attachment:
+//   1. catalog pricing `tiers` (explicit price lines, highest applicable tier
+//      wins, missing fields inherit from the tier below and finally baseline);
+//   2. import/normalization of catalog or custom model JSON.
+// The turn-cost formula itself is untouched.
+
+export const PRICE_KEYS = ['input', 'output', 'cacheRead', 'cacheWrite'];
+export const DISPLAY_CURRENCIES = ['USD', 'CNY'];
+export const DEFAULT_FX_RATE = 7.2;
+
+function finiteNonNegative(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function finitePositive(value) {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function firstPrice(...values) {
+  for (const value of values) {
+    const price = finiteNonNegative(value);
+    if (price !== null) return price;
+  }
+  return null;
+}
+
+function pickPrice(sources, keys) {
+  for (const source of sources) {
+    if (!source || typeof source !== 'object') continue;
+    for (const key of keys) {
+      const price = finiteNonNegative(source[key]);
+      if (price !== null) return price;
+    }
+  }
+  return null;
+}
+
+export function clampHitRate(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 0;
+  return Math.max(0, Math.min(100, number));
+}
+
+export function clampMultiplier(value, fallback = 1) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) return fallback;
+  return Math.max(0.0001, number);
+}
+
+/** Attachment toDisplayCurrency(): USD <-> CNY through a user-set fx rate. */
+export function toDisplayCurrency(value, fromCurrency, toCurrency, fxRate = DEFAULT_FX_RATE) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return value;
+  if (fromCurrency === toCurrency) return value;
+  const fx = Number.isFinite(Number(fxRate)) && Number(fxRate) > 0 ? Number(fxRate) : DEFAULT_FX_RATE;
+  if (fromCurrency === 'USD' && toCurrency === 'CNY') return value * fx;
+  if (fromCurrency === 'CNY' && toCurrency === 'USD') return value / fx;
+  return value;
+}
+
+export function currencySymbol(currency) {
+  if (currency === 'USD') return '$';
+  if (currency === 'CNY') return '¥';
+  return currency ? currency + ' ' : '';
+}
+
+/**
+ * Merge a tier's explicit fields over the previous effective line. Tier fields
+ * that are absent (or null) inherit, per the catalog schema.
+ */
+export function resolveTierLines(model) {
+  let previous = {
+    input: model.input ?? null,
+    output: model.output ?? null,
+    cacheRead: model.cacheRead ?? null,
+    cacheWrite: model.cacheWrite ?? null,
+  };
+  const lines = [];
+  const tiers = [...(model.tiers || [])].sort((a, b) => a.minContextTokens - b.minContextTokens);
+  for (const tier of tiers) {
+    const line = { ...previous };
+    let changed = false;
+    for (const key of PRICE_KEYS) {
+      if (tier[key] !== null && tier[key] !== undefined) {
+        line[key] = tier[key];
+        changed = true;
+      }
+    }
+    previous = line;
+    lines.push({
+      minContextTokens: tier.minContextTokens,
+      line,
+      changed,
+      explicit: { ...tier },
+    });
+  }
+  return lines;
+}
+
+/**
+ * Effective per-1M price line for a context size.
+ *
+ * mode:
+ *   'auto'       -> catalog tiers when present, otherwise multiplier, else base
+ *   'tiers'      -> catalog semantics (context >= minContextTokens)
+ *   'multiplier' -> attachment semantics (contextK > thresholdK, scaled)
+ *   'base'       -> baseline only
+ */
+export function effectivePriceLine(model, contextK, mode = 'auto') {
+  const context = Number.isFinite(Number(contextK)) ? Math.max(0, Number(contextK)) : 0;
+  const contextTokens = context * 1000;
+  let line = {
+    input: model.input ?? null,
+    output: model.output ?? null,
+    cacheRead: model.cacheRead ?? null,
+    cacheWrite: model.cacheWrite ?? null,
+  };
+  let appliedTier = null;
+  let usedMode = mode;
+
+  if (usedMode === 'auto') {
+    if (Array.isArray(model.tiers) && model.tiers.length > 0) usedMode = 'tiers';
+    else if (model.multiplier && model.multiplier.enabled) usedMode = 'multiplier';
+    else usedMode = 'base';
+  }
+
+  if (usedMode === 'tiers' && Array.isArray(model.tiers) && model.tiers.length > 0) {
+    for (const tier of resolveTierLines(model)) {
+      if (contextTokens >= tier.minContextTokens) {
+        line = tier.line;
+        appliedTier = {
+          kind: 'catalog-tier',
+          minContextTokens: tier.minContextTokens,
+          line: tier.line,
+          explicit: tier.explicit,
+        };
+      }
+    }
+  } else if (usedMode === 'multiplier' && model.multiplier && model.multiplier.enabled) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    if (context > thresholdK) {
+      line = {
+        ...line,
+        input: line.input === null ? null : line.input * model.multiplier.inputMultiplier,
+        cacheRead: line.cacheRead === null ? null : line.cacheRead * model.multiplier.inputMultiplier,
+        output: line.output === null ? null : line.output * model.multiplier.outputMultiplier,
+      };
+      appliedTier = {
+        kind: 'multiplier',
+        minContextTokens: model.multiplier.thresholdTokens,
+        line,
+        inputMultiplier: model.multiplier.inputMultiplier,
+        outputMultiplier: model.multiplier.outputMultiplier,
+      };
+    }
+  }
+
+  return { line, appliedTier, mode: usedMode };
+}
+
+/**
+ * Effective hit/miss/output prices. Missing cacheRead falls back to the
+ * uncached input price (no fabricated cache discount); missing input/output
+ * are treated as 0 with explicit warnings so the UI can stay useful.
+ */
+export function effectivePrices(model, contextK, mode = 'auto') {
+  const resolved = effectivePriceLine(model, contextK, mode);
+  const input = finiteNonNegative(resolved.line.input);
+  const output = finiteNonNegative(resolved.line.output);
+  const cacheRead = finiteNonNegative(resolved.line.cacheRead);
+  const warnings = [];
+  if (input === null) warnings.push('input-missing');
+  if (output === null) warnings.push('output-missing');
+  if (cacheRead === null) warnings.push('cache-missing');
+
+  return {
+    hit: cacheRead !== null ? cacheRead : input !== null ? input : 0,
+    miss: input !== null ? input : 0,
+    out: output !== null ? output : 0,
+    cacheHitFellBack: cacheRead === null,
+    missing: {
+      input: input === null,
+      output: output === null,
+      cacheRead: cacheRead === null,
+    },
+    line: resolved.line,
+    appliedTier: resolved.appliedTier,
+    mode: resolved.mode,
+    warnings,
+  };
+}
+
+/**
+ * Attachment calcMetrics() with effective prices already resolved.
+ * contextK / outPerTurnK are in K tokens; prices are per 1M tokens.
+ */
+export function calcTurnCost({ hit, miss, out, contextK, hitRatePct, outPerTurnK }) {
+  const h = clampHitRate(hitRatePct) / 100;
+  const context = Number.isFinite(Number(contextK)) ? Math.max(0, Number(contextK)) : 0;
+  const outputK = Number.isFinite(Number(outPerTurnK)) ? Math.max(0, Number(outPerTurnK)) : 0;
+  const hitPrice = finiteNonNegative(hit) ?? 0;
+  const missPrice = finiteNonNegative(miss) ?? 0;
+  const outPrice = finiteNonNegative(out) ?? 0;
+
+  const mixedInputPricePer1M = h * hitPrice + (1 - h) * missPrice;
+  const inputCost = (context / 1000) * mixedInputPricePer1M;
+  const outputCost = (outputK / 1000) * outPrice;
+  const totalCost = inputCost + outputCost;
+  const per1mEquivalent = context > 0
+    ? mixedInputPricePer1M + (outputK / context) * outPrice
+    : mixedInputPricePer1M;
+
+  return {
+    mixedInputPricePer1M,
+    inputCost,
+    outputCost,
+    totalCost,
+    per1mEquivalent,
+    hitRate: h,
+  };
+}
+
+/**
+ * Full single-turn calculation for a normalized model.
+ * All money in the result is in displayCurrency.
+ */
+export function calcModelCost(model, options = {}) {
+  const contextK = options.contextK ?? model.defaultContextK ?? 0;
+  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
+    ? Math.max(0, Number(options.outPerTurnK))
+    : 4;
+  const displayCurrency = options.displayCurrency || 'USD';
+  const fxRate = Number.isFinite(Number(options.fxRate)) && Number(options.fxRate) > 0
+    ? Number(options.fxRate)
+    : DEFAULT_FX_RATE;
+  const mode = options.mode || 'auto';
+  const fromCurrency = model.currency || 'USD';
+
+  const prices = effectivePrices(model, contextK, mode);
+  const money = {
+    hit: toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate),
+    miss: toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate),
+    out: toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate),
+  };
+  const metrics = calcTurnCost({
+    ...money,
+    contextK,
+    hitRatePct,
+    outPerTurnK,
+  });
+
+  return {
+    model,
+    contextK,
+    hitRatePct,
+    outPerTurnK,
+    displayCurrency,
+    fxRate,
+    sourceCurrency: fromCurrency,
+    mode: prices.mode,
+    prices,
+    money,
+    metrics,
+    warnings: prices.warnings,
+  };
+}
+
+/**
+ * Rows for the tier step table. Catalog tiers are evaluated at their exact
+ * threshold (>= semantics). Multiplier mode gets just-below / threshold /
+ * just-above rows so the attachment's strict-> jump is visible.
+ */
+export function tierBoundaryRows(model, options = {}) {
+  const rows = [];
+  const mode = options.mode || 'auto';
+  const maxContextK = model.maxContextTokens ? model.maxContextTokens / 1000 : null;
+  const seen = new Set();
+
+  const push = (contextK, label) => {
+    if (!Number.isFinite(contextK) || contextK < 0) return;
+    const key = contextK.toFixed(6) + '|' + label;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const result = calcModelCost(model, { ...options, contextK, mode });
+    rows.push({
+      contextK,
+      label,
+      metrics: result.metrics,
+      prices: result.money,
+      appliedTier: result.prices.appliedTier,
+      sourceCurrency: result.sourceCurrency,
+      displayCurrency: result.displayCurrency,
+    });
+  };
+
+  push(0, 'Baseline (0)');
+  if (mode === 'multiplier' || (mode === 'auto' && !model.tiers.length && model.multiplier.enabled)) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    push(Math.max(0, thresholdK - 0.001), 'Just below step');
+    push(thresholdK, 'At threshold (not multiplied)');
+    push(thresholdK + 0.001, 'Above step (multiplied)');
+  } else {
+    for (const tier of resolveTierLines(model)) {
+      push(tier.minContextTokens / 1000, '>= ' + formatTokens(tier.minContextTokens));
+    }
+  }
+  if (maxContextK !== null && maxContextK > 0) push(maxContextK, 'Max context');
+  return rows;
+}
+
+/** Samples for the SVG cost curve; includes points either side of a step. */
+export function sampleCostCurve(model, options = {}, sampleCount = 64) {
+  const maxContextK = model.maxContextTokens ? model.maxContextTokens / 1000 : 1000;
+  const points = new Map();
+  const add = (x) => {
+    if (!Number.isFinite(x) || x < 0) return;
+    const contextK = Math.min(maxContextK, x);
+    const result = calcModelCost(model, { ...options, contextK });
+    points.set(contextK.toFixed(6), { x: contextK, y: result.metrics.totalCost });
+  };
+  const count = Math.max(8, Math.min(256, Math.floor(sampleCount)));
+  for (let index = 0; index <= count; index += 1) add((maxContextK * index) / count);
+
+  if (Array.isArray(model.tiers)) {
+    for (const tier of model.tiers) {
+      const thresholdK = tier.minContextTokens / 1000;
+      add(thresholdK);
+      add(Math.max(0, thresholdK - 0.001));
+    }
+  }
+  if (model.multiplier && model.multiplier.enabled) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    add(thresholdK);
+    add(Math.max(0, thresholdK - 0.001));
+    add(thresholdK + 0.001);
+  }
+
+  return Array.from(points.values()).sort((a, b) => a.x - b.x);
+}
+
+export function formatTokens(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  if (value >= 1_000_000) {
+    const millions = value / 1_000_000;
+    return (Number.isInteger(millions) ? millions.toFixed(0) : millions.toFixed(millions < 10 ? 1 : 0)) + 'M';
+  }
+  if (value >= 1000) {
+    const thousands = value / 1000;
+    return (Number.isInteger(thousands) ? thousands.toFixed(0) : thousands.toFixed(1)) + 'K';
+  }
+  return String(Math.round(value));
+}
+
+/**
+ * Normalize any of:
+ *   - a catalog model (pricing.baseline + pricing.tiers),
+ *   - a calculator custom model (flat prices + multiplier),
+ *   - an attachment-style curve ({hitPrice, missPrice, outPrice, longThresholdK}),
+ *   - a full catalog ({models:[...]}) or custom set ({models:[...]}) via normalizeImport.
+ */
+export function normalizeModelConfig(raw, options = {}) {
+  const errors = [];
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { model: null, errors: ['Model config must be a JSON object.'], warnings: [] };
+  }
+
+  const pricing = raw.pricing && typeof raw.pricing === 'object' && !Array.isArray(raw.pricing) ? raw.pricing : {};
+  const baseline = pricing.baseline && typeof pricing.baseline === 'object' && !Array.isArray(pricing.baseline)
+    ? pricing.baseline
+    : {};
+  const topBaseline = raw.baseline && typeof raw.baseline === 'object' && !Array.isArray(raw.baseline)
+    ? raw.baseline
+    : {};
+  const sources = [baseline, topBaseline, pricing, raw];
+
+  const input = pickPrice(sources, ['input', 'inputPrice', 'missPrice', 'input_price', 'prompt']);
+  const output = pickPrice(sources, ['output', 'outputPrice', 'outPrice', 'output_price', 'completion']);
+  let cacheRead = pickPrice(sources, ['cacheRead', 'cacheReadPrice', 'cache_read', 'hitPrice', 'input_cache_read']);
+  const cacheWrite = pickPrice(sources, ['cacheWrite', 'cacheWritePrice', 'cache_write', 'input_cache_write']);
+
+  const tiersSource = Array.isArray(pricing.tiers) ? pricing.tiers : Array.isArray(raw.tiers) ? raw.tiers : [];
+  const tiers = [];
+  for (let index = 0; index < tiersSource.length; index += 1) {
+    const entry = tiersSource[index];
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push('Tier ' + (index + 1) + ' is not an object and was skipped.');
+      continue;
+    }
+    const line = entry.baseline && typeof entry.baseline === 'object' ? entry.baseline : entry;
+    const minContextTokens = firstPrice(
+      entry.minContextTokens,
+      entry.min_context_tokens,
+      entry.thresholdTokens,
+      entry.threshold_tokens,
+      entry.size,
+    );
+    if (minContextTokens === null) {
+      errors.push('Tier ' + (index + 1) + ' has no minContextTokens and was skipped.');
+      continue;
+    }
+    tiers.push({
+      minContextTokens: Math.round(minContextTokens),
+      input: finiteNonNegative(line.input),
+      output: finiteNonNegative(line.output),
+      cacheRead: finiteNonNegative(line.cacheRead ?? line.cache_read),
+      cacheWrite: finiteNonNegative(line.cacheWrite ?? line.cache_write),
+    });
+  }
+  tiers.sort((a, b) => a.minContextTokens - b.minContextTokens);
+
+  const multiplierSource = raw.multiplier && typeof raw.multiplier === 'object' ? raw.multiplier : {};
+  const attachmentThresholdK = firstPrice(raw.longThreshold, raw.longThresholdK);
+  const thresholdTokens = firstPrice(
+    multiplierSource.thresholdTokens,
+    multiplierSource.threshold_tokens,
+    raw.longThresholdTokens,
+    raw.longThresholdK ? raw.longThresholdK * 1000 : null,
+    attachmentThresholdK !== null ? attachmentThresholdK * 1000 : null,
+  ) ?? 272000;
+  const multiplier = {
+    enabled: Boolean(
+      multiplierSource.enabled
+      ?? raw.useLongCtx
+      ?? raw.longContextEnabled
+      ?? false,
+    ),
+    thresholdTokens: Math.round(thresholdTokens),
+    inputMultiplier: clampMultiplier(
+      multiplierSource.inputMultiplier ?? raw.longInMul ?? raw.inputMultiplier,
+      1,
+    ),
+    outputMultiplier: clampMultiplier(
+      multiplierSource.outputMultiplier ?? raw.longOutMul ?? raw.outputMultiplier,
+      1,
+    ),
+  };
+
+  const capabilities = raw.capabilities && typeof raw.capabilities === 'object' ? raw.capabilities : {};
+  const contextWindow = firstPrice(
+    capabilities.contextWindow,
+    raw.contextWindow,
+    pricing.maxContextTokens,
+    raw.maxContextTokens,
+    raw.maxContext ? raw.maxContext * 1000 : null,
+  );
+  const maxContextTokens = firstPrice(
+    pricing.maxContextTokens,
+    raw.maxContextTokens,
+    capabilities.contextWindow,
+    raw.contextWindow,
+    raw.maxContext ? raw.maxContext * 1000 : null,
+  );
+
+  const id = String(raw.id ?? raw.model ?? raw.name ?? options.id ?? 'custom-model').trim() || 'custom-model';
+  const provider = String(raw.provider ?? raw.providerId ?? options.provider ?? 'custom').trim() || 'custom';
+  const displayName = String(raw.displayName ?? raw.name ?? id).trim() || id;
+  const currency = String(raw.currency ?? pricing.currency ?? options.currency ?? 'USD').trim().toUpperCase() || 'USD';
+
+  if (input === null && output === null && cacheRead === null) {
+    errors.push('No token prices found. The calculator will start at 0 until you add prices.');
+  }
+
+  const model = {
+    key: provider + '/' + id,
+    id,
+    provider,
+    displayName,
+    kind: String(raw.kind ?? options.kind ?? 'llm'),
+    family: raw.family ?? null,
+    currency,
+    input,
+    output,
+    cacheRead,
+    cacheWrite,
+    tiers,
+    multiplier,
+    contextWindow,
+    maxContextTokens,
+    defaultContextK: raw.defaultContextK ?? null,
+    custom: options.custom ?? Boolean(raw.custom),
+    sourceLabel: String(
+      raw.sourceLabel
+      ?? options.sourceLabel
+      ?? (raw.provider ? 'Catalog · ' + raw.provider : 'Custom'),
+    ),
+  };
+
+  const warnings = [];
+  if (input === null) warnings.push('Input price is missing; treated as 0 until one is entered.');
+  if (output === null) warnings.push('Output price is missing; treated as 0 until one is entered.');
+  if (cacheRead === null) warnings.push('Cache-read price is missing; cache hits are priced as uncached input.');
+  if (multiplier.enabled && multiplier.thresholdTokens === null) {
+    warnings.push('Long-context multiplier has no threshold; it will not apply.');
+  }
+
+  return { model, errors, warnings };
+}
+
+/**
+ * Normalize a JSON import that may be a catalog, a calculator export, a
+ * single model, or an attachment-style curve. Returns normalized models.
+ */
+export function normalizeImport(raw, options = {}) {
+  const errors = [];
+  const warnings = [];
+  const candidates = [];
+  if (!raw || typeof raw !== 'object') {
+    return { models: [], errors: ['Imported JSON must be an object.'], warnings };
+  }
+  if (Array.isArray(raw.models)) {
+    for (const entry of raw.models) candidates.push(entry);
+  } else if (Array.isArray(raw)) {
+    for (const entry of raw) candidates.push(entry);
+  } else {
+    const looksLikeModel = Boolean(
+      raw.id
+      || raw.name
+      || raw.model
+      || raw.pricing
+      || raw.baseline
+      || raw.input !== undefined
+      || raw.missPrice !== undefined
+      || raw.hitPrice !== undefined
+      || raw.outPrice !== undefined,
+    );
+    if (!looksLikeModel) {
+      return { models: [], errors: ['No model fields found in the imported JSON.'], warnings };
+    }
+    candidates.push(raw);
+  }
+
+  const models = [];
+  for (const entry of candidates) {
+    const normalized = normalizeModelConfig(entry, { ...options, custom: true });
+    if (normalized.model) {
+      if (models.some((model) => model.key === normalized.model.key)) {
+        warnings.push('Duplicate model ' + normalized.model.key + ' in import; the last one wins.');
+        const index = models.findIndex((model) => model.key === normalized.model.key);
+        models[index] = normalized.model;
+      } else {
+        models.push(normalized.model);
+      }
+    }
+    errors.push(...normalized.errors);
+    warnings.push(...normalized.warnings);
+  }
+
+  if (models.length === 0) {
+    errors.push('No models found in the imported JSON.');
+  }
+  return { models, errors, warnings };
+}

@@ -35,11 +35,12 @@ This repository is a **producer of data**, not a runtime service:
 | `scripts/validate.mjs` | Schema + semantic + lite-subset + CSV validator for all committed artifacts. |
 | `scripts/validate-patch.mjs` | Patch validator; applies the patch to a snapshot and validates the merged models. |
 | `scripts/lib/` | Dependency-free schema validator, price conversion, merge patch, lite selection, and CSV encoder/parser. |
-| `scripts/build-site.mjs` | Builds the static Pages site from `site/index.html` + `site/CNAME` and committed counts. |
+| `scripts/build-site.mjs` | Builds the static Pages site: renders the shell, generates the search index (`site-data/search-index.json`), catalog metadata, and 32 lazy detail shards from `dist/models.json`. |
 | `scripts/release-tag.mjs` | Computes the next CalVer release tag (`vYYYY.MM.DD[.N]`). |
 | `scripts/checksums.mjs` | Writes deterministic `SHA256SUMS.txt`. |
 | `scripts/release-notes.mjs` | Generates release notes with counts, source revisions, and asset digests. |
-| `site/` | Source template and `CNAME` (`models.jixoai.com`) for the static site. |
+| `site/` | Shell template, `CNAME` (`models.jixoai.com`), and dependency-free `assets/` (CSS + ES modules for the router, search, detail view, and price calculator). |
+| `site/evidence/` | Browser-smoke screenshots referenced by the site work (home/search/detail/calculator at 1280 and 390). |
 | `.github/workflows/update.yml` | Daily build, validation, commit-if-changed, and release publishing workflow. |
 | `.github/workflows/pages.yml` | Builds the site and deploys it via GitHub Actions Pages (`actions/upload-pages-artifact` + `actions/deploy-pages`). |
 
@@ -54,6 +55,12 @@ node --test scripts/test.mjs
 node scripts/build.mjs --check   # deterministic rebuild compared byte-for-byte with dist/
 node scripts/build-site.mjs --out _site
 ```
+
+The built site fetches JSON modules, so preview it through an HTTP origin rather
+than `file://` (for example `python3 -m http.server 8000 --directory _site`).
+Direct `/models/<provider>/<id>` URLs rely on the Pages `404.html` fallback; a
+plain static server will show its own 404 page unless it implements the same
+fallback.
 
 Nothing is installed and no secrets are needed. The build uses global `fetch`
 and only Node built-ins (`node:crypto`, `node:fs/promises`, `node:path`,
@@ -571,31 +578,126 @@ Workflow behavior:
 
 ## GitHub Pages (`models.jixoai.com`)
 
-The static site lives in `site/`:
+The static site lives in `site/` and is built by `scripts/build-site.mjs`:
 
-- `site/index.html` is a small dependency-free template with placeholders for
-  current counts/selection metadata and links to the latest release page,
-  direct artifact downloads (full/lite JSON and CSV, columns sidecar, schema
-  files, checksums), the schema sources, and the README.
+- `site/index.html` is a dependency-free shell (header, nav, footer, absolute
+  release-artifact links, no inline script) shared by every route. The browser
+  app is `site/assets/app.js` plus ES modules in `site/assets/lib/` and
+  `site/assets/views/`; styles are `site/assets/styles.css`. There are no
+  external fonts, icons, CSS, or runtime network requests beyond same-origin
+  static JSON.
 - `site/CNAME` contains exactly `models.jixoai.com`.
-- `scripts/build-site.mjs` renders `_site/index.html` with live counts from
-  `dist/models.json` + `dist/models.lite.json`, copies `CNAME`, and writes an
-  empty `.nojekyll` so the branch is served as raw static files. The build is
-  deterministic for a fixed snapshot.
+- `scripts/build-site.mjs` renders five HTML entry points (`index.html`,
+  `search/index.html`, `models/index.html`, `calculator/index.html`,
+  `404.html`), copies `assets/`, writes an empty `.nojekyll`, and generates the
+  site data described below. The build is deterministic for a fixed snapshot.
+
+### Routes and GitHub Pages fallback
+
+| Route | Load behavior |
+| --- | --- |
+| `/` | Home: snapshot stats, entry points, featured models, release artifacts. Loads only `site-data/catalog-meta.json`. |
+| `/search/?q=claude&provider=openai&kind=llm` | Client-side search across every model; query/filters are URL-addressable and keyboard-navigable. |
+| `/models/<provider>/<id>` | Model detail: capabilities, modalities, context/max output, baseline pricing, context tiers, provider, provenance. Model ids may contain `/` (e.g. `/models/abacus/MiniMaxAI/MiniMax-M3`). |
+| `/models/` | Same search surface (browse entry point). |
+| `/calculator/` | Price calculator; query carries the selected model and shared inputs, custom models via `cfg=` when needed. |
+| `/404.html` | App-shell fallback for direct model detail URLs and unknown paths. |
+
+Routing choice: **History API with real static route directories plus a
+`404.html` fallback**. GitHub Pages has no server rewrites, so `/search/`,
+`/models/`, and `/calculator/` are real directories that load directly.
+`/models/<provider>/<id>` has no static file, so GitHub Pages serves
+`404.html` (HTTP 404) with the same app shell; the client reads
+`location.pathname`, fetches one detail shard, and renders the model. Refresh
+and back/forward work; the only visible artifact is the fallback document's
+HTTP status. Unknown paths render a dedicated not-found view. `/search?q=...`
+and `/calculator` also work directly (GitHub Pages normalizes them to the
+trailing-slash directories).
+
+### Site data: no 14 MB blocking download
+
+`scripts/build-site.mjs` reads the committed `dist/models.json` and emits:
+
+| Built file | Contents | Measured size (current snapshot) |
+| --- | --- | --- |
+| `site-data/catalog-meta.json` | Counts, providers, sources, taxonomy, featured models, shard/payload metadata | 63 KB raw (~13 KB gzip) |
+| `site-data/search-index.json` | `provider`, `id`, `displayName`, `kind`, `family`, `contextWindow`, `releaseDate`, compact pricing baseline + tier count for every model | 2.52 MB raw (~237 KB gzip) |
+| `site-data/models/00.json` … `1f.json` | 32 detail shards, `fnv1a32(provider/id) % 32`; full model details with `pricing.raw` omitted | 189–244 KB each (~18 KB gzip) |
+
+The home page loads only the 63 KB metadata file. Search/calculator load the
+search index. A model detail or a calculator preset loads exactly one shard.
+The full `dist/models.json` (14 MB) is never sent to the browser; the existing
+release assets remain the canonical downloadable catalog.
+
+### Price calculator
+
+The dedicated `/calculator/` page implements the Owner attachment
+`models-price-chart.html` (functions `getEffectivePrices`, `calcMetrics`,
+`toDisplayCurrency`). The arithmetic is in
+`site/assets/lib/pricing.mjs` and is the same code imported by the unit tests:
+
+- `h = clamp(hitRatePct, 0, 100) / 100`
+- `mixedInputPricePer1M = h × cacheHitPrice + (1 − h) × uncachedInputPrice`
+- `inputCost = contextK / 1000 × mixedInputPricePer1M`
+- `outputCost = outPerTurnK / 1000 × outputPrice`
+- `totalCost = inputCost + outputCost`
+- `per1mEquivalent = contextK > 0 ? mixedInputPricePer1M + (outPerTurnK / contextK) × outputPrice : mixedInputPricePer1M`
+- Multiplier mode follows the attachment exactly: when `contextK > thresholdK`
+  (strict `>`), cache-hit and uncached input are multiplied by the input
+  multiplier and output by the output multiplier. Catalog context tiers are
+  also supported with the catalog schema's semantics: the highest tier with
+  `contextTokens >= minContextTokens` applies, and omitted tier fields inherit
+  from the lower tier and finally the baseline.
+- Currency: catalog prices are USD per 1M tokens; the calculator displays USD
+  or CNY using a user-set USD→CNY fx rate (default 7.2).
+- Missing prices degrade explicitly: missing `cacheRead` falls back to the
+  uncached input price; missing input/output are treated as 0 with a visible
+  warning; models with no baseline start at 0 so negotiated prices can be
+  entered.
+- Model sources: any catalog model (searchable picker, one lazy shard), a
+  catalog JSON, a single-model JSON, or a custom-set JSON. Custom models can
+  edit base prices, context tiers, and the long-context multiplier; the custom
+  set persists in `localStorage` and exports/imports as JSON. A full-catalog
+  import (>200 models) is kept in memory for the session and selectable from
+  the picker; editing one saves it into the custom set.
+- Share URLs encode the selected model and calculation inputs. Custom configs
+  use a compact `cfg=` base64url payload, so a shared link works without the
+  recipient's local storage.
+
+### Site tests and browser evidence
+
+`node --test scripts/test.mjs` covers the attachment formula (including the
+strict `>` multiplier step, per-1M equivalent, clamping, CNY conversion, and
+catalog `>=` tiers with inheritance), import/export round-trips, search
+index/filters, route parsing (including model ids with slashes), payload
+bounds, and the built artifact tree. `node scripts/build-site.mjs --out _site`
+builds and reports payload sizes. The PR browser smoke covers home, search
+(keyboard + Enter), a direct detail deep link (including refresh), back/forward,
+and the calculator at 1280 px and 390 px. The direct detail URL is expected to
+return the `404.html` fallback document (GitHub Pages has no rewrites) while the
+client renders the model. Screenshots:
+
+- `site/evidence/home-1280.png`, `site/evidence/home-390.png`,
+  `site/evidence/home-dark-390.png`
+- `site/evidence/search-1280.png`, `site/evidence/search-390.png`
+- `site/evidence/detail-1280.png`, `site/evidence/detail-390.png`
+- `site/evidence/calculator-1280.png`, `site/evidence/calculator-390.png`,
+  `site/evidence/calculator-dark-390.png`
 
 Deployment choice: **GitHub Actions Pages artifact deployment**
 (`actions/configure-pages` + `actions/upload-pages-artifact` +
 `actions/deploy-pages`), not a `gh-pages` branch. This matches the repository's
 Pages `build_type: workflow` configuration and binds each deployment to the
 main commit that triggered it. `.github/workflows/pages.yml` checks out `main`,
-builds `_site`, validates the artifact (`index.html`, `CNAME ==
-models.jixoai.com`, `.nojekyll`, required links), uploads it as the Pages
-artifact, and deploys through the `github-pages` environment with `pages:
-write` + `id-token: write` (no `contents: write`, no secrets). It runs on
-pushes to `main` touching site/dist/schema/config/scripts/workflow files, on
-`workflow_run` completion of the successful non-PR main `Update model catalog`
-workflow (so daily bot commits, which do not trigger `push` workflows, still
-deploy), and on `workflow_dispatch`. PRs never deploy.
+builds `_site`, verifies every entry point, the data files, search/chunk
+coverage, absolute release links, and the absence of inline scripts/template
+tokens, then uploads the artifact and deploys through the `github-pages`
+environment with `pages: write` + `id-token: write` (no `contents: write`, no
+secrets). It runs on pushes to `main` touching
+site/dist/schema/config/scripts/workflow files, on `workflow_run` completion of
+the successful non-PR main `Update model catalog` workflow (so daily bot
+commits, which do not trigger `push` workflows, still deploy), and on
+`workflow_dispatch`. PRs never deploy.
 
 Pages configuration and DNS:
 
