@@ -110,10 +110,14 @@ jobs:
         run: |
           set -euo pipefail
           SHOULD=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$FORCE_RELEASE" = "true" ] && [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::force_release=true is only allowed on the main branch; refusing to create a release."
+            exit 1
+          fi
           if [ "${{ steps.change.outputs.changed }}" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
             SHOULD=true
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$FORCE_RELEASE" = "true" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$FORCE_RELEASE" = "true" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
             SHOULD=true
           fi
           echo "should_release=$SHOULD" >> "$GITHUB_OUTPUT"

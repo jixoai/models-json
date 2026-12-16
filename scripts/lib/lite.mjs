@@ -209,7 +209,7 @@ export function buildLiteCatalog(catalog, options) {
  * membership. Returns a list of human-readable differences (empty when the
  * lite catalog is exactly the deterministic selection of the full catalog).
  */
-export function diffLiteSelection(fullCatalog, liteCatalog, config) {
+export function diffLiteSelection(fullCatalog, liteCatalog, config, configPath = DEFAULT_CONFIG_PATH) {
   const differences = [];
   if (!liteCatalog || typeof liteCatalog !== 'object') {
     return ['lite catalog must be an object'];
@@ -220,9 +220,7 @@ export function diffLiteSelection(fullCatalog, liteCatalog, config) {
   const expected = buildLiteCatalog(fullCatalog, {
     asOf: liteCatalog.asOf,
     config,
-    configPath: liteCatalog.selection && liteCatalog.selection.mainstreamConfig
-      ? liteCatalog.selection.mainstreamConfig
-      : DEFAULT_CONFIG_PATH,
+    configPath,
   });
   if (expected.selection.policy !== (liteCatalog.selection && liteCatalog.selection.policy)) {
     differences.push('selection.policy differs from expected ' + expected.selection.policy);
@@ -232,6 +230,11 @@ export function diffLiteSelection(fullCatalog, liteCatalog, config) {
   }
   if (expected.selection.cutoffDate !== (liteCatalog.selection && liteCatalog.selection.cutoffDate)) {
     differences.push('selection.cutoffDate differs from expected ' + expected.selection.cutoffDate);
+  }
+  if (expected.selection.mainstreamConfig !== (liteCatalog.selection && liteCatalog.selection.mainstreamConfig)) {
+    differences.push(
+      'selection.mainstreamConfig differs from the loaded config path ' + configPath,
+    );
   }
   if (
     JSON.stringify(expected.selection.mainstreamProviders) !==

@@ -197,8 +197,15 @@ function prefixErrors(errors, prefix) {
   }));
 }
 
-function checkLiteSubset(full, lite, errors) {
-  const fullModels = new Map();
+function displayConfigPath(configPath) {
+  const relative = path.relative(ROOT, configPath);
+  if (relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)) {
+    return relative.split(path.sep).join('/');
+  }
+  return configPath;
+}
+
+function checkLiteSubset(full, lite, errors) {  const fullModels = new Map();
   for (const model of full.models || []) fullModels.set(model.provider + '/' + model.id, JSON.stringify(model));
   for (const model of lite.models || []) {
     const key = model.provider + '/' + model.id;
@@ -281,7 +288,7 @@ async function main() {
   checkLiteSubset(catalog, lite, errors);
   if (lite.asOf && lite.selection) {
     try {
-      const differences = diffLiteSelection(catalog, lite, config);
+      const differences = diffLiteSelection(catalog, lite, config, displayConfigPath(args.config));
       for (const difference of differences) {
         errors.push({ path: '/lite/selection', message: difference });
       }

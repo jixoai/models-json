@@ -67,7 +67,9 @@ const SOURCE_OPENROUTER = {
   id: 'openrouter-models-json',
   url: 'https://raw.githubusercontent.com/kj-9/openrouter-models-json/main/models.json',
   // Some networks throttle raw.githubusercontent; the jsDelivr mirror serves the
-  // same repository file. The snapshot records the URL that actually answered.
+  // same repository file. sources[].url records the canonical primary endpoint
+  // so the snapshot does not vary with network routing; sha256/bytes cover the
+  // exact fetched bytes.
   fallbackUrls: ['https://cdn.jsdelivr.net/gh/kj-9/openrouter-models-json@main/models.json'],
   license: null,
   licenseUrl: null,

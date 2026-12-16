@@ -243,6 +243,37 @@ test('lite catalog is a strict subset of full and matches deterministic selectio
   );
 });
 
+test('validator binds lite selection.mainstreamConfig to the loaded config path', async () => {
+  const forged = structuredClone(LITE);
+  forged.selection.mainstreamConfig = 'bogus/path.json';
+  const differences = diffLiteSelection(FULL, forged, CONFIG, DEFAULT_CONFIG_PATH);
+  assert.ok(
+    differences.some((message) =>
+      message.includes('selection.mainstreamConfig differs from the loaded config path ' + DEFAULT_CONFIG_PATH)),
+    'diffLiteSelection must reject a forged mainstreamConfig path',
+  );
+
+  const workDir = await mkdtemp(path.join(tmpdir(), 'models-json-forged-lite-'));
+  try {
+    const forgedPath = path.join(workDir, 'models.lite.json');
+    await writeFile(forgedPath, JSON.stringify(forged) + '\n', 'utf8');
+    const { execFile } = await import('node:child_process');
+    const { promisify } = await import('node:util');
+    const run = promisify(execFile);
+    let failure = null;
+    try {
+      await run(process.execPath, ['scripts/validate.mjs', '--lite', forgedPath], { cwd: ROOT });
+    } catch (error) {
+      failure = error;
+    }
+    assert.ok(failure, 'validate.mjs must fail for a forged mainstreamConfig path');
+    assert.notEqual(failure.code, 0);
+    assert.match(String(failure.stderr), /selection\.mainstreamConfig differs from the loaded config path/);
+  } finally {
+    await rm(workDir, { recursive: true, force: true });
+  }
+});
+
 test('lite date helpers handle boundaries, leap years, and fallbacks', () => {
   assert.equal(isValidIsoDate('2026-12-16'), true);
   assert.equal(isValidIsoDate('2024-02-29'), true);
@@ -587,11 +618,21 @@ test('site build produces index.html + CNAME with links and no leftover tokens',
   });
   assert.equal(site.cname, 'models.jixoai.com\n');
   assert.ok(site.indexHtml.includes('<link rel="canonical" href="https://models.jixoai.com/">'));
-  assert.ok(site.indexHtml.includes('/releases/latest/download/models.json'));
-  assert.ok(site.indexHtml.includes('/releases/latest/download/models.lite.json'));
-  assert.ok(site.indexHtml.includes('/releases/latest/download/models.csv'));
-  assert.ok(site.indexHtml.includes('/releases/latest/download/models.lite.csv'));
-  assert.ok(site.indexHtml.includes('/releases/latest/download/models.csv.columns.json'));
+  const releaseBase = 'https://github.com/jixoai/models-json/releases/latest/download/';
+  for (const asset of [
+    'models.json',
+    'models.lite.json',
+    'models.csv',
+    'models.lite.csv',
+    'models.csv.columns.json',
+    'models-catalog.schema.json',
+    'patch.schema.json',
+    'SHA256SUMS.txt',
+  ]) {
+    assert.ok(site.indexHtml.includes(releaseBase + asset), 'absolute release link for ' + asset);
+  }
+  assert.ok(!/(?:href|src)="\/releases\//.test(site.indexHtml), 'no root-relative /releases links');
+  assert.ok(!/(?:href|src)="\/releases\//.test(SITE_TEMPLATE), 'site template has no root-relative /releases links');
   assert.ok(site.indexHtml.includes('models-catalog.schema.json'));
   assert.ok(site.indexHtml.includes('https://github.com/jixoai/models-json/releases/latest'));
   assert.ok(!/\{\{[A-Z0-9_]+\}\}/.test(site.indexHtml), 'no unreplaced template tokens');
@@ -623,8 +664,12 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(update.includes('release-tag.mjs'));
   assert.ok(update.includes('checksums.mjs'));
   assert.ok(update.includes('release-notes.mjs'));
+  assert.ok(update.includes('force_release=true is only allowed on the main branch'));
+  assert.ok(update.includes('[ "${{ github.ref }}" = "refs/heads/main" ]'));
   assert.ok(pages.includes('workflow_run:'));
   assert.ok(pages.includes('workflows: ["Update model catalog"]'));
+  assert.ok(pages.includes('https://github.com/jixoai/models-json/releases/latest/download'));
+  assert.ok(pages.includes('root-relative /releases link found'));
   assert.ok(pages.includes('actions/configure-pages@v5'));
   assert.ok(pages.includes('actions/upload-pages-artifact@v3'));
   assert.ok(pages.includes('actions/deploy-pages@v4'));

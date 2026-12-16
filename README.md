@@ -564,6 +564,8 @@ Workflow behavior:
 - To publish the current snapshot manually after merging to `main`, dispatch
   the workflow with `force_release=true` (optional `as_of`); this is also how
   the first release can be cut if the artifacts were already committed.
+  `force_release=true` is only allowed on `main`: a dispatch on any other ref
+  fails without creating a tag or release.
 - No secrets are used: `permissions: contents: write` on the update job is
   sufficient for push and release creation.
 
