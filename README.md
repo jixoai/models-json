@@ -52,15 +52,16 @@ node scripts/build.mjs --as-of=2026-12-16   # all artifacts; asOf defaults to UT
 node scripts/validate.mjs
 node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
 node --test scripts/test.mjs
-node scripts/build.mjs --check   # deterministic rebuild compared byte-for-byte with dist/
+node scripts/build.mjs --check   # main/schedule gate: live rebuild vs committed dist/
 node scripts/build-site.mjs --out _site
 ```
 
 The built site fetches JSON modules, so preview it through an HTTP origin rather
 than `file://` (for example `python3 -m http.server 8000 --directory _site`).
-Direct `/models/<provider>/<id>` URLs rely on the Pages `404.html` fallback; a
-plain static server will show its own 404 page unless it implements the same
-fallback.
+Canonical model deep links use `/#/models/<provider>/<id>` and therefore load
+the 200 home document on any static server. Legacy path-style
+`/models/<provider>/<id>` URLs rely on the Pages `404.html` fallback, which a
+plain static server does not implement.
 
 Nothing is installed and no secrets are needed. The build uses global `fetch`
 and only Node built-ins (`node:crypto`, `node:fs/promises`, `node:path`,
@@ -553,10 +554,13 @@ selection metadata, source revisions (id, status, SHA-256, bytes, URL from
 
 Workflow behavior:
 
-- Pull requests run only the `verify` job (validate all artifacts, example
-  patch, tests, `node scripts/build.mjs --check`, site artifact build) with
-  `contents: read`. PRs never commit to `main` and never create releases or
-  tags.
+- Pull requests run only the `verify` job (validate all committed artifacts,
+  example patch, unit tests, site artifact build) with `contents: read`. PRs
+  never commit to `main` and never create releases or tags. The verify job
+  deliberately does **not** run `node scripts/build.mjs --check`: that check
+  fetches live upstreams and can fail merely because upstream data moved after
+  the committed snapshot date, which is not a PR defect. `dist/` freshness is
+  the daily `update` job's responsibility.
 - The daily schedule (`17 4 * * *` UTC) and `workflow_dispatch` run the
   `update` job (`contents: write`, built-in `GITHUB_TOKEN`, no repository
   secrets). It rebuilds all artifacts with explicit `asOf` (today UTC by
@@ -597,22 +601,23 @@ The static site lives in `site/` and is built by `scripts/build-site.mjs`:
 | Route | Load behavior |
 | --- | --- |
 | `/` | Home: snapshot stats, entry points, featured models, release artifacts. Loads only `site-data/catalog-meta.json`. |
-| `/search/?q=claude&provider=openai&kind=llm` | Client-side search across every model; query/filters are URL-addressable and keyboard-navigable. |
-| `/models/<provider>/<id>` | Model detail: capabilities, modalities, context/max output, baseline pricing, context tiers, provider, provenance. Model ids may contain `/` (e.g. `/models/abacus/MiniMaxAI/MiniMax-M3`). |
-| `/models/` | Same search surface (browse entry point). |
-| `/calculator/` | Price calculator; query carries the selected model and shared inputs, custom models via `cfg=` when needed. |
-| `/404.html` | App-shell fallback for direct model detail URLs and unknown paths. |
+| `/search/?q=claude&provider=openai&kind=llm` | Static 200 entry point; client-side search across every model with URL-addressable filters and keyboard navigation. |
+| `/#/models/<provider>/<id>` | Model detail: capabilities, modalities, context/max output, baseline pricing, context tiers, provider, provenance. Model ids may contain `/` (e.g. `/#/models/abacus/MiniMaxAI/MiniMax-M3`). Loads the 200 home document and renders client-side. |
+| `/models/` | Static 200 search/browse entry point. |
+| `/calculator/` | Static 200 price calculator entry point; query carries the selected model and shared inputs, custom models via `cfg=` when needed. |
+| `/404.html` | Fallback for unknown paths and legacy path-style model URLs. |
 
-Routing choice: **History API with real static route directories plus a
-`404.html` fallback**. GitHub Pages has no server rewrites, so `/search/`,
-`/models/`, and `/calculator/` are real directories that load directly.
-`/models/<provider>/<id>` has no static file, so GitHub Pages serves
-`404.html` (HTTP 404) with the same app shell; the client reads
-`location.pathname`, fetches one detail shard, and renders the model. Refresh
-and back/forward work; the only visible artifact is the fallback document's
-HTTP status. Unknown paths render a dedicated not-found view. `/search?q=...`
-and `/calculator` also work directly (GitHub Pages normalizes them to the
-trailing-slash directories).
+Routing choice: **static History API entry points for home/search/models/
+calculator, plus a hash route for canonical model deep links**. GitHub Pages
+has no server rewrites, so path-style `/models/<provider>/<id>` documents
+would return HTTP 404 on direct load/refresh. Canonical model links therefore
+use `/#/models/<provider>/<id>`: the document is `/` (HTTP 200), and the client
+reads `location.hash`, fetches one detail shard, and renders the model. Direct
+load, refresh, sharing and back/forward all work with HTTP 200. The older
+path-style URL is still parsed by the 404 shell for compatibility and is
+upgraded to the hash form immediately, but it is not canonical. Hash forms of
+`#/search?...` and `#/calculator?...` are also accepted, while `/search/` and
+`/calculator/` remain the canonical 200 static entries.
 
 ### Site data: no 14 MB blocking download
 
@@ -672,10 +677,10 @@ catalog `>=` tiers with inheritance), import/export round-trips, search
 index/filters, route parsing (including model ids with slashes), payload
 bounds, and the built artifact tree. `node scripts/build-site.mjs --out _site`
 builds and reports payload sizes. The PR browser smoke covers home, search
-(keyboard + Enter), a direct detail deep link (including refresh), back/forward,
-and the calculator at 1280 px and 390 px. The direct detail URL is expected to
-return the `404.html` fallback document (GitHub Pages has no rewrites) while the
-client renders the model. Screenshots:
+(keyboard + Enter), a direct `/#/models/<provider>/<id>` deep link (HTTP 200,
+including refresh), back/forward, and the calculator at 1280 px and 390 px. The
+hash route loads the 200 home document; the legacy path-style `/models/...`
+fallback remains only for old links. Screenshots:
 
 - `site/evidence/home-1280.png`, `site/evidence/home-390.png`,
   `site/evidence/home-dark-390.png`
@@ -744,15 +749,15 @@ Pages configuration and DNS:
   `workflow_dispatch` (inputs `force_release` and optional `as_of`), and on
   `pull_request`.
 - The `verify` job (PR only) validates committed artifacts, validates the
-  example patch, runs unit tests, runs `node scripts/build.mjs --check` with
-  the committed lite `asOf` pinned (all five dist artifacts compared
-  byte-for-byte), and verifies the site artifact build. It has read-only
-  permissions and never releases.
+  example patch, runs unit tests, and verifies the site artifact build. It does
+  not fetch live upstreams and does not run `node scripts/build.mjs --check`.
+  It has read-only permissions and never releases.
 - The `update` job (schedule/dispatch) rebuilds from upstream with explicit
-  `asOf`, validates, tests, and commits `dist/` only if artifacts changed,
-  then creates the CalVer release with staged assets, `SHA256SUMS.txt`, and
-  notes. `contents: write` is granted only to this job and only the built-in
-  `GITHUB_TOKEN` is used; there are no repository secrets.
+  `asOf`, verifies a deterministic live rebuild (`node scripts/build.mjs
+  --check --as-of=...`), validates, tests, and commits `dist/` only if
+  artifacts changed, then creates the CalVer release with staged assets,
+  `SHA256SUMS.txt`, and notes. `contents: write` is granted only to this job and
+  only the built-in `GITHUB_TOKEN` is used; there are no repository secrets.
 
 The build is deterministic for fixed upstream bytes and fixed `asOf`: sorted
 providers and models, fixed field order, exact decimal conversion, explicit

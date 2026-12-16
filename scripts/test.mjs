@@ -63,7 +63,14 @@ import {
   tierBoundaryRows,
   toDisplayCurrency,
 } from '../site/assets/lib/pricing.mjs';
-import { modelPath, parseRoute, searchPath, calculatorPath } from '../site/assets/lib/routes.mjs';
+import {
+  canonicalForRoute,
+  modelPath,
+  modelStaticPath,
+  parseRoute,
+  searchPath,
+  calculatorPath,
+} from '../site/assets/lib/routes.mjs';
 import { searchModels } from '../site/assets/lib/search.mjs';
 import { customModelToExport } from '../site/assets/lib/store.mjs';
 
@@ -908,15 +915,26 @@ test('search index carries one compact row per model and search filters/ranks', 
 
 test('route parsing round-trips model ids with slashes and keeps query state', () => {
   const slashPath = modelPath('abacus', 'MiniMaxAI/MiniMax-M3');
-  assert.equal(slashPath, '/models/abacus/MiniMaxAI/MiniMax-M3');
-  const slashRoute = parseRoute(slashPath);
+  assert.equal(slashPath, '/#/models/abacus/MiniMaxAI/MiniMax-M3', 'canonical model links are hash routes (200 document)');
+  assert.equal(modelStaticPath('abacus', 'MiniMaxAI/MiniMax-M3'), '/models/abacus/MiniMaxAI/MiniMax-M3');
+
+  const slashRoute = parseRoute('/', '', '#/models/abacus/MiniMaxAI/MiniMax-M3');
   assert.equal(slashRoute.name, 'detail');
   assert.equal(slashRoute.provider, 'abacus');
   assert.equal(slashRoute.id, 'MiniMaxAI/MiniMax-M3');
+  assert.equal(canonicalForRoute(slashRoute), 'https://models.jixoai.com/#/models/abacus/MiniMaxAI/MiniMax-M3');
 
-  const encodedRoute = parseRoute('/models/abacus/MiniMaxAI%2FMiniMax-M3');
+  const encodedRoute = parseRoute('/', '', '#/models/abacus/MiniMaxAI%2FMiniMax-M3');
   assert.equal(encodedRoute.provider, 'abacus');
   assert.equal(encodedRoute.id, 'MiniMaxAI/MiniMax-M3');
+
+  // Legacy path-style links are still parsed for the 404 fallback and are
+  // upgraded to the hash form by the browser app.
+  const legacy = parseRoute('/models/abacus/MiniMaxAI/MiniMax-M3');
+  assert.equal(legacy.name, 'detail');
+  assert.equal(legacy.provider, 'abacus');
+  assert.equal(legacy.id, 'MiniMaxAI/MiniMax-M3');
+  assert.equal(parseRoute('/models/abacus/MiniMaxAI%2FMiniMax-M3').id, 'MiniMaxAI/MiniMax-M3');
 
   assert.equal(parseRoute('/').name, 'home');
   assert.equal(parseRoute('/search/').name, 'search');
@@ -926,6 +944,18 @@ test('route parsing round-trips model ids with slashes and keeps query state', (
   assert.equal(parseRoute('/calculator').name, 'calculator');
   assert.equal(parseRoute('/models/onlyprovider').name, 'search');
   assert.equal(parseRoute('/not-a-route').name, 'not-found');
+  assert.equal(parseRoute('/', '', '#/').name, 'home');
+  assert.equal(parseRoute('/', '', '#section').name, 'home', 'plain anchors fall back to the pathname');
+
+  const hashSearch = parseRoute('/', '', '#/search?q=claude&provider=openai&kind=llm');
+  assert.equal(hashSearch.name, 'search');
+  assert.equal(hashSearch.params.get('q'), 'claude');
+  assert.equal(hashSearch.params.get('provider'), 'openai');
+  assert.equal(hashSearch.params.get('kind'), 'llm');
+  const hashCalculator = parseRoute('/', '', '#/calculator?model=a%2Fb&ctx=200');
+  assert.equal(hashCalculator.name, 'calculator');
+  assert.equal(hashCalculator.params.get('model'), 'a/b');
+  assert.equal(hashCalculator.params.get('ctx'), '200');
 
   const search = parseRoute('/search/', '?q=claude&provider=openai&kind=llm');
   assert.equal(search.params.get('q'), 'claude');
@@ -1080,7 +1110,17 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(update.includes('pull_request:'));
   assert.ok(update.includes('workflow_dispatch:'));
   assert.ok(update.includes('contents: write'));
-  assert.ok(update.includes('node scripts/build.mjs --check'));
+  const verifyStart = update.indexOf('  verify:');
+  const updateStart = update.indexOf('  update:');
+  assert.ok(verifyStart >= 0 && updateStart > verifyStart, 'workflow has verify and update jobs');
+  const verifyJob = update.slice(verifyStart, updateStart);
+  const updateJob = update.slice(updateStart);
+  assert.ok(verifyJob.includes('node scripts/validate.mjs'));
+  assert.ok(verifyJob.includes('node scripts/validate-patch.mjs'));
+  assert.ok(verifyJob.includes('node --test scripts/test.mjs'));
+  assert.ok(verifyJob.includes('node scripts/build-site.mjs --out _site'));
+  assert.ok(!verifyJob.includes('build.mjs --check'), 'PR verify must not fetch live upstream');
+  assert.ok(updateJob.includes('node scripts/build.mjs --check'), 'main/schedule update keeps the live rebuild check');
   assert.ok(update.includes('gh release create'));
   assert.ok(update.includes('release-tag.mjs'));
   assert.ok(update.includes('checksums.mjs'));

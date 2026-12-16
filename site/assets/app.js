@@ -1,7 +1,7 @@
-// Site entry point: History API router + chrome (title, canonical, nav).
-// Every route is a client-rendered view over build-time static JSON.
+// Site entry point: static-entry History API router plus hash model deep
+// links. See lib/routes.mjs for the routing contract.
 
-import { parseRoute, canonicalForRoute, titleForRoute } from './lib/routes.mjs';
+import { parseRoute, canonicalForRoute, titleForRoute, modelPath } from './lib/routes.mjs';
 import { loadMeta } from './lib/data.mjs';
 import { escapeHtml } from './lib/format.mjs';
 import { renderHome } from './views/home.mjs';
@@ -21,6 +21,7 @@ const views = {
 
 let renderSerial = 0;
 let navigatingFromPop = false;
+let lastHandledHref = null;
 
 function loadingHtml(label = 'Loading catalog…') {
   return '<div class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span>' +
@@ -34,6 +35,10 @@ function errorHtml(error) {
     '<p>Check that the site data files are present, then try again.</p>' +
     '<button class="button" type="button" data-retry>Retry</button>' +
     '</div>';
+}
+
+function currentHref() {
+  return location.pathname + location.search + location.hash;
 }
 
 function updateChrome(route, meta) {
@@ -54,6 +59,13 @@ async function renderRoute(route) {
   const serial = ++renderSerial;
   const isCurrent = () => serial === renderSerial;
   try {
+    // Compatibility: a legacy path-style /models/<provider>/<id> document is
+    // served by 404.html; once it loads, upgrade the URL to the 200 hash form
+    // so a refresh/share uses the canonical route.
+    if (route.name === 'detail' && !location.hash && location.pathname.startsWith('/models/')) {
+      history.replaceState({ route: modelPath(route.provider, route.id) }, '', modelPath(route.provider, route.id));
+      lastHandledHref = currentHref();
+    }
     const meta = await loadMeta();
     if (!isCurrent()) return;
     updateChrome(route, meta);
@@ -70,8 +82,15 @@ async function renderRoute(route) {
     if (!isCurrent()) return;
     root.innerHTML = errorHtml(error);
     const retry = root.querySelector('[data-retry]');
-    if (retry) retry.addEventListener('click', () => renderRoute(parseRoute(location.pathname, location.search)));
+    if (retry) retry.addEventListener('click', () => handleLocation(true));
   }
+}
+
+function handleLocation(force = false) {
+  const href = currentHref();
+  if (!force && href === lastHandledHref) return;
+  lastHandledHref = href;
+  renderRoute(parseRoute(location.pathname, location.search, location.hash));
 }
 
 export function navigate(target, options = {}) {
@@ -84,7 +103,7 @@ export function navigate(target, options = {}) {
   if (options.replace) history.replaceState(state, '', url.pathname + url.search + url.hash);
   else history.pushState(state, '', url.pathname + url.search + url.hash);
   if (!navigatingFromPop) window.scrollTo(0, 0);
-  renderRoute(parseRoute(url.pathname, url.search));
+  handleLocation(true);
 }
 
 document.addEventListener('click', (event) => {
@@ -99,15 +118,20 @@ document.addEventListener('click', (event) => {
 
 window.addEventListener('popstate', () => {
   navigatingFromPop = true;
-  renderRoute(parseRoute(location.pathname, location.search)).finally(() => {
-    navigatingFromPop = false;
-  });
+  handleLocation();
+  navigatingFromPop = false;
+});
+
+// Manual hash edits and plain `#/...` anchors do not go through navigate().
+window.addEventListener('hashchange', () => {
+  if (navigatingFromPop || !location.hash.startsWith('#/')) return;
+  handleLocation();
 });
 
 // Expose a tiny hook for the browser smoke test without affecting the UI.
 window.__modelsJsonSite = {
   navigate,
-  currentRoute: () => parseRoute(location.pathname, location.search),
+  currentRoute: () => parseRoute(location.pathname, location.search, location.hash),
 };
 
-renderRoute(parseRoute(location.pathname, location.search));
+handleLocation(true);
