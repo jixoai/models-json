@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "validate": "node scripts/validate.mjs && node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json",
-    "test": "node --test scripts/test.mjs"
+    "test": "node --test scripts/test.mjs",
+    "site:build": "node scripts/build-site.mjs --out _site"
   }
 }

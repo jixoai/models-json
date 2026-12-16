@@ -1,0 +1,156 @@
+{
+  "configVersion": "1",
+  "policy": {
+    "name": "mainstream-or-recent",
+    "windowMonths": 12,
+    "dateFields": [
+      "capabilities.releaseDate",
+      "capabilities.lastUpdated"
+    ],
+    "dateFormat": "YYYY-MM-DD",
+    "windowBoundary": "inclusive",
+    "description": "A model is included in the lite catalog when its provider id is listed below OR when its effective date (capabilities.releaseDate, falling back to capabilities.lastUpdated when releaseDate is missing or not a complete YYYY-MM-DD date) falls within the inclusive 12-month window ending on the build asOf date. Models without a valid date are included only through the mainstream list. Future dates beyond asOf are not in the window."
+  },
+  "rationale": "This is a curated list of model vendors and their first-party API catalogs that ordinary consumers recognize as mainstream. It is a list of actual provider ids in the models.dev snapshot, not product names: regional endpoint variants of the same vendor are included when the upstream publishes separate catalog entries (for example alibaba/alibaba-cn, moonshotai/moonshotai-cn, minimax/minimax-cn, stepfun/stepfun-ai) so both global and China catalogs are represented. google-vertex is Google's Vertex AI endpoint and is explicitly in scope. Multi-vendor routers and reseller clouds (openrouter, amazon-bedrock, azure, togetherai, fireworks-ai, groq, siliconflow, etc.) and subscription/coding-plan clones (alibaba-coding-plan*, alibaba-token-plan*, kimi-code-plan-*, minimax*-coding-plan, zhipuai-coding-plan, stepfun-*-step-plan, tencent-coding-plan, tencent-token-plan*, volcengine-coding-plan) are intentionally excluded: they resell or clone catalogs rather than representing a vendor's primary catalog, and their recent models are still picked up by the 12-month window when applicable.",
+  "ownerRequestMapping": {
+    "alibaba/qwen": ["alibaba", "alibaba-cn"],
+    "bytedance": ["byteplus", "volcengine"],
+    "tencent": ["tencent-tokenhub"],
+    "baidu": [],
+    "note": "The snapshot has no provider id named bytedance, tencent, baidu, or qwen. ByteDance publishes byteplus (BytePlus ModelArk) and volcengine (Volcengine Ark); Tencent's main model gateway is tencent-tokenhub; there is no Baidu/Qianfan/ERNIE provider in this snapshot, so it is not listed (never add an id that does not exist)."
+  },
+  "providers": [
+    {
+      "id": "alibaba",
+      "vendor": "Alibaba Cloud / Qwen",
+      "group": "china-flagship",
+      "note": "Model Studio international endpoint (Qwen and hosted models)"
+    },
+    {
+      "id": "alibaba-cn",
+      "vendor": "Alibaba Cloud / Qwen",
+      "group": "china-flagship",
+      "note": "Model Studio China endpoint"
+    },
+    {
+      "id": "anthropic",
+      "vendor": "Anthropic",
+      "group": "frontier-lab",
+      "note": "Claude API"
+    },
+    {
+      "id": "byteplus",
+      "vendor": "ByteDance / BytePlus",
+      "group": "china-flagship",
+      "note": "BytePlus ModelArk (international ByteDance model service)"
+    },
+    {
+      "id": "cohere",
+      "vendor": "Cohere",
+      "group": "frontier-lab",
+      "note": "Command and Embed API"
+    },
+    {
+      "id": "deepseek",
+      "vendor": "DeepSeek",
+      "group": "frontier-lab",
+      "note": "DeepSeek first-party API"
+    },
+    {
+      "id": "google",
+      "vendor": "Google",
+      "group": "frontier-lab",
+      "note": "Gemini API"
+    },
+    {
+      "id": "google-vertex",
+      "vendor": "Google Cloud",
+      "group": "first-party-cloud",
+      "note": "Vertex AI endpoint (explicitly in scope)"
+    },
+    {
+      "id": "meta",
+      "vendor": "Meta",
+      "group": "frontier-lab",
+      "note": "Meta first-party model API"
+    },
+    {
+      "id": "minimax",
+      "vendor": "MiniMax",
+      "group": "china-flagship",
+      "note": "MiniMax global endpoint"
+    },
+    {
+      "id": "minimax-cn",
+      "vendor": "MiniMax",
+      "group": "china-flagship",
+      "note": "MiniMax China endpoint"
+    },
+    {
+      "id": "mistral",
+      "vendor": "Mistral AI",
+      "group": "frontier-lab",
+      "note": "Mistral platform API"
+    },
+    {
+      "id": "moonshotai",
+      "vendor": "Moonshot AI / Kimi",
+      "group": "china-flagship",
+      "note": "Moonshot global endpoint"
+    },
+    {
+      "id": "moonshotai-cn",
+      "vendor": "Moonshot AI / Kimi",
+      "group": "china-flagship",
+      "note": "Moonshot China endpoint"
+    },
+    {
+      "id": "openai",
+      "vendor": "OpenAI",
+      "group": "frontier-lab",
+      "note": "OpenAI API"
+    },
+    {
+      "id": "perplexity",
+      "vendor": "Perplexity",
+      "group": "frontier-lab",
+      "note": "Sonar API"
+    },
+    {
+      "id": "stepfun",
+      "vendor": "StepFun",
+      "group": "china-flagship",
+      "note": "StepFun China endpoint"
+    },
+    {
+      "id": "stepfun-ai",
+      "vendor": "StepFun",
+      "group": "china-flagship",
+      "note": "StepFun global endpoint"
+    },
+    {
+      "id": "tencent-tokenhub",
+      "vendor": "Tencent",
+      "group": "china-flagship",
+      "note": "Tencent TokenHub model gateway"
+    },
+    {
+      "id": "volcengine",
+      "vendor": "ByteDance / Volcengine",
+      "group": "china-flagship",
+      "note": "Volcengine Ark (China ByteDance model service)"
+    },
+    {
+      "id": "xai",
+      "vendor": "xAI",
+      "group": "frontier-lab",
+      "note": "Grok API"
+    },
+    {
+      "id": "zhipuai",
+      "vendor": "Zhipu AI",
+      "group": "china-flagship",
+      "note": "GLM API"
+    }
+  ]
+}

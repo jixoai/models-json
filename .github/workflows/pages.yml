@@ -1,0 +1,70 @@
+name: Deploy model catalog site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "dist/**"
+      - "schema/**"
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Update model catalog"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate committed artifacts before publishing
+        run: node scripts/validate.mjs
+      - name: Build static site artifact
+        run: node scripts/build-site.mjs --out _site
+      - name: Verify site artifact contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test -f _site/CNAME
+          test -f _site/.nojekyll
+          test "$(tr -d '\r\n' < _site/CNAME)" = "models.jixoai.com"
+          grep -q "models.lite.json" _site/index.html
+          grep -q "models-catalog.schema.json" _site/index.html
+          ls -la _site
+      - name: Publish _site to gh-pages branch
+        shell: bash
+        env:
+          PAGES_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          DEPLOY_DIR="$(mktemp -d)"
+          cp -R _site/. "$DEPLOY_DIR/"
+          cd "$DEPLOY_DIR"
+          git init -q
+          git config user.name "jixoai-models-bot"
+          git config user.email "jixoai-models-bot@users.noreply.github.com"
+          git add .
+          git commit -q -m "chore(pages): deploy site from ${GITHUB_SHA} 🤖jixoai/keel@quarry49⌨️"
+          git push --force "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/gh-pages

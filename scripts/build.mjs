@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// Build the public catalog snapshot from documented upstreams.
+// Build the public catalog artifacts from documented upstreams.
 //
-// Determinism: the output is a pure function of the fetched upstream bytes and
-// this repo's code. There are no wall-clock timestamps; freshness is the git
-// commit date plus the per-source sha256 recorded in `sources`. The daily job
-// can therefore commit only when upstream content actually changed.
+// Determinism: every artifact is a pure function of the fetched upstream
+// bytes, this repo's code, the curated mainstream config, and the explicit
+// `asOf` date (default UTC today). There are no hidden wall-clock timestamps:
+// the full snapshot carries none (freshness is the git commit date plus the
+// per-source sha256 in `sources`), while the lite snapshot records its
+// explicit `asOf`/selection metadata so a fixed date reproduces byte-identical
+// output.
 
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -16,9 +18,27 @@ import {
   priceLineFromFields,
   priceLineFromOpenRouter,
 } from './lib/price.mjs';
+import {
+  DEFAULT_CONFIG_PATH,
+  buildLiteCatalog,
+  isValidIsoDate,
+  loadMainstreamConfig,
+} from './lib/lite.mjs';
+import {
+  serializeColumnsSidecar,
+  serializeCsvForCatalog,
+} from './lib/csv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_OUT = path.join(ROOT, 'dist', 'models.json');
+const DEFAULT_DIR = path.join(ROOT, 'dist');
+const DEFAULT_OUT = path.join(DEFAULT_DIR, 'models.json');
+const DEFAULT_CONFIG = path.join(ROOT, DEFAULT_CONFIG_PATH);
+const ARTIFACT_NAMES = {
+  lite: 'models.lite.json',
+  csv: 'models.csv',
+  liteCsv: 'models.lite.csv',
+  columns: 'models.csv.columns.json',
+};
 const SCHEMA_PATH = 'schema/v1/models-catalog.schema.json';
 const SCHEMA_VERSION = '1';
 const SCHEMA_URL = 'https://raw.githubusercontent.com/jixoai/models-json/main/' + SCHEMA_PATH;
@@ -621,8 +641,45 @@ export async function buildCatalog(options = {}) {
   };
 }
 
+/**
+ * Render every artifact as exact bytes. Pure function of the full catalog,
+ * parsed mainstream config, explicit asOf date, and config path; no wall-clock
+ * state. The full models.json serialization is unchanged from schema v1.
+ */
+export function renderArtifacts(catalog, options = {}) {
+  const { asOf, mainstreamConfig, configPath = DEFAULT_CONFIG_PATH } = options;
+  if (!isValidIsoDate(asOf)) {
+    throw new Error('renderArtifacts requires a valid YYYY-MM-DD asOf date');
+  }
+  if (!mainstreamConfig) throw new Error('renderArtifacts requires a parsed mainstream config');
+  const liteCatalog = buildLiteCatalog(catalog, {
+    asOf,
+    config: mainstreamConfig,
+    configPath,
+  });
+  return {
+    artifacts: {
+      full: JSON.stringify(catalog, null, 2) + '\n',
+      lite: JSON.stringify(liteCatalog, null, 2) + '\n',
+      csv: serializeCsvForCatalog(catalog),
+      liteCsv: serializeCsvForCatalog(liteCatalog),
+      columns: serializeColumnsSidecar(),
+    },
+    liteCatalog,
+  };
+}
+
 function parseArgs(argv) {
-  const args = { check: false, out: DEFAULT_OUT, help: false, modelsDevFile: null, openRouterFile: null };
+  const args = {
+    check: false,
+    out: null,
+    outDir: null,
+    asOf: null,
+    config: DEFAULT_CONFIG,
+    help: false,
+    modelsDevFile: null,
+    openRouterFile: null,
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === '--check') {
@@ -631,6 +688,21 @@ function parseArgs(argv) {
       index += 1;
       if (!argv[index]) throw new Error('--out requires a path');
       args.out = path.resolve(argv[index]);
+    } else if (arg === '--out-dir') {
+      index += 1;
+      if (!argv[index]) throw new Error('--out-dir requires a path');
+      args.outDir = path.resolve(argv[index]);
+    } else if (arg === '--as-of') {
+      index += 1;
+      if (!argv[index]) throw new Error('--as-of requires YYYY-MM-DD');
+      args.asOf = argv[index];
+    } else if (arg.startsWith('--as-of=')) {
+      args.asOf = arg.slice('--as-of='.length);
+      if (!args.asOf) throw new Error('--as-of requires YYYY-MM-DD');
+    } else if (arg === '--config') {
+      index += 1;
+      if (!argv[index]) throw new Error('--config requires a path');
+      args.config = path.resolve(argv[index]);
     } else if (arg === '--models-dev-file') {
       index += 1;
       if (!argv[index]) throw new Error('--models-dev-file requires a path');
@@ -645,61 +717,127 @@ function parseArgs(argv) {
       throw new Error('unknown argument: ' + arg);
     }
   }
+  if (args.out && args.outDir) throw new Error('use either --out or --out-dir, not both');
+  if (args.asOf !== null && !isValidIsoDate(args.asOf)) {
+    throw new Error('--as-of must be a real calendar date in YYYY-MM-DD form, got ' + JSON.stringify(args.asOf));
+  }
   return args;
+}
+
+function todayUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+async function resolveCheckAsOf(args, outDir) {
+  if (args.asOf !== null) return args.asOf;
+  // A committed lite catalog records the asOf it was built with; --check uses
+  // that pinned date by default so PR checks stay deterministic across days.
+  try {
+    const committed = JSON.parse(await readFile(path.join(outDir, ARTIFACT_NAMES.lite), 'utf8'));
+    if (committed && isValidIsoDate(committed.asOf)) return committed.asOf;
+  } catch {
+    // Missing/invalid lite file will be reported by the byte comparison.
+  }
+  return todayUtc();
+}
+
+function displayConfigPath(configPath) {
+  const relative = path.relative(ROOT, configPath);
+  if (relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)) {
+    return relative.split(path.sep).join('/');
+  }
+  return configPath;
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      'Usage: node scripts/build.mjs [--check] [--out <path>] ' +
+      'Usage: node scripts/build.mjs [--check] [--as-of=YYYY-MM-DD] ' +
+      '[--out <path> | --out-dir <dir>] [--config <path>] ' +
       '[--models-dev-file <path>] [--openrouter-file <path>]',
     );
     return;
   }
+  const outPath = args.out ?? path.join(args.outDir ?? DEFAULT_DIR, 'models.json');
+  const outDir = path.dirname(outPath);
+  const asOf = args.check ? await resolveCheckAsOf(args, outDir) : (args.asOf ?? todayUtc());
+  const mainstreamConfig = await loadMainstreamConfig(args.config);
   const { catalog, stats } = await buildCatalog({
     log: (message) => console.error(message),
     modelsDevFile: args.modelsDevFile,
     openRouterFile: args.openRouterFile,
   });
-  const serialized = JSON.stringify(catalog, null, 2) + '\n';
+  const rendered = renderArtifacts(catalog, {
+    asOf,
+    mainstreamConfig,
+    configPath: displayConfigPath(args.config),
+  });
+  const lite = rendered.liteCatalog;
+  const liteKinds = Object.fromEntries(KINDS.map((kind) => [kind, 0]));
+  for (const model of lite.models) liteKinds[model.kind] += 1;
   console.error(
     'built ' + stats.providers + ' providers, ' + stats.models + ' models; kinds ' +
     JSON.stringify(stats.kinds) + '; baseline missing ' + stats.baselineMissing +
-    '; tiered ' + stats.tiered + '; openrouter matched/only ' + stats.openRouterMatched + '/' + stats.openRouterOnly,
+    '; tiered ' + stats.tiered + '; openrouter matched/only ' + stats.openRouterMatched + '/' + stats.openRouterOnly +
+    '; asOf ' + asOf + '; lite ' + lite.providers.length + ' providers/' + lite.models.length +
+    ' models (cutoff ' + lite.selection.cutoffDate + '); lite kinds ' + JSON.stringify(liteKinds),
   );
 
+  const outputs = [
+    { path: outPath, label: 'models.json', text: rendered.artifacts.full },
+    {
+      path: path.join(outDir, ARTIFACT_NAMES.lite),
+      label: ARTIFACT_NAMES.lite,
+      text: rendered.artifacts.lite,
+    },
+    {
+      path: path.join(outDir, ARTIFACT_NAMES.csv),
+      label: ARTIFACT_NAMES.csv,
+      text: rendered.artifacts.csv,
+    },
+    {
+      path: path.join(outDir, ARTIFACT_NAMES.liteCsv),
+      label: ARTIFACT_NAMES.liteCsv,
+      text: rendered.artifacts.liteCsv,
+    },
+    {
+      path: path.join(outDir, ARTIFACT_NAMES.columns),
+      label: ARTIFACT_NAMES.columns,
+      text: rendered.artifacts.columns,
+    },
+  ];
+
   if (args.check) {
-    const tempDir = await mkdtemp(path.join(tmpdir(), 'models-json-check-'));
-    const tempFile = path.join(tempDir, 'models.json');
-    try {
-      await writeFile(tempFile, serialized, 'utf8');
+    let failed = false;
+    for (const output of outputs) {
       let committed;
       try {
-        committed = await readFile(args.out, 'utf8');
+        committed = await readFile(output.path, 'utf8');
       } catch (error) {
         if (error && error.code === 'ENOENT') {
-          console.error('check failed: ' + args.out + ' does not exist');
-          process.exitCode = 1;
-          return;
+          console.error('check failed: ' + output.path + ' does not exist');
+          failed = true;
+          continue;
         }
         throw error;
       }
-      if (committed === serialized) {
-        console.error('check ok: ' + args.out + ' matches a fresh build');
-        return;
+      if (committed === output.text) {
+        console.error('check ok: ' + output.path + ' matches a fresh build (asOf ' + asOf + ')');
+      } else {
+        console.error('check failed: ' + output.path + ' differs from a fresh build (asOf ' + asOf + ')');
+        failed = true;
       }
-      console.error('check failed: ' + args.out + ' differs from a fresh build');
-      process.exitCode = 1;
-    } finally {
-      await rm(tempDir, { recursive: true, force: true });
     }
+    if (failed) process.exitCode = 1;
     return;
   }
 
-  await mkdir(path.dirname(args.out), { recursive: true });
-  await writeFile(args.out, serialized, 'utf8');
-  console.error('wrote ' + args.out);
+  await mkdir(outDir, { recursive: true });
+  for (const output of outputs) {
+    await writeFile(output.path, output.text, 'utf8');
+    console.error('wrote ' + output.path);
+  }
 }
 
 const invokedDirectly = process.argv[1] !== undefined &&
