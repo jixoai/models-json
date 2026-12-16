@@ -1,0 +1,305 @@
+{
+  "issue": "jixoai/keel#435",
+  "title": "models-json site v2 — Keel-Vision taste review",
+  "reviewer": "Keel-Vision (this session, personally — not a subagent)",
+  "date": "2026-12-17",
+  "object": {
+    "repo": "jixoai/models-json",
+    "reviewCommit": "47b1344",
+    "worktree": "/Users/admin/Development/GitHub/jixoai/fde2e/.worktrees/models-json-site-v2-taste",
+    "designDoc": "docs/SITE-V2.md (from jixoai/models-json#3 / 85bddcee)",
+    "preview": "http://127.0.0.1:13681 (packaged `pnpm --prefix site-v2 preview`)",
+    "liveReference": "https://models.jixoai.com/ (v1 production holiday read-only reference; untouched)"
+  },
+  "method": {
+    "browser": "Google Chrome headless via playwright-core 1.65.2",
+    "viewports": [
+      "1280×900",
+      "390×844"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "routes": [
+      "/",
+      "/models/",
+      "/models/deepseek/deepseek-flash/",
+      "/calculator/?model=deepseek%2Fdeepseek-flash"
+    ],
+    "states": [
+      "success",
+      "empty",
+      "loading",
+      "error",
+      "search overlay open/typed/empty-query"
+    ],
+    "measurements": "DOM rects, computed styles, keyboard probes and route transitions recorded in this report; 38 screenshots (16 route matrix + 6 search overlay + 3 state probes + 9 annotated + 4 live-v1 reference).",
+    "baselineChecks": [
+      "pnpm --prefix site-v2 typecheck — exit 0",
+      "pnpm --prefix site-v2 test — 7 files / 39 tests passed",
+      "pnpm --prefix site-v2 build — exit 0"
+    ]
+  },
+  "score": {
+    "overall": "方向正确但仍未到上线级：信息架构、路由、数据状态与桌面版基础层级已经立住；上线前必须先修 2 个 P0（模型卡裁切、移动端 Hero 搜索空壳）和 5 个 P1（搜索弹层、空查询误跳转、移动端详情头、移动端导航/触控、solid-glass 表面 token 被覆盖）。",
+    "p0": 2,
+    "p1": 5,
+    "p2": 5
+  },
+  "strengths": [
+    "桌面端 1280 与 390 全路由无横向溢出（scrollWidth = viewport），深浅主题切换与 localStorage 持久化正常。",
+    "基础语义结构与路由完整：header/main/footer、skip-link、面包屑、aria-current、aria-live 状态、React Router 深链；搜索 overlay 具备基础键盘导航与懒加载。",
+    "搜索框/选择器/卡片等 shadcn 组件外观统一，圆角、边框、字体层级大体克制；暗色主题对比度整体清晰。",
+    "空态（browse empty）、加载态（LoadingPanel）、错误态（ErrorPanel，带 Retry）都有真实实现而不是假数据；计算器保留了 Owner 公式与输入说明。",
+    "桌面详情/计算器多列布局在 1280 下信息分组清楚，主要操作（Calculate cost、打开 calculator）可达。"
+  ],
+  "findings": [
+    {
+      "id": "P0-1",
+      "priority": "P0",
+      "title": "ModelCard 头部溢出，长 model id 把标题/LLM 徽章挤出卡片并被裁切",
+      "evidence": "1280 浏览页首行三张卡全部丢失 LLM 徽章，provider/id 文本在卡片右缘被硬裁：实测卡片宽 384px（x=48..432），CardHeader scrollWidth=471px > clientWidth=384px；标题右缘 x=470，Badge x=482..519 已在卡片之外；Card 的 overflow-hidden 把它切掉。390 下正文 id 同样贴边裁断。",
+      "files": [
+        "site-v2/src/components/model-card.tsx:22-33",
+        "site-v2/src/components/ui/card.tsx:22-30"
+      ],
+      "fix": "把头部改为 `grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3`（或给 flex 行加 `min-w-0` 且 Badge 加 `shrink-0`），保证 provider/id 真正 `min-w-0 truncate` 并在徽章前留 8px 间距；标题允许两行或单独一行。新增 390/1280 浏览器断言：badge.right ≤ card.right、header.scrollWidth ≤ header.clientWidth。",
+      "screenshots": [
+        "screenshots/annotated-02-model-card-clipping.png",
+        "screenshots/browse-light-1280.png",
+        "screenshots/browse-dark-1280.png",
+        "screenshots/browse-light-390.png"
+      ]
+    },
+    {
+      "id": "P0-2",
+      "priority": "P0",
+      "title": "390 宽 Hero 搜索触发按钮只剩空白玻璃框，看起来像坏掉的输入框",
+      "evidence": "Home 主 CTA `<SearchTrigger className=\"h-10 w-full ...\">` 在 390 下是 358×40 的空白按钮（仅有左侧搜索图标）：文本 span 与 ⌘K 都带 `hidden ... sm:block`。用户看不到“Search models”或输入提示。",
+      "files": [
+        "site-v2/src/pages/home.tsx:48-53",
+        "site-v2/src/components/search/search-provider.tsx:102-114"
+      ],
+      "fix": "给 SearchTrigger 增加 full-width/hero variant：在 `w-full` 场景始终显示 `Search models` 标签（以及手机端可隐藏快捷键）；仅 header 的图标触发保留 icon-only。另建议 Hero 触发用真实 `role=search` 输入观感或明确按钮文案，避免空框误导。",
+      "screenshots": [
+        "screenshots/annotated-01-mobile-hero-search.png",
+        "screenshots/home-light-390.png",
+        "screenshots/home-dark-390.png"
+      ]
+    },
+    {
+      "id": "P1-1",
+      "priority": "P1",
+      "title": "SearchModel 弹层 0px 内边距、无可见关闭按钮；390 宽不是设计稿要求的全屏 sheet",
+      "evidence": "桌面弹层 rect (272,190,736,521)，computed paddingTop/Left/Right/Bottom 全部 0px（ui-sdk-solid-glass.css 虽写 1.25rem，构建后未生效为计算值）；DialogTitle 从 x=272 贴边，CommandGroupLabel 贴左，弹层内 button 数量为 0（只能 Esc/点 backdrop）。390 下为 (0,230,390,614)，底部贴合但顶部露出 230px，与 docs/SITE-V2.md “full-screen sheet below 640px” 不符；结果列表延伸到屏幕边缘。",
+      "files": [
+        "site-v2/src/components/search/search-model.tsx:117-146",
+        "site-v2/src/styles/ui-sdk-solid-glass.css:13-34,120-135"
+      ],
+      "fix": "在 DialogContent 或内层 wrapper 上给出能赢的 padding（并测试 computedStyle，不只看源码）；标题行加可点 `Close` 按钮（≥44px 触控）并绑定 onOpenChange(false)；≤640px 使用 `inset:0; width:100%; height:100dvh; max-height:100dvh; border-radius:0` 的聚焦 sheet（或明确修改设计文档并给出键盘/滚动理由），输入区 sticky，结果区独立滚动。",
+      "screenshots": [
+        "screenshots/annotated-03-search-dialog.png",
+        "screenshots/annotated-04-search-mobile.png",
+        "screenshots/search-light-1280.png",
+        "screenshots/search-light-390.png",
+        "screenshots/search-dark-390.png"
+      ]
+    },
+    {
+      "id": "P1-2",
+      "priority": "P1",
+      "title": "空 query 打开搜索即返回 50 条并默认高亮首条；Cmd+K 后直接 Enter 会跳到无关模型",
+      "evidence": "刚打开 / 未输入时 group label 为 “Showing 50 of 10387 matches”，aria-activedescendant 指向 `ui-sdk-_r_1_-option-nano-gpt/abliteration-ai/abliterated-model-large-flash`；实测按 Enter 后 URL 变为 `/models/nano-gpt/abliteration-ai/abliterated-model-large-flash/`，dialog 关闭，H1 为 “Abliterated Large Flash”。",
+      "files": [
+        "site-v2/src/components/search/search-model.tsx:127-176",
+        "site-v2/src/search/name-search.ts"
+      ],
+      "fix": "当 `query.trim()` 或 `debouncedQuery.trim()` 为空时显示引导态（“Type to search model names.”）且 results 为空、`controller.setValue(\"\")` 清空 active descendant；仅在有 query 时返回结果。加入键盘回归：open → Enter 不改变 URL；open → Esc 关；有 query → Enter 打开明确结果。",
+      "screenshots": [
+        "screenshots/annotated-09-search-empty-enter.png",
+        "screenshots/search-empty-light-1280.png",
+        "screenshots/search-empty-light-390.png"
+      ]
+    },
+    {
+      "id": "P1-3",
+      "priority": "P1",
+      "title": "390 宽详情页头部被操作按钮挤压：H1 断成 3 行，facts 单列把首卡拉到 444px",
+      "evidence": "390 下首卡 rect (16,141,358,444)；Calculate cost 按钮 (220,157,138,32) 与标题同行，导致 H1 (96,213,108,96) 在 108px 宽列里折 3 行（24px/32px）；kind/family 徽章换行。四项 facts 使用单列，首卡占满 444px，详情首屏只剩标题和少量元数据。",
+      "files": [
+        "site-v2/src/pages/model.tsx:89-116"
+      ],
+      "fix": "头部改为 `flex-col sm:flex-row`：标题/徽章占满第一行，Calculate cost 在移动端置于标题下方（或 `w-full sm:w-auto` 的右对齐操作行）；facts 在 ≥360px 用 `grid-cols-2`，大屏再 4 列；保持 monogram 与标题同排但不挤压文本，并补充 390 截图断言。",
+      "screenshots": [
+        "screenshots/annotated-05-mobile-detail-header.png",
+        "screenshots/detail-light-390.png",
+        "screenshots/detail-dark-390.png"
+      ]
+    },
+    {
+      "id": "P1-4",
+      "priority": "P1",
+      "title": "390 宽隐藏全部一级导航且没有替代入口；Header 图标触控区只有 32×32",
+      "evidence": "header nav 的 computed display 为 none，Models / Calculator 链接 rect 0×0；390 下唯一站点导航在页面底部 footer。Header 内 Search (266,16,32,32)、Theme (304,16,32,32)、GitHub (342,16,32,32) 均为 32×32，低于 docs/SITE-V2.md §2.7 的 44×44 触控目标。作为对照，v1 生产站在 390 下有可见双行 Models/Calculator 导航。",
+      "files": [
+        "site-v2/src/components/layout/site-header.tsx:23,40-52",
+        "site-v2/src/components/theme-toggle.tsx:9-18",
+        "site-v2/src/components/search/search-provider.tsx:102-114"
+      ],
+      "fix": "在 <md 提供可见一级导航：Header 第二行紧凑链接或底部 tab bar（Models / Calculator，必要时 More）；把移动端搜索/主题/GitHub 触发改为 44×44 或 44 高，并保留 icon-only 的 accessible name。新增 390 可见导航与 min 44×44 测试。",
+      "screenshots": [
+        "screenshots/annotated-06-mobile-nav-targets.png",
+        "screenshots/home-light-390.png",
+        "screenshots/detail-light-390.png",
+        "reference-v1/live-home-light-390.png"
+      ]
+    },
+    {
+      "id": "P1-5",
+      "priority": "P1",
+      "title": "固体玻璃表面 token 被手写透明度工具类覆盖，同页卡片厚度不一致、rim 层级被抹平",
+      "evidence": "全站页面与 ModelCard 共 21 处给 Card 写 `bg-card/70`、`/60`、`/50`、`/40`、`/80`（home 62/74/83/116/131/148，browse 153，model 89/119/150/175，calculator 173/247/316/333/349/407，model-card 22）。solid-glass.css:365-393 的 `.bg-card` 规则负责 rim/边缘/厚度（panel < card < popover），但 `/xx` 改写了颜色 alpha，使首页右栏（70%/60%）、列表筛选卡（60%）、结果卡（50%）呈现不一致的“纸片”感；header 另用 `color-mix(in oklch, var(--background) 72%, transparent)` 绕过玻璃 panel 表面定义。",
+      "files": [
+        "site-v2/src/styles/solid-glass.css:365-393",
+        "site-v2/src/styles/app.css:44-50",
+        "site-v2/src/pages/home.tsx:62,74,83,116,131,148",
+        "site-v2/src/pages/browse.tsx:153",
+        "site-v2/src/pages/model.tsx:89,119,150,175",
+        "site-v2/src/pages/calculator.tsx:173,247,316,333,349,407",
+        "site-v2/src/components/model-card.tsx:22"
+      ],
+      "fix": "移除 Card 上的 `bg-card/xx` 覆盖，直接使用 solid-glass 默认 `.bg-card`；布局容器使用 `.glass-panel`，浮层/搜索弹层保持 `.bg-popover`；header 用 panel 表面 token 或统一的玻璃工具类而不是把 background 混成 72%。给三类表面加 computed backdrop-filter/box-shadow/alpha 快照，避免视觉层级回退。",
+      "screenshots": [
+        "screenshots/annotated-07-solid-glass-override.png",
+        "screenshots/home-light-1280.png",
+        "screenshots/browse-light-1280.png",
+        "screenshots/detail-light-1280.png",
+        "screenshots/calculator-dark-1280.png"
+      ]
+    },
+    {
+      "id": "P2-1",
+      "priority": "P2",
+      "title": "字体 token 声明 Geist Variable / Geist Mono Variable，但站点未加载这两个字体，实际全部回退系统字体",
+      "evidence": "solid-glass.css:40-42 设定 `--font-sans: \"Geist Variable\", ...` 与 `--font-mono: \"Geist Mono Variable\", ...`；项目内没有 @font-face 或 woff2 资产，构建产物只有系统 fallback。被评审截图中的正文/标题/等宽 provider id 实际都是系统字体，token 与渲染不一致。",
+      "files": [
+        "site-v2/src/styles/solid-glass.css:40-42"
+      ],
+      "fix": "二选一：把 Geist 与 Geist Mono woff2（子集化、self-host、符合零外部请求预算）加入 `public/fonts` 并声明 @font-face；或明确把 token 改成系统 UI 栈并删掉 Geist 名，避免“声明了却没加载”。加一条 computed font-family 测试。",
+      "screenshots": [
+        "screenshots/home-light-1280.png",
+        "screenshots/detail-light-1280.png"
+      ]
+    },
+    {
+      "id": "P2-2",
+      "priority": "P2",
+      "title": "首页右栏摘要区语义重复、3 张卡才容纳一组数字 + 两条 meta",
+      "evidence": "Snapshot totals（CardDescription）与 Catalog at a glance（CardTitle）表达同一件事；下方 Lite catalog 与 Schema 两张窄卡说明文字折成 3 行，导致右栏高度与视觉重量失衡。",
+      "files": [
+        "site-v2/src/pages/home.tsx:61-92"
+      ],
+      "fix": "合并为一张 “Snapshot” 玻璃卡：顶部 2×2 大数字（Models / Providers / With baseline price / With price tiers），底部一条 meta 行用分隔线呈现 Lite models / Schema v1，并去掉重复 eyebrow；若需保留次级卡，使用统一 panel 表面与单行说明。",
+      "screenshots": [
+        "screenshots/annotated-08-home-hierarchy.png",
+        "screenshots/home-light-1280.png",
+        "screenshots/home-dark-1280.png"
+      ]
+    },
+    {
+      "id": "P2-3",
+      "priority": "P2",
+      "title": "ModelCard 价格层级文案 “1” 无单位，footer 又重复 “Baseline prices”",
+      "evidence": "`Price tiers` 直接输出 tierCount（如 “1”），而 0 显示 “Baseline only”，两种语义一个无单位一个有单位；footer 左侧再重复 `Baseline prices` / `Unpriced`，与卡内输入/输出价格信息重复。",
+      "files": [
+        "site-v2/src/components/model-card.tsx:36-63"
+      ],
+      "fix": "统一为 `Baseline only` / `1 tier` / `N tiers`；footer 改为承载不重复的信息（如 provider 或 kind 细节、或直接精简掉 footer 把 “Open model” 放在右上角箭头 hover），减少卡片高度与重复阅读。",
+      "screenshots": [
+        "screenshots/browse-light-1280.png",
+        "screenshots/home-light-1280.png"
+      ]
+    },
+    {
+      "id": "P2-4",
+      "priority": "P2",
+      "title": "计算器移动端结果在首屏下方 342px 之外（y=1186），调参后必须滚三屏才看到结果",
+      "evidence": "390×844 下 `/calculator/?model=deepseek%2Fdeepseek-flash` 的 Total per turn 卡片 top=1186（文档高 3158px；视口底 844，差 342px）；结果区在 Model 选择卡和 6 个输入字段之后，移动端调参反馈不可见。",
+      "files": [
+        "site-v2/src/pages/calculator.tsx:247-314,308-330"
+      ],
+      "fix": "≤sm 把 Total per turn 摘要条移到输入卡上方（或在底部做 sticky summary，仅在结果存在时显示）；移动端 collapsed Model 选择器（显示当前选中模型 + Change），让输入与结果同屏；加 390 首屏能同时看到至少一个输入与 Total 的断言。",
+      "screenshots": [
+        "screenshots/calculator-light-390.png",
+        "screenshots/calculator-dark-390.png"
+      ]
+    },
+    {
+      "id": "P2-5",
+      "priority": "P2",
+      "title": "Loading / Error 态造型与浏览页不匹配，错误文案泄露内部请求路径",
+      "evidence": "浏览页 loading：1 个短条 + 5 条全宽灰色大条，像列表骨架而不是 3 列 ModelCard 网格 + 筛选卡；error：`Request failed (500): /site-data/search-index.json` 直接把内部路径暴露给用户（视觉上还把红色错误文本置于白色卡片内）。空态本身已做得不错。",
+      "files": [
+        "site-v2/src/components/state-panel.tsx:10-44",
+        "site-v2/src/pages/browse.tsx:127-140"
+      ],
+      "fix": "为 browse 提供匹配布局的骨架（筛选栏 + 6 张 3 列卡片骨架）；ErrorPanel 面向用户显示友好标题/说明（例如“模型索引暂时不可用，已保留当前页面”），技术细节仅放 dev console 或可展开 details；为 loading/error/empty 三态保留截图测试。",
+      "screenshots": [
+        "screenshots/browse-loading-light-1280.png",
+        "screenshots/browse-error-light-1280.png",
+        "screenshots/browse-empty-light-1280.png"
+      ]
+    }
+  ],
+  "screenshots": {
+    "rawMatrix": [
+      "screenshots/home-light-1280.png",
+      "screenshots/home-dark-1280.png",
+      "screenshots/home-light-390.png",
+      "screenshots/home-dark-390.png",
+      "screenshots/browse-light-1280.png",
+      "screenshots/browse-dark-1280.png",
+      "screenshots/browse-light-390.png",
+      "screenshots/browse-dark-390.png",
+      "screenshots/detail-light-1280.png",
+      "screenshots/detail-dark-1280.png",
+      "screenshots/detail-light-390.png",
+      "screenshots/detail-dark-390.png",
+      "screenshots/calculator-light-1280.png",
+      "screenshots/calculator-dark-1280.png",
+      "screenshots/calculator-light-390.png",
+      "screenshots/calculator-dark-390.png"
+    ],
+    "search": [
+      "screenshots/search-light-1280.png",
+      "screenshots/search-dark-1280.png",
+      "screenshots/search-light-390.png",
+      "screenshots/search-dark-390.png",
+      "screenshots/search-empty-light-1280.png",
+      "screenshots/search-empty-light-390.png"
+    ],
+    "states": [
+      "screenshots/browse-empty-light-1280.png",
+      "screenshots/browse-loading-light-1280.png",
+      "screenshots/browse-error-light-1280.png"
+    ],
+    "annotated": [
+      "screenshots/annotated-01-mobile-hero-search.png",
+      "screenshots/annotated-02-model-card-clipping.png",
+      "screenshots/annotated-03-search-dialog.png",
+      "screenshots/annotated-04-search-mobile.png",
+      "screenshots/annotated-05-mobile-detail-header.png",
+      "screenshots/annotated-06-mobile-nav-targets.png",
+      "screenshots/annotated-07-solid-glass-override.png",
+      "screenshots/annotated-08-home-hierarchy.png",
+      "screenshots/annotated-09-search-empty-enter.png"
+    ],
+    "liveV1Reference": [
+      "reference-v1/live-home-light-1280.png",
+      "reference-v1/live-home-dark-1280.png",
+      "reference-v1/live-home-light-390.png",
+      "reference-v1/live-home-dark-390.png"
+    ]
+  }
+}
