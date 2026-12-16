@@ -1,0 +1,680 @@
+// Port of site/assets/lib/pricing.mjs. Do not change the arithmetic: the
+// functions below mirror the Owner price chart and the current site kernel.
+// Units: prices per 1,000,000 tokens; contextK/outPerTurnK in thousands.
+
+export const PRICE_KEYS = ["input", "output", "cacheRead", "cacheWrite"] as const;
+export const DISPLAY_CURRENCIES = ["USD", "CNY"] as const;
+export const DEFAULT_FX_RATE = 7.2;
+
+export type PriceKey = (typeof PRICE_KEYS)[number];
+export type DisplayCurrency = (typeof DISPLAY_CURRENCIES)[number];
+export type PricingMode = "auto" | "tiers" | "multiplier" | "base";
+
+export interface PriceLine {
+  input: number | null;
+  output: number | null;
+  cacheRead: number | null;
+  cacheWrite: number | null;
+}
+
+export interface NormalizedTier extends PriceLine {
+  minContextTokens: number;
+}
+
+export interface ModelMultiplier {
+  enabled: boolean;
+  thresholdTokens: number;
+  inputMultiplier: number;
+  outputMultiplier: number;
+}
+
+export interface NormalizedModel {
+  key: string;
+  id: string;
+  provider: string;
+  displayName: string;
+  kind: string;
+  family: string | null;
+  currency: string;
+  input: number | null;
+  output: number | null;
+  cacheRead: number | null;
+  cacheWrite: number | null;
+  tiers: NormalizedTier[];
+  multiplier: ModelMultiplier;
+  contextWindow: number | null;
+  maxContextTokens: number | null;
+  defaultContextK: number | null;
+  custom: boolean;
+  sourceLabel: string;
+}
+
+export interface NormalizeOptions {
+  id?: string;
+  provider?: string;
+  currency?: string;
+  kind?: string;
+  custom?: boolean;
+  sourceLabel?: string;
+}
+
+export interface NormalizeResult {
+  model: NormalizedModel | null;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface ImportResult {
+  models: NormalizedModel[];
+  errors: string[];
+  warnings: string[];
+}
+
+export interface AppliedTier {
+  kind: "catalog-tier" | "multiplier";
+  minContextTokens: number;
+  line: PriceLine;
+  explicit?: Record<string, number | null | undefined>;
+  inputMultiplier?: number;
+  outputMultiplier?: number;
+}
+
+export interface EffectivePrices {
+  hit: number;
+  miss: number;
+  out: number;
+  cacheHitFellBack: boolean;
+  missing: {
+    input: boolean;
+    output: boolean;
+    cacheRead: boolean;
+  };
+  line: PriceLine;
+  appliedTier: AppliedTier | null;
+  mode: PricingMode;
+  warnings: string[];
+}
+
+export interface TurnCostInput {
+  hit: number;
+  miss: number;
+  out: number;
+  contextK: number;
+  hitRatePct: number;
+  outPerTurnK: number;
+}
+
+export interface TurnMetrics {
+  mixedInputPricePer1M: number;
+  inputCost: number;
+  outputCost: number;
+  totalCost: number;
+  per1mEquivalent: number;
+  hitRate: number;
+}
+
+export interface CostOptions {
+  contextK?: number;
+  hitRatePct?: number;
+  outPerTurnK?: number;
+  displayCurrency?: string;
+  fxRate?: number;
+  mode?: PricingMode;
+}
+
+export interface ModelCost {
+  model: NormalizedModel;
+  contextK: number;
+  hitRatePct: number;
+  outPerTurnK: number;
+  displayCurrency: string;
+  fxRate: number;
+  sourceCurrency: string;
+  mode: PricingMode;
+  prices: EffectivePrices;
+  money: {
+    hit: number;
+    miss: number;
+    out: number;
+  };
+  metrics: TurnMetrics;
+  warnings: string[];
+}
+
+export interface TierBoundaryRow {
+  contextK: number;
+  label: string;
+  metrics: TurnMetrics;
+  prices: {
+    hit: number;
+    miss: number;
+    out: number;
+  };
+  appliedTier: AppliedTier | null;
+  sourceCurrency: string;
+  displayCurrency: string;
+}
+
+function finiteNonNegative(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function firstPrice(...values: unknown[]): number | null {
+  for (const value of values) {
+    const price = finiteNonNegative(value);
+    if (price !== null) return price;
+  }
+  return null;
+}
+
+function pickPrice(sources: unknown[], keys: string[]): number | null {
+  for (const source of sources) {
+    if (!source || typeof source !== "object") continue;
+    for (const key of keys) {
+      const price = finiteNonNegative((source as Record<string, unknown>)[key]);
+      if (price !== null) return price;
+    }
+  }
+  return null;
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+export function clampHitRate(value: unknown): number {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return 0;
+  return Math.max(0, Math.min(100, number));
+}
+
+export function clampMultiplier(value: unknown, fallback = 1): number {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number === 0) return fallback;
+  return Math.max(1, number);
+}
+
+export function normalizeFxRate(value: unknown, fallback = DEFAULT_FX_RATE): number {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number === 0) return fallback;
+  return Math.max(0.0001, number);
+}
+
+export function toDisplayCurrency(
+  value: number,
+  fromCurrency: string,
+  toCurrency: string,
+  fxRate = DEFAULT_FX_RATE,
+): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return value;
+  if (fromCurrency === toCurrency) return value;
+  const fx = normalizeFxRate(fxRate);
+  if (fromCurrency === "USD" && toCurrency === "CNY") return value * fx;
+  if (fromCurrency === "CNY" && toCurrency === "USD") return value / fx;
+  return value;
+}
+
+export function currencySymbol(currency: string): string {
+  if (currency === "USD") return "$";
+  if (currency === "CNY") return "¥";
+  return currency ? currency + " " : "";
+}
+
+export function resolveTierLines(model: Pick<NormalizedModel, "input" | "output" | "cacheRead" | "cacheWrite" | "tiers">) {
+  const baseline: PriceLine = {
+    input: model.input ?? null,
+    output: model.output ?? null,
+    cacheRead: model.cacheRead ?? null,
+    cacheWrite: model.cacheWrite ?? null,
+  };
+  const lines: Array<{
+    minContextTokens: number;
+    line: PriceLine;
+    changed: boolean;
+    explicit: Record<string, number | null | undefined>;
+  }> = [];
+  const tiers = [...(model.tiers || [])].sort((a, b) => a.minContextTokens - b.minContextTokens);
+  for (const tier of tiers) {
+    const line = { ...baseline };
+    let changed = false;
+    for (const key of PRICE_KEYS) {
+      if (tier[key] !== null && tier[key] !== undefined) {
+        line[key] = tier[key];
+        changed = true;
+      }
+    }
+    lines.push({
+      minContextTokens: tier.minContextTokens,
+      line,
+      changed,
+      explicit: { ...tier },
+    });
+  }
+  return lines;
+}
+
+export function effectivePriceLine(
+  model: Pick<NormalizedModel, "input" | "output" | "cacheRead" | "cacheWrite" | "tiers" | "multiplier">,
+  contextK: number,
+  mode: PricingMode = "auto",
+) {
+  const context = Number.isFinite(Number(contextK)) ? Math.max(0, Number(contextK)) : 0;
+  const contextTokens = context * 1000;
+  let line: PriceLine = {
+    input: model.input ?? null,
+    output: model.output ?? null,
+    cacheRead: model.cacheRead ?? null,
+    cacheWrite: model.cacheWrite ?? null,
+  };
+  let appliedTier: AppliedTier | null = null;
+  let usedMode: PricingMode = mode;
+
+  if (usedMode === "auto") {
+    if (Array.isArray(model.tiers) && model.tiers.length > 0) usedMode = "tiers";
+    else if (model.multiplier && model.multiplier.enabled) usedMode = "multiplier";
+    else usedMode = "base";
+  }
+
+  if (usedMode === "tiers" && Array.isArray(model.tiers) && model.tiers.length > 0) {
+    for (const tier of resolveTierLines(model)) {
+      if (contextTokens >= tier.minContextTokens) {
+        line = tier.line;
+        appliedTier = {
+          kind: "catalog-tier",
+          minContextTokens: tier.minContextTokens,
+          line: tier.line,
+          explicit: tier.explicit,
+        };
+      }
+    }
+  } else if (usedMode === "multiplier" && model.multiplier && model.multiplier.enabled) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    if (context > thresholdK) {
+      line = {
+        ...line,
+        input: line.input === null ? null : line.input * model.multiplier.inputMultiplier,
+        cacheRead: line.cacheRead === null ? null : line.cacheRead * model.multiplier.inputMultiplier,
+        output: line.output === null ? null : line.output * model.multiplier.outputMultiplier,
+      };
+      appliedTier = {
+        kind: "multiplier",
+        minContextTokens: model.multiplier.thresholdTokens,
+        line,
+        inputMultiplier: model.multiplier.inputMultiplier,
+        outputMultiplier: model.multiplier.outputMultiplier,
+      };
+    }
+  }
+
+  return { line, appliedTier, mode: usedMode };
+}
+
+export function effectivePrices(
+  model: Pick<NormalizedModel, "input" | "output" | "cacheRead" | "cacheWrite" | "tiers" | "multiplier">,
+  contextK: number,
+  mode: PricingMode = "auto",
+): EffectivePrices {
+  const resolved = effectivePriceLine(model, contextK, mode);
+  const input = finiteNonNegative(resolved.line.input);
+  const output = finiteNonNegative(resolved.line.output);
+  const cacheRead = finiteNonNegative(resolved.line.cacheRead);
+  const warnings: string[] = [];
+  if (input === null) warnings.push("input-missing");
+  if (output === null) warnings.push("output-missing");
+  if (cacheRead === null) warnings.push("cache-missing");
+
+  return {
+    hit: cacheRead !== null ? cacheRead : input !== null ? input : 0,
+    miss: input !== null ? input : 0,
+    out: output !== null ? output : 0,
+    cacheHitFellBack: cacheRead === null,
+    missing: {
+      input: input === null,
+      output: output === null,
+      cacheRead: cacheRead === null,
+    },
+    line: resolved.line,
+    appliedTier: resolved.appliedTier,
+    mode: resolved.mode,
+    warnings,
+  };
+}
+
+export function calcTurnCost({ hit, miss, out, contextK, hitRatePct, outPerTurnK }: TurnCostInput): TurnMetrics {
+  const h = clampHitRate(hitRatePct) / 100;
+  const context = Number.isFinite(Number(contextK)) ? Math.max(0, Number(contextK)) : 0;
+  const outputK = Number.isFinite(Number(outPerTurnK)) ? Math.max(0, Number(outPerTurnK)) : 0;
+  const hitPrice = finiteNonNegative(hit) ?? 0;
+  const missPrice = finiteNonNegative(miss) ?? 0;
+  const outPrice = finiteNonNegative(out) ?? 0;
+
+  const mixedInputPricePer1M = h * hitPrice + (1 - h) * missPrice;
+  const inputCost = (context / 1000) * mixedInputPricePer1M;
+  const outputCost = (outputK / 1000) * outPrice;
+  const totalCost = inputCost + outputCost;
+  const per1mEquivalent =
+    context > 0 ? mixedInputPricePer1M + (outputK / context) * outPrice : mixedInputPricePer1M;
+
+  return {
+    mixedInputPricePer1M,
+    inputCost,
+    outputCost,
+    totalCost,
+    per1mEquivalent,
+    hitRate: h,
+  };
+}
+
+export function calcModelCost(model: NormalizedModel, options: CostOptions = {}): ModelCost {
+  const contextK = options.contextK ?? model.defaultContextK ?? 0;
+  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
+    ? Math.max(0, Number(options.outPerTurnK))
+    : 4;
+  const displayCurrency = options.displayCurrency || "USD";
+  const fxRate = normalizeFxRate(options.fxRate, DEFAULT_FX_RATE);
+  const mode = options.mode || "auto";
+  const fromCurrency = model.currency || "USD";
+
+  const prices = effectivePrices(model, contextK, mode);
+  const money = {
+    hit: toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate),
+    miss: toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate),
+    out: toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate),
+  };
+  const metrics = calcTurnCost({
+    ...money,
+    contextK,
+    hitRatePct,
+    outPerTurnK,
+  });
+
+  return {
+    model,
+    contextK,
+    hitRatePct,
+    outPerTurnK,
+    displayCurrency,
+    fxRate,
+    sourceCurrency: fromCurrency,
+    mode: prices.mode,
+    prices,
+    money,
+    metrics,
+    warnings: prices.warnings,
+  };
+}
+
+export function tierBoundaryRows(model: NormalizedModel, options: CostOptions = {}): TierBoundaryRow[] {
+  const rows: TierBoundaryRow[] = [];
+  const mode = options.mode || "auto";
+  const maxContextK = model.maxContextTokens ? model.maxContextTokens / 1000 : null;
+  const seen = new Set<string>();
+
+  const push = (contextK: number, label: string) => {
+    if (!Number.isFinite(contextK) || contextK < 0) return;
+    const key = contextK.toFixed(6) + "|" + label;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const result = calcModelCost(model, { ...options, contextK, mode });
+    rows.push({
+      contextK,
+      label,
+      metrics: result.metrics,
+      prices: result.money,
+      appliedTier: result.prices.appliedTier,
+      sourceCurrency: result.sourceCurrency,
+      displayCurrency: result.displayCurrency,
+    });
+  };
+
+  push(0, "Baseline (0)");
+  if (mode === "multiplier" || (mode === "auto" && !model.tiers.length && model.multiplier.enabled)) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    push(Math.max(0, thresholdK - 0.001), "Just below step");
+    push(thresholdK, "At threshold (not multiplied)");
+    push(thresholdK + 0.001, "Above step (multiplied)");
+  } else {
+    for (const tier of resolveTierLines(model)) {
+      push(tier.minContextTokens / 1000, ">= " + formatTokens(tier.minContextTokens));
+    }
+  }
+  if (maxContextK !== null && maxContextK > 0) push(maxContextK, "Max context");
+  return rows;
+}
+
+export function sampleCostCurve(
+  model: NormalizedModel,
+  options: CostOptions = {},
+  sampleCount = 64,
+): Array<{ x: number; y: number }> {
+  const maxContextK = model.maxContextTokens ? model.maxContextTokens / 1000 : 1000;
+  const points = new Map<string, { x: number; y: number }>();
+  const add = (x: number) => {
+    if (!Number.isFinite(x) || x < 0) return;
+    const contextK = Math.min(maxContextK, x);
+    const result = calcModelCost(model, { ...options, contextK });
+    points.set(contextK.toFixed(6), { x: contextK, y: result.metrics.totalCost });
+  };
+  const count = Math.max(8, Math.min(256, Math.floor(sampleCount)));
+  for (let index = 0; index <= count; index += 1) add((maxContextK * index) / count);
+
+  if (Array.isArray(model.tiers)) {
+    for (const tier of model.tiers) {
+      const thresholdK = tier.minContextTokens / 1000;
+      add(thresholdK);
+      add(Math.max(0, thresholdK - 0.001));
+    }
+  }
+  if (model.multiplier && model.multiplier.enabled) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    add(thresholdK);
+    add(Math.max(0, thresholdK - 0.001));
+    add(thresholdK + 0.001);
+  }
+
+  return Array.from(points.values()).sort((a, b) => a.x - b.x);
+}
+
+export function formatTokens(value: number | null | undefined): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  if (value >= 1_000_000) {
+    const millions = value / 1_000_000;
+    return (
+      (Number.isInteger(millions) ? millions.toFixed(0) : millions.toFixed(millions < 10 ? 1 : 0)) + "M"
+    );
+  }
+  if (value >= 1000) {
+    const thousands = value / 1000;
+    return (Number.isInteger(thousands) ? thousands.toFixed(0) : thousands.toFixed(1)) + "K";
+  }
+  return String(Math.round(value));
+}
+
+export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {}): NormalizeResult {
+  const errors: string[] = [];
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { model: null, errors: ["Model config must be a JSON object."], warnings: [] };
+  }
+  const record = raw as Record<string, unknown>;
+  const pricing = asRecord(record.pricing);
+  const baseline = asRecord(pricing.baseline);
+  const topBaseline = asRecord(record.baseline);
+  const sources = [baseline, topBaseline, pricing, record];
+
+  const input = pickPrice(sources, ["input", "inputPrice", "missPrice", "input_price", "prompt"]);
+  const output = pickPrice(sources, ["output", "outputPrice", "outPrice", "output_price", "completion"]);
+  const cacheRead = pickPrice(sources, ["cacheRead", "cacheReadPrice", "cache_read", "hitPrice", "input_cache_read"]);
+  const cacheWrite = pickPrice(sources, ["cacheWrite", "cacheWritePrice", "cache_write", "input_cache_write"]);
+
+  const tiersSource = Array.isArray(pricing.tiers)
+    ? pricing.tiers
+    : Array.isArray(record.tiers)
+      ? record.tiers
+      : [];
+  const tiers: NormalizedTier[] = [];
+  for (let index = 0; index < tiersSource.length; index += 1) {
+    const entry = tiersSource[index];
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      errors.push("Tier " + (index + 1) + " is not an object and was skipped.");
+      continue;
+    }
+    const tierRecord = entry as Record<string, unknown>;
+    const line = tierRecord.baseline && typeof tierRecord.baseline === "object"
+      ? asRecord(tierRecord.baseline)
+      : tierRecord;
+    const minContextTokens = firstPrice(
+      tierRecord.minContextTokens,
+      tierRecord.min_context_tokens,
+      tierRecord.thresholdTokens,
+      tierRecord.threshold_tokens,
+      tierRecord.size,
+    );
+    if (minContextTokens === null) {
+      errors.push("Tier " + (index + 1) + " has no minContextTokens and was skipped.");
+      continue;
+    }
+    tiers.push({
+      minContextTokens: Math.round(minContextTokens),
+      input: finiteNonNegative(line.input),
+      output: finiteNonNegative(line.output),
+      cacheRead: finiteNonNegative(line.cacheRead ?? line.cache_read),
+      cacheWrite: finiteNonNegative(line.cacheWrite ?? line.cache_write),
+    });
+  }
+  tiers.sort((a, b) => a.minContextTokens - b.minContextTokens);
+
+  const multiplierSource = asRecord(record.multiplier);
+  const attachmentThresholdK = firstPrice(record.longThreshold, record.longThresholdK);
+  const thresholdTokens =
+    firstPrice(
+      multiplierSource.thresholdTokens,
+      multiplierSource.threshold_tokens,
+      record.longThresholdTokens,
+      typeof record.longThresholdK === "number" ? record.longThresholdK * 1000 : null,
+      attachmentThresholdK !== null ? attachmentThresholdK * 1000 : null,
+    ) ?? 272000;
+  const multiplier: ModelMultiplier = {
+    enabled: Boolean(
+      multiplierSource.enabled ?? record.useLongCtx ?? record.longContextEnabled ?? false,
+    ),
+    thresholdTokens,
+    inputMultiplier: clampMultiplier(
+      multiplierSource.inputMultiplier ?? record.longInMul ?? record.inputMultiplier,
+      1,
+    ),
+    outputMultiplier: clampMultiplier(
+      multiplierSource.outputMultiplier ?? record.longOutMul ?? record.outputMultiplier,
+      1,
+    ),
+  };
+
+  const capabilities = asRecord(record.capabilities);
+  const contextWindow = firstPrice(
+    capabilities.contextWindow,
+    record.contextWindow,
+    pricing.maxContextTokens,
+    record.maxContextTokens,
+    typeof record.maxContext === "number" ? record.maxContext * 1000 : null,
+  );
+  const maxContextTokens = firstPrice(
+    pricing.maxContextTokens,
+    record.maxContextTokens,
+    capabilities.contextWindow,
+    record.contextWindow,
+    typeof record.maxContext === "number" ? record.maxContext * 1000 : null,
+  );
+
+  const id = String(record.id ?? record.model ?? record.name ?? options.id ?? "custom-model").trim() || "custom-model";
+  const provider = String(record.provider ?? record.providerId ?? options.provider ?? "custom").trim() || "custom";
+  const displayName = String(record.displayName ?? record.name ?? id).trim() || id;
+  const currency = String(record.currency ?? pricing.currency ?? options.currency ?? "USD").trim().toUpperCase() || "USD";
+
+  if (input === null && output === null && cacheRead === null) {
+    errors.push("No token prices found. The calculator will start at 0 until you add prices.");
+  }
+
+  const model: NormalizedModel = {
+    key: provider + "/" + id,
+    id,
+    provider,
+    displayName,
+    kind: String(record.kind ?? options.kind ?? "llm"),
+    family: typeof record.family === "string" ? record.family : null,
+    currency,
+    input,
+    output,
+    cacheRead,
+    cacheWrite,
+    tiers,
+    multiplier,
+    contextWindow,
+    maxContextTokens,
+    defaultContextK: typeof record.defaultContextK === "number" ? record.defaultContextK : null,
+    custom: options.custom ?? Boolean(record.custom),
+    sourceLabel: String(
+      record.sourceLabel ?? options.sourceLabel ?? (record.provider ? "Catalog · " + record.provider : "Custom"),
+    ),
+  };
+
+  const warnings: string[] = [];
+  if (input === null) warnings.push("Input price is missing; treated as 0 until one is entered.");
+  if (output === null) warnings.push("Output price is missing; treated as 0 until one is entered.");
+  if (cacheRead === null) warnings.push("Cache-read price is missing; cache hits are priced as uncached input.");
+
+  return { model, errors, warnings };
+}
+
+export function normalizeImport(raw: unknown, options: NormalizeOptions = {}): ImportResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const candidates: unknown[] = [];
+  if (!raw || typeof raw !== "object") {
+    return { models: [], errors: ["Imported JSON must be an object."], warnings };
+  }
+  const record = raw as Record<string, unknown>;
+  if (Array.isArray(record.models)) {
+    for (const entry of record.models) candidates.push(entry);
+  } else if (Array.isArray(raw)) {
+    for (const entry of raw) candidates.push(entry);
+  } else {
+    const looksLikeModel = Boolean(
+      record.id ||
+        record.name ||
+        record.model ||
+        record.pricing ||
+        record.baseline ||
+        record.input !== undefined ||
+        record.missPrice !== undefined ||
+        record.hitPrice !== undefined ||
+        record.outPrice !== undefined,
+    );
+    if (!looksLikeModel) {
+      return { models: [], errors: ["No model fields found in the imported JSON."], warnings };
+    }
+    candidates.push(raw);
+  }
+
+  const models: NormalizedModel[] = [];
+  for (const entry of candidates) {
+    const normalized = normalizeModelConfig(entry, { ...options, custom: true });
+    if (normalized.model) {
+      if (models.some((model) => model.key === normalized.model?.key)) {
+        warnings.push("Duplicate model " + normalized.model.key + " in import; the last one wins.");
+        const index = models.findIndex((model) => model.key === normalized.model?.key);
+        models[index] = normalized.model;
+      } else {
+        models.push(normalized.model);
+      }
+    }
+    errors.push(...normalized.errors);
+    warnings.push(...normalized.warnings);
+  }
+
+  if (models.length === 0) {
+    errors.push("No models found in the imported JSON.");
+  }
+  return { models, errors, warnings };
+}

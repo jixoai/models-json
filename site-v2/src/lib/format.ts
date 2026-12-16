@@ -1,0 +1,45 @@
+import { formatTokens } from "@/pricing/pricing";
+
+export { formatTokens };
+
+export function formatMoney(value: number | null | undefined): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  const absolute = Math.abs(value);
+  if (absolute === 0) return "0";
+  if (absolute < 0.001) return value.toFixed(6);
+  if (absolute < 0.1) return value.toFixed(4);
+  if (absolute < 10) return value.toFixed(3);
+  if (absolute < 100) return value.toFixed(2);
+  return value.toFixed(1);
+}
+
+export function currencySymbol(currency: string): string {
+  if (currency === "USD") return "$";
+  if (currency === "CNY") return "¥";
+  return currency ? currency + " " : "";
+}
+
+export function formatCurrency(value: number | null | undefined, currency: string): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  return currencySymbol(currency) + formatMoney(value);
+}
+
+export function formatCount(value: number | null | undefined): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  return new Intl.NumberFormat("en-US").format(value);
+}
+
+export function formatDate(value: string | null | undefined): string {
+  if (!value) return "—";
+  return String(value);
+}
+
+export function formatContext(tokens: number | null | undefined): string {
+  if (typeof tokens !== "number" || !Number.isFinite(tokens) || tokens <= 0) return "Unknown";
+  return formatTokens(tokens) + " tokens";
+}
+
+export function percent(value: number | null | undefined): string {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+  return value.toFixed(1).replace(/\.0$/, "") + "%";
+}

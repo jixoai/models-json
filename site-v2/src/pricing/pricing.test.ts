@@ -1,0 +1,215 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import * as oraclePricing from "@oracle-pricing";
+import {
+  calcModelCost,
+  calcTurnCost,
+  effectivePrices,
+  formatTokens,
+  normalizeModelConfig,
+  tierBoundaryRows,
+  type NormalizedModel,
+} from "./pricing";
+
+const catalogPath = [
+  resolve(process.cwd(), "../dist/models.json"),
+  resolve(process.cwd(), "dist/models.json"),
+  resolve(process.cwd(), "../../dist/models.json"),
+].find((candidate) => existsSync(candidate));
+if (!catalogPath) throw new Error("dist/models.json not found");
+const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as {
+  models: Array<Record<string, unknown>>;
+};
+
+const oracle = oraclePricing as unknown as {
+  calcModelCost: (model: unknown, options?: Record<string, unknown>) => unknown;
+  calcTurnCost: (input: Record<string, unknown>) => unknown;
+  effectivePrices: (model: unknown, contextK: number, mode?: string) => unknown;
+  normalizeModelConfig: (raw: unknown, options?: Record<string, unknown>) => unknown;
+  tierBoundaryRows: (model: unknown, options?: Record<string, unknown>) => unknown;
+};
+
+function close(a: number, b: number, digits = 10) {
+  expect(a).toBeCloseTo(b, digits);
+}
+
+function pickModels(): Array<Record<string, unknown>> {
+  const wanted = [
+    catalog.models.find((model) => model.provider === "alibaba" && model.id === "qwen3-coder-flash"),
+    catalog.models.find((model) => model.provider === "302ai" && model.id === "claude-sonnet-4-5-20250929"),
+    catalog.models.find((model) => model.provider === "302ai" && model.id === "MiniMax-M1"),
+    catalog.models.find((model) => model.pricing && (model.pricing as { baseline?: unknown }).baseline === null),
+    catalog.models.find((model) => model.provider === "abacus" && model.id === "MiniMaxAI/MiniMax-M3"),
+  ].filter((model): model is Record<string, unknown> => Boolean(model));
+  const sampled = catalog.models.filter((_, index) => index % 131 === 0).slice(0, 80);
+  return [...wanted, ...sampled];
+}
+
+describe("pricing port matches the current site kernel", () => {
+  it("matches normalizeModelConfig and calcModelCost on catalog samples", () => {
+    for (const raw of pickModels()) {
+      const ours = normalizeModelConfig(raw, { custom: false });
+      const theirs = oracle.normalizeModelConfig(raw, { custom: false });
+      expect(ours).toEqual(theirs);
+      const model = ours.model as NormalizedModel;
+      expect(model).not.toBeNull();
+
+      const contexts = [0, 1, 31.999, 32, 128, 272, 272.001, model.maxContextTokens ? model.maxContextTokens / 1000 : 1000];
+      for (const contextK of contexts) {
+        for (const mode of ["auto", "tiers", "multiplier", "base"] as const) {
+          const options = {
+            contextK,
+            hitRatePct: 98,
+            outPerTurnK: 4,
+            displayCurrency: "USD",
+            mode,
+          };
+          expect(calcModelCost(model, options)).toEqual(oracle.calcModelCost(model, options));
+          expect(effectivePrices(model, contextK, mode)).toEqual(
+            oracle.effectivePrices(model, contextK, mode),
+          );
+        }
+      }
+    }
+  });
+
+  it("matches the oracle on randomized models and options", () => {
+    let seed = 0x5eed;
+    const random = () => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    };
+    for (let index = 0; index < 250; index += 1) {
+      const hasTiers = random() > 0.45;
+      const hasMultiplier = random() > 0.55;
+      const raw = {
+        id: "model-" + index,
+        provider: "test",
+        displayName: "Model " + index,
+        currency: random() > 0.2 ? "USD" : "CNY",
+        input: random() > 0.1 ? Number((random() * 10).toFixed(6)) : null,
+        output: random() > 0.1 ? Number((random() * 30).toFixed(6)) : null,
+        cacheRead: random() > 0.3 ? Number((random() * 2).toFixed(6)) : null,
+        cacheWrite: random() > 0.5 ? Number((random() * 3).toFixed(6)) : null,
+        maxContextTokens: 1_000_000,
+        useLongCtx: hasMultiplier,
+        longThreshold: 128 + random() * 200,
+        longInMul: 1 + random() * 3,
+        longOutMul: 1 + random() * 3,
+        tiers: hasTiers
+          ? [
+              {
+                minContextTokens: 32_000,
+                input: random() > 0.3 ? Number((random() * 5).toFixed(6)) : null,
+                output: random() > 0.3 ? Number((random() * 8).toFixed(6)) : null,
+              },
+              {
+                minContextTokens: 128_000,
+                input: random() > 0.5 ? Number((random() * 6).toFixed(6)) : null,
+                output: random() > 0.5 ? Number((random() * 9).toFixed(6)) : null,
+              },
+            ]
+          : [],
+      };
+      const ours = normalizeModelConfig(raw, { custom: true });
+      expect(ours).toEqual(oracle.normalizeModelConfig(raw, { custom: true }));
+      const model = ours.model as NormalizedModel;
+
+      const options = {
+        contextK: random() * 1100,
+        hitRatePct: random() * 120 - 10,
+        outPerTurnK: random() * 80,
+        displayCurrency: random() > 0.5 ? "USD" : "CNY",
+        fxRate: random() > 0.15 ? 5 + random() * 5 : 0,
+        mode: (["auto", "tiers", "multiplier", "base"] as const)[Math.floor(random() * 4)],
+      };
+      expect(calcModelCost(model, options)).toEqual(oracle.calcModelCost(model, options));
+      expect(tierBoundaryRows(model, options)).toEqual(oracle.tierBoundaryRows(model, options));
+    }
+  });
+
+  it("keeps the attachment's fixed vectors", () => {
+    const deepseek = calcTurnCost({
+      hit: 0.02,
+      miss: 1,
+      out: 4,
+      contextK: 1000,
+      hitRatePct: 98,
+      outPerTurnK: 4,
+    });
+    close(deepseek.mixedInputPricePer1M, 0.0396);
+    close(deepseek.inputCost, 0.0396);
+    close(deepseek.outputCost, 0.016);
+    close(deepseek.totalCost, 0.0556);
+
+    const peak = calcTurnCost({
+      hit: 0.04,
+      miss: 2,
+      out: 8,
+      contextK: 1000,
+      hitRatePct: 98,
+      outPerTurnK: 4,
+    });
+    close(peak.totalCost, 0.1112);
+    close(calcTurnCost({ hit: 0.02, miss: 1, out: 4, contextK: 0, hitRatePct: 98, outPerTurnK: 4 }).per1mEquivalent, 0.0396);
+    close(calcTurnCost({ hit: 0, miss: 1, out: 0, contextK: 10, hitRatePct: -5, outPerTurnK: 0 }).mixedInputPricePer1M, 1);
+    close(calcTurnCost({ hit: 0, miss: 1, out: 0, contextK: 10, hitRatePct: 150, outPerTurnK: 0 }).mixedInputPricePer1M, 0);
+  });
+
+  it("uses a strict > multiplier boundary and catalog >= tiers", () => {
+    const normalized = normalizeModelConfig(
+      {
+        id: "gpt-luna",
+        provider: "paper",
+        displayName: "GPT Luna",
+        currency: "USD",
+        hitPrice: 0.01,
+        missPrice: 0.1,
+        outPrice: 0.5,
+        maxContext: 1000,
+        useLongCtx: true,
+        longThreshold: 272,
+        longInMul: 2,
+        longOutMul: 1.5,
+      },
+      { custom: true },
+    ).model as NormalizedModel;
+    expect(normalized.multiplier.thresholdTokens).toBe(272_000);
+    expect(calcModelCost(normalized, { contextK: 272 }).prices.appliedTier).toBeNull();
+    const above = calcModelCost(normalized, { contextK: 272.001 });
+    expect(above.prices.appliedTier?.kind).toBe("multiplier");
+    close(above.money.hit, 0.02);
+    close(above.money.miss, 0.2);
+    close(above.money.out, 0.75);
+    close(above.metrics.totalCost, 0.272001 * 0.0236 + 0.003);
+
+    const tierRaw = catalog.models.find((model) => model.provider === "alibaba" && model.id === "qwen3-coder-flash");
+    const tierModel = normalizeModelConfig(tierRaw, { custom: false }).model as NormalizedModel;
+    expect(effectivePrices(tierModel, 31.999, "tiers").miss).toBe(0.3);
+    expect(effectivePrices(tierModel, 32, "tiers").miss).toBe(0.5);
+    expect(effectivePrices(tierModel, 128, "tiers").miss).toBe(0.8);
+    expect(effectivePrices(tierModel, 256, "tiers").miss).toBe(1.6);
+  });
+
+  it("degrades missing prices with explicit warnings", () => {
+    const unpricedRaw = catalog.models.find(
+      (model) => model.pricing && (model.pricing as { baseline?: unknown }).baseline === null,
+    );
+    const unpriced = normalizeModelConfig(unpricedRaw, { custom: false }).model as NormalizedModel;
+    const result = calcModelCost(unpriced, { contextK: 10 });
+    expect(unpriced.input).toBeNull();
+    expect(result.metrics.totalCost).toBe(0);
+    expect(result.warnings).toContain("input-missing");
+    expect(result.warnings).toContain("output-missing");
+    expect(result.warnings).toContain("cache-missing");
+  });
+
+  it("formats token counts and currencies like the site", () => {
+    expect(formatTokens(0)).toBe("0");
+    expect(formatTokens(1000)).toBe("1K");
+    expect(formatTokens(128_000)).toBe("128K");
+    expect(formatTokens(1_000_000)).toBe("1M");
+    expect(formatTokens(1_048_576)).toBe("1.0M");
+  });
+});
