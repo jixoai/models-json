@@ -45,9 +45,13 @@ function updateChrome(route, meta) {
   document.title = titleForRoute(route, meta);
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.setAttribute('href', canonicalForRoute(route));
+  const path = location.pathname.replace(/\/+$/, '');
+  const browseActive = route.name === 'search' && path === '/models';
+  const searchActive = (route.name === 'search' && !browseActive) || route.name === 'detail';
   for (const link of document.querySelectorAll('[data-nav]')) {
     const key = link.getAttribute('data-nav');
-    const active = (key === 'search' && (route.name === 'search' || route.name === 'detail'))
+    const active = (key === 'search' && searchActive)
+      || (key === 'browse' && browseActive)
       || (key === 'calculator' && route.name === 'calculator')
       || (key === 'home' && route.name === 'home');
     if (active) link.setAttribute('aria-current', 'page');

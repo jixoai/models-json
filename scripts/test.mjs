@@ -56,7 +56,9 @@ import {
 import {
   calcModelCost,
   calcTurnCost,
+  clampMultiplier,
   effectivePrices,
+  normalizeFxRate,
   normalizeImport,
   normalizeModelConfig,
   resolveTierLines,
@@ -73,6 +75,7 @@ import {
 } from '../site/assets/lib/routes.mjs';
 import { searchModels } from '../site/assets/lib/search.mjs';
 import { customModelToExport } from '../site/assets/lib/store.mjs';
+import { formatContext } from '../site/assets/lib/format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -753,15 +756,101 @@ test('attachment long-context multiplier uses a strict > threshold and scales bo
   assertClose(cny.metrics.totalCost, 0.0266 * 7.2);
 });
 
+test('fractional long-context thresholds preserve the attachment strict-> boundary', () => {
+  const normalized = normalizeModelConfig({
+    id: 'fractional-threshold',
+    provider: 'paper',
+    currency: 'USD',
+    hitPrice: 0.5,
+    missPrice: 1,
+    outPrice: 2,
+    maxContext: 1000,
+    useLongCtx: true,
+    longThreshold: 272.0004,
+    longInMul: 2,
+    longOutMul: 1.5,
+  }, { custom: true });
+  assert.deepEqual(normalized.errors, []);
+  const model = normalized.model;
+  assertClose(model.multiplier.thresholdTokens, 272_000.4);
+
+  // 272.0002 K is still below the fractional threshold: no multiplier.
+  const below = effectivePrices(model, 272.0002, 'multiplier');
+  assert.equal(below.appliedTier, null);
+  assertClose(below.miss, 1);
+  assertClose(below.hit, 0.5);
+  assertClose(below.out, 2);
+
+  const above = effectivePrices(model, 272.0005, 'multiplier');
+  assert.equal(above.appliedTier.kind, 'multiplier');
+  assertClose(above.miss, 2);
+  assertClose(above.hit, 1);
+  assertClose(above.out, 3);
+
+  const exported = customModelToExport(model);
+  const roundTrip = normalizeModelConfig(exported, { custom: true }).model;
+  assertClose(roundTrip.multiplier.thresholdTokens, 272_000.4);
+});
+
+test('custom multipliers clamp to >= 1 and fx clamps to >= 0.0001 like the attachment', () => {
+  for (const value of [0.5, 0, -2, 0.0001, 'nope']) {
+    assert.equal(clampMultiplier(value), 1, 'clampMultiplier(' + value + ')');
+  }
+  assert.equal(clampMultiplier(1), 1);
+  assert.equal(clampMultiplier(2.5), 2.5);
+
+  const normalized = normalizeModelConfig({
+    id: 'clamped',
+    provider: 'paper',
+    input: 1,
+    output: 2,
+    cacheRead: 0.5,
+    longThreshold: 128.5,
+    useLongCtx: true,
+    longInMul: 0.25,
+    longOutMul: 0.0001,
+  }, { custom: true }).model;
+  assert.equal(normalized.multiplier.inputMultiplier, 1);
+  assert.equal(normalized.multiplier.outputMultiplier, 1);
+  assertClose(normalized.multiplier.thresholdTokens, 128_500);
+
+  assert.equal(normalizeFxRate(0.00001), 0.0001);
+  assert.equal(normalizeFxRate(0.0001), 0.0001);
+  assert.equal(normalizeFxRate(0), 7.2);
+  assert.equal(normalizeFxRate(-1), 0.0001);
+  assert.equal(normalizeFxRate('nope'), 7.2);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0.00001), 0.0001);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0), 7.2);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', -1), 0.0001);
+
+  const cost = calcModelCost(normalized, {
+    contextK: 200,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'CNY',
+    fxRate: 0.00001,
+  });
+  assert.equal(cost.fxRate, 0.0001);
+});
+
+test('context display treats zero/unknown as Unknown', () => {
+  assert.equal(formatContext(0), 'Unknown');
+  assert.equal(formatContext(null), 'Unknown');
+  assert.equal(formatContext(undefined), 'Unknown');
+  assert.equal(formatContext(128_000), '128K tokens');
+});
+
 test('USD/CNY display conversion matches the attachment', () => {
   assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 7.2), 7.2);
   assert.equal(toDisplayCurrency(7.2, 'CNY', 'USD', 7.2), 1);
   assert.equal(toDisplayCurrency(1, 'USD', 'USD', 7.2), 1);
   assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0), 7.2, 'invalid fx falls back to 7.2');
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0.00001), 0.0001, 'tiny fx clamps to the attachment floor');
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', -1), 0.0001, 'negative fx clamps to the attachment floor');
   assert.equal(toDisplayCurrency(1, 'EUR', 'USD', 7.2), 1, 'unknown currencies pass through');
 });
 
-test('catalog context tiers apply at >= minContextTokens and inherit omitted fields', () => {
+test('catalog context tiers apply at >= minContextTokens and blank fields fall back to baseline', () => {
   const base = effectivePrices(TIER_MODEL, 31.999, 'tiers');
   assert.equal(base.miss, 0.3);
   assert.equal(base.hit, 0.06);
@@ -791,6 +880,31 @@ test('catalog context tiers apply at >= minContextTokens and inherit omitted fie
   assert.equal(inherited[0].line.cacheRead, 0.3, 'cacheRead inherits from baseline');
   assert.equal(inherited[0].line.cacheWrite, 3.75, 'cacheWrite inherits from baseline');
   assert.equal(inherited[0].explicit.cacheRead, null);
+
+  // Multi-tier custom config: a blank field in tier 2 must use the baseline,
+  // not the value set by tier 1.
+  const multiTier = normalizeModelConfig({
+    id: 'multi-tier-baseline',
+    provider: 'custom',
+    input: 1,
+    output: 2,
+    cacheRead: 0.1,
+    cacheWrite: 0.2,
+    tiers: [
+      { minContextTokens: 32_000, input: 2 },
+      { minContextTokens: 128_000, output: 4 },
+    ],
+  }, { custom: true }).model;
+  const multiLines = resolveTierLines(multiTier);
+  assert.equal(multiLines[0].line.input, 2);
+  assert.equal(multiLines[0].line.output, 2);
+  assert.equal(multiLines[0].line.cacheRead, 0.1);
+  assert.equal(multiLines[1].line.input, 1, 'tier 2 blank input falls back to baseline, not tier 1');
+  assert.equal(multiLines[1].line.output, 4);
+  assert.equal(multiLines[1].line.cacheRead, 0.1);
+  assert.equal(multiLines[1].line.cacheWrite, 0.2);
+  assert.equal(effectivePrices(multiTier, 128, 'tiers').miss, 1);
+  assert.equal(effectivePrices(multiTier, 128, 'tiers').out, 4);
 
   const rows = tierBoundaryRows(TIER_MODEL, {
     hitRatePct: 98,

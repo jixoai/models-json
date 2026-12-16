@@ -450,8 +450,8 @@ Every model has a `pricing` object:
   sorted ascending by `minContextTokens` (an integer number of input/context
   tokens). A tier applies when the context is at or above its threshold; pick
   the highest applicable tier. Fields omitted from a tier's `baseline` fall
-  back to the next lower tier and finally to the top-level `baseline`, so a
-  tier only needs to spell out what changes.
+  back to the top-level `baseline`, so a tier only needs to spell out what
+  changes (it does not inherit from the previous tier).
 - `source` records which upstream supplied the top-level baseline
   (`models.dev` or `openrouter-models-json`); each tier carries its own
   `source` when it came from a different upstream than the baseline.
@@ -649,12 +649,15 @@ The dedicated `/calculator/` page implements the Owner attachment
 - `per1mEquivalent = contextK > 0 ? mixedInputPricePer1M + (outPerTurnK / contextK) × outputPrice : mixedInputPricePer1M`
 - Multiplier mode follows the attachment exactly: when `contextK > thresholdK`
   (strict `>`), cache-hit and uncached input are multiplied by the input
-  multiplier and output by the output multiplier. Catalog context tiers are
+  multiplier and output by the output multiplier. Multipliers are clamped to
+  `>= 1`, matching the attachment. Fractional `thresholdK` values are preserved
+  so the strict comparison boundary does not move. Catalog context tiers are
   also supported with the catalog schema's semantics: the highest tier with
-  `contextTokens >= minContextTokens` applies, and omitted tier fields inherit
-  from the lower tier and finally the baseline.
+  `contextTokens >= minContextTokens` applies, and omitted tier fields fall
+  back to the baseline.
 - Currency: catalog prices are USD per 1M tokens; the calculator displays USD
-  or CNY using a user-set USD→CNY fx rate (default 7.2).
+  or CNY using a user-set USD→CNY fx rate (default 7.2, minimum 0.0001 and
+  clamped like the attachment).
 - Missing prices degrade explicitly: missing `cacheRead` falls back to the
   uncached input price; missing input/output are treated as 0 with a visible
   warning; models with no baseline start at 0 so negotiated prices can be
@@ -672,22 +675,26 @@ The dedicated `/calculator/` page implements the Owner attachment
 ### Site tests and browser evidence
 
 `node --test scripts/test.mjs` covers the attachment formula (including the
-strict `>` multiplier step, per-1M equivalent, clamping, CNY conversion, and
-catalog `>=` tiers with inheritance), import/export round-trips, search
-index/filters, route parsing (including model ids with slashes), payload
+strict `>` multiplier step, fractional thresholds, multiplier/fx clamping,
+per-1M equivalent, CNY conversion, and catalog `>=` tiers with baseline
+fallback), import/export round-trips, search index/filters, route parsing
+(including model ids with slashes), payload
 bounds, and the built artifact tree. `node scripts/build-site.mjs --out _site`
 builds and reports payload sizes. The PR browser smoke covers home, search
-(keyboard + Enter), a direct `/#/models/<provider>/<id>` deep link (HTTP 200,
-including refresh), back/forward, and the calculator at 1280 px and 390 px. The
-hash route loads the 200 home document; the legacy path-style `/models/...`
-fallback remains only for old links. Screenshots:
+(keyboard + Enter, Load more highlight), a direct `/#/models/<provider>/<id>`
+deep link (HTTP 200, including refresh), back/forward, the calculator at 1280 px
+and 390 px, and a custom import with a fractional threshold, multi-tier
+baseline fallback, sub-1 multiplier clamping, and fx clamping. The hash route
+loads the 200 home document; the legacy path-style `/models/...` fallback
+remains only for old links. Screenshots:
 
 - `site/evidence/home-1280.png`, `site/evidence/home-390.png`,
   `site/evidence/home-dark-390.png`
 - `site/evidence/search-1280.png`, `site/evidence/search-390.png`
 - `site/evidence/detail-1280.png`, `site/evidence/detail-390.png`
 - `site/evidence/calculator-1280.png`, `site/evidence/calculator-390.png`,
-  `site/evidence/calculator-dark-390.png`
+  `site/evidence/calculator-dark-390.png`,
+  `site/evidence/calculator-custom-precision-1280.png`
 
 Deployment choice: **GitHub Actions Pages artifact deployment**
 (`actions/configure-pages` + `actions/upload-pages-artifact` +

@@ -51,7 +51,7 @@ export function formatDate(value) {
 }
 
 export function formatContext(tokens) {
-  if (typeof tokens !== 'number' || !Number.isFinite(tokens)) return '—';
+  if (typeof tokens !== 'number' || !Number.isFinite(tokens) || tokens <= 0) return 'Unknown';
   return formatTokens(tokens) + ' tokens';
 }
 

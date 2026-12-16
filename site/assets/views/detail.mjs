@@ -60,7 +60,7 @@ function tierTable(model, normalized) {
         const cell = (field) => {
           const value = tier.line[field];
           const inherited = tier.explicit[field] === null || tier.explicit[field] === undefined;
-          return `<td class="num ${inherited ? key : ''}" title="${inherited ? 'Inherited from the lower tier or baseline' : 'Explicit tier price'}">${value === null || value === undefined ? '—' : escapeHtml(formatCurrency(value, 'USD'))}</td>`;
+          return `<td class="num ${inherited ? key : ''}" title="${inherited ? 'Inherited from the baseline' : 'Explicit tier price'}">${value === null || value === undefined ? '—' : escapeHtml(formatCurrency(value, 'USD'))}</td>`;
         };
         return `<tr>
           <td>≥ ${formatTokens(tier.minContextTokens)} tokens <span class="muted">(${tier.minContextTokens.toLocaleString('en-US')})</span></td>
@@ -70,7 +70,7 @@ function tierTable(model, normalized) {
       }).join('')}
     </tbody>
   </table></div>
-  <p class="note">A tier applies when the request context is at or above <code>minContextTokens</code>; the highest applicable tier wins. Blank tier fields inherit from the tier below and finally from the baseline. These are the catalog's explicit tier prices, not derived multipliers.</p>`;
+  <p class="note">A tier applies when the request context is at or above <code>minContextTokens</code>; the highest applicable tier wins. Blank tier fields fall back to the baseline. These are the catalog's explicit tier prices, not derived multipliers.</p>`;
 }
 
 export async function renderDetail({ root, route, meta, navigate, isCurrent }) {
@@ -152,7 +152,7 @@ export async function renderDetail({ root, route, meta, navigate, isCurrent }) {
             <h2 id="capabilities-heading">Capabilities</h2>
             <dl class="kv-grid">
               <div><dt>Context window</dt><dd>${escapeHtml(formatContext(capabilities.contextWindow))}</dd></div>
-              <div><dt>Max output</dt><dd>${typeof capabilities.maxOutput === 'number' ? escapeHtml(formatTokens(capabilities.maxOutput)) + ' tokens' : '—'}</dd></div>
+              <div><dt>Max output</dt><dd>${typeof capabilities.maxOutput === 'number' && capabilities.maxOutput > 0 ? escapeHtml(formatTokens(capabilities.maxOutput)) + ' tokens' : '—'}</dd></div>
               <div><dt>Input modalities</dt><dd>${(modalities.input || []).map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join(' ') || '—'}</dd></div>
               <div><dt>Output modalities</dt><dd>${(modalities.output || []).map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join(' ') || '—'}</dd></div>
               <div><dt>Reasoning</dt><dd>${boolLabel(capabilities.reasoning)}</dd></div>

@@ -1,6 +1,6 @@
 // Search route: client-side search over the build-time index.
 
-import { modelPath, searchPath } from '../lib/routes.mjs';
+import { modelPath } from '../lib/routes.mjs';
 import { loadSearchIndex } from '../lib/data.mjs';
 import { searchModels } from '../lib/search.mjs';
 import {
@@ -123,8 +123,13 @@ export async function renderSearch({ root, route, meta, navigate, isCurrent }) {
   loadingEl.hidden = true;
 
   function updateUrl() {
-    const url = new URL(searchPath({ q: state.q, provider: state.provider, kind: state.kind }), location.origin);
-    history.replaceState({}, '', url.pathname + url.search);
+    const params = new URLSearchParams();
+    if (state.q) params.set('q', state.q);
+    if (state.provider) params.set('provider', state.provider);
+    if (state.kind) params.set('kind', state.kind);
+    const query = params.toString();
+    const base = location.pathname.replace(/\/+$/, '') === '/models' ? '/models/' : '/search/';
+    history.replaceState({}, '', base + (query ? '?' + query : ''));
   }
 
   function clearActive() {
@@ -152,6 +157,10 @@ export async function renderSearch({ root, route, meta, navigate, isCurrent }) {
     state.results = result.results;
     if (!keepActive) clearActive();
     resultsEl.innerHTML = result.results.map((model) => resultHtml(model, providerNames)).join('');
+    const activeItems = resultsEl.querySelectorAll('.result-item');
+    if (state.active >= 0 && state.active < activeItems.length) {
+      activeItems[state.active].classList.add('is-active');
+    }
     const queryLabel = state.q ? `for “${state.q}”` : 'in the catalog';
     status.textContent = result.total === 0
       ? 'No models match ' + queryLabel + (state.provider || state.kind ? ' with these filters' : '') + '.'

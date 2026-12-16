@@ -56,8 +56,19 @@ export function clampHitRate(value) {
 }
 
 export function clampMultiplier(value, fallback = 1) {
+  // Attachment: Math.max(1, Number(value) || 1).
   const number = Number(value);
-  if (!Number.isFinite(number) || number <= 0) return fallback;
+  if (!Number.isFinite(number) || number === 0) return fallback;
+  return Math.max(1, number);
+}
+
+/**
+ * Attachment getGlobalSettings(): Math.max(0.0001, Number(fx) || 7.2).
+ * Zero/empty/invalid fx falls back to 7.2; nonzero values below 0.0001 clamp.
+ */
+export function normalizeFxRate(value, fallback = DEFAULT_FX_RATE) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number === 0) return fallback;
   return Math.max(0.0001, number);
 }
 
@@ -65,7 +76,7 @@ export function clampMultiplier(value, fallback = 1) {
 export function toDisplayCurrency(value, fromCurrency, toCurrency, fxRate = DEFAULT_FX_RATE) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return value;
   if (fromCurrency === toCurrency) return value;
-  const fx = Number.isFinite(Number(fxRate)) && Number(fxRate) > 0 ? Number(fxRate) : DEFAULT_FX_RATE;
+  const fx = normalizeFxRate(fxRate);
   if (fromCurrency === 'USD' && toCurrency === 'CNY') return value * fx;
   if (fromCurrency === 'CNY' && toCurrency === 'USD') return value / fx;
   return value;
@@ -78,11 +89,13 @@ export function currencySymbol(currency) {
 }
 
 /**
- * Merge a tier's explicit fields over the previous effective line. Tier fields
- * that are absent (or null) inherit, per the catalog schema.
+ * Merge a tier's explicit fields over the baseline line. Tier fields that are
+ * absent (or null) fall back to the top-level baseline, per the catalog schema
+ * and the attachment's per-context price model. (A tier does not inherit from
+ * the previous tier.)
  */
 export function resolveTierLines(model) {
-  let previous = {
+  const baseline = {
     input: model.input ?? null,
     output: model.output ?? null,
     cacheRead: model.cacheRead ?? null,
@@ -91,7 +104,7 @@ export function resolveTierLines(model) {
   const lines = [];
   const tiers = [...(model.tiers || [])].sort((a, b) => a.minContextTokens - b.minContextTokens);
   for (const tier of tiers) {
-    const line = { ...previous };
+    const line = { ...baseline };
     let changed = false;
     for (const key of PRICE_KEYS) {
       if (tier[key] !== null && tier[key] !== undefined) {
@@ -99,7 +112,6 @@ export function resolveTierLines(model) {
         changed = true;
       }
     }
-    previous = line;
     lines.push({
       minContextTokens: tier.minContextTokens,
       line,
@@ -244,9 +256,7 @@ export function calcModelCost(model, options = {}) {
     ? Math.max(0, Number(options.outPerTurnK))
     : 4;
   const displayCurrency = options.displayCurrency || 'USD';
-  const fxRate = Number.isFinite(Number(options.fxRate)) && Number(options.fxRate) > 0
-    ? Number(options.fxRate)
-    : DEFAULT_FX_RATE;
+  const fxRate = normalizeFxRate(options.fxRate, DEFAULT_FX_RATE);
   const mode = options.mode || 'auto';
   const fromCurrency = model.currency || 'USD';
 
@@ -438,7 +448,7 @@ export function normalizeModelConfig(raw, options = {}) {
       ?? raw.longContextEnabled
       ?? false,
     ),
-    thresholdTokens: Math.round(thresholdTokens),
+    thresholdTokens,
     inputMultiplier: clampMultiplier(
       multiplierSource.inputMultiplier ?? raw.longInMul ?? raw.inputMultiplier,
       1,

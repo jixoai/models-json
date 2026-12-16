@@ -15,6 +15,8 @@ import {
   normalizeModelConfig,
   formatTokens,
   currencySymbol,
+  clampMultiplier,
+  normalizeFxRate,
   DEFAULT_FX_RATE,
 } from '../lib/pricing.mjs';
 import {
@@ -51,9 +53,10 @@ function numberOr(value, fallback) {
   return Number.isFinite(number) ? number : fallback;
 }
 
-function positiveOr(value, fallback) {
-  const number = Number(value);
-  return Number.isFinite(number) && number > 0 ? number : fallback;
+function thresholdKValue(model) {
+  const value = model.multiplier.thresholdTokens / 1000;
+  // Keep the fractional K boundary; strip binary-float noise without moving it.
+  return String(Number(value.toPrecision(15)));
 }
 
 function maxContextK(model) {
@@ -347,7 +350,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     hitRatePct: Math.max(0, Math.min(100, numberOr(params.get('hit'), 98))),
     outPerTurnK: Math.max(0, numberOr(params.get('out'), 4)),
     displayCurrency: params.get('cur') === 'CNY' ? 'CNY' : 'USD',
-    fxRate: positiveOr(params.get('fx'), DEFAULT_FX_RATE),
+    fxRate: normalizeFxRate(params.get('fx'), DEFAULT_FX_RATE),
   };
 
   renderPage();
@@ -406,7 +409,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
                   </select>
                 </label>
                 <label class="field">USD → CNY fx
-                  <input id="shared-fx" type="number" min="0.01" step="0.01" value="${escapeHtml(state.shared.fxRate)}">
+                  <input id="shared-fx" type="number" min="0.0001" step="0.0001" value="${escapeHtml(state.shared.fxRate)}">
                 </label>
                 <label class="field">Context (K tokens)
                   <input id="shared-context" type="number" min="0" step="1" value="${escapeHtml(state.shared.contextK)}">
@@ -534,12 +537,12 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
           <h4>Long-context multiplier <span class="muted">(attachment: applies only when context &gt; threshold)</span></h4>
           <label class="check-field"><input data-edit-field="multiplierEnabled" type="checkbox" ${model.multiplier.enabled ? 'checked' : ''}> Apply input/output multipliers above the threshold</label>
           <div class="form-grid">
-            <label class="field">Threshold (K tokens) <input data-edit-field="multiplierThresholdK" type="number" min="1" step="1" value="${Math.round(model.multiplier.thresholdTokens / 1000)}"></label>
-            <label class="field">Input × <input data-edit-field="multiplierInput" type="number" min="0.0001" step="0.1" value="${model.multiplier.inputMultiplier}"></label>
-            <label class="field">Output × <input data-edit-field="multiplierOutput" type="number" min="0.0001" step="0.1" value="${model.multiplier.outputMultiplier}"></label>
+            <label class="field">Threshold (K tokens) <input data-edit-field="multiplierThresholdK" type="number" min="1" step="0.0001" value="${thresholdKValue(model)}"></label>
+            <label class="field">Input × <input data-edit-field="multiplierInput" type="number" min="1" step="0.1" value="${model.multiplier.inputMultiplier}"></label>
+            <label class="field">Output × <input data-edit-field="multiplierOutput" type="number" min="1" step="0.1" value="${model.multiplier.outputMultiplier}"></label>
           </div>
           <div class="form-grid mode-grid">${modeSelect}</div>
-          <h4>Catalog-style tiers <span class="muted">(context ≥ minContextTokens; blank fields inherit)</span></h4>
+          <h4>Catalog-style tiers <span class="muted">(context ≥ minContextTokens; blank fields fall back to baseline)</span></h4>
           <div id="tier-rows" class="tier-rows">
             ${model.tiers.map((tier, index) => `
               <div class="tier-editor-row" data-tier-index="${index}">
@@ -585,8 +588,8 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         else if (field === 'maxContextK') state.active.maxContextTokens = numberOrNull(input.value) === null ? null : Number(input.value) * 1000;
         else if (field === 'multiplierEnabled') state.active.multiplier.enabled = input.checked;
         else if (field === 'multiplierThresholdK') state.active.multiplier.thresholdTokens = Math.max(1, numberOr(input.value, 272)) * 1000;
-        else if (field === 'multiplierInput') state.active.multiplier.inputMultiplier = positiveOr(input.value, 1);
-        else if (field === 'multiplierOutput') state.active.multiplier.outputMultiplier = positiveOr(input.value, 1);
+        else if (field === 'multiplierInput') state.active.multiplier.inputMultiplier = clampMultiplier(input.value, 1);
+        else if (field === 'multiplierOutput') state.active.multiplier.outputMultiplier = clampMultiplier(input.value, 1);
         else state.active[field] = numberOrNull(input.value);
         if (state.activeType === 'custom') {
           state.active.key = state.active.provider + '/' + state.active.id;
@@ -1066,7 +1069,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     const fx = root.querySelector('#shared-fx');
     if (fx) {
       fx.addEventListener('input', () => {
-        state.shared.fxRate = positiveOr(fx.value, DEFAULT_FX_RATE);
+        state.shared.fxRate = normalizeFxRate(fx.value, DEFAULT_FX_RATE);
         updateResults();
         syncUrlSoon();
       });
