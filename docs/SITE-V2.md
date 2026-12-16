@@ -280,8 +280,9 @@ largest detail shard is 19,314 bytes gzip, and the name index is 758,967 bytes
 raw / 91,749 bytes gzip. The earlier 168 KB browse-index estimate is not
 reachable with the current row shape; the browse surface uses the full search
 index so the overlay can stay on the compact name index. `scripts/build-site-v2.mjs`
-enforces these ceilings with `checkDataBudgets`; the CI workflow does not run
-site-v2 yet (known follow-up).
+enforces these ceilings with `checkDataBudgets`, and the `site-v2` job in
+`update.yml` runs typecheck, unit tests, build and shell/data validation on pull
+requests.
 
 Additional targets: LCP at most 2.0 s on a simulated 4G mobile profile, CLS below
 0.05, INP below 200 ms, no more than 10 first-load requests on home, and zero
