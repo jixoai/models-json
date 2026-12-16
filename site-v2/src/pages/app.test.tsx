@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -12,9 +12,28 @@ function renderApp(path: string) {
   return { router, ...view };
 }
 
+function dialogContent(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('[data-slot="dialog-content"]');
+}
+
+async function openSearchByClick(user: ReturnType<typeof userEvent.setup>) {
+  const trigger = screen.getAllByRole("button", { name: "Search models" })[0];
+  await user.click(trigger);
+  await screen.findByText("Search models", { selector: '[data-slot="dialog-title"]' });
+  return { trigger, content: dialogContent() as HTMLElement };
+}
+
+async function openSearchByKeyboard(user: ReturnType<typeof userEvent.setup>) {
+  await user.keyboard("{Control>}k{/Control}");
+  await screen.findByText("Search models", { selector: '[data-slot="dialog-title"]' });
+  return dialogContent() as HTMLElement;
+}
+
+let fetchMock: ReturnType<typeof installFetchMock>;
+
 beforeEach(() => {
   clearDataCache();
-  installFetchMock();
+  fetchMock = installFetchMock();
 });
 
 afterEach(() => {
@@ -36,7 +55,7 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/models/");
     expect(await screen.findByRole("heading", { level: 1, name: "Models" })).toBeInTheDocument();
-    expect(await screen.findByText("Showing 1–4 of 4 models")).toBeInTheDocument();
+    expect(await screen.findByText("Showing 1–24 of 34 models")).toBeInTheDocument();
 
     await user.type(screen.getByLabelText("Filter models"), "minimax");
     await waitFor(() => {
@@ -45,12 +64,28 @@ describe("site routes", () => {
     expect((await screen.findAllByText("MiniMax-M3")).length).toBeGreaterThan(0);
   });
 
+  it("pushes pagination entries so back restores the previous page", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/models/");
+    await screen.findByText("Showing 1–24 of 34 models");
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    await screen.findByText("Page 2 of 2");
+    expect(router.state.location.search).toContain("page=2");
+
+    await act(async () => {
+      await router.navigate(-1);
+    });
+    await screen.findByText("Page 1 of 2");
+    expect(router.state.location.search).not.toContain("page=2");
+  });
+
   it("loads a detail page from the lazy shard", async () => {
     renderApp("/models/deepseek/deepseek-flash/");
     expect(await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" })).toBeInTheDocument();
     expect(screen.getByText("Pricing")).toBeInTheDocument();
     expect(screen.getByText("$0.150")).toBeInTheDocument();
     expect(screen.getByText("1.0M tokens")).toBeInTheDocument();
+    expect(document.title).toBe("DeepSeek V4.1 Flash — models-json");
   });
 
   it("renders a catalog detail with slash-containing ids", async () => {
@@ -67,21 +102,30 @@ describe("site routes", () => {
     expect(screen.getByRole("img", { name: /Single-turn cost curve/ })).toBeInTheDocument();
   });
 
+  it("does not load the full search index until the calculator picker is used", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findByText("Total per turn");
+    const hasIndexCall = () =>
+      fetchMock.mock.calls.some((call) => String(call[0]).includes("search-index.json"));
+    expect(hasIndexCall()).toBe(false);
+
+    await user.click(screen.getByLabelText("Search models for the calculator"));
+    await waitFor(() => expect(hasIndexCall()).toBe(true));
+  });
+
   it("opens SearchModel with the keyboard and navigates to a result", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/");
     await screen.findByRole("heading", { level: 1, name: /Every model/ });
 
-    await user.keyboard("{Control>}k{/Control}");
-    const title = await screen.findByText("Search models", { selector: '[data-slot="dialog-title"]' });
-    const content = title.closest('[data-slot="dialog-content"]');
-    expect(content).not.toBeNull();
-    const input = (content as HTMLElement).querySelector<HTMLInputElement>('[data-slot="command-input"]');
+    const content = await openSearchByKeyboard(user);
+    const input = content.querySelector<HTMLInputElement>('[data-slot="command-input"]');
     expect(input).not.toBeNull();
     expect(input?.getAttribute("aria-label")).toBe("Search models by name");
 
     await user.type(input as HTMLInputElement, "minimax");
-    const optionText = await within(content as HTMLElement).findByText("MiniMax-M3", {
+    const optionText = await within(content).findByText("MiniMax-M3", {
       selector: '[data-slot="command-item"] span span',
     });
     const option = optionText.closest('[data-slot="command-item"]');
@@ -92,5 +136,55 @@ describe("site routes", () => {
       expect(router.state.location.pathname).toBe("/models/minimax/MiniMax-M3/");
     });
     expect(await screen.findByRole("heading", { level: 1, name: "MiniMax-M3" })).toBeInTheDocument();
+    await waitFor(() => expect(document.activeElement).toBe(document.getElementById("main")));
+  });
+
+  it("returns focus to the trigger after Escape", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    const { trigger } = await openSearchByClick(user);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("returns focus to the trigger after the scrim closes the dialog", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    const { trigger } = await openSearchByClick(user);
+    const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');
+    expect(backdrop).not.toBeNull();
+    await user.click(backdrop as HTMLElement);
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("returns focus to the header trigger when opened with mod+k", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    await screen.findByRole("heading", { level: 1, name: /Every model/ });
+    const trigger = screen.getAllByRole("button", { name: "Search models" })[0];
+    await openSearchByKeyboard(user);
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+
+  it("supports Home and End in the SearchModel list", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    const content = await openSearchByClick(user).then((result) => result.content);
+    await within(content).findByText(/34 matches/);
+    const input = content.querySelector<HTMLInputElement>('[data-slot="command-input"]');
+    await user.click(input as HTMLInputElement);
+
+    await user.keyboard("{End}");
+    await waitFor(() => {
+      const all = content.querySelectorAll('[data-slot="command-item"]');
+      expect(all[all.length - 1]?.getAttribute("aria-selected")).toBe("true");
+    });
+
+    await user.keyboard("{Home}");
+    await waitFor(() => {
+      const items = content.querySelectorAll('[data-slot="command-item"]');
+      expect(items[0]?.getAttribute("aria-selected")).toBe("true");
+    });
   });
 });

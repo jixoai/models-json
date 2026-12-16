@@ -44,7 +44,8 @@ budgets and that runtime JavaScript does not fetch another origin.
 The app reads only same-origin static payloads under `/site-data/`:
 
 - `catalog-meta.json` — counts, providers, featured rows, shard metadata
-- `search-index.json` — one row per model for browse and the overlay
+- `search-index.json` — full browse rows (context, baseline pricing)
+- `search-names.json` — compact name-only rows for the SearchModel overlay
 - `models/NN.json` — 32 detail shards, `fnv1a32(provider/id) % 32`
 
 `vite-site-data.ts` serves those payloads in `vite dev` and `vite preview` and
@@ -60,18 +61,31 @@ import/export are later slices; the data types already reserve `vendor` and
 
 The calculator ports `../site/assets/lib/pricing.mjs` without changing the
 formula. `src/pricing/pricing.test.ts` compares the port with the original module
-on real catalog models and randomized cases.
+on real catalog models, randomized cases and non-numeric boundaries. The
+calculator loads the full browse index only when its picker is focused or typed
+into; the overlay uses the compact name index. Data budgets are enforced by
+`../scripts/build-site-v2.mjs` and are recorded in `../docs/SITE-V2.md`.
 
 ## Evidence
 
-With `pnpm preview` running:
+With `pnpm preview` running and a clean worktree (evidence itself excluded):
 
 ```bash
+pnpm build
+pnpm preview
 pnpm evidence
 ```
 
 Writes 16 screenshots at 2× device scale (home/browse/detail/calculator × light/dark × 1280/390)
-and a generated `evidence/index.html` report to `evidence/`.
+and a generated `evidence/index.html` report. `evidence/manifest.json` records
+`codeHead`, the build command, a SHA-256 of `dist/`, per-file hashes, console
+errors, overflow counts and `UNCOVERED=0`. The script refuses to run when the
+worktree is dirty, so evidence is always generated from a committed revision and
+committed separately.
+
+Model path segments use a reversible `~HH` escape (`:` → `~3A`, `@` → `~40`,
+`+` → `~2B`). The URL text and the static shell directory text are identical, so
+a standard static server resolves them after one URL decode.
 
 ## Deviations from the design document
 
@@ -81,3 +95,5 @@ and a generated `evidence/index.html` report to `evidence/`.
   static artifact can be validated without changing the Pages workflow.
 - The calculator uses catalog models only; custom models, import/export and the
   `cfg=` share format remain for slice 6.
+- The browse data budget is revised from the design estimate to the measured
+  223 KB search index (260 KB with metadata); see `../docs/SITE-V2.md` section 2.4.

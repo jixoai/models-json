@@ -205,6 +205,47 @@ describe("pricing port matches the current site kernel", () => {
     expect(result.warnings).toContain("cache-missing");
   });
 
+  it("handles non-numeric and null boundary inputs like the oracle", () => {
+    const cases = [
+      {
+        id: "non-numeric",
+        provider: "test",
+        input: "1.5",
+        output: null,
+        cacheRead: Infinity,
+        cacheWrite: NaN,
+        tiers: [{ minContextTokens: "32000", input: "3", output: null }],
+        multiplier: { enabled: "yes", thresholdTokens: "128000", inputMultiplier: "2", outputMultiplier: 0 },
+        maxContext: "1000",
+        longThresholdK: "272",
+      },
+      {
+        id: "negative",
+        provider: "test",
+        input: -1,
+        output: 0,
+        cacheRead: -0,
+        cacheWrite: "nope",
+        maxContextTokens: 0,
+        multiplier: { enabled: true, thresholdTokens: 0, inputMultiplier: -1, outputMultiplier: 0.5 },
+      },
+      {
+        id: "arrays",
+        provider: "test",
+        input: [1],
+        pricing: { baseline: { input: 2, output: 3 }, tiers: [null, { baseline: { input: 4 } }] },
+      },
+    ];
+    for (const raw of cases) {
+      expect(normalizeModelConfig(raw, { custom: true })).toEqual(
+        oracle.normalizeModelConfig(raw, { custom: true }),
+      );
+    }
+    expect(normalizeModelConfig(null).model).toBeNull();
+    expect(normalizeModelConfig([]).model).toBeNull();
+    expect(normalizeModelConfig({ nope: true }).errors.length).toBeGreaterThan(0);
+  });
+
   it("formats token counts and currencies like the site", () => {
     expect(formatTokens(0)).toBe("0");
     expect(formatTokens(1000)).toBe("1K");

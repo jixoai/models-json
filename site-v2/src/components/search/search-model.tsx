@@ -1,5 +1,5 @@
 import { ChevronRightIcon, SearchIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import {
   Command,
@@ -9,6 +9,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  createCommandController,
 } from "@ui-sdk/react/command";
 import {
   Dialog,
@@ -17,33 +18,56 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@ui-sdk/react/dialog";
-import { loadSearchIndex } from "@/data/catalog";
-import type { SearchIndexRow } from "@/data/types";
+import { loadSearchNames } from "@/data/catalog";
+import type { NameRow } from "@/data/types";
 import { modelPath } from "@/lib/routes";
-import { searchNames } from "@/search/name-search";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
+import { searchNamesWithTotal } from "@/search/name-search";
 import { Button } from "@/components/ui/button";
 
 type LoadState =
-  | { status: "idle" | "loading"; models: SearchIndexRow[]; error: null }
-  | { status: "success"; models: SearchIndexRow[]; error: null }
-  | { status: "error"; models: SearchIndexRow[]; error: Error };
+  | { status: "idle" | "loading"; models: NameRow[]; error: null }
+  | { status: "success"; models: NameRow[]; error: null }
+  | { status: "error"; models: NameRow[]; error: Error };
 
-function monogram(model: SearchIndexRow): string {
+function monogram(model: NameRow): string {
   const name = model.displayName.trim();
   const parts = name.split(/[\s._-]+/).filter(Boolean);
   if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
   return name.slice(0, 2).toUpperCase();
 }
 
-export function SearchModel({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function SearchModel({
+  open,
+  onOpenChange,
+  finalFocus,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  finalFocus?: () => HTMLElement | null;
+}) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 100);
+  const controller = useMemo(() => createCommandController(), []);
   const [state, setState] = useState<LoadState>({ status: "idle", models: [], error: null });
 
   const load = () => {
     setState((current) => ({ ...current, status: "loading", error: null }));
-    loadSearchIndex().then(
-      (index) => setState({ status: "success", models: index.models, error: null }),
+    loadSearchNames().then(
+      (index) =>
+        setState({
+          status: "success",
+          models: index.models.map(([provider, id, displayName, kind, vendor, iconName]) => ({
+            provider,
+            id,
+            displayName,
+            kind,
+            vendor,
+            iconName,
+          })),
+          error: null,
+        }),
       (error: unknown) =>
         setState((current) => ({
           status: "error",
@@ -61,12 +85,39 @@ export function SearchModel({ open, onOpenChange }: { open: boolean; onOpenChang
     if (state.status === "idle") load();
   }, [open, state.status]);
 
-  const results = useMemo(() => searchNames(state.models, query, 50), [state.models, query]);
+  const { results, total } = useMemo(
+    () => searchNamesWithTotal(state.models, debouncedQuery, 50),
+    [state.models, debouncedQuery],
+  );
+
+  const moveToEnd = (edge: "first" | "last") => {
+    const model = edge === "first" ? results[0]?.model : results[results.length - 1]?.model;
+    if (model) controller.setValue(model.provider + "/" + model.id, { reason: "imperative" });
+  };
+  const moveToEndRef = useRef(moveToEnd);
+  moveToEndRef.current = moveToEnd;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Home" && event.key !== "End") return;
+      const content = document.querySelector('[data-slot="dialog-content"]');
+      const target = event.target;
+      if (content && target instanceof Node && target !== document.body && !content.contains(target)) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      moveToEndRef.current(event.key === "Home" ? "first" : "last");
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [open]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogBackdrop />
-      <DialogContent>
+      <DialogContent finalFocus={finalFocus} className="m-auto max-sm:m-0">
         <div>
           <DialogTitle>Search models</DialogTitle>
           <DialogDescription>
@@ -77,6 +128,7 @@ export function SearchModel({ open, onOpenChange }: { open: boolean; onOpenChang
           query={query}
           onQueryChange={setQuery}
           filter={false}
+          controller={controller}
           onAction={(value) => {
             const model = state.models.find((entry) => entry.provider + "/" + entry.id === value);
             if (!model) return;
@@ -113,11 +165,13 @@ export function SearchModel({ open, onOpenChange }: { open: boolean; onOpenChang
               <CommandList>
                 <CommandGroup>
                   <CommandGroupLabel>
-                    {results.length} {results.length === 1 ? "match" : "matches"}
-                    {query.trim() ? " for “" + query.trim() + "”" : ""}
+                    {results.length < total
+                      ? "Showing " + results.length + " of " + total + " matches"
+                      : total + (total === 1 ? " match" : " matches")}
+                    {debouncedQuery.trim() ? " for “" + debouncedQuery.trim() + "”" : ""}
                   </CommandGroupLabel>
                   <p role="status" aria-live="polite" className="sr-only">
-                    {results.length} {results.length === 1 ? "model" : "models"} found
+                    {total} {total === 1 ? "model" : "models"} found
                   </p>
                   {results.map(({ model }) => {
                     const key = model.provider + "/" + model.id;

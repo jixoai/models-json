@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -18,34 +19,64 @@ const SearchModel = lazy(() =>
 );
 
 interface SearchContextValue {
-  openSearch: () => void;
+  openSearch: (trigger?: HTMLElement | null) => void;
+  registerTrigger: (element: HTMLElement) => () => void;
 }
 
 const SearchContext = createContext<SearchContextValue | null>(null);
 
 export function SearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const triggers = useRef(new Set<HTMLElement>());
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  const registerTrigger = useCallback((element: HTMLElement) => {
+    triggers.current.add(element);
+    return () => triggers.current.delete(element);
+  }, []);
+
+  const primaryTrigger = useCallback(() => {
+    for (const element of triggers.current) {
+      if (element.isConnected) return element;
+    }
+    return null;
+  }, []);
+
+  const openSearch = useCallback(
+    (trigger?: HTMLElement | null) => {
+      const active = document.activeElement;
+      returnFocus.current =
+        active instanceof HTMLElement && active !== document.body
+          ? active
+          : trigger ?? primaryTrigger();
+      setMounted(true);
+      setOpen(true);
+    },
+    [primaryTrigger],
+  );
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        if (open) setOpen(false);
+        else openSearch();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open, openSearch]);
 
-  const openSearch = useCallback(() => setOpen(true), []);
-  const value = useMemo(() => ({ openSearch }), [openSearch]);
+  const value = useMemo(() => ({ openSearch, registerTrigger }), [openSearch, registerTrigger]);
+  const finalFocus = useCallback(() => returnFocus.current, []);
 
   return (
     <SearchContext.Provider value={value}>
       {children}
-      {open ? (
+      {mounted ? (
         <Suspense fallback={null}>
-          <SearchModel open={open} onOpenChange={setOpen} />
+          <SearchModel open={open} onOpenChange={setOpen} finalFocus={finalFocus} />
         </Suspense>
       ) : null}
     </SearchContext.Provider>
@@ -58,20 +89,28 @@ export function useSearch(): SearchContextValue {
   return value;
 }
 
-export function SearchTrigger({ className, compact = false }: { className?: string; compact?: boolean }) {
-  const { openSearch } = useSearch();
+export function SearchTrigger({ className }: { className?: string }) {
+  const { openSearch, registerTrigger } = useSearch();
+  const ref = useRef<HTMLButtonElement>(null);
   const isApple = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+
+  useEffect(() => {
+    if (ref.current) return registerTrigger(ref.current);
+    return undefined;
+  }, [registerTrigger]);
+
   return (
     <Button
+      ref={ref}
       type="button"
       variant="outline"
-      onClick={openSearch}
-      className={cn("justify-start gap-2 text-muted-foreground", compact && "justify-center px-0", className)}
+      onClick={() => openSearch(ref.current)}
+      className={cn("justify-start gap-2 text-muted-foreground", className)}
       aria-label="Search models"
     >
       <SearchIcon aria-hidden="true" />
-      {compact ? null : <span className="flex-1 text-start font-normal">Search models</span>}
-      {compact ? null : <span className="kbd" aria-hidden="true">{isApple ? "⌘K" : "Ctrl K"}</span>}
+      <span className="hidden flex-1 text-start font-normal sm:block">Search models</span>
+      <span className="kbd hidden sm:inline-flex" aria-hidden="true">{isApple ? "⌘K" : "Ctrl K"}</span>
     </Button>
   );
 }

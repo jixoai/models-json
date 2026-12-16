@@ -1,5 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, XIcon } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ModelCard } from "@/components/model-card";
 import { EmptyPanel, ErrorPanel, LoadingPanel } from "@/components/state-panel";
@@ -74,6 +74,23 @@ export function BrowsePage() {
   const sort = params.get("sort") || "name";
   const pageParam = Number(params.get("page") || "1");
   const state = useAsyncData(loadSearchIndex, []);
+  const [queryInput, setQueryInput] = useState(q);
+
+  useEffect(() => {
+    setQueryInput(q);
+  }, [q]);
+
+  useEffect(() => {
+    if (queryInput === q) return;
+    const timer = window.setTimeout(() => {
+      const next = new URLSearchParams(params);
+      if (queryInput) next.set("q", queryInput);
+      else next.delete("q");
+      next.delete("page");
+      setParams(next, { replace: true });
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [queryInput, q, params, setParams]);
 
   usePageMeta(
     (q ? "Search “" + q + "”" : "Models") + " — models-json",
@@ -108,10 +125,13 @@ export function BrowsePage() {
     if (!value || value === ALL || (key === "sort" && value === "name")) next.delete(key);
     else next.set(key, value);
     if (key !== "page") next.delete("page");
-    setParams(next, { replace: true });
+    setParams(next);
   };
 
-  const clear = () => setParams(new URLSearchParams(), { replace: true });
+  const clear = () => {
+    setQueryInput("");
+    setParams(new URLSearchParams());
+  };
 
   if (state.status === "loading") {
     return <LoadingPanel label="Loading the model index" rows={5} />;
@@ -138,8 +158,8 @@ export function BrowsePage() {
               type="search"
               aria-label="Filter models"
               placeholder="Filter by name, provider or id…"
-              value={q}
-              onChange={(event) => update("q", event.target.value)}
+              value={queryInput}
+              onChange={(event) => setQueryInput(event.target.value)}
               className="ps-8"
             />
           </div>

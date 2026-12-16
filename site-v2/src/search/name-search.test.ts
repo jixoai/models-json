@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SearchIndexRow } from "@/data/types";
-import { normalizeText, scoreName, searchNames, tokenize } from "./name-search";
+import { normalizeText, scoreName, searchNames, searchNamesWithTotal, tokenize } from "./name-search";
 
 const rows: SearchIndexRow[] = [
   {
@@ -71,5 +71,12 @@ describe("SearchModel name matching", () => {
       "Claude Opus 4.6",
       "DeepSeek V4.1 Flash",
     ]);
+  });
+
+  it("reports the total match count separately from the rendered limit", () => {
+    const page = searchNamesWithTotal(rows, "gpt", 1);
+    expect(page.results).toHaveLength(1);
+    expect(page.total).toBe(2);
+    expect(searchNamesWithTotal(rows, "zzz", 50)).toEqual({ results: [], total: 0 });
   });
 });

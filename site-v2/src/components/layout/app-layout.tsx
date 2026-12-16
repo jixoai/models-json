@@ -1,10 +1,27 @@
-import { Suspense, type ReactNode } from "react";
-import { Outlet, ScrollRestoration } from "react-router";
+import { Suspense, useEffect, useRef, type ReactNode } from "react";
+import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SearchProvider } from "@/components/search/search-provider";
 
+function useRouteFocus(): void {
+  const location = useLocation();
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      const main = document.getElementById("main");
+      if (main && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname]);
+}
+
 export function AppLayout({ children }: { children?: ReactNode }) {
+  useRouteFocus();
   return (
     <SearchProvider>
       <a className="skip-link" href="#main">Skip to content</a>

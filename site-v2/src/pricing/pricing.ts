@@ -553,7 +553,7 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
       multiplierSource.thresholdTokens,
       multiplierSource.threshold_tokens,
       record.longThresholdTokens,
-      typeof record.longThresholdK === "number" ? record.longThresholdK * 1000 : null,
+      record.longThresholdK ? Number(record.longThresholdK) * 1000 : null,
       attachmentThresholdK !== null ? attachmentThresholdK * 1000 : null,
     ) ?? 272000;
   const multiplier: ModelMultiplier = {
@@ -577,14 +577,14 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     record.contextWindow,
     pricing.maxContextTokens,
     record.maxContextTokens,
-    typeof record.maxContext === "number" ? record.maxContext * 1000 : null,
+    record.maxContext ? Number(record.maxContext) * 1000 : null,
   );
   const maxContextTokens = firstPrice(
     pricing.maxContextTokens,
     record.maxContextTokens,
     capabilities.contextWindow,
     record.contextWindow,
-    typeof record.maxContext === "number" ? record.maxContext * 1000 : null,
+    record.maxContext ? Number(record.maxContext) * 1000 : null,
   );
 
   const id = String(record.id ?? record.model ?? record.name ?? options.id ?? "custom-model").trim() || "custom-model";

@@ -10,9 +10,11 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function initialTheme(): Theme {
-  if (typeof localStorage !== "undefined") {
+  try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    // Storage can be unavailable; fall through to the system preference.
   }
   if (typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: dark)").matches) {
     return "dark";

@@ -1,7 +1,7 @@
 // Name-only scoring for the SearchModel overlay. Provider, family and
 // description are deliberately excluded; ties are deterministic.
 
-import type { SearchIndexRow } from "@/data/types";
+import type { NameRow } from "@/data/types";
 
 export function normalizeText(value: unknown): string {
   return String(value ?? "")
@@ -40,13 +40,12 @@ export function scoreName(name: string, tokens: string[]): number {
   return total;
 }
 
-export function searchNames(
-  models: SearchIndexRow[],
+export function rankNames<T extends NameRow>(
+  models: T[],
   query: string,
-  limit = 50,
-): Array<{ model: SearchIndexRow; score: number }> {
+): Array<{ model: T; score: number }> {
   const tokens = tokenize(query);
-  const scored: Array<{ model: SearchIndexRow; score: number }> = [];
+  const scored: Array<{ model: T; score: number }> = [];
   for (const model of models) {
     const score = scoreName(model.displayName, tokens);
     if (tokens.length > 0 && score === 0) continue;
@@ -60,5 +59,22 @@ export function searchNames(
     if (provider !== 0) return provider;
     return a.model.id.localeCompare(b.model.id);
   });
-  return scored.slice(0, Math.max(0, limit));
+  return scored;
+}
+
+export function searchNames<T extends NameRow>(
+  models: T[],
+  query: string,
+  limit = 50,
+): Array<{ model: T; score: number }> {
+  return rankNames(models, query).slice(0, Math.max(0, limit));
+}
+
+export function searchNamesWithTotal<T extends NameRow>(
+  models: T[],
+  query: string,
+  limit = 50,
+): { results: Array<{ model: T; score: number }>; total: number } {
+  const ranked = rankNames(models, query);
+  return { results: ranked.slice(0, Math.max(0, limit)), total: ranked.length };
 }

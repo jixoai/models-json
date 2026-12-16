@@ -265,13 +265,23 @@ separately so a data regression cannot hide inside a JavaScript budget.
 
 | Route | JavaScript | CSS | Data on first load | Icons above the fold |
 | --- | --- | --- | --- | --- |
-| Home `/` | 180 KB | 40 KB | 13 KB metadata | 30 KB |
-| Browse `/models/` | 210 KB | 40 KB | 13 KB metadata + 168 KB browse index; the 115 KB name index is only for the overlay | 30 KB |
-| Model `/models/...` | 190 KB | 40 KB | 18 KB one shard | 10 KB |
+| Home `/` | 180 KB | 40 KB | 14 KB metadata | 30 KB |
+| Browse `/models/` | 210 KB | 40 KB | 13 KB metadata + 223 KB search index; the 90 KB name index is only for the overlay | 30 KB |
+| Model `/models/...` | 190 KB | 40 KB | 32 KB: 13 KB metadata + at most 18.9 KB one shard | 10 KB |
 | Vendor `/vendors/<id>/` | 190 KB | 40 KB | 30 KB vendor data | 10 KB |
-| Calculator `/calculator/` | 220 KB | 40 KB | 18 KB one shard | 5 KB |
+| Calculator `/calculator/` | 220 KB | 40 KB | 32 KB initial: 13 KB metadata + at most 18.9 KB one shard; the 90 KB name index loads only when the picker is used | 5 KB |
 | Icon service `/icons/` | 200 KB | 40 KB | 60 KB manifest | 50 KB |
-| Hard ceiling | 250 KB on any route | 40 KB | n/a | n/a |
+| Hard ceiling | 250 KB on any route | 40 KB | 260 KB browse, 34 KB model/calculator initial, 112 KB overlay | n/a |
+
+The data column was revised on 2026-12-17 after the slice-1 measurement at
+catalog snapshot `2026-12-16`: metadata is 64,975 bytes raw / 13,166 bytes gzip
+(level 9), the search index is 2,640,262 bytes raw / 228,602 bytes gzip, the
+largest detail shard is 19,314 bytes gzip, and the name index is 758,967 bytes
+raw / 91,749 bytes gzip. The earlier 168 KB browse-index estimate is not
+reachable with the current row shape; the browse surface uses the full search
+index so the overlay can stay on the compact name index. `scripts/build-site-v2.mjs`
+enforces these ceilings with `checkDataBudgets`; the CI workflow does not run
+site-v2 yet (known follow-up).
 
 Additional targets: LCP at most 2.0 s on a simulated 4G mobile profile, CLS below
 0.05, INP below 200 ms, no more than 10 first-load requests on home, and zero
@@ -387,7 +397,7 @@ RTL:
 | --- | --- | --- |
 | `/` | Home: snapshot summary, search trigger, featured models and vendors, release artifacts. | 200 static shell |
 | `/models/` | The single browse-and-search surface. Query state: `q`, `vendor`, `kind`, `sort`, `page`, `lang`. | 200 static shell |
-| `/models/<provider>/<id>/` | Canonical model page. `<id>` may contain slashes; each segment is URL-encoded. | 200 shell per model |
+| `/models/<provider>/<id>/` | Canonical model page. `<id>` may contain slashes; each segment uses the reversible `~HH` escape below. | 200 shell per model |
 | `/vendors/` | Vendor index, grouped by kind and model count. | 200 static shell |
 | `/vendors/<vendor>/` | Vendor page: brand, families, models across providers, price range. | 200 shell per vendor |
 | `/calculator/` | Price calculator, catalog import, custom models, share URLs. | 200 static shell |
@@ -407,6 +417,8 @@ https://models.jixoai.com/
 https://models.jixoai.com/models/
 https://models.jixoai.com/models/deepseek/deepseek-v4-pro/
 https://models.jixoai.com/models/abacus/MiniMaxAI/MiniMax-M3/
+https://models.jixoai.com/models/amazon-bedrock/amazon.nova-2-lite-v1~3A0/
+https://models.jixoai.com/models/cloudflare-workers-ai/~40cf/aisingapore/gemma-sea-lion-v4-27b-it/
 https://models.jixoai.com/vendors/
 https://models.jixoai.com/vendors/deepseek/
 https://models.jixoai.com/calculator/?model=deepseek%2Fdeepseek-v4-pro
@@ -415,6 +427,12 @@ https://models.jixoai.com/icons/?icon=deepseek&sizes=64%2C128&formats=svg%2Cwebp
 
 Model ids with slashes stay readable: the first segment after `/models/` is the
 provider, and the remaining segments are joined back into the id.
+
+Path segments use a reversible URL-safe escape instead of percent-encoding:
+each UTF-16 code unit outside `A-Za-z0-9._-` becomes `~HH` (`:` is `~3A`, `@`
+is `~40`, `+` is `~2B`, and a literal `~` is `~7E`). The same text is the URL
+segment and the static shell directory name, so a standard static server finds
+the file after one URL decode. Percent-encoded segments are not canonical.
 
 ### 3.2 Merging browse and search
 
@@ -496,12 +514,14 @@ Shell construction:
    parses `location.pathname`, selects the route, and loads one detail shard.
 
 Model ids at the current snapshot contain only `A-Za-z0-9._~:@/+-`; there are no
-spaces, `#`, or `?`, and no case-insensitive collisions. The generator still
-splits the id on `/`, URL-encodes each segment, and refuses to write a shell for
-an unsafe segment rather than inventing a lossy slug. If a future upstream id
-contains an unsafe character, the generator fails the build and the route
-registry gains an explicit deterministic mapping; it never silently changes an
-existing URL.
+spaces, `#`, or `?`, and no case-insensitive collisions. The generator splits the
+id on `/`, applies the reversible `~HH` escape from section 3.1, and refuses to
+write a shell for an unsafe raw segment rather than inventing a lossy slug. The
+URL text and the shell directory text are identical, so a colon or `@` never
+appears in a directory name and a standard static server resolves the URL after
+one decode. The slice-1 build was sampled with `python3 -m http.server` for
+`~3A`, `~40`, and slash-containing ids; GitHub Pages is not deployed by this
+change and its handling of these names has not been verified.
 
 Shell size estimate: about 2.0 to 2.5 KB each after minification, so 10,387
 shells add about 21 to 26 MB to the published site. The current site is 9.5 MB;

@@ -38,8 +38,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5">
-          <SearchTrigger className="hidden w-56 sm:flex" />
-          <SearchTrigger compact className="size-8 sm:hidden" />
+          <SearchTrigger className="size-8 justify-center px-0 sm:w-56 sm:justify-start sm:px-2.5" />
           <ThemeToggle />
           <a
             href={GITHUB_URL}

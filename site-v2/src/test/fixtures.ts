@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 import { shardFor, shardName } from "@/data/catalog";
-import type { CatalogMeta, CatalogModelDetail, SearchIndexRow } from "@/data/types";
+import type { CatalogMeta, CatalogModelDetail, SearchIndexRow, SearchNameTuple } from "@/data/types";
 
 function searchRow(model: CatalogModelDetail): SearchIndexRow {
   const baseline = model.pricing?.baseline;
@@ -120,7 +120,27 @@ export const testModels: CatalogModelDetail[] = [
   },
 ];
 
-export const testSearchRows = testModels.map(searchRow);
+const bulkRows: SearchIndexRow[] = Array.from({ length: 30 }, (_, index) => ({
+  provider: "bulk",
+  id: "model-" + String(index + 1).padStart(2, "0"),
+  displayName: "Bulk Model " + String(index + 1).padStart(2, "0"),
+  kind: "llm",
+  family: null,
+  contextWindow: 128_000,
+  releaseDate: null,
+  pricing: { input: 1, output: 2, cacheRead: null, cacheWrite: null, tierCount: 0 },
+}));
+
+export const testSearchRows = [...testModels.map(searchRow), ...bulkRows];
+
+export const testSearchNames: SearchNameTuple[] = testSearchRows.map((model) => [
+  model.provider,
+  model.id,
+  model.displayName,
+  model.kind,
+  model.vendor ?? null,
+  model.iconName ?? null,
+]);
 
 export const testMeta: CatalogMeta = {
   schemaVersion: 1,
@@ -128,14 +148,14 @@ export const testMeta: CatalogMeta = {
   generatedFrom: "dist/models.json",
   asOf: "2026-12-16",
   counts: {
-    models: testModels.length,
-    providers: 4,
-    withBaseline: 3,
-    withoutBaseline: 1,
+    models: testSearchRows.length,
+    providers: 5,
+    withBaseline: testSearchRows.filter((model) => model.pricing?.input != null).length,
+    withoutBaseline: testSearchRows.filter((model) => model.pricing?.input == null).length,
     withTiers: 1,
-    liteModels: testModels.length,
-    liteProviders: 4,
-    kinds: { llm: 3, image: 1 },
+    liteModels: testSearchRows.length,
+    liteProviders: 5,
+    kinds: { llm: testSearchRows.length - 1, image: 1 },
   },
   selection: {
     policy: "mainstream-or-recent",
@@ -156,6 +176,7 @@ export const testMeta: CatalogMeta = {
     { id: "minimax", name: "MiniMax" },
     { id: "abacus", name: "Abacus" },
     { id: "example", name: "Example" },
+    { id: "bulk", name: "Bulk" },
   ],
   sources: [
     { id: "models.dev", url: "https://models.dev/api.json", status: "available" },
@@ -194,6 +215,14 @@ export function installFetchMock() {
     if (path === "/site-data/catalog-meta.json") return json(testMeta);
     if (path === "/site-data/search-index.json") {
       return json({ schemaVersion: 1, source: "dist/models.json", count: testSearchRows.length, models: testSearchRows });
+    }
+    if (path === "/site-data/search-names.json") {
+      return json({
+        schemaVersion: 1,
+        source: "dist/models.json",
+        count: testSearchNames.length,
+        models: testSearchNames,
+      });
     }
     const shardMatch = /^\/site-data\/models\/([0-9a-f]{2})\.json$/.exec(path);
     if (shardMatch) {

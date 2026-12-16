@@ -26,14 +26,15 @@ export function ModelPage() {
   const provider = route.name === "detail" ? route.provider : "";
   const id = route.name === "detail" ? route.id : "";
 
-  usePageMeta(
-    route.name === "detail" ? provider + "/" + id + " — models-json" : "Model not found — models-json",
-    "Parameters, context window, capabilities and published prices for this model.",
-  );
-
   const modelState = useAsyncData(
     () => (provider && id ? loadModel(provider, id) : Promise.resolve(null)),
     [provider, id],
+  );
+  const titleName =
+    modelState.data?.displayName ?? (route.name === "detail" ? provider + "/" + id : "Model not found");
+  usePageMeta(
+    titleName + " — models-json",
+    "Parameters, context window, capabilities and published prices for this model.",
   );
   const metaState = useAsyncData(loadMeta, []);
   const sourceUrls = useMemo(() => {

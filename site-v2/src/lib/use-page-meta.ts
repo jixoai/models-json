@@ -18,6 +18,6 @@ export function usePageMeta(title: string, description: string): void {
     document.title = title;
     setMeta("description", description);
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = canonicalFor(location.pathname);
+    if (canonical) canonical.href = canonicalFor(location.pathname, location.search);
   }, [title, description, location.pathname]);
 }

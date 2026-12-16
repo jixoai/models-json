@@ -1,15 +1,19 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const EVIDENCE = path.resolve(HERE, "..", "evidence");
+const SITE_ROOT = path.resolve(HERE, "..");
+const REPO_ROOT = path.resolve(HERE, "..", "..");
+const EVIDENCE = path.resolve(SITE_ROOT, "evidence");
+const DIST = path.resolve(SITE_ROOT, "dist");
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:13681";
 const DEVICE_SCALE_FACTOR = 2;
+const BUILD_COMMAND = process.env.EVIDENCE_BUILD_COMMAND || "pnpm --prefix site-v2 build";
 
 const ROUTES = [
   {
@@ -41,6 +45,26 @@ const VIEWPORTS = [
 
 const THEMES = ["light", "dark"];
 
+function git(args) {
+  return execFileSync("git", args, { cwd: REPO_ROOT, encoding: "utf8" }).trim();
+}
+
+function assertCleanWorktree() {
+  const status = git([
+    "status",
+    "--porcelain",
+    "--untracked-files=all",
+    "--",
+    ".",
+    ":(exclude)site-v2/evidence",
+  ]);
+  if (status) {
+    throw new Error(
+      "Evidence must be generated from a clean worktree; commit the code first.\n" + status,
+    );
+  }
+}
+
 function chromePath() {
   const candidates = [
     process.env.CHROME_PATH,
@@ -57,12 +81,27 @@ function chromePath() {
   return found;
 }
 
-function commit() {
-  try {
-    return execFileSync("git", ["rev-parse", "HEAD"], { cwd: HERE, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
+async function artifactHash() {
+  if (!existsSync(DIST)) throw new Error("site-v2/dist is missing; run " + BUILD_COMMAND);
+  const hash = createHash("sha256");
+  const files = [];
+  async function walk(current) {
+    for (const entry of (await readdir(current, { withFileTypes: true })).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    )) {
+      const target = path.join(current, entry.name);
+      if (entry.isDirectory()) await walk(target);
+      else if (entry.isFile()) files.push(target);
+    }
   }
+  await walk(DIST);
+  for (const file of files) {
+    hash.update(path.relative(DIST, file));
+    hash.update("\0");
+    hash.update(await readFile(file));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
 }
 
 async function waitForReady(page, ready) {
@@ -72,6 +111,10 @@ async function waitForReady(page, ready) {
 }
 
 async function main() {
+  assertCleanWorktree();
+  if (!existsSync(path.join(DIST, "index.html"))) {
+    throw new Error("site-v2/dist is missing; run " + BUILD_COMMAND);
+  }
   await mkdir(EVIDENCE, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: chromePath() });
   const screenshots = [];
@@ -115,7 +158,7 @@ async function main() {
         }
         const file = path.join(EVIDENCE, route.name + "-" + theme + "-" + viewport.width + ".png");
         await page.screenshot({ path: file, fullPage: true });
-        const bytes = await (await import("node:fs/promises")).readFile(file);
+        const bytes = await readFile(file);
         screenshots.push({
           route: route.name,
           path: route.path,
@@ -132,12 +175,24 @@ async function main() {
   }
 
   await browser.close();
+  const expected = ROUTES.length * THEMES.length * VIEWPORTS.length;
+  const matrix = {
+    routes: ROUTES.map((route) => route.name),
+    themes: THEMES,
+    widths: VIEWPORTS.map((viewport) => viewport.width),
+    expected,
+    covered: screenshots.length,
+    uncovered: Math.max(0, expected - screenshots.length),
+  };
   const manifest = {
-    commit: commit(),
+    codeHead: git(["rev-parse", "HEAD"]),
     baseUrl: BASE_URL,
+    buildCommand: BUILD_COMMAND,
+    artifactHash: await artifactHash(),
     deviceScaleFactor: DEVICE_SCALE_FACTOR,
     generatedAt: new Date().toISOString(),
     browser: chromePath(),
+    matrix,
     screenshots,
     consoleErrors,
     overflows,
@@ -169,17 +224,26 @@ async function main() {
   const report = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>site v2 evidence</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:2rem;background:#f4f4f5;color:#18181b}h1{font-size:1.5rem}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}figure{margin:0;background:#fff;border:1px solid #d4d4d8;border-radius:12px;overflow:hidden}img{display:block;width:100%;height:auto;background:#e4e4e7}figcaption{padding:.6rem .8rem;font-size:.8rem;color:#52525b}</style>
 </head><body><h1>models-json site v2 evidence</h1>
-<p>Commit ${manifest.commit} · ${screenshots.length} screenshots · console errors: ${consoleErrors.length} · horizontal overflows: ${overflows.length}</p>
+<p>Code head ${manifest.codeHead} · artifact ${manifest.artifactHash.slice(0, 12)} · ${screenshots.length}/${expected} screenshots · UNCOVERED=${matrix.uncovered} · console errors: ${consoleErrors.length} · horizontal overflows: ${overflows.length}</p>
 <main>${cards}</main></body></html>`;
   await writeFile(path.join(EVIDENCE, "index.html"), report);
   console.log(
     JSON.stringify(
-      { screenshots: screenshots.length, consoleErrors: consoleErrors.length, overflows: overflows.length },
+      {
+        codeHead: manifest.codeHead,
+        artifactHash: manifest.artifactHash,
+        screenshots: screenshots.length,
+        uncovered: matrix.uncovered,
+        consoleErrors: consoleErrors.length,
+        overflows: overflows.length,
+      },
       null,
       2,
     ),
   );
-  if (consoleErrors.length > 0 || overflows.length > 0) process.exitCode = 1;
+  if (consoleErrors.length > 0 || overflows.length > 0 || matrix.uncovered > 0) {
+    process.exitCode = 1;
+  }
 }
 
 main().catch((error) => {

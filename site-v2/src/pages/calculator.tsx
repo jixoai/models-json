@@ -68,7 +68,11 @@ export function CalculatorPage() {
   const [params, setParams] = useSearchParams();
   const requestedKey = params.get("model") || "";
   const metaState = useAsyncData(loadMeta, []);
-  const indexState = useAsyncData(loadSearchIndex, []);
+  const [pickerRequested, setPickerRequested] = useState(false);
+  const indexState = useAsyncData(
+    () => (pickerRequested ? loadSearchIndex() : Promise.resolve(null)),
+    [pickerRequested],
+  );
   const defaultKey = metaState.data?.featured?.[0] ? keyOf(metaState.data.featured[0]) : "";
   const [modelKey, setModelKey] = useState(requestedKey);
   const [pickerQuery, setPickerQuery] = useState("");
@@ -179,11 +183,15 @@ export function CalculatorPage() {
               aria-label="Search models for the calculator"
               placeholder="Search by model name…"
               value={pickerQuery}
-              onChange={(event) => setPickerQuery(event.target.value)}
+              onFocus={() => setPickerRequested(true)}
+              onChange={(event) => {
+                setPickerRequested(true);
+                setPickerQuery(event.target.value);
+              }}
               className="ps-8"
             />
           </div>
-          {indexState.status === "loading" ? (
+          {pickerRequested && indexState.status === "loading" ? (
             <p role="status" className="text-sm text-muted-foreground">Loading the model index…</p>
           ) : null}
           {indexState.status === "error" ? (
@@ -212,7 +220,7 @@ export function CalculatorPage() {
                 );
               })}
             </div>
-          ) : pickerQuery.trim() && indexState.status === "success" ? (
+          ) : pickerQuery.trim() && pickerRequested && indexState.status === "success" ? (
             <p className="text-sm text-muted-foreground">No model name matches “{pickerQuery.trim()}”.</p>
           ) : null}
           {modelKey ? (

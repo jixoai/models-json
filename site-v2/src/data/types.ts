@@ -144,6 +144,31 @@ export interface SearchIndex {
   models: SearchIndexRow[];
 }
 
+export type SearchNameTuple = [
+  provider: string,
+  id: string,
+  displayName: string,
+  kind: string,
+  vendor: string | null,
+  iconName: string | null,
+];
+
+export interface SearchNameIndex {
+  schemaVersion: number;
+  source: string;
+  count: number;
+  models: SearchNameTuple[];
+}
+
+export interface NameRow {
+  provider: string;
+  id: string;
+  displayName: string;
+  kind: string;
+  vendor?: string | null;
+  iconName?: string | null;
+}
+
 export interface DetailShard {
   schemaVersion: number;
   shard: number;

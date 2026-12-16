@@ -7,6 +7,7 @@ const SITE_ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 interface SiteData {
   searchText: string;
+  nameText: string;
   metaText: string;
   chunkTexts: string[];
 }
@@ -23,8 +24,12 @@ async function loadSiteData(): Promise<SiteData> {
     readFile(path.resolve(SITE_ROOT, "../dist/models.lite.json"), "utf8"),
   ]);
   const data = buildSiteData(JSON.parse(catalogText), JSON.parse(liteText));
+  const { searchNamesText } = await import(
+    pathToFileURL(path.resolve(SITE_ROOT, "../scripts/build-site-v2-data.mjs")).href
+  );
   cached = {
     searchText: data.searchText,
+    nameText: searchNamesText(data.searchIndex),
     metaText: data.metaText,
     chunkTexts: data.chunkTexts,
   };
@@ -41,6 +46,7 @@ function middleware(data: SiteData): Connect.NextHandleFunction {
     }
     let body: string | undefined;
     if (pathname === "/site-data/search-index.json") body = data.searchText;
+    else if (pathname === "/site-data/search-names.json") body = data.nameText;
     else if (pathname === "/site-data/catalog-meta.json") body = data.metaText;
     else {
       const match = /^\/site-data\/models\/([0-9a-f]{2})\.json$/.exec(pathname);
@@ -88,6 +94,7 @@ export function siteDataPlugin(): Plugin {
       const outDir = path.resolve(SITE_ROOT, config.build.outDir);
       await mkdir(path.join(outDir, "site-data", "models"), { recursive: true });
       await writeFile(path.join(outDir, "site-data", "search-index.json"), data.searchText, "utf8");
+      await writeFile(path.join(outDir, "site-data", "search-names.json"), data.nameText, "utf8");
       await writeFile(path.join(outDir, "site-data", "catalog-meta.json"), data.metaText, "utf8");
       for (const [shard, text] of data.chunkTexts.entries()) {
         await writeFile(

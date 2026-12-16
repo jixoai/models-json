@@ -1,4 +1,5 @@
-@layer ui-sdk;
+/* ui-sdk sits above preflight but below Tailwind utilities. */
+@layer theme, base, ui-sdk, components, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";

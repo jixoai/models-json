@@ -2,7 +2,7 @@
 // there is no runtime network beyond this origin. Later slices extend this
 // module with vendor and icon overlays without changing these entry points.
 
-import type { CatalogMeta, CatalogModelDetail, DetailShard, SearchIndex } from "./types";
+import type { CatalogMeta, CatalogModelDetail, DetailShard, SearchIndex, SearchNameIndex } from "./types";
 
 export const SITE_DATA_BASE = "/site-data";
 export const DEFAULT_SHARD_COUNT = 32;
@@ -53,6 +53,10 @@ export function loadMeta(): Promise<CatalogMeta> {
 
 export function loadSearchIndex(): Promise<SearchIndex> {
   return fetchJson<SearchIndex>(SITE_DATA_BASE + "/search-index.json");
+}
+
+export function loadSearchNames(): Promise<SearchNameIndex> {
+  return fetchJson<SearchNameIndex>(SITE_DATA_BASE + "/search-names.json");
 }
 
 export function loadDetailShard(shard: number, shardCount = DEFAULT_SHARD_COUNT): Promise<DetailShard> {

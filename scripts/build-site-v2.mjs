@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { buildSiteData, SITE_ORIGIN, shardName } from "./build-site.mjs";
+import { searchNamesText } from "./build-site-v2-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUT = path.join(ROOT, "_site-v2");
@@ -72,6 +73,22 @@ export function assertSafeModelSegment(segment) {
   }
 }
 
+export function encodeModelSegment(segment) {
+  let out = "";
+  for (let index = 0; index < segment.length; index += 1) {
+    const char = segment[index];
+    if (/^[A-Za-z0-9._-]$/.test(char)) {
+      out += char;
+    } else {
+      const code = segment.charCodeAt(index);
+      out += code <= 0xff
+        ? "~" + code.toString(16).toUpperCase().padStart(2, "0")
+        : "~x" + code.toString(16).toUpperCase().padStart(4, "0");
+    }
+  }
+  return out;
+}
+
 export function modelShellPath(provider, id) {
   assertSafeModelSegment(provider);
   const idSegments = String(id).split("/");
@@ -79,9 +96,9 @@ export function modelShellPath(provider, id) {
   for (const segment of idSegments) assertSafeModelSegment(segment);
   return (
     "models/" +
-    encodeURIComponent(provider) +
+    encodeModelSegment(provider) +
     "/" +
-    idSegments.map((segment) => encodeURIComponent(segment)).join("/") +
+    idSegments.map((segment) => encodeModelSegment(segment)).join("/") +
     "/index.html"
   );
 }
@@ -162,11 +179,12 @@ async function writeSiteData(outDir, catalog, lite) {
   const dataDir = path.join(outDir, "site-data");
   await mkdir(path.join(dataDir, "models"), { recursive: true });
   await writeFile(path.join(dataDir, "search-index.json"), data.searchText, "utf8");
+  await writeFile(path.join(dataDir, "search-names.json"), searchNamesText(data.searchIndex), "utf8");
   await writeFile(path.join(dataDir, "catalog-meta.json"), data.metaText, "utf8");
   for (const [shard, text] of data.chunkTexts.entries()) {
     await writeFile(path.join(dataDir, "models", shardName(shard) + ".json"), text, "utf8");
   }
-  return { data, meta: data.meta };
+  return { data, meta: data.meta, searchNamesText: searchNamesText(data.searchIndex) };
 }
 
 async function writeShells(outDir, template, searchRows, options) {
@@ -236,6 +254,50 @@ async function collectHtml(dir) {
   return files;
 }
 
+export async function checkDataBudgets(outDir, meta) {
+  const dataDir = path.join(outDir, "site-data");
+  const gzip = (bytes) => gzipSync(bytes, { level: 9 }).length;
+  const metaBytes = gzip(await readFile(path.join(dataDir, "catalog-meta.json")));
+  const searchBytes = gzip(await readFile(path.join(dataDir, "search-index.json")));
+  const nameBytes = gzip(await readFile(path.join(dataDir, "search-names.json")));
+  const shardBytes = [];
+  for (let shard = 0; shard < meta.shards.count; shard += 1) {
+    shardBytes.push(gzip(await readFile(path.join(dataDir, "models", shardName(shard) + ".json"))));
+  }
+  const maxShardBytes = Math.max(...shardBytes);
+  const budgets = {
+    home: { payload: "catalog-meta.json", gzipBytes: metaBytes, budgetBytes: 14 * 1024 },
+    browse: {
+      payload: "catalog-meta.json + search-index.json",
+      gzipBytes: metaBytes + searchBytes,
+      budgetBytes: 260 * 1024,
+    },
+    model: {
+      payload: "catalog-meta.json + largest shard",
+      gzipBytes: metaBytes + maxShardBytes,
+      budgetBytes: 34 * 1024,
+    },
+    calculatorInitial: {
+      payload: "catalog-meta.json + largest shard (search index is lazy)",
+      gzipBytes: metaBytes + maxShardBytes,
+      budgetBytes: 34 * 1024,
+    },
+    searchOverlay: {
+      payload: "search-names.json",
+      gzipBytes: nameBytes,
+      budgetBytes: 112 * 1024,
+    },
+  };
+  for (const [route, budget] of Object.entries(budgets)) {
+    if (budget.gzipBytes > budget.budgetBytes) {
+      throw new Error(
+        "data budget exceeded for " + route + ": " + budget.gzipBytes + " > " + budget.budgetBytes,
+      );
+    }
+  }
+  return { ...budgets, shards: { count: shardBytes.length, maxBytes: maxShardBytes } };
+}
+
 async function bundleReport(outDir) {
   const manifestPath = path.join(outDir, ".vite", "manifest.json");
   if (!(await pathExists(manifestPath))) throw new Error("missing Vite manifest");
@@ -276,6 +338,12 @@ async function bundleReport(outDir) {
 async function validateSiteData(outDir, meta, searchIndex) {
   if (searchIndex.count !== meta.counts.models) {
     throw new Error("search index count " + searchIndex.count + " != catalog " + meta.counts.models);
+  }
+  const nameIndex = JSON.parse(
+    await readFile(path.join(outDir, "site-data", "search-names.json"), "utf8"),
+  );
+  if (nameIndex.count !== searchIndex.count || nameIndex.models.length !== searchIndex.count) {
+    throw new Error("name index count " + nameIndex.count + " != " + searchIndex.count);
   }
   const seen = new Set();
   let shardModels = 0;
@@ -346,6 +414,7 @@ export async function buildSiteV2({
   await validateSiteData(resolvedOut, meta, searchIndex);
   await validateNoExternalRuntime(resolvedOut);
   const bundles = await bundleReport(resolvedOut);
+  const dataBudgets = await checkDataBudgets(resolvedOut, meta);
 
   return {
     outDir: resolvedOut,
@@ -354,6 +423,7 @@ export async function buildSiteV2({
     models: searchIndex.count,
     payloads: data.payloads,
     bundles,
+    dataBudgets,
   };
 }
 
@@ -397,6 +467,7 @@ async function main() {
           totalCssGzipBytes: result.bundles.totalCssGzipBytes,
           largestJs: result.bundles.largestJs,
         },
+        dataBudgets: result.dataBudgets,
       },
       null,
       2,
