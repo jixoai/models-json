@@ -41,7 +41,7 @@ This repository is a **producer of data**, not a runtime service:
 | `scripts/release-notes.mjs` | Generates release notes with counts, source revisions, and asset digests. |
 | `site/` | Source template and `CNAME` (`models.jixoai.com`) for the static site. |
 | `.github/workflows/update.yml` | Daily build, validation, commit-if-changed, and release publishing workflow. |
-| `.github/workflows/pages.yml` | Builds the site and publishes it to the `gh-pages` branch (GitHub Pages). |
+| `.github/workflows/pages.yml` | Builds the site and deploys it via GitHub Actions Pages (`actions/upload-pages-artifact` + `actions/deploy-pages`). |
 
 ## Quick start
 
@@ -581,35 +581,36 @@ The static site lives in `site/`:
   empty `.nojekyll` so the branch is served as raw static files. The build is
   deterministic for a fixed snapshot.
 
-Deployment choice: **`gh-pages` branch** (GitHub Pages legacy branch build),
-not artifact/`deploy-pages`. `.github/workflows/pages.yml` builds `_site` from
-`main`, validates the artifact (`index.html`, `CNAME == models.jixoai.com`,
-`.nojekyll`, required links), and force-pushes it to the `gh-pages` branch
-using the built-in token (`contents: write`, no secrets). The workflow runs on
+Deployment choice: **GitHub Actions Pages artifact deployment**
+(`actions/configure-pages` + `actions/upload-pages-artifact` +
+`actions/deploy-pages`), not a `gh-pages` branch. This matches the repository's
+Pages `build_type: workflow` configuration and binds each deployment to the
+main commit that triggered it. `.github/workflows/pages.yml` checks out `main`,
+builds `_site`, validates the artifact (`index.html`, `CNAME ==
+models.jixoai.com`, `.nojekyll`, required links), uploads it as the Pages
+artifact, and deploys through the `github-pages` environment with `pages:
+write` + `id-token: write` (no `contents: write`, no secrets). It runs on
 pushes to `main` touching site/dist/schema/config/scripts/workflow files, on
-`workflow_run` completion of the successful non-PR `Update model catalog`
-workflow on `main` (so daily bot commits, which do not trigger `push`
-workflows, still deploy), and on `workflow_dispatch`.
+`workflow_run` completion of the successful non-PR main `Update model catalog`
+workflow (so daily bot commits, which do not trigger `push` workflows, still
+deploy), and on `workflow_dispatch`. PRs never deploy.
 
 Pages configuration and DNS:
 
-- Repository Pages is configured with source branch `gh-pages`, path `/`,
-  and custom domain `models.jixoai.com` (`CNAME` file plus the Pages API
-  custom domain). `https_enforced` should be enabled after GitHub's
-  certificate is approved.
-- DNS in the `jixoai.com` Cloudflare zone: `models` CNAME
-  `jixoai.github.io` (the zone also currently has a wildcard `*.jixoai.com`
-  CNAME to `jixoai.github.io`, so `models.jixoai.com` already resolves; if the
-  wildcard is ever removed, add the explicit record `models CNAME
-  jixoai.github.io`, DNS-only/unproxied). GitHub Pages must also have the
-  custom domain set for certificate issuance and host-header routing.
+- Repository Pages is enabled with `build_type: workflow`, custom domain
+  `models.jixoai.com` (`CNAME` file included in the built artifact plus the
+  Pages API custom domain), and `https_enforced` enabled once GitHub's
+  certificate is approved. The first deployment occurs from merged `main`
+  (workflow run on `main`), never from a feature branch.
+- DNS in the `jixoai.com` Cloudflare zone has an explicit `models` CNAME
+  `jixoai.github.io` (DNS-only/unproxied) plus the pre-existing wildcard
+  `*.jixoai.com` CNAME `jixoai.github.io`. Both resolve `models.jixoai.com` to
+  GitHub Pages; keep the explicit record if the wildcard is ever removed.
 - Verification: check `gh api repos/jixoai/models-json/pages` for `cname`,
   `https_enforced`, and `https_certificate.state` (`approved` is required for
   valid HTTPS). Until the certificate is approved, `https://models.jixoai.com/`
   can fail with a certificate name mismatch even when `http://` or the
   `github.io` host returns 200; verify with curl only after `approved`.
-  The first deployment must come from merged `main` content (workflow run on
-  `main`), not from a feature branch.
 
 ## Schema versioning
 

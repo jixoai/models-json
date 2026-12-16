@@ -16,7 +16,7 @@ on:
     types: [completed]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: pages
@@ -30,11 +30,17 @@ jobs:
        github.event.workflow_run.event != 'pull_request' &&
        github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -53,18 +59,12 @@ jobs:
           grep -q "models.lite.json" _site/index.html
           grep -q "models-catalog.schema.json" _site/index.html
           ls -la _site
-      - name: Publish _site to gh-pages branch
-        shell: bash
-        env:
-          PAGES_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          DEPLOY_DIR="$(mktemp -d)"
-          cp -R _site/. "$DEPLOY_DIR/"
-          cd "$DEPLOY_DIR"
-          git init -q
-          git config user.name "jixoai-models-bot"
-          git config user.email "jixoai-models-bot@users.noreply.github.com"
-          git add .
-          git commit -q -m "chore(pages): deploy site from ${GITHUB_SHA} 🤖jixoai/keel@quarry49⌨️"
-          git push --force "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/gh-pages
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

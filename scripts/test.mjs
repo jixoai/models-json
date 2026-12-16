@@ -612,7 +612,14 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(update.includes('release-notes.mjs'));
   assert.ok(pages.includes('workflow_run:'));
   assert.ok(pages.includes('workflows: ["Update model catalog"]'));
-  assert.ok(pages.includes('gh-pages'));
+  assert.ok(pages.includes('actions/configure-pages@v5'));
+  assert.ok(pages.includes('actions/upload-pages-artifact@v3'));
+  assert.ok(pages.includes('actions/deploy-pages@v4'));
+  assert.ok(pages.includes('pages: write'));
+  assert.ok(pages.includes('id-token: write'));
+  assert.ok(pages.includes('environment:'));
+  assert.ok(pages.includes('github-pages'));
+  assert.ok(!pages.includes('gh-pages'));
   assert.ok(pages.includes('scripts/build-site.mjs'));
   assert.ok(pages.includes('models.jixoai.com'));
 });
