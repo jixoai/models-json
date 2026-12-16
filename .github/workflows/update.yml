@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          AS_OF="${{ inputs.as_of }}"
+          AS_OF="${{ github.event.inputs.as_of || '' }}"
           if [ -z "$AS_OF" ]; then
             AS_OF="$(date -u +%F)"
           fi
@@ -106,7 +106,7 @@ jobs:
         id: release
         shell: bash
         env:
-          FORCE_RELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.force_release }}
+          FORCE_RELEASE: ${{ github.event.inputs.force_release || 'false' }}
         run: |
           set -euo pipefail
           SHOULD=false
