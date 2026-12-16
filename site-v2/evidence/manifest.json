@@ -1,9 +1,30 @@
 {
-  "commit": "548bb54df6e237aeaf6e4c54c642246370c3d180",
+  "codeHead": "2afdcfad81647915c8ae7d79aeb7c0f3058351c6",
   "baseUrl": "http://127.0.0.1:13681",
+  "buildCommand": "pnpm --prefix site-v2 build",
+  "artifactHash": "a11f615fe3ad20b799f89ecb7bd084cfa3f5417598497183e4283ecb93b31f92",
   "deviceScaleFactor": 2,
-  "generatedAt": "2026-12-16T18:51:49.148Z",
+  "generatedAt": "2026-12-16T19:39:26.477Z",
   "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "matrix": {
+    "routes": [
+      "home",
+      "browse",
+      "detail",
+      "calculator"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1280,
+      390
+    ],
+    "expected": 16,
+    "covered": 16,
+    "uncovered": 0
+  },
   "screenshots": [
     {
       "route": "home",
@@ -22,8 +43,8 @@
       "width": 1280,
       "height": 900,
       "file": "browse-light-1280.png",
-      "bytes": 1099727,
-      "sha256": "b92e3773a9bea57a15ea26d9e7602fc2878c34ccd097fd4e311f43f1161bef0a"
+      "bytes": 1099693,
+      "sha256": "001381ff3f8c60fa881e971049d0c999c9cdd77f5e4f387c8fa52fdae0488d43"
     },
     {
       "route": "detail",
@@ -42,8 +63,8 @@
       "width": 1280,
       "height": 900,
       "file": "calculator-light-1280.png",
-      "bytes": 892676,
-      "sha256": "57de58b71db279efef55df4135a794f4b8983b90b5047eef1ca0470a98023cf9"
+      "bytes": 895765,
+      "sha256": "a704a186c855e16486b84be601ed59cb8d2dc0c80d9093b1bc37360cb795bbfc"
     },
     {
       "route": "home",
@@ -62,8 +83,8 @@
       "width": 1280,
       "height": 900,
       "file": "browse-dark-1280.png",
-      "bytes": 789676,
-      "sha256": "cfe3dd1dd2c331e1c61f606d4728d661ab5c614ef782aa6ef58767ed080f36b4"
+      "bytes": 791505,
+      "sha256": "6d5f32026d7a31a5d54d12a37cb3fc4e308857d53c80eb605ab1d26062ae7d53"
     },
     {
       "route": "detail",
@@ -82,8 +103,8 @@
       "width": 1280,
       "height": 900,
       "file": "calculator-dark-1280.png",
-      "bytes": 650303,
-      "sha256": "4d193b0d11ddfd39b24487d48bb411b9239dbce49d4b957dd25a14524bb5aeb7"
+      "bytes": 650308,
+      "sha256": "263674c782dbf74012b2229c0046c4b5f5d5ee2ecb505e711ecb01fe4d8ee809"
     },
     {
       "route": "home",
@@ -92,8 +113,8 @@
       "width": 390,
       "height": 844,
       "file": "home-light-390.png",
-      "bytes": 966058,
-      "sha256": "13273906c6f2078a2f1eae5848a7e82308ecaf73c6afd8e7914b175d6d926fcc"
+      "bytes": 960138,
+      "sha256": "b7ea1b35fbb045e8608983abdf928773bfb50bddb7590c1ed711bcc632e966d0"
     },
     {
       "route": "browse",
@@ -102,8 +123,8 @@
       "width": 390,
       "height": 844,
       "file": "browse-light-390.png",
-      "bytes": 1354667,
-      "sha256": "8cc36065771dab13e07511275af0862ae6873b34b216b60846c2dad2617629c4"
+      "bytes": 1360412,
+      "sha256": "dc79e8ca3cd2dd941a1a68939a0a0fa428ac839df88d0f3c64f936c0c30ac5f7"
     },
     {
       "route": "detail",
@@ -122,8 +143,8 @@
       "width": 390,
       "height": 844,
       "file": "calculator-light-390.png",
-      "bytes": 692841,
-      "sha256": "b0124b5dabff42bd6921544d7bcd519c48c76528c7d5ab9173c7c41e84cd5a52"
+      "bytes": 697908,
+      "sha256": "1e9bd73bdab763e989eb2dfeca1d67efffb6c92d475d469071ff43bb0bb62915"
     },
     {
       "route": "home",
@@ -132,8 +153,8 @@
       "width": 390,
       "height": 844,
       "file": "home-dark-390.png",
-      "bytes": 766927,
-      "sha256": "2841601192bbc2802cc88189fd8dcd2687b6d87ccef97a544d2790380452576c"
+      "bytes": 763065,
+      "sha256": "4c24b164693a3e8f11e8e08100709f17ed1c954a61563329f4fb77dd241aee2c"
     },
     {
       "route": "browse",
@@ -142,8 +163,8 @@
       "width": 390,
       "height": 844,
       "file": "browse-dark-390.png",
-      "bytes": 1114727,
-      "sha256": "aa2f950702ea5b8744b7344bcf6913c0fe5f8e99538cdbd4bbe858718b4c58e9"
+      "bytes": 1117228,
+      "sha256": "79806dd1fb19c694b09cff1183ee837eada31d4a7e89515e43d057b54fca5105"
     },
     {
       "route": "detail",
@@ -162,8 +183,8 @@
       "width": 390,
       "height": 844,
       "file": "calculator-dark-390.png",
-      "bytes": 547014,
-      "sha256": "8db0ce0eff7e0149d6156af072327edd32f945a876f311ded3124762415225c6"
+      "bytes": 548828,
+      "sha256": "b7efff9648291c4350222cbb848915d0dafff7b1aba429625a24528486742c87"
     }
   ],
   "consoleErrors": [],
