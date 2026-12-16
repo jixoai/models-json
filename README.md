@@ -554,8 +554,10 @@ selection metadata, source revisions (id, status, SHA-256, bytes, URL from
 
 Workflow behavior:
 
-- Pull requests run only the `verify` job (validate all committed artifacts,
-  example patch, unit tests, site artifact build) with `contents: read`. PRs
+- Pull requests run the `verify` job (validate all committed artifacts,
+  example patch, unit tests, site artifact build) and the parallel `site-v2`
+  job (frozen install, typecheck, Vitest, build-script tests, site-v2 build,
+  shell/CSP/canonical/data-budget validation) with `contents: read`. PRs
   never commit to `main` and never create releases or tags. The verify job
   deliberately does **not** run `node scripts/build.mjs --check`: that check
   fetches live upstreams and can fail merely because upstream data moved after
@@ -759,6 +761,11 @@ Pages configuration and DNS:
   example patch, runs unit tests, and verifies the site artifact build. It does
   not fetch live upstreams and does not run `node scripts/build.mjs --check`.
   It has read-only permissions and never releases.
+- The `site-v2` job (PR only) installs `site-v2` dependencies from the frozen
+  lockfile, runs typecheck, unit tests, the build-script tests, the site-v2
+  build, and `node scripts/build-site-v2.mjs --skip-build` to validate shells,
+  CSP, canonical URLs and data budgets. It has read-only permissions and does
+  not deploy.
 - The `update` job (schedule/dispatch) rebuilds from upstream with explicit
   `asOf`, verifies a deterministic live rebuild (`node scripts/build.mjs
   --check --as-of=...`), validates, tests, and commits `dist/` only if
