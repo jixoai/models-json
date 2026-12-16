@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "accessed": "2026-12-17",
+  "notes": "URLs were read on 2026-12-17. 'verified' means the claim was checked against the linked official documentation, repository, package metadata, or a live response. 'measured' means reproduced locally in this worktree or /tmp. Browser-support percentages are caniuse/StatCounter snapshots for that date and will change. Package sizes are approximate and platform-dependent.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Owner issue: models-json site upgrade (icons, icon service, SSG icon sizing)",
+      "url": "https://github.com/jixoai/keel/issues/428",
+      "kind": "issue",
+      "status": "verified",
+      "usedFor": "Requirements: iconName per model, 512-32 PNG/WebP/AVIF, static GitHub Pages matrix, icon service with client ZIP, SVG-first responsive loading, vendor orthogonal to iconName."
+    },
+    {
+      "id": "S02",
+      "title": "Prior design: models-json site v2 and phased plan (PR #3)",
+      "url": "https://github.com/jixoai/models-json/pull/3",
+      "kind": "design",
+      "status": "verified",
+      "usedFor": "Stack, IA, vendor model, icon service baseline, budgets, slices. This document refines SITE-V2 sections 5-6 and corrects two measured package facts."
+    },
+    {
+      "id": "S03",
+      "title": "LobeHub Icons repository and README",
+      "url": "https://github.com/lobehub/lobe-icons",
+      "kind": "source-repo",
+      "status": "verified",
+      "usedFor": "MIT license, 300+ AI/LLM brand logos, color/mono/text/avatar styles, static SVG/PNG/WebP packages, React 19 peer."
+    },
+    {
+      "id": "S04",
+      "title": "@lobehub/icons-static-svg on npm (1.107.0)",
+      "url": "https://www.npmjs.com/package/@lobehub/icons-static-svg",
+      "kind": "package",
+      "status": "verified",
+      "usedFor": "Version 1.107.0, MIT, static SVG package, publish/modified date 2026-11-30. Package contents measured locally in S44."
+    },
+    {
+      "id": "S05",
+      "title": "LobeHub Icons MIT license text",
+      "url": "https://github.com/lobehub/lobe-icons/blob/master/LICENSE",
+      "kind": "license",
+      "status": "verified",
+      "usedFor": "MIT License, Copyright (c) 2023 LobeHub. MIT requires retaining the copyright and permission notice in copies/substantial portions."
+    },
+    {
+      "id": "S06",
+      "title": "Simple Icons repository",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "kind": "source-repo",
+      "status": "verified",
+      "usedFor": "CC0-1.0 repository license, 3,400+ SVG brand icons, npm/CDN distributions, per-icon hex color."
+    },
+    {
+      "id": "S07",
+      "title": "simple-icons on npm (16.41.0)",
+      "url": "https://www.npmjs.com/package/simple-icons",
+      "kind": "package",
+      "status": "verified",
+      "usedFor": "Version 16.41.0, CC0-1.0, package metadata. Coverage was checked against the local package in S44."
+    },
+    {
+      "id": "S08",
+      "title": "Simple Icons DISCLAIMER.md",
+      "url": "https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md",
+      "kind": "license-disclaimer",
+      "status": "verified",
+      "usedFor": "CC0 does not mean every icon is CC0; per-icon license/guidelines data; users must seek permission for brand use; trademark symbols are handled per contributing guidelines."
+    },
+    {
+      "id": "S09",
+      "title": "Lucide guide",
+      "url": "https://lucide.dev/guide/",
+      "kind": "source-doc",
+      "status": "verified",
+      "usedFor": "ISC license, 2,000+ vector SVG files, framework packages, accessibility guide."
+    },
+    {
+      "id": "S10",
+      "title": "Lucide brand logo statement",
+      "url": "https://lucide.dev/brand-logo-statement",
+      "kind": "license-policy",
+      "status": "verified",
+      "usedFor": "Lucide does not accept brand logos and removed them in v1; recommends Simple Icons or official brand assets. Therefore Lucide is generic UI only."
+    },
+    {
+      "id": "S11",
+      "title": "Lucide license page",
+      "url": "https://lucide.dev/license",
+      "kind": "license",
+      "status": "verified",
+      "usedFor": "ISC License. The guide footer also states ISC."
+    },
+    {
+      "id": "S12",
+      "title": "Tabler Icons",
+      "url": "https://tabler.io/icons",
+      "kind": "source-site",
+      "status": "verified",
+      "usedFor": "MIT License, 6,991 icons, outline/filled, SVG/PNG/PDF/EPS and framework packages. The page did not list a brand-logo set."
+    },
+    {
+      "id": "S13",
+      "title": "Heroicons",
+      "url": "https://heroicons.com/",
+      "kind": "source-site",
+      "status": "verified",
+      "usedFor": "316 icons, MIT, outline/solid/mini/micro, UI/general-purpose only, no brand logos."
+    },
+    {
+      "id": "S14",
+      "title": "Iconify documentation",
+      "url": "https://iconify.design/docs/",
+      "kind": "aggregator-doc",
+      "status": "verified",
+      "usedFor": "300k+ icons from 200+ open source sets, API/CDN/self-hosting, per-set licensing model. Iconify itself is not a single icon license."
+    },
+    {
+      "id": "S15",
+      "title": "Iconify icon set collections and licenses",
+      "url": "https://github.com/iconify/icon-sets/blob/HEAD/collections.md",
+      "kind": "aggregator-license-index",
+      "status": "verified",
+      "usedFor": "Each set has author/URL/license/license URL; some sets require attribution. Attribution rules must be read per set."
+    },
+    {
+      "id": "S16",
+      "title": "Iconify 'logos' set",
+      "url": "https://icon-sets.iconify.design/logos/",
+      "kind": "icon-set",
+      "status": "verified",
+      "usedFor": "CC0, no attribution required, 2,093 icons; includes OpenAI/Anthropic/Grok/Qwen/Moonshot AI/MiniMax; no Zhipu/Tencent."
+    },
+    {
+      "id": "S17",
+      "title": "Gilbarbara logos repository",
+      "url": "https://github.com/gilbarbara/logos",
+      "kind": "source-repo",
+      "status": "verified",
+      "usedFor": "CC0 SVG logo collection underlying the Iconify 'logos' set; build-time import candidate."
+    },
+    {
+      "id": "S18",
+      "title": "MDN: Responsive images (srcset, sizes, picture)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "srcset defines candidate widths; sizes describes the rendered slot; browser picks the first suitable candidate; first matching media condition wins."
+    },
+    {
+      "id": "S19",
+      "title": "MDN: <picture> element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "Source type skips unsupported MIME types; img is the required fallback and carries alt; source order matters."
+    },
+    {
+      "id": "S20",
+      "title": "MDN: <img> element (loading, decoding, fetchpriority, width/height)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "loading=lazy defers offscreen images; width/height reserve aspect ratio and reduce layout shift; lazy images need dimensions; decoding=async; fetchpriority values."
+    },
+    {
+      "id": "S21",
+      "title": "MDN: Image file types and format selection",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "Prefer SVG for icons; WebP/AVIF for raster; lossless for diagrams/logos; picture fallback order best-to-oldest."
+    },
+    {
+      "id": "S22",
+      "title": "MDN: HTMLCanvasElement.toBlob",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "Unsupported type falls back to PNG; PNG is required, JPEG/WebP commonly supported; AVIF not listed; quality applies to lossy formats; SecurityError for tainted canvas."
+    },
+    {
+      "id": "S23",
+      "title": "MDN: CSS mask-image",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "mask-image uses alpha/luminance; external SVG can be a mask source; failure/unsupported URL renders transparent; baseline widely available since Dec 2023."
+    },
+    {
+      "id": "S24",
+      "title": "MDN: Clipboard API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "writeText/write, ClipboardItem, secure context, transient activation, clipboard-write permission; text/plain, text/html, image/png required, image/svg+xml optional; ClipboardItem.supports()."
+    },
+    {
+      "id": "S25",
+      "title": "MDN: SVG as an image",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "In img context JavaScript is disabled, external resources cannot load, visited styles are not rendered; SVG is isolated from the host document's CSS."
+    },
+    {
+      "id": "S26",
+      "title": "Next.js Image component documentation",
+      "url": "https://nextjs.org/docs/app/api-reference/components/image",
+      "kind": "framework-doc",
+      "status": "verified",
+      "usedFor": "width/height infer aspect ratio and avoid layout shift; sizes must match layout or browser assumes 100vw; preload/fetchPriority for LCP; lazy default; AVIF/WebP format tradeoffs."
+    },
+    {
+      "id": "S27",
+      "title": "vite-imagetools",
+      "url": "https://github.com/JonasKruckenberg/imagetools",
+      "kind": "tool-doc",
+      "status": "verified",
+      "usedFor": "Mature build-time Sharp image transforms, modern formats, srcset generation; reference for the pipeline, but not used as the authoring API because icons are resolved by iconName from data."
+    },
+    {
+      "id": "S28",
+      "title": "sharp output API (PNG/WebP/AVIF)",
+      "url": "https://sharp.pixelplumbing.com/api-output/",
+      "kind": "tool-doc",
+      "status": "verified",
+      "usedFor": "png compressionLevel/adaptiveFiltering; webp lossless/effort; avif lossless/quality/effort; metadata stripped by default."
+    },
+    {
+      "id": "S29",
+      "title": "SVGO",
+      "url": "https://github.com/svg/svgo",
+      "kind": "tool",
+      "status": "verified",
+      "usedFor": "MIT, plugin architecture, preset-default, removeDimensions/cleanupIds; configuration read from svgo.config.mjs."
+    },
+    {
+      "id": "S30",
+      "title": "oxipng",
+      "url": "https://github.com/shssoichiro/oxipng",
+      "kind": "tool",
+      "status": "verified",
+      "usedFor": "MIT, Rust PNG optimizer; npm wrapper 1.0.1; optional post-pass for PNG; lossless optimization."
+    },
+    {
+      "id": "S31",
+      "title": "GitHub Pages usage limits",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "kind": "platform-doc",
+      "status": "verified",
+      "usedFor": "Published site <=1 GB; source repo recommended <=1 GB; soft 100 GB/month bandwidth; soft 10 builds/hour; deployments timeout after 10 minutes; one site per account."
+    },
+    {
+      "id": "S32",
+      "title": "GitHub Pages: about and MIME types",
+      "url": "https://docs.github.com/en/enterprise-server@3.0/pages/getting-started-with-github-pages/about-github-pages",
+      "kind": "platform-doc",
+      "status": "verified",
+      "usedFor": "MIME list derived from mime-db, 750+ types; custom per-file/per-repo MIME types are not configurable; static hosting model."
+    },
+    {
+      "id": "S33",
+      "title": "GitHub Support: Pages Cache-Control is fixed at max-age=600",
+      "url": "https://webapps.stackexchange.com/questions/119286/caching-assets-in-website-served-from-github-pages",
+      "kind": "support-statement",
+      "status": "verified",
+      "usedFor": "GitHub sets Cache-Control: max-age=600 for all Pages content and does not provide a way to alter it. Corroborated by live headers in S45."
+    },
+    {
+      "id": "S34",
+      "title": "mime-db image type data",
+      "url": "https://github.com/mime-types/mime-types-data/blob/master/types/image.yaml",
+      "kind": "mime-data",
+      "status": "verified",
+      "usedFor": "image/avif -> .avif; image/webp -> .webp; image/svg+xml -> .svg/.svgz; SVG compressible, AVIF not compressible, WebP has no compressible flag."
+    },
+    {
+      "id": "S35",
+      "title": "Can I use: AVIF",
+      "url": "https://caniuse.com/avif",
+      "kind": "browser-support",
+      "status": "verified",
+      "usedFor": "Global support 96.58%; Chrome 85+, Firefox 93+, Safari 16.1 partial/16.4 full; mobile Safari 16+."
+    },
+    {
+      "id": "S36",
+      "title": "Can I use: WebP",
+      "url": "https://caniuse.com/webp",
+      "kind": "browser-support",
+      "status": "verified",
+      "usedFor": "Global support 97.3%; broad support; Safari 16 desktop / iOS 14+; page does not separate encode vs decode."
+    },
+    {
+      "id": "S37",
+      "title": "Can I use: loading=lazy",
+      "url": "https://caniuse.com/loading-lazy-attr",
+      "kind": "browser-support",
+      "status": "verified",
+      "usedFor": "Global support 96.63%; Chrome 77+, Safari 16.4+, Firefox 121+ (partial earlier); Opera Mini/IE unsupported."
+    },
+    {
+      "id": "S38",
+      "title": "Can I use: CSS masks",
+      "url": "https://caniuse.com/css-masks",
+      "kind": "browser-support",
+      "status": "verified",
+      "usedFor": "Global support 97.38%; Chrome/Edge 120+, Firefox 53+, Safari 15.4+ fully supported; IE/Opera Mini unsupported."
+    },
+    {
+      "id": "S39",
+      "title": "MDN: fetchpriority attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority",
+      "kind": "standard-doc",
+      "status": "verified",
+      "usedFor": "Baseline 2024; high/low/auto; hint for image/link/script priority; unsupported browsers ignore it. Caniuse reports ~95% global and Safari 17.2+/Firefox 132+."
+    },
+    {
+      "id": "S40",
+      "title": "client-zip",
+      "url": "https://github.com/Touffy/client-zip",
+      "kind": "library",
+      "status": "verified",
+      "usedFor": "2.6.0, MIT, 7.9 KB minified / 3.6 KB gzipped per README; browser-side streaming ZIP; downloadZip/makeZip; no compression by default; ES2020 BigInt requirement."
+    },
+    {
+      "id": "S41",
+      "title": "fflate",
+      "url": "https://github.com/101arrowz/fflate",
+      "kind": "library",
+      "status": "verified",
+      "usedFor": "0.8.4, MIT; UMD main file measured at 34,293 bytes raw / 13,184 bytes gzip; compression/decompression plus ZIP support; larger than client-zip for this use."
+    },
+    {
+      "id": "S42",
+      "title": "JSZip",
+      "url": "https://github.com/Stuk/jszip",
+      "kind": "library",
+      "status": "verified",
+      "usedFor": "3.10.2, MIT or GPL-3.0-or-later; dist/jszip.min.js measured at 97,781 bytes raw / 28,443 bytes gzip; capable but too large for the default path."
+    },
+    {
+      "id": "S43",
+      "title": "Local raster matrix measurement",
+      "url": "local:sharp-measurement",
+      "kind": "measurement",
+      "status": "measured",
+      "usedFor": "20 representative LobeHub marks x 8 sizes (32/48/64/96/128/192/256/512) with sharp 0.35.6, libvips 8.18.8, librsvg 2.63.4, transparent background, SVG rendered at density 2400 then fit:contain. Totals per icon: PNG 29,654 B; WebP lossless 16,689 B; AVIF lossless 29,142 B; AVIF q60 14,523 B. 32 px: 679/410/1,185/738 B. 128 px: 2,599/1,592/2,949/1,526 B. 512 px: 12,634/6,486/10,028/4,510 B. Script was /tmp/icons-research-sharp/measure8.mjs; no product code was added.",
+      "command": "npm i sharp@0.35.6; node measure8.mjs (20 icons, sizes 32..512, png compressionLevel 9, webp lossless effort 6, avif lossless/q60 effort 6)"
+    },
+    {
+      "id": "S44",
+      "title": "Local LobeHub/Simple Icons package inspection",
+      "url": "local:npm-pack",
+      "kind": "measurement",
+      "status": "measured",
+      "usedFor": "@lobehub/icons-static-svg@1.107.0: npm unpacked 2,535,184 B / 1,003 entries; 1,001 SVG; 362 base marks after stripping -color/-text/-brand/-text-cn; 256 color, 357 text, 18 brand, 10 text-cn; 20-icon SVG sample 26,143 B raw / 13,690 B gzip; max source SVG 101,605 B. simple-icons@16.41.0: 3,496 files, 16,143,710 B unpacked; per-icon license metadata; OpenAI/xAI/Grok/Qwen/Moonshot/Zhipu/Tencent absent; minimax custom license. Coverage checks used exact slug lookups.",
+      "command": "npm pack @lobehub/icons-static-svg@1.107.0; tar -tf; node slug/variant/size analysis; npm pack simple-icons@16.41.0; inspect data/simple-icons.json"
+    },
+    {
+      "id": "S45",
+      "title": "Live GitHub Pages response headers for models.jixoai.com",
+      "url": "https://models.jixoai.com/",
+      "kind": "measurement",
+      "status": "measured",
+      "usedFor": "2026-12-17 curl -sI: HTTP/2 200; server GitHub.com; cache-control max-age=600; vary: Accept-Encoding; text/html and application/javascript MIME correct. PNG/SVG/AVIF paths for the future icon tree were not present, so their Content-Type remains UNVERIFIED until P0.",
+      "command": "curl -sI https://models.jixoai.com/; curl -sI https://models.jixoai.com/assets/app.js"
+    }
+  ]
+}
