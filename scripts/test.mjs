@@ -41,7 +41,41 @@ import { buildCatalog, renderArtifacts } from './build.mjs';
 import { baseReleaseTag, nextReleaseTag, parseTagList } from './release-tag.mjs';
 import { buildChecksumText, formatChecksumLine, sha256Bytes } from './checksums.mjs';
 import { buildReleaseNotes } from './release-notes.mjs';
-import { renderSite } from './build-site.mjs';
+import {
+  buildDetailChunks,
+  buildSearchIndex,
+  buildSite,
+  buildSiteData,
+  renderSite,
+  RELEASE_ASSETS,
+  RELEASE_BASE,
+  shardFor,
+  shardName,
+  SITE_PAGES,
+} from './build-site.mjs';
+import {
+  calcModelCost,
+  calcTurnCost,
+  clampMultiplier,
+  effectivePrices,
+  normalizeFxRate,
+  normalizeImport,
+  normalizeModelConfig,
+  resolveTierLines,
+  tierBoundaryRows,
+  toDisplayCurrency,
+} from '../site/assets/lib/pricing.mjs';
+import {
+  canonicalForRoute,
+  modelPath,
+  modelStaticPath,
+  parseRoute,
+  searchPath,
+  calculatorPath,
+} from '../site/assets/lib/routes.mjs';
+import { searchModels } from '../site/assets/lib/search.mjs';
+import { customModelToExport } from '../site/assets/lib/store.mjs';
+import { formatContext } from '../site/assets/lib/format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -57,6 +91,13 @@ const COLUMNS_SIDECAR = JSON.parse(await readFile(path.join(DIST, 'models.csv.co
 const SITE_TEMPLATE = await readFile(path.join(ROOT, 'site', 'index.html'), 'utf8');
 const SITE_CNAME = await readFile(path.join(ROOT, 'site', 'CNAME'), 'utf8');
 const PREBUILT_CATALOG = await readFile(path.join(DIST, 'models.json'), 'utf8');
+
+function assertClose(actual, expected, epsilon = 1e-9, message = '') {
+  assert.ok(
+    Math.abs(actual - expected) <= epsilon,
+    message || String(actual) + ' is not within ' + epsilon + ' of ' + expected,
+  );
+}
 
 test('per-token decimal strings convert exactly to per-1M USD', () => {
   assert.equal(perMillionFromPerTokenString('0.0000008'), 0.8);
@@ -609,7 +650,476 @@ test('release notes include counts, source revisions, and asset digests', () => 
   assert.ok(notes.includes('models.lite.json'));
 });
 
-test('site build produces index.html + CNAME with links and no leftover tokens', () => {
+const TIER_RAW = FULL.models.find((model) => model.provider === 'alibaba' && model.id === 'qwen3-coder-flash');
+const INHERIT_RAW = FULL.models.find((model) => model.provider === '302ai' && model.id === 'claude-sonnet-4-5-20250929');
+const NO_CACHE_RAW = FULL.models.find((model) => model.provider === '302ai' && model.id === 'MiniMax-M1');
+const UNPRICED_RAW = FULL.models.find((model) => model.pricing?.baseline === null);
+const SLASH_RAW = FULL.models.find((model) => model.provider === 'abacus' && model.id === 'MiniMaxAI/MiniMax-M3');
+const TIER_MODEL = normalizeModelConfig(TIER_RAW, { custom: false }).model;
+const INHERIT_MODEL = normalizeModelConfig(INHERIT_RAW, { custom: false }).model;
+const NO_CACHE_MODEL = normalizeModelConfig(NO_CACHE_RAW, { custom: false }).model;
+const UNPRICED_MODEL = normalizeModelConfig(UNPRICED_RAW, { custom: false }).model;
+
+test('attachment formula: mixed input, input/output cost, and per-1M equivalent', () => {
+  const deepseek = calcTurnCost({
+    hit: 0.02,
+    miss: 1,
+    out: 4,
+    contextK: 1000,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+  });
+  assertClose(deepseek.mixedInputPricePer1M, 0.0396);
+  assertClose(deepseek.inputCost, 0.0396);
+  assertClose(deepseek.outputCost, 0.016);
+  assertClose(deepseek.totalCost, 0.0556);
+  assertClose(deepseek.per1mEquivalent, 0.0556);
+
+  const peak = calcTurnCost({
+    hit: 0.04,
+    miss: 2,
+    out: 8,
+    contextK: 1000,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+  });
+  assertClose(peak.mixedInputPricePer1M, 0.0792);
+  assertClose(peak.outputCost, 0.032);
+  assertClose(peak.totalCost, 0.1112);
+
+  // calcMetrics' per-1M branch: contextK > 0, otherwise the mixed price.
+  assertClose(calcTurnCost({ hit: 0.02, miss: 1, out: 4, contextK: 0, hitRatePct: 98, outPerTurnK: 4 }).per1mEquivalent, 0.0396);
+  // Hit rate is clamped to 0..100.
+  assertClose(calcTurnCost({ hit: 0, miss: 1, out: 0, contextK: 10, hitRatePct: -5, outPerTurnK: 0 }).mixedInputPricePer1M, 1);
+  assertClose(calcTurnCost({ hit: 0, miss: 1, out: 0, contextK: 10, hitRatePct: 150, outPerTurnK: 0 }).mixedInputPricePer1M, 0);
+});
+
+test('attachment long-context multiplier uses a strict > threshold and scales both hit and miss', () => {
+  const normalized = normalizeModelConfig({
+    id: 'gpt-luna',
+    provider: 'paper',
+    displayName: 'GPT Luna',
+    currency: 'USD',
+    hitPrice: 0.01,
+    missPrice: 0.1,
+    outPrice: 0.5,
+    maxContext: 1000,
+    useLongCtx: true,
+    longThreshold: 272,
+    longInMul: 2,
+    longOutMul: 1.5,
+  }, { custom: true });
+  assert.deepEqual(normalized.errors, []);
+  const model = normalized.model;
+  assert.equal(model.cacheRead, 0.01);
+  assert.equal(model.maxContextTokens, 1_000_000);
+  assert.equal(model.multiplier.thresholdTokens, 272_000);
+
+  const below = calcModelCost(model, {
+    contextK: 272,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'USD',
+  });
+  assert.equal(below.prices.appliedTier, null);
+  assertClose(below.metrics.totalCost, 0.0052096);
+
+  const above = calcModelCost(model, {
+    contextK: 272.001,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'USD',
+  });
+  assert.equal(above.prices.appliedTier.kind, 'multiplier');
+  assertClose(above.money.hit, 0.02);
+  assertClose(above.money.miss, 0.2);
+  assertClose(above.money.out, 0.75);
+  assertClose(above.metrics.inputCost, 0.272001 * 0.0236);
+  assertClose(above.metrics.totalCost, 0.272001 * 0.0236 + 0.003);
+
+  const max = calcModelCost(model, {
+    contextK: 1000,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'USD',
+  });
+  assertClose(max.metrics.totalCost, 0.0266);
+
+  const cny = calcModelCost(model, {
+    contextK: 1000,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'CNY',
+    fxRate: 7.2,
+  });
+  assertClose(cny.money.miss, 0.2 * 7.2);
+  assertClose(cny.metrics.totalCost, 0.0266 * 7.2);
+});
+
+test('fractional long-context thresholds preserve the attachment strict-> boundary', () => {
+  const normalized = normalizeModelConfig({
+    id: 'fractional-threshold',
+    provider: 'paper',
+    currency: 'USD',
+    hitPrice: 0.5,
+    missPrice: 1,
+    outPrice: 2,
+    maxContext: 1000,
+    useLongCtx: true,
+    longThreshold: 272.0004,
+    longInMul: 2,
+    longOutMul: 1.5,
+  }, { custom: true });
+  assert.deepEqual(normalized.errors, []);
+  const model = normalized.model;
+  assertClose(model.multiplier.thresholdTokens, 272_000.4);
+
+  // 272.0002 K is still below the fractional threshold: no multiplier.
+  const below = effectivePrices(model, 272.0002, 'multiplier');
+  assert.equal(below.appliedTier, null);
+  assertClose(below.miss, 1);
+  assertClose(below.hit, 0.5);
+  assertClose(below.out, 2);
+
+  const above = effectivePrices(model, 272.0005, 'multiplier');
+  assert.equal(above.appliedTier.kind, 'multiplier');
+  assertClose(above.miss, 2);
+  assertClose(above.hit, 1);
+  assertClose(above.out, 3);
+
+  const exported = customModelToExport(model);
+  const roundTrip = normalizeModelConfig(exported, { custom: true }).model;
+  assertClose(roundTrip.multiplier.thresholdTokens, 272_000.4);
+});
+
+test('custom multipliers clamp to >= 1 and fx clamps to >= 0.0001 like the attachment', () => {
+  for (const value of [0.5, 0, -2, 0.0001, 'nope']) {
+    assert.equal(clampMultiplier(value), 1, 'clampMultiplier(' + value + ')');
+  }
+  assert.equal(clampMultiplier(1), 1);
+  assert.equal(clampMultiplier(2.5), 2.5);
+
+  const normalized = normalizeModelConfig({
+    id: 'clamped',
+    provider: 'paper',
+    input: 1,
+    output: 2,
+    cacheRead: 0.5,
+    longThreshold: 128.5,
+    useLongCtx: true,
+    longInMul: 0.25,
+    longOutMul: 0.0001,
+  }, { custom: true }).model;
+  assert.equal(normalized.multiplier.inputMultiplier, 1);
+  assert.equal(normalized.multiplier.outputMultiplier, 1);
+  assertClose(normalized.multiplier.thresholdTokens, 128_500);
+
+  assert.equal(normalizeFxRate(0.00001), 0.0001);
+  assert.equal(normalizeFxRate(0.0001), 0.0001);
+  assert.equal(normalizeFxRate(0), 7.2);
+  assert.equal(normalizeFxRate(-1), 0.0001);
+  assert.equal(normalizeFxRate('nope'), 7.2);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0.00001), 0.0001);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0), 7.2);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', -1), 0.0001);
+
+  const cost = calcModelCost(normalized, {
+    contextK: 200,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'CNY',
+    fxRate: 0.00001,
+  });
+  assert.equal(cost.fxRate, 0.0001);
+});
+
+test('context display treats zero/unknown as Unknown', () => {
+  assert.equal(formatContext(0), 'Unknown');
+  assert.equal(formatContext(null), 'Unknown');
+  assert.equal(formatContext(undefined), 'Unknown');
+  assert.equal(formatContext(128_000), '128K tokens');
+});
+
+test('USD/CNY display conversion matches the attachment', () => {
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 7.2), 7.2);
+  assert.equal(toDisplayCurrency(7.2, 'CNY', 'USD', 7.2), 1);
+  assert.equal(toDisplayCurrency(1, 'USD', 'USD', 7.2), 1);
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0), 7.2, 'invalid fx falls back to 7.2');
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', 0.00001), 0.0001, 'tiny fx clamps to the attachment floor');
+  assert.equal(toDisplayCurrency(1, 'USD', 'CNY', -1), 0.0001, 'negative fx clamps to the attachment floor');
+  assert.equal(toDisplayCurrency(1, 'EUR', 'USD', 7.2), 1, 'unknown currencies pass through');
+});
+
+test('catalog context tiers apply at >= minContextTokens and blank fields fall back to baseline', () => {
+  const base = effectivePrices(TIER_MODEL, 31.999, 'tiers');
+  assert.equal(base.miss, 0.3);
+  assert.equal(base.hit, 0.06);
+  assert.equal(base.out, 1.5);
+
+  const first = effectivePrices(TIER_MODEL, 32, 'tiers');
+  assert.equal(first.miss, 0.5);
+  assert.equal(first.hit, 0.1);
+  assert.equal(first.out, 2.5);
+  assert.equal(first.appliedTier.minContextTokens, 32_000);
+
+  const second = effectivePrices(TIER_MODEL, 128, 'tiers');
+  assert.equal(second.miss, 0.8);
+  assert.equal(second.hit, 0.16);
+  assert.equal(second.out, 4);
+
+  const third = effectivePrices(TIER_MODEL, 256, 'tiers');
+  assert.equal(third.miss, 1.6);
+  assert.equal(third.hit, 0.32);
+  assert.equal(third.out, 9.6);
+  assert.equal(effectivePrices(TIER_MODEL, 1000, 'auto').miss, 1.6);
+
+  const inherited = resolveTierLines(INHERIT_MODEL);
+  assert.equal(inherited.length, 1);
+  assert.equal(inherited[0].line.input, 6);
+  assert.equal(inherited[0].line.output, 22.5);
+  assert.equal(inherited[0].line.cacheRead, 0.3, 'cacheRead inherits from baseline');
+  assert.equal(inherited[0].line.cacheWrite, 3.75, 'cacheWrite inherits from baseline');
+  assert.equal(inherited[0].explicit.cacheRead, null);
+
+  // Multi-tier custom config: a blank field in tier 2 must use the baseline,
+  // not the value set by tier 1.
+  const multiTier = normalizeModelConfig({
+    id: 'multi-tier-baseline',
+    provider: 'custom',
+    input: 1,
+    output: 2,
+    cacheRead: 0.1,
+    cacheWrite: 0.2,
+    tiers: [
+      { minContextTokens: 32_000, input: 2 },
+      { minContextTokens: 128_000, output: 4 },
+    ],
+  }, { custom: true }).model;
+  const multiLines = resolveTierLines(multiTier);
+  assert.equal(multiLines[0].line.input, 2);
+  assert.equal(multiLines[0].line.output, 2);
+  assert.equal(multiLines[0].line.cacheRead, 0.1);
+  assert.equal(multiLines[1].line.input, 1, 'tier 2 blank input falls back to baseline, not tier 1');
+  assert.equal(multiLines[1].line.output, 4);
+  assert.equal(multiLines[1].line.cacheRead, 0.1);
+  assert.equal(multiLines[1].line.cacheWrite, 0.2);
+  assert.equal(effectivePrices(multiTier, 128, 'tiers').miss, 1);
+  assert.equal(effectivePrices(multiTier, 128, 'tiers').out, 4);
+
+  const rows = tierBoundaryRows(TIER_MODEL, {
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'USD',
+    mode: 'tiers',
+  });
+  const firstRow = rows.find((row) => row.contextK === 32);
+  assert.ok(firstRow);
+  assert.equal(firstRow.prices.miss, 0.5);
+  assertClose(firstRow.metrics.totalCost, 0.013456);
+});
+
+test('missing and unpriced models degrade with explicit warnings', () => {
+  const noCache = effectivePrices(NO_CACHE_MODEL, 10, 'auto');
+  assert.equal(noCache.hit, 0.132, 'missing cacheRead falls back to uncached input');
+  assert.equal(noCache.miss, 0.132);
+  assert.equal(noCache.out, 1.254);
+  assert.ok(noCache.warnings.includes('cache-missing'));
+
+  const unpriced = calcModelCost(UNPRICED_MODEL, {
+    contextK: 10,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'USD',
+  });
+  assert.equal(UNPRICED_MODEL.input, null);
+  assert.equal(unpriced.metrics.totalCost, 0);
+  assert.ok(unpriced.warnings.includes('input-missing'));
+  assert.ok(unpriced.warnings.includes('output-missing'));
+  assert.ok(unpriced.warnings.includes('cache-missing'));
+
+  const empty = normalizeImport({ nope: true });
+  assert.equal(empty.models.length, 0);
+  assert.ok(empty.errors.length > 0);
+});
+
+test('catalog, single-model, custom-set and attachment configs import and round-trip', () => {
+  const single = normalizeImport(TIER_RAW);
+  assert.equal(single.models.length, 1);
+  assert.equal(single.models[0].key, 'alibaba/qwen3-coder-flash');
+  assert.equal(single.models[0].tiers.length, 3);
+
+  const catalog = normalizeImport({ models: [TIER_RAW, NO_CACHE_RAW] });
+  assert.equal(catalog.models.length, 2);
+  assert.equal(catalog.models[0].input, 0.3);
+
+  const exported = customModelToExport(TIER_MODEL);
+  const roundTrip = normalizeModelConfig(exported, { custom: true });
+  assert.equal(roundTrip.model.input, TIER_MODEL.input);
+  assert.equal(roundTrip.model.output, TIER_MODEL.output);
+  assert.equal(roundTrip.model.tiers.length, 3);
+  assert.equal(roundTrip.model.tiers[2].minContextTokens, 256_000);
+  assert.equal(roundTrip.model.sourceLabel, TIER_MODEL.sourceLabel);
+
+  const attachment = normalizeImport({
+    id: 'paper-curve',
+    name: 'Paper curve',
+    currency: 'CNY',
+    hitPrice: 0.02,
+    missPrice: 1,
+    outPrice: 4,
+    maxContext: 1000,
+    useLongCtx: true,
+    longThreshold: 272,
+    longInMul: 2,
+    longOutMul: 1.5,
+  });
+  assert.equal(attachment.models.length, 1);
+  assert.equal(attachment.models[0].currency, 'CNY');
+  assert.equal(attachment.models[0].input, 1);
+  assert.equal(attachment.models[0].cacheRead, 0.02);
+  assert.equal(attachment.models[0].multiplier.thresholdTokens, 272_000);
+});
+
+test('search index carries one compact row per model and search filters/ranks', () => {
+  const index = buildSearchIndex(FULL);
+  assert.equal(index.count, FULL.models.length);
+  assert.equal(index.models.length, 10_387);
+  assert.equal(index.source, 'dist/models.json');
+
+  const gpt = index.models.find((model) => model.provider === 'openai' && model.id === 'gpt-4.1');
+  assert.ok(gpt);
+  assert.deepEqual(gpt.pricing, {
+    input: 2,
+    output: 8,
+    cacheRead: 0.5,
+    cacheWrite: null,
+    tierCount: 0,
+  });
+  assert.equal(gpt.contextWindow, 1_047_576);
+
+  const claude = searchModels(index.models, { q: 'claude', limit: 5 });
+  assert.ok(claude.total > 0);
+  assert.equal(claude.results.length, 5);
+  for (const model of claude.results) {
+    const haystack = [model.displayName, model.id, model.provider, model.family].join(' ').toLowerCase();
+    assert.ok(haystack.includes('claude'), model.provider + '/' + model.id);
+  }
+
+  const openaiCount = FULL.models.filter((model) => model.provider === 'openai').length;
+  assert.equal(searchModels(index.models, { provider: 'openai', limit: 0 }).total, openaiCount);
+  const llmCount = FULL.models.filter((model) => model.kind === 'llm').length;
+  assert.equal(searchModels(index.models, { kind: 'llm', limit: 0 }).total, llmCount);
+
+  const both = searchModels(index.models, { q: 'claude opus', limit: 10 });
+  assert.ok(both.total > 0);
+  for (const model of both.results) {
+    const haystack = [model.displayName, model.id, model.provider, model.family].join(' ').toLowerCase();
+    assert.ok(haystack.includes('claude') && haystack.includes('opus'));
+  }
+
+  const fixture = [
+    { provider: 'p', id: 'x', displayName: 'Claude', kind: 'llm', family: null, contextWindow: 1, releaseDate: null, pricing: null },
+    { provider: 'p', id: 'claude-sonnet', displayName: 'Claude Sonnet', kind: 'llm', family: null, contextWindow: 1, releaseDate: null, pricing: null },
+    { provider: 'p', id: 'other', displayName: 'Other', kind: 'llm', family: 'claude', contextWindow: 1, releaseDate: null, pricing: null },
+  ];
+  assert.equal(searchModels(fixture, { q: 'claude' }).results[0].displayName, 'Claude');
+  assert.equal(searchModels(fixture, { q: 'claude sonnet' }).total, 1);
+  assert.equal(searchModels(fixture, { q: 'claude', kind: 'image' }).total, 0);
+});
+
+test('route parsing round-trips model ids with slashes and keeps query state', () => {
+  const slashPath = modelPath('abacus', 'MiniMaxAI/MiniMax-M3');
+  assert.equal(slashPath, '/#/models/abacus/MiniMaxAI/MiniMax-M3', 'canonical model links are hash routes (200 document)');
+  assert.equal(modelStaticPath('abacus', 'MiniMaxAI/MiniMax-M3'), '/models/abacus/MiniMaxAI/MiniMax-M3');
+
+  const slashRoute = parseRoute('/', '', '#/models/abacus/MiniMaxAI/MiniMax-M3');
+  assert.equal(slashRoute.name, 'detail');
+  assert.equal(slashRoute.provider, 'abacus');
+  assert.equal(slashRoute.id, 'MiniMaxAI/MiniMax-M3');
+  assert.equal(canonicalForRoute(slashRoute), 'https://models.jixoai.com/#/models/abacus/MiniMaxAI/MiniMax-M3');
+
+  const encodedRoute = parseRoute('/', '', '#/models/abacus/MiniMaxAI%2FMiniMax-M3');
+  assert.equal(encodedRoute.provider, 'abacus');
+  assert.equal(encodedRoute.id, 'MiniMaxAI/MiniMax-M3');
+
+  // Legacy path-style links are still parsed for the 404 fallback and are
+  // upgraded to the hash form by the browser app.
+  const legacy = parseRoute('/models/abacus/MiniMaxAI/MiniMax-M3');
+  assert.equal(legacy.name, 'detail');
+  assert.equal(legacy.provider, 'abacus');
+  assert.equal(legacy.id, 'MiniMaxAI/MiniMax-M3');
+  assert.equal(parseRoute('/models/abacus/MiniMaxAI%2FMiniMax-M3').id, 'MiniMaxAI/MiniMax-M3');
+
+  assert.equal(parseRoute('/').name, 'home');
+  assert.equal(parseRoute('/search/').name, 'search');
+  assert.equal(parseRoute('/search').name, 'search');
+  assert.equal(parseRoute('/models/').name, 'search');
+  assert.equal(parseRoute('/calculator/').name, 'calculator');
+  assert.equal(parseRoute('/calculator').name, 'calculator');
+  assert.equal(parseRoute('/models/onlyprovider').name, 'search');
+  assert.equal(parseRoute('/not-a-route').name, 'not-found');
+  assert.equal(parseRoute('/', '', '#/').name, 'home');
+  assert.equal(parseRoute('/', '', '#section').name, 'home', 'plain anchors fall back to the pathname');
+
+  const hashSearch = parseRoute('/', '', '#/search?q=claude&provider=openai&kind=llm');
+  assert.equal(hashSearch.name, 'search');
+  assert.equal(hashSearch.params.get('q'), 'claude');
+  assert.equal(hashSearch.params.get('provider'), 'openai');
+  assert.equal(hashSearch.params.get('kind'), 'llm');
+  const hashCalculator = parseRoute('/', '', '#/calculator?model=a%2Fb&ctx=200');
+  assert.equal(hashCalculator.name, 'calculator');
+  assert.equal(hashCalculator.params.get('model'), 'a/b');
+  assert.equal(hashCalculator.params.get('ctx'), '200');
+
+  const search = parseRoute('/search/', '?q=claude&provider=openai&kind=llm');
+  assert.equal(search.params.get('q'), 'claude');
+  assert.equal(search.params.get('provider'), 'openai');
+  assert.equal(search.params.get('kind'), 'llm');
+  assert.equal(searchPath({ q: 'claude opus', provider: 'openai' }), '/search/?q=claude+opus&provider=openai');
+  const calc = calculatorPath({ model: 'a/b', ctx: 200, cur: 'USD' });
+  assert.equal(calc, '/calculator/?model=a%2Fb&ctx=200&cur=USD');
+  const calcRoute = parseRoute('/calculator/', calc.slice(calc.indexOf('?')));
+  assert.equal(calcRoute.params.get('model'), 'a/b');
+  assert.equal(calcRoute.params.get('ctx'), '200');
+});
+
+test('site data has full coverage, bounded payloads and no raw pricing in detail shards', () => {
+  const data = buildSiteData(FULL, LITE);
+  assert.equal(data.meta.counts.models, FULL.models.length);
+  assert.equal(data.meta.counts.providers, FULL.providers.length);
+  assert.equal(data.meta.counts.withBaseline, FULL.models.filter((model) => model.pricing.baseline !== null).length);
+  assert.equal(data.meta.counts.withTiers, FULL.models.filter((model) => model.pricing.tiers.length > 0).length);
+  assert.equal(data.meta.featured.length, 6);
+  assert.ok(data.meta.featured.every((model) => model.pricing && model.pricing.input !== null));
+
+  assert.equal(data.chunks.length, 32);
+  const covered = new Set();
+  for (const chunk of data.chunks) {
+    for (const model of chunk.models) {
+      const key = model.provider + '/' + model.id;
+      assert.ok(!covered.has(key), 'duplicate detail model ' + key);
+      covered.add(key);
+      assert.ok(model.pricing, 'detail model pricing present for ' + key);
+      assert.ok(!Object.prototype.hasOwnProperty.call(model.pricing, 'raw'), 'raw pricing stripped for ' + key);
+    }
+  }
+  assert.equal(covered.size, FULL.models.length);
+  assert.ok(data.payloads.searchIndexBytes < 4 * 1024 * 1024);
+  assert.ok(data.payloads.detailChunkMaxBytes < 512 * 1024);
+  assert.equal(data.payloads.detailChunkCount, 32);
+  assert.equal(data.payloads.searchIndexBytes, Buffer.byteLength(data.searchText, 'utf8'));
+  assert.ok(data.meta.payloads.metaBytes > 0);
+  assert.equal(data.meta.payloads.metaBytes, Buffer.byteLength(data.metaText, 'utf8'));
+  assert.equal(data.meta.payloads.searchIndexBytes, data.payloads.searchIndexBytes);
+
+  assert.equal(shardFor('a', 'b'), shardFor('a', 'b'));
+  assert.equal(shardName(0), '00');
+  assert.equal(shardName(31), '1f');
+  const chunks = buildDetailChunks(FULL, 32);
+  assert.equal(chunks.reduce((sum, chunk) => sum + chunk.models.length, 0), FULL.models.length);
+});
+
+test('site build produces pages, CNAME, fallback and absolute release links without inline scripts', () => {
   const site = renderSite({
     templateHtml: SITE_TEMPLATE,
     cname: SITE_CNAME,
@@ -618,27 +1128,32 @@ test('site build produces index.html + CNAME with links and no leftover tokens',
   });
   assert.equal(site.cname, 'models.jixoai.com\n');
   assert.ok(site.indexHtml.includes('<link rel="canonical" href="https://models.jixoai.com/">'));
-  const releaseBase = 'https://github.com/jixoai/models-json/releases/latest/download/';
-  for (const asset of [
-    'models.json',
-    'models.lite.json',
-    'models.csv',
-    'models.lite.csv',
-    'models.csv.columns.json',
-    'models-catalog.schema.json',
-    'patch.schema.json',
-    'SHA256SUMS.txt',
-  ]) {
-    assert.ok(site.indexHtml.includes(releaseBase + asset), 'absolute release link for ' + asset);
+  for (const asset of RELEASE_ASSETS) {
+    assert.ok(site.indexHtml.includes(RELEASE_BASE + '/' + asset), 'absolute release link for ' + asset);
   }
   assert.ok(!/(?:href|src)="\/releases\//.test(site.indexHtml), 'no root-relative /releases links');
   assert.ok(!/(?:href|src)="\/releases\//.test(SITE_TEMPLATE), 'site template has no root-relative /releases links');
   assert.ok(site.indexHtml.includes('models-catalog.schema.json'));
   assert.ok(site.indexHtml.includes('https://github.com/jixoai/models-json/releases/latest'));
   assert.ok(!/\{\{[A-Z0-9_]+\}\}/.test(site.indexHtml), 'no unreplaced template tokens');
+  assert.ok(site.indexHtml.includes('/assets/app.js'));
+  assert.ok(site.indexHtml.includes('/assets/styles.css'));
   assert.ok(site.indexHtml.includes(String(FULL.models.length)));
   assert.ok(site.indexHtml.includes(String(LITE.models.length)));
   assert.ok(site.indexHtml.includes(LITE.asOf));
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(site.indexHtml), 'no inline script');
+
+  const custom = renderSite({
+    templateHtml: SITE_TEMPLATE,
+    cname: SITE_CNAME,
+    catalog: FULL,
+    lite: LITE,
+    title: 'Custom title',
+    canonical: 'https://models.jixoai.com/search/',
+  });
+  assert.ok(custom.indexHtml.includes('<title>Custom title</title>'));
+  assert.ok(custom.indexHtml.includes('href="https://models.jixoai.com/search/"'));
+
   assert.throws(
     () => renderSite({ templateHtml: SITE_TEMPLATE, cname: 'wrong.example.com', catalog: FULL, lite: LITE }),
     /models\.jixoai\.com/,
@@ -647,6 +1162,56 @@ test('site build produces index.html + CNAME with links and no leftover tokens',
     () => renderSite({ templateHtml: SITE_TEMPLATE + '{{UNKNOWN_TOKEN}}', cname: SITE_CNAME, catalog: FULL, lite: LITE }),
     /unreplaced template token/,
   );
+});
+
+test('buildSite writes every page, shard and data file', async () => {
+  const outDir = await mkdtemp(path.join(tmpdir(), 'models-json-site-'));
+  try {
+    const result = await buildSite({
+      outDir,
+      catalog: FULL,
+      lite: LITE,
+      templateHtml: SITE_TEMPLATE,
+      cname: SITE_CNAME,
+      assetsDir: path.join(ROOT, 'site', 'assets'),
+    });
+    for (const page of SITE_PAGES) {
+      const html = await readFile(path.join(outDir, page.path), 'utf8');
+      assert.ok(html.includes('<main id="app"'), page.path + ' has the app root');
+      assert.ok(html.includes('/assets/app.js'), page.path + ' loads the app');
+      assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), page.path + ' has no inline script');
+    }
+    assert.equal(await readFile(path.join(outDir, 'CNAME'), 'utf8'), 'models.jixoai.com\n');
+    assert.equal(await readFile(path.join(outDir, '.nojekyll'), 'utf8'), '');
+    for (const asset of ['app.js', 'styles.css', 'lib/pricing.mjs', 'views/calculator.mjs']) {
+      assert.ok((await readFile(path.join(outDir, 'assets', asset), 'utf8')).length > 0, asset + ' copied');
+    }
+    const search = JSON.parse(await readFile(path.join(outDir, 'site-data', 'search-index.json'), 'utf8'));
+    assert.equal(search.count, FULL.models.length);
+    const meta = JSON.parse(await readFile(path.join(outDir, 'site-data', 'catalog-meta.json'), 'utf8'));
+    assert.equal(meta.counts.models, FULL.models.length);
+    assert.equal(meta.shards.count, 32);
+    assert.equal(meta.payloads.detailChunkCount, 32);
+
+    let detailCount = 0;
+    for (let shard = 0; shard < 32; shard += 1) {
+      const chunk = JSON.parse(await readFile(path.join(outDir, 'site-data', 'models', shardName(shard) + '.json'), 'utf8'));
+      detailCount += chunk.models.length;
+      assert.equal(chunk.shard, shard);
+    }
+    assert.equal(detailCount, FULL.models.length);
+    const home = await readFile(path.join(outDir, 'index.html'), 'utf8');
+    assert.ok(home.includes(RELEASE_BASE + '/models.json'));
+    const fallback = await readFile(path.join(outDir, '404.html'), 'utf8');
+    assert.ok(fallback.includes('Page not found — models-json'));
+
+    const expected = new Set(result.files);
+    for (const expectedFile of ['index.html', 'search/index.html', 'models/index.html', 'calculator/index.html', '404.html', 'CNAME', '.nojekyll']) {
+      assert.ok(expected.has(expectedFile), 'build result lists ' + expectedFile);
+    }
+  } finally {
+    await rm(outDir, { recursive: true, force: true });
+  }
 });
 
 test('workflows are structured for PR check-only and main release/Pages deploys', async () => {
@@ -659,7 +1224,17 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(update.includes('pull_request:'));
   assert.ok(update.includes('workflow_dispatch:'));
   assert.ok(update.includes('contents: write'));
-  assert.ok(update.includes('node scripts/build.mjs --check'));
+  const verifyStart = update.indexOf('  verify:');
+  const updateStart = update.indexOf('  update:');
+  assert.ok(verifyStart >= 0 && updateStart > verifyStart, 'workflow has verify and update jobs');
+  const verifyJob = update.slice(verifyStart, updateStart);
+  const updateJob = update.slice(updateStart);
+  assert.ok(verifyJob.includes('node scripts/validate.mjs'));
+  assert.ok(verifyJob.includes('node scripts/validate-patch.mjs'));
+  assert.ok(verifyJob.includes('node --test scripts/test.mjs'));
+  assert.ok(verifyJob.includes('node scripts/build-site.mjs --out _site'));
+  assert.ok(!verifyJob.includes('build.mjs --check'), 'PR verify must not fetch live upstream');
+  assert.ok(updateJob.includes('node scripts/build.mjs --check'), 'main/schedule update keeps the live rebuild check');
   assert.ok(update.includes('gh release create'));
   assert.ok(update.includes('release-tag.mjs'));
   assert.ok(update.includes('checksums.mjs'));
@@ -679,5 +1254,12 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(pages.includes('github-pages'));
   assert.ok(!pages.includes('gh-pages'));
   assert.ok(pages.includes('scripts/build-site.mjs'));
+  assert.ok(pages.includes('search/index.html'));
+  assert.ok(pages.includes('calculator/index.html'));
+  assert.ok(pages.includes('404.html'));
+  assert.ok(pages.includes('site-data/search-index.json'));
+  assert.ok(pages.includes('site-data/catalog-meta.json'));
+  assert.ok(pages.includes('inline script found'));
+  assert.ok(pages.includes('detail shard coverage'));
   assert.ok(pages.includes('models.jixoai.com'));
 });

@@ -41,8 +41,6 @@ jobs:
         run: node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
       - name: Run unit tests
         run: node --test scripts/test.mjs
-      - name: Check deterministic rebuild against committed artifacts
-        run: node scripts/build.mjs --check
       - name: Verify static site artifact build (PR has no release)
         run: node scripts/build-site.mjs --out _site
 
@@ -72,6 +70,8 @@ jobs:
           echo "Using explicit asOf: $AS_OF"
       - name: Rebuild all catalog artifacts
         run: node scripts/build.mjs --as-of="${{ steps.asof.outputs.value }}"
+      - name: Verify deterministic rebuild (main/schedule only)
+        run: node scripts/build.mjs --check --as-of="${{ steps.asof.outputs.value }}"
       - name: Validate rebuilt artifacts
         run: node scripts/validate.mjs
       - name: Validate the example consumer patch

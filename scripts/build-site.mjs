@@ -1,21 +1,273 @@
 #!/usr/bin/env node
-// Build the static GitHub Pages site from site/index.html + site/CNAME and the
-// committed catalog counts. Output is deterministic for a given dist snapshot.
+// Build the static GitHub Pages site from site/ + dist/.
+//
+// Output (deterministic for a fixed snapshot):
+//   index.html, search/index.html, models/index.html, calculator/index.html,
+//   404.html (History API fallback), CNAME, .nojekyll
+//   assets/ (site/assets copied verbatim)
+//   site-data/catalog-meta.json   small metadata + providers + featured models
+//   site-data/search-index.json   one row per model for client-side search
+//   site-data/models/NN.json      32 detail shards (provider/id hash)
+//
+// The full 14 MB dist/models.json is never part of the initial page load.
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, copyFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CUSTOM_DOMAIN = 'models.jixoai.com';
+export const SITE_ORIGIN = 'https://' + CUSTOM_DOMAIN;
+export const SHARD_COUNT = 32;
+export const RELEASE_BASE = 'https://github.com/jixoai/models-json/releases/latest/download';
+export const RELEASE_ASSETS = [
+  'models.json',
+  'models.lite.json',
+  'models.csv',
+  'models.lite.csv',
+  'models.csv.columns.json',
+  'models-catalog.schema.json',
+  'patch.schema.json',
+  'SHA256SUMS.txt',
+];
 
-function kindCounts(models) {
+const FEATURED_PROVIDERS = ['openai', 'anthropic', 'google', 'deepseek', 'xai', 'mistral'];
+
+export const SITE_PAGES = [
+  {
+    path: 'index.html',
+    title: 'models-json — public AI model catalog snapshot',
+    canonical: SITE_ORIGIN + '/',
+  },
+  {
+    path: 'search/index.html',
+    title: 'Search models — models-json',
+    canonical: SITE_ORIGIN + '/search/',
+  },
+  {
+    path: 'models/index.html',
+    title: 'Models — models-json',
+    canonical: SITE_ORIGIN + '/models/',
+  },
+  {
+    path: 'calculator/index.html',
+    title: 'Token price calculator — models-json',
+    canonical: SITE_ORIGIN + '/calculator/',
+  },
+  {
+    path: '404.html',
+    title: 'Page not found — models-json',
+    canonical: SITE_ORIGIN + '/404.html',
+  },
+];
+
+export function fnv1a32(text) {
+  let hash = 2166136261;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function shardFor(provider, id, shardCount = SHARD_COUNT) {
+  return fnv1a32(provider + '/' + id) % shardCount;
+}
+
+export function shardName(shard) {
+  return Number(shard).toString(16).padStart(2, '0');
+}
+
+export function kindCounts(models) {
   const counts = {};
   for (const model of models) counts[model.kind] = (counts[model.kind] || 0) + 1;
   return counts;
 }
 
-export function renderSite({ templateHtml, cname, catalog, lite }) {
+export function baselineSummary(pricing) {
+  if (!pricing || pricing.baseline === null || typeof pricing.baseline !== 'object') return null;
+  const baseline = pricing.baseline;
+  return {
+    input: baseline.input ?? null,
+    output: baseline.output ?? null,
+    cacheRead: baseline.cacheRead ?? null,
+    cacheWrite: baseline.cacheWrite ?? null,
+    tierCount: Array.isArray(pricing.tiers) ? pricing.tiers.length : 0,
+  };
+}
+
+export function buildSearchIndex(catalog) {
+  const models = catalog.models.map((model) => ({
+    provider: model.provider,
+    id: model.id,
+    displayName: model.displayName,
+    kind: model.kind,
+    family: model.family,
+    contextWindow: model.capabilities?.contextWindow ?? null,
+    releaseDate: model.capabilities?.releaseDate ?? null,
+    pricing: baselineSummary(model.pricing),
+  }));
+  return {
+    schemaVersion: 1,
+    source: 'dist/models.json',
+    count: models.length,
+    models,
+  };
+}
+
+export function buildDetailModel(model) {
+  return {
+    provider: model.provider,
+    id: model.id,
+    displayName: model.displayName,
+    family: model.family,
+    kind: model.kind,
+    subcategories: model.subcategories,
+    capabilities: model.capabilities,
+    pricing: model.pricing
+      ? {
+          currency: model.pricing.currency,
+          unit: model.pricing.unit,
+          baseline: model.pricing.baseline,
+          tiers: model.pricing.tiers,
+          source: model.pricing.source,
+        }
+      : model.pricing,
+    sources: model.sources,
+  };
+}
+
+export function buildDetailChunks(catalog, shardCount = SHARD_COUNT) {
+  const chunks = Array.from({ length: shardCount }, (_, shard) => ({
+    schemaVersion: 1,
+    shard,
+    models: [],
+  }));
+  for (const model of catalog.models) {
+    const shard = shardFor(model.provider, model.id, shardCount);
+    chunks[shard].models.push(buildDetailModel(model));
+  }
+  return chunks;
+}
+
+export function selectFeatured(catalog, limit = 6) {
+  const picked = [];
+  const seen = new Set();
+  const eligible = catalog.models.filter(
+    (model) => model.pricing?.baseline
+      && model.pricing.baseline.input !== undefined
+      && model.pricing.baseline.output !== undefined,
+  );
+  for (const provider of FEATURED_PROVIDERS) {
+    const model = eligible.find((entry) => entry.provider === provider && !seen.has(entry.provider + '/' + entry.id));
+    if (model) {
+      seen.add(model.provider + '/' + model.id);
+      picked.push(model);
+    }
+  }
+  for (const model of eligible) {
+    if (picked.length >= limit) break;
+    if (seen.has(model.provider + '/' + model.id)) continue;
+    seen.add(model.provider + '/' + model.id);
+    picked.push(model);
+  }
+  return picked.slice(0, limit).map((model) => ({
+    provider: model.provider,
+    id: model.id,
+    displayName: model.displayName,
+    kind: model.kind,
+    contextWindow: model.capabilities?.contextWindow ?? null,
+    pricing: baselineSummary(model.pricing),
+  }));
+}
+
+export function payloadSizes(searchText, chunkTexts, metaText = '') {
+  const chunkBytes = chunkTexts.map((text) => Buffer.byteLength(text, 'utf8'));
+  return {
+    searchIndexBytes: Buffer.byteLength(searchText, 'utf8'),
+    detailChunkCount: chunkTexts.length,
+    detailChunkMinBytes: chunkBytes.length ? Math.min(...chunkBytes) : 0,
+    detailChunkMaxBytes: chunkBytes.length ? Math.max(...chunkBytes) : 0,
+    detailChunkTotalBytes: chunkBytes.reduce((sum, bytes) => sum + bytes, 0),
+    metaBytes: Buffer.byteLength(metaText, 'utf8'),
+  };
+}
+
+export function buildCatalogMeta(catalog, lite, options = {}) {
+  const shardCount = options.shardCount ?? SHARD_COUNT;
+  const payloads = options.payloads ?? {};
+  const withBaseline = catalog.models.filter((model) => model.pricing?.baseline !== null).length;
+  const withTiers = catalog.models.filter((model) => (model.pricing?.tiers || []).length > 0).length;
+  return {
+    schemaVersion: 1,
+    catalogSchemaVersion: catalog.schemaVersion,
+    generatedFrom: 'dist/models.json',
+    asOf: lite.asOf,
+    counts: {
+      models: catalog.models.length,
+      providers: catalog.providers.length,
+      withBaseline,
+      withoutBaseline: catalog.models.length - withBaseline,
+      withTiers,
+      liteModels: lite.models.length,
+      liteProviders: lite.providers.length,
+      kinds: kindCounts(catalog.models),
+    },
+    selection: lite.selection,
+    taxonomy: catalog.taxonomy,
+    providers: catalog.providers,
+    sources: catalog.sources,
+    featured: selectFeatured(catalog),
+    shards: {
+      count: shardCount,
+      algorithm: 'fnv1a32(provider/id) % count',
+      path: '/site-data/models/',
+      name: 'two lowercase hex digits',
+    },
+    payloads,
+  };
+}
+
+export function buildSiteData(catalog, lite, options = {}) {
+  const shardCount = options.shardCount ?? SHARD_COUNT;
+  const searchIndex = buildSearchIndex(catalog);
+  const searchText = JSON.stringify(searchIndex);
+  const chunks = buildDetailChunks(catalog, shardCount);
+  const chunkTexts = chunks.map((chunk) => JSON.stringify(chunk));
+  const payloads = payloadSizes(searchText, chunkTexts);
+  // metaBytes describes the metadata document itself; converge in a few
+  // passes so the reported size is the size of the bytes we actually write.
+  let meta;
+  let metaText = '';
+  for (let pass = 0; pass < 4; pass += 1) {
+    meta = buildCatalogMeta(catalog, lite, { shardCount, payloads });
+    const nextText = JSON.stringify(meta);
+    const nextBytes = Buffer.byteLength(nextText, 'utf8');
+    const stable = nextText === metaText;
+    metaText = nextText;
+    payloads.metaBytes = nextBytes;
+    if (stable) break;
+  }
+  return {
+    searchIndex,
+    searchText,
+    chunks,
+    chunkTexts,
+    meta,
+    metaText,
+    payloads,
+  };
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function renderSite({ templateHtml, cname, catalog, lite, title, canonical }) {
   if (typeof templateHtml !== 'string' || templateHtml === '') throw new Error('site template is empty');
   if (typeof cname !== 'string' || cname.trim() !== CUSTOM_DOMAIN) {
     throw new Error('site/CNAME must contain exactly ' + CUSTOM_DOMAIN);
@@ -38,6 +290,8 @@ export function renderSite({ templateHtml, cname, catalog, lite }) {
     '{{LITE_KINDS}}': Object.entries(liteKinds).map(([kind, count]) => kind + ': ' + count).join(', '),
     '{{FULL_BASELINE_MISSING}}': String(catalog.models.filter((model) => model.pricing.baseline === null).length),
     '{{LITE_PERCENT}}': ((lite.models.length / catalog.models.length) * 100).toFixed(1),
+    '{{PAGE_TITLE}}': escapeHtml(title || 'models-json — public AI model catalog snapshot'),
+    '{{CANONICAL}}': escapeHtml(canonical || SITE_ORIGIN + '/'),
   };
   let html = templateHtml;
   for (const [token, value] of Object.entries(replacements)) {
@@ -46,6 +300,76 @@ export function renderSite({ templateHtml, cname, catalog, lite }) {
   const leftover = /\{\{[A-Z0-9_]+\}\}/.exec(html);
   if (leftover) throw new Error('unreplaced template token: ' + leftover[0]);
   return { indexHtml: html, cname: cname.trim() + '\n' };
+}
+
+async function copyDir(sourceDir, targetDir) {
+  await mkdir(targetDir, { recursive: true });
+  const entries = await readdir(sourceDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const source = path.join(sourceDir, entry.name);
+    const target = path.join(targetDir, entry.name);
+    if (entry.isDirectory()) {
+      await copyDir(source, target);
+    } else if (entry.isFile()) {
+      await copyFile(source, target);
+    }
+  }
+}
+
+export async function buildSite({
+  outDir,
+  catalog,
+  lite,
+  templateHtml,
+  cname,
+  assetsDir,
+}) {
+  if (!outDir) throw new Error('outDir is required');
+  const resolvedOut = path.resolve(outDir);
+  if (resolvedOut === path.parse(resolvedOut).root) throw new Error('refusing to build into the filesystem root');
+  if (resolvedOut === ROOT) throw new Error('refusing to build over the repository root');
+  if (!catalog || !lite) throw new Error('catalog and lite catalogs are required');
+  const template = templateHtml ?? await readFile(path.join(ROOT, 'site', 'index.html'), 'utf8');
+  const cnameText = cname ?? await readFile(path.join(ROOT, 'site', 'CNAME'), 'utf8');
+  const assets = assetsDir ?? path.join(ROOT, 'site', 'assets');
+  const data = buildSiteData(catalog, lite);
+
+  await mkdir(resolvedOut, { recursive: true });
+  const files = [];
+
+  for (const page of SITE_PAGES) {
+    const rendered = renderSite({
+      templateHtml: template,
+      cname: cnameText,
+      catalog,
+      lite,
+      title: page.title,
+      canonical: page.canonical,
+    });
+    const target = path.join(resolvedOut, page.path);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, rendered.indexHtml, 'utf8');
+    files.push(page.path);
+  }
+
+  await writeFile(path.join(resolvedOut, 'CNAME'), cnameText.trim() + '\n', 'utf8');
+  await writeFile(path.join(resolvedOut, '.nojekyll'), '', 'utf8');
+  files.push('CNAME', '.nojekyll');
+
+  await mkdir(path.join(resolvedOut, 'site-data', 'models'), { recursive: true });
+  await writeFile(path.join(resolvedOut, 'site-data', 'search-index.json'), data.searchText, 'utf8');
+  await writeFile(path.join(resolvedOut, 'site-data', 'catalog-meta.json'), data.metaText, 'utf8');
+  files.push('site-data/search-index.json', 'site-data/catalog-meta.json');
+  for (const [shard, text] of data.chunkTexts.entries()) {
+    const name = 'site-data/models/' + shardName(shard) + '.json';
+    await writeFile(path.join(resolvedOut, name), text, 'utf8');
+    files.push(name);
+  }
+
+  await copyDir(assets, path.join(resolvedOut, 'assets'));
+  files.push('assets/');
+
+  return { outDir: resolvedOut, files, payloads: data.payloads };
 }
 
 async function main() {
@@ -80,12 +404,15 @@ async function main() {
     readFile(catalogPath, 'utf8').then((text) => JSON.parse(text)),
     readFile(litePath, 'utf8').then((text) => JSON.parse(text)),
   ]);
-  const rendered = renderSite({ templateHtml, cname, catalog, lite });
-  await mkdir(outDir, { recursive: true });
-  await writeFile(path.join(outDir, 'index.html'), rendered.indexHtml, 'utf8');
-  await writeFile(path.join(outDir, 'CNAME'), rendered.cname, 'utf8');
-  await writeFile(path.join(outDir, '.nojekyll'), '', 'utf8');
-  console.log('wrote site to ' + outDir);
+  const result = await buildSite({ outDir, catalog, lite, templateHtml, cname });
+  console.log('wrote site to ' + result.outDir);
+  console.log(
+    'payloads: search-index ' + (result.payloads.searchIndexBytes / 1048576).toFixed(2) + ' MB · ' +
+    result.payloads.detailChunkCount + ' detail chunks ' +
+    (result.payloads.detailChunkMinBytes / 1024).toFixed(0) + '–' +
+    (result.payloads.detailChunkMaxBytes / 1024).toFixed(0) + ' KB · ' +
+    'meta ' + (result.payloads.metaBytes / 1024).toFixed(0) + ' KB',
+  );
 }
 
 const invokedDirectly = process.argv[1] !== undefined &&
