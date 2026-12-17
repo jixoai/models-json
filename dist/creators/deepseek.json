@@ -1,0 +1,300 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json",
+  "schemaVersion": "1",
+  "asOf": "2026-12-17",
+  "creator": {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "iconName": "deepseek",
+    "officialProvider": "deepseek",
+    "homepage": "https://www.deepseek.com/",
+    "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+    "docsUrl": "https://api-docs.deepseek.com/"
+  },
+  "currencyAssumption": "The official pricing page writes prices with a $ sign but no ISO currency code; this artifact records them as USD.",
+  "icons": {
+    "iconName": "deepseek",
+    "formats": [
+      "svg",
+      "png",
+      "webp"
+    ],
+    "avif": "experimental",
+    "providerLogoFallback": false,
+    "note": "Creator mark only. No provider logo fallback. Not wired into site UI in this slice; AVIF is not a P0 requirement."
+  },
+  "providers": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "official": true,
+      "api": "https://api.deepseek.com",
+      "doc": "https://api-docs.deepseek.com/quick_start/pricing",
+      "npm": "@ai-sdk/openai-compatible",
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-flash",
+      "canonicalId": "deepseek/deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "aliases": [
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp"
+      ],
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "status": "active",
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
+        "vision": true,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "source": "deepseek-official+models.dev",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "retrievedAt": "2026-12-17",
+        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.003,
+          "cacheWrite": null
+        },
+        "timeTiers": [
+          {
+            "id": "off-peak",
+            "default": true,
+            "multiplier": 1,
+            "prices": {
+              "input": 0.15,
+              "output": 0.6,
+              "cacheRead": 0.003,
+              "cacheWrite": null
+            }
+          },
+          {
+            "id": "peak",
+            "default": false,
+            "multiplier": 2,
+            "prices": {
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.006,
+              "cacheWrite": null
+            },
+            "window": {
+              "timezone": "UTC",
+              "days": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "ranges": [
+                {
+                  "start": "01:00",
+                  "end": "04:00"
+                },
+                {
+                  "start": "06:00",
+                  "end": "10:00"
+                }
+              ],
+              "excludes": "Chinese public holidays"
+            }
+          }
+        ],
+        "source": "deepseek-official",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "retrievedAt": "2026-12-17",
+        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+      },
+      "identitySource": {
+        "sourceId": "models.dev",
+        "url": "https://models.dev/api.json?type=all",
+        "retrievedAt": "2026-12-17",
+        "sha256": "803f830ef1fd866fb3922dd717b9ef4f4599d87cf38e824176a55b3176ed8cc6",
+        "bytes": 3565
+      }
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "canonicalId": "deepseek/deepseek-v4-pro-0813",
+      "displayName": "DeepSeek V4 Pro",
+      "version": "DeepSeek-V4-Pro-0813",
+      "aliases": [],
+      "family": "deepseek-pro",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning"
+      ],
+      "status": "active",
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
+        "vision": false,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": false,
+        "temperature": true,
+        "openWeights": true,
+        "releaseDate": "2026-08-13",
+        "lastUpdated": "2026-08-22",
+        "source": "deepseek-official+models.dev",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "retrievedAt": "2026-12-17",
+        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.66,
+          "output": 1.98,
+          "cacheRead": 0.022,
+          "cacheWrite": null
+        },
+        "timeTiers": [
+          {
+            "id": "off-peak",
+            "default": true,
+            "multiplier": 1,
+            "prices": {
+              "input": 0.66,
+              "output": 1.98,
+              "cacheRead": 0.022,
+              "cacheWrite": null
+            }
+          },
+          {
+            "id": "peak",
+            "default": false,
+            "multiplier": 2,
+            "prices": {
+              "input": 1.32,
+              "output": 3.96,
+              "cacheRead": 0.044,
+              "cacheWrite": null
+            },
+            "window": {
+              "timezone": "UTC",
+              "days": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "ranges": [
+                {
+                  "start": "01:00",
+                  "end": "04:00"
+                },
+                {
+                  "start": "06:00",
+                  "end": "10:00"
+                }
+              ],
+              "excludes": "Chinese public holidays"
+            }
+          }
+        ],
+        "source": "deepseek-official",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "retrievedAt": "2026-12-17",
+        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+      },
+      "identitySource": {
+        "sourceId": "models.dev",
+        "url": "https://models.dev/api.json?type=all",
+        "retrievedAt": "2026-12-17",
+        "sha256": "803f830ef1fd866fb3922dd717b9ef4f4599d87cf38e824176a55b3176ed8cc6",
+        "bytes": 3565
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "deepseek-pricing",
+      "kind": "official-pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "retrievedAt": "2026-12-17",
+      "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
+      "bytes": 29608,
+      "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply."
+    },
+    {
+      "id": "models.dev",
+      "kind": "identity-and-parameters",
+      "url": "https://models.dev/api.json?type=all",
+      "retrievedAt": "2026-12-17",
+      "sha256": "803f830ef1fd866fb3922dd717b9ef4f4599d87cf38e824176a55b3176ed8cc6",
+      "bytes": 3565,
+      "sourceSha256": "3c45095889a2f8a7d5b4672cdbbbc38287acf2e5994d7c80c8699f2ec8563180",
+      "sourceBytes": 7096962,
+      "license": "MIT",
+      "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+    }
+  ],
+  "audit": {
+    "artifact": {
+      "activeModels": 2,
+      "providers": 1,
+      "thirdPartyProviders": 0,
+      "aliasesFolded": 2
+    },
+    "catalogSnapshot": {
+      "catalogCommit": "6672771",
+      "catalogAsOf": "2026-12-16",
+      "catalogModels": 10387,
+      "catalogProviders": 332,
+      "deepseekRows": 921,
+      "deepseekProviders": 210,
+      "officialRows": 4,
+      "thirdPartyRowsDropped": 917,
+      "thirdPartyProvidersDropped": 209,
+      "canonicalIds": 25
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json",
+  "title": "jixoai/models-json DeepSeek creator-only artifact v1",
+  "description": "Additive creator-only view of DeepSeek models. It keeps the official DeepSeek provider, folds retired API aliases into the active model, and records official peak/off-peak pricing with provenance. It does not replace dist/models.json or dist/models.lite.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "asOf",
+    "creator",
+    "currencyAssumption",
+    "icons",
+    "providers",
+    "models",
+    "sources",
+    "audit"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json"
+    },
+    "schemaVersion": {
+      "const": "1"
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "creator": {
+      "$ref": "#/$defs/creator"
+    },
+    "currencyAssumption": {
+      "type": "string",
+      "minLength": 1
+    },
+    "icons": {
+      "$ref": "#/$defs/icons"
+    },
+    "providers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "$ref": "#/$defs/provider"
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "audit": {
+      "$ref": "#/$defs/audit"
+    }
+  },
+  "$defs": {
+    "creator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "iconName",
+        "officialProvider",
+        "homepage",
+        "pricingUrl",
+        "docsUrl"
+      ],
+      "properties": {
+        "id": { "const": "deepseek" },
+        "name": { "const": "DeepSeek" },
+        "iconName": { "const": "deepseek" },
+        "officialProvider": { "const": "deepseek" },
+        "homepage": { "type": "string", "pattern": "^https://" },
+        "pricingUrl": {
+          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        "docsUrl": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iconName",
+        "formats",
+        "avif",
+        "providerLogoFallback",
+        "note"
+      ],
+      "properties": {
+        "iconName": { "const": "deepseek" },
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["svg", "png", "webp"] }
+        },
+        "avif": { "const": "experimental" },
+        "providerLogoFallback": { "const": false },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "official", "api", "doc", "npm", "env"],
+      "properties": {
+        "id": { "const": "deepseek" },
+        "name": { "const": "DeepSeek" },
+        "official": { "const": true },
+        "api": { "const": "https://api.deepseek.com" },
+        "doc": {
+          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        "npm": { "const": "@ai-sdk/openai-compatible" },
+        "env": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": { "const": "DEEPSEEK_API_KEY" }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "canonicalId",
+        "displayName",
+        "version",
+        "aliases",
+        "family",
+        "kind",
+        "subcategories",
+        "status",
+        "capabilities",
+        "pricing",
+        "identitySource"
+      ],
+      "properties": {
+        "id": { "enum": ["deepseek-flash", "deepseek-v4-pro"] },
+        "canonicalId": {
+          "enum": [
+            "deepseek/deepseek-v4.1-flash-1214",
+            "deepseek/deepseek-v4-pro-0813"
+          ]
+        },
+        "displayName": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "aliases": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "family": { "type": "string", "minLength": 1 },
+        "kind": { "const": "llm" },
+        "subcategories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["chat", "reasoning", "vision"] }
+        },
+        "status": { "const": "active" },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
+        "pricing": { "$ref": "#/$defs/pricing" },
+        "identitySource": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modalities",
+        "contextWindow",
+        "maxOutput",
+        "vision",
+        "reasoning",
+        "toolCall",
+        "structuredOutput",
+        "attachment",
+        "temperature",
+        "openWeights",
+        "releaseDate",
+        "lastUpdated",
+        "source",
+        "sourceUrl",
+        "retrievedAt",
+        "sha256"
+      ],
+      "properties": {
+        "modalities": { "$ref": "#/$defs/modalities" },
+        "contextWindow": { "const": 1048576 },
+        "maxOutput": { "const": 393216 },
+        "vision": { "type": "boolean" },
+        "reasoning": { "const": true },
+        "toolCall": { "const": true },
+        "structuredOutput": { "const": true },
+        "attachment": { "type": "boolean" },
+        "temperature": { "const": true },
+        "openWeights": { "const": true },
+        "knowledgeCutoff": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "releaseDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source": { "const": "deepseek-official+models.dev" },
+        "sourceUrl": {
+          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "modalities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output"],
+      "properties": {
+        "input": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["text", "image"] }
+        },
+        "output": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": { "const": "text" }
+        }
+      }
+    },
+    "priceLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output", "cacheRead", "cacheWrite"],
+      "properties": {
+        "input": { "type": "number", "minimum": 0 },
+        "output": { "type": "number", "minimum": 0 },
+        "cacheRead": { "type": "number", "minimum": 0 },
+        "cacheWrite": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "offPeakTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "default", "multiplier", "prices"],
+      "properties": {
+        "id": { "const": "off-peak" },
+        "default": { "const": true },
+        "multiplier": { "const": 1 },
+        "prices": { "$ref": "#/$defs/priceLine" }
+      }
+    },
+    "peakTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "default", "multiplier", "prices", "window"],
+      "properties": {
+        "id": { "const": "peak" },
+        "default": { "const": false },
+        "multiplier": { "const": 2 },
+        "prices": { "$ref": "#/$defs/priceLine" },
+        "window": { "$ref": "#/$defs/peakWindow" }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "unit",
+        "baseline",
+        "timeTiers",
+        "source",
+        "sourceUrl",
+        "retrievedAt",
+        "sha256"
+      ],
+      "properties": {
+        "currency": { "const": "USD" },
+        "unit": { "const": "per_1m_tokens" },
+        "baseline": { "$ref": "#/$defs/priceLine" },
+        "timeTiers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/offPeakTier" },
+              { "$ref": "#/$defs/peakTier" }
+            ]
+          }
+        },
+        "source": { "const": "deepseek-official" },
+        "sourceUrl": {
+          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "peakWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timezone", "days", "ranges", "excludes"],
+      "properties": {
+        "timezone": { "const": "UTC" },
+        "days": {
+          "const": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ]
+        },
+        "ranges": {
+          "const": [
+            { "start": "01:00", "end": "04:00" },
+            { "start": "06:00", "end": "10:00" }
+          ]
+        },
+        "excludes": { "const": "Chinese public holidays" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "url", "retrievedAt", "sha256", "bytes"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "url",
+        "retrievedAt",
+        "sha256",
+        "bytes",
+        "license"
+      ],
+      "properties": {
+        "id": { "enum": ["deepseek-pricing", "models.dev"] },
+        "kind": {
+          "enum": ["official-pricing", "identity-and-parameters"]
+        },
+        "url": { "type": "string", "pattern": "^https://" },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceBytes": { "type": "integer", "minimum": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "licenseUrl": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "catalogSnapshot"],
+      "properties": {
+        "artifact": { "$ref": "#/$defs/artifactAudit" },
+        "catalogSnapshot": { "$ref": "#/$defs/catalogSnapshot" }
+      }
+    },
+    "artifactAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activeModels",
+        "providers",
+        "thirdPartyProviders",
+        "aliasesFolded"
+      ],
+      "properties": {
+        "activeModels": { "const": 2 },
+        "providers": { "const": 1 },
+        "thirdPartyProviders": { "const": 0 },
+        "aliasesFolded": { "const": 2 }
+      }
+    },
+    "catalogSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogCommit",
+        "catalogAsOf",
+        "catalogModels",
+        "catalogProviders",
+        "deepseekRows",
+        "deepseekProviders",
+        "officialRows",
+        "thirdPartyRowsDropped",
+        "thirdPartyProvidersDropped",
+        "canonicalIds"
+      ],
+      "properties": {
+        "catalogCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "catalogAsOf": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "catalogModels": { "type": "integer", "minimum": 1 },
+        "catalogProviders": { "type": "integer", "minimum": 1 },
+        "deepseekRows": { "type": "integer", "minimum": 1 },
+        "deepseekProviders": { "type": "integer", "minimum": 1 },
+        "officialRows": { "type": "integer", "minimum": 1 },
+        "thirdPartyRowsDropped": { "type": "integer", "minimum": 0 },
+        "thirdPartyProvidersDropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "canonicalIds": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

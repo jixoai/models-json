@@ -54,6 +54,11 @@ import {
   SITE_PAGES,
 } from './build-site.mjs';
 import {
+  buildCreatorArtifact,
+  validateCreatorArtifact,
+  validateOfficialFacts,
+} from './build-creators.mjs';
+import {
   calcModelCost,
   calcTurnCost,
   clampMultiplier,
@@ -1249,6 +1254,136 @@ test('buildSite writes every page, shard and data file', async () => {
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
+});
+
+test('DeepSeek creator artifact is official-priced, alias-folded and third-party-free', async () => {
+  const { artifact, text, schema } = await buildCreatorArtifact();
+  assert.deepEqual(validateCreatorArtifact(artifact, schema), []);
+
+  assert.equal(artifact.creator.iconName, 'deepseek');
+  assert.equal(artifact.icons.providerLogoFallback, false);
+  assert.equal(artifact.providers.length, 1);
+  assert.equal(artifact.providers[0].id, 'deepseek');
+  assert.equal(artifact.providers[0].official, true);
+  assert.equal(artifact.providers.filter((provider) => !provider.official).length, 0);
+
+  assert.deepEqual(artifact.models.map((model) => model.id), ['deepseek-flash', 'deepseek-v4-pro']);
+  const flash = artifact.models.find((model) => model.id === 'deepseek-flash');
+  const pro = artifact.models.find((model) => model.id === 'deepseek-v4-pro');
+  assert.deepEqual(flash.aliases, ['deepseek-v4-flash', 'deepseek-v4-flash-vision-exp']);
+  assert.deepEqual(pro.aliases, []);
+  for (const alias of flash.aliases) {
+    assert.ok(!artifact.models.some((model) => model.id === alias), 'alias must not be a model row: ' + alias);
+  }
+  assert.equal(flash.canonicalId, 'deepseek/deepseek-v4.1-flash-1214');
+  assert.equal(pro.canonicalId, 'deepseek/deepseek-v4-pro-0813');
+  assert.equal(flash.capabilities.contextWindow, 1_048_576);
+  assert.equal(flash.capabilities.maxOutput, 393_216);
+  assert.equal(flash.capabilities.vision, true);
+  assert.equal(pro.capabilities.vision, false);
+  assert.deepEqual(flash.pricing.baseline, {
+    input: 0.15,
+    output: 0.6,
+    cacheRead: 0.003,
+    cacheWrite: null,
+  });
+  assert.deepEqual(pro.pricing.baseline, {
+    input: 0.66,
+    output: 1.98,
+    cacheRead: 0.022,
+    cacheWrite: null,
+  });
+  const flashPeak = flash.pricing.timeTiers.find((tier) => tier.id === 'peak');
+  const proPeak = pro.pricing.timeTiers.find((tier) => tier.id === 'peak');
+  assert.deepEqual(flashPeak.prices, { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: null });
+  assert.deepEqual(proPeak.prices, { input: 1.32, output: 3.96, cacheRead: 0.044, cacheWrite: null });
+  for (const [label, peak] of [['flash', flashPeak], ['pro', proPeak]]) {
+    assert.equal(peak.window.timezone, 'UTC', label + ' peak timezone');
+    assert.deepEqual(
+      peak.window.days,
+      ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      label + ' peak days',
+    );
+    assert.deepEqual(
+      peak.window.ranges,
+      [
+        { start: '01:00', end: '04:00' },
+        { start: '06:00', end: '10:00' },
+      ],
+      label + ' peak ranges',
+    );
+    assert.equal(peak.window.excludes, 'Chinese public holidays', label + ' peak holidays');
+    assert.ok(!Object.prototype.hasOwnProperty.call(peak.window, 'sourceText'), label + ' peak has no page text');
+  }
+  assert.equal(artifact.sources[0].sha256, '010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2');
+  assert.equal(artifact.sources[0].bytes, 29608);
+
+  for (const model of artifact.models) {
+    for (const section of ['capabilities', 'pricing']) {
+      assert.equal(model[section].sourceUrl, artifact.creator.pricingUrl);
+      assert.equal(model[section].retrievedAt, '2026-12-17');
+      assert.match(model[section].sha256, /^[a-f0-9]{64}$/);
+    }
+    assert.equal(model.identitySource.sourceId, 'models.dev');
+    assert.match(model.identitySource.sha256, /^[a-f0-9]{64}$/);
+  }
+  assert.equal(artifact.audit.artifact.thirdPartyProviders, 0);
+  assert.equal(artifact.audit.catalogSnapshot.deepseekRows, 921);
+  assert.equal(artifact.audit.catalogSnapshot.officialRows, 4);
+  assert.equal(artifact.audit.catalogSnapshot.thirdPartyRowsDropped, 917);
+  assert.equal(artifact.audit.catalogSnapshot.thirdPartyProvidersDropped, 209);
+  assert.equal(artifact.audit.catalogSnapshot.canonicalIds, 25);
+
+  const committed = await readFile(path.join(DIST, 'creators', 'deepseek.json'), 'utf8');
+  assert.equal(committed, text, 'committed creator artifact must match a fixture build');
+});
+
+test('DeepSeek creator build is deterministic and rejects third-party providers', async () => {
+  const first = await buildCreatorArtifact();
+  const second = await buildCreatorArtifact();
+  assert.equal(first.text, second.text);
+
+  const withThirdParty = structuredClone(first.artifact);
+  withThirdParty.providers.push({
+    id: 'openrouter',
+    name: 'OpenRouter',
+    official: false,
+    api: 'https://openrouter.ai/api/v1',
+    doc: 'https://openrouter.ai/docs',
+    npm: null,
+    env: [],
+  });
+  const errors = validateCreatorArtifact(withThirdParty, first.schema);
+  assert.ok(errors.some((error) => error.path === '/providers'), 'third-party provider must fail validation');
+});
+
+test('official facts and artifact gates reject a 01:00 → 02:00 peak window', async () => {
+  const factsFixture = path.join(
+    ROOT,
+    'fixtures',
+    'creators',
+    'deepseek',
+    'deepseek-pricing-facts-2026-12-17.json',
+  );
+  const facts = JSON.parse(await readFile(factsFixture, 'utf8'));
+  facts.peakPolicy.ranges[0].start = '02:00';
+  assert.throws(() => validateOfficialFacts(facts), /peak ranges/);
+
+  const badProvenance = JSON.parse(await readFile(factsFixture, 'utf8'));
+  badProvenance.officialPageSha256 = '0'.repeat(64);
+  assert.throws(() => validateOfficialFacts(badProvenance), /official page sha256/);
+
+  const { artifact, schema } = await buildCreatorArtifact();
+  const mutated = structuredClone(artifact);
+  for (const model of mutated.models) {
+    const peak = model.pricing.timeTiers.find((tier) => tier.id === 'peak');
+    peak.window.ranges[0].start = '02:00';
+  }
+  const errors = validateCreatorArtifact(mutated, schema);
+  assert.ok(
+    errors.some((error) => error.path.includes('/window/ranges')),
+    '02:00 must fail the artifact peak-window gate',
+  );
 });
 
 test('workflows are structured for PR check-only and main release/Pages deploys', async () => {

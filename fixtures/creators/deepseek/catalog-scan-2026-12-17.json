@@ -1,0 +1,15 @@
+{
+  "source": "issue #23 research snapshot",
+  "issue": "https://github.com/jixoai/models-json/issues/23",
+  "retrievedAt": "2026-12-17",
+  "catalogCommit": "6672771",
+  "catalogAsOf": "2026-12-16",
+  "catalogModels": 10387,
+  "catalogProviders": 332,
+  "deepseekRows": 921,
+  "deepseekProviders": 210,
+  "officialRows": 4,
+  "thirdPartyRowsDropped": 917,
+  "thirdPartyProvidersDropped": 209,
+  "canonicalIds": 25
+}

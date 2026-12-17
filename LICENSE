@@ -22,5 +22,7 @@ SOFTWARE.
 
 Note: this license applies to the code, schemas, documentation, and example
 patch files authored in this repository. dist/models.json is a compilation of
-upstream data; upstream terms continue to apply to that data. See the
+upstream data; upstream terms continue to apply to that data. Creator-only
+fixtures record factual values (limits, prices, peak windows) and source
+references only; no upstream page text is redistributed. See the
 "Licensing and provenance" section of README.md.
