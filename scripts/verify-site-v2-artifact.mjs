@@ -99,6 +99,8 @@ async function main() {
   const meta = JSON.parse(await readFile(path.join(dir, "site-data/catalog-meta.json"), "utf8"));
   const search = JSON.parse(await readFile(path.join(dir, "site-data/search-index.json"), "utf8"));
   const models = meta.counts.models;
+  // Lower-bound sanity floor only: the deployed catalog grows daily, so the
+  // exact shell count always derives from this artifact's catalog metadata.
   if (!Number.isInteger(models) || models < 10000) {
     throw new Error("unexpected catalog model count " + models);
   }

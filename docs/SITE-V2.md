@@ -12,6 +12,11 @@ document.
   service, responsive icon loading, internationalization, ZCode design workflow,
   and an implementable slice plan.
 
+Catalog counts in this document are historical design inputs from the `0942b73`
+snapshot (`2026-12-16`: 10,387 models, 332 providers). They are not assertions;
+the daily catalog changes size and every test derives counts from the current
+catalog instead.
+
 There is no `docs/site-v2/` directory at `0942b73`. This file establishes
 `docs/SITE-V2.md` as the single design source for the v2 site. Implementation
 decisions that follow from this document belong in a separate change after this

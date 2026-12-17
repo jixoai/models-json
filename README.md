@@ -815,7 +815,7 @@ providers and models, fixed field order, exact decimal conversion, explicit
 ## Known gaps
 
 - Some models publish no token price upstream; their `baseline` is `null`
-  (447 of 10,387 models in the current snapshot). Image/video/speech catalogs
+  (447 of 10,387 models in the 2026-12-16 snapshot). Image/video/speech catalogs
   often price per image/second/request instead; look in `pricing.raw` or apply
   a patch. No price is invented to fill the gap.
 - OpenRouter-only entries have no `family`, no normalized knowledge cutoff, and
