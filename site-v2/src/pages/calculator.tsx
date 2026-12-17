@@ -364,7 +364,7 @@ export function CalculatorPage() {
               <CardTitle>Tier boundaries</CardTitle>
               <CardDescription>Each row applies the same inputs at a tier boundary.</CardDescription>
             </CardHeader>
-            <CardContent className="table-scroll">
+            <CardContent className="min-w-0">
               <Table>
                 <TableCaption>Single-turn totals at each published pricing boundary.</TableCaption>
                 <TableHeader>

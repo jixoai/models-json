@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "site:build": "node ../scripts/build-site-v2.mjs",
     "evidence": "node scripts/evidence.mjs",
-    "evidence:taste": "node scripts/evidence-taste.mjs"
+    "evidence:taste": "node scripts/evidence-taste.mjs",
+    "check:mobile": "node scripts/check-mobile-polish.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
