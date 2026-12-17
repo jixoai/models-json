@@ -1,8 +1,8 @@
 # models-json site v2
 
 Isolated scaffold for the site v2 plan in [`../docs/SITE-V2.md`](../docs/SITE-V2.md).
-The live `../site/` output and GitHub Pages workflow are untouched; this package
-builds a separate artifact at `../_site-v2/`.
+`.github/workflows/pages.yml` deploys the artifact built at `../_site-v2/`; the
+v1 `../site/` output and `node scripts/build-site.mjs` pipeline stay buildable.
 
 ## Stack
 
