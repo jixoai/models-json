@@ -98,6 +98,27 @@ describe("site routes", () => {
     expect(screen.getByText("abacus/MiniMaxAI/MiniMax-M3")).toBeInTheDocument();
   });
 
+  it("keeps pricing tables in one horizontally scrollable shadcn container", async () => {
+    renderApp("/models/deepseek/deepseek-flash/");
+    expect(await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" })).toBeInTheDocument();
+    const tables = screen.getAllByRole("table");
+    expect(tables.length).toBeGreaterThan(0);
+    for (const table of tables) {
+      const container = table.parentElement;
+      expect(container?.getAttribute("data-slot")).toBe("table-container");
+      expect(container).toHaveClass("overflow-x-auto");
+      expect(container?.parentElement?.closest(".table-scroll")).toBeNull();
+    }
+    const pricingCard = screen.getByText("Pricing").closest('[data-slot="card"]');
+    expect(pricingCard?.querySelector('[data-slot="card-content"]')).toHaveClass("min-w-0");
+  });
+
+  it("allows long model names to wrap inside the detail heading", async () => {
+    renderApp("/models/deepseek/deepseek-flash/");
+    const heading = await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
+    expect(heading).toHaveClass("break-words");
+  });
+
   it("calculates a turn cost with the ported formula", async () => {
     renderApp("/calculator/?model=deepseek/deepseek-flash");
     expect((await screen.findAllByText("Total per turn")).length).toBeGreaterThan(0);

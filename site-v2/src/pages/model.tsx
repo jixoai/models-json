@@ -97,7 +97,7 @@ export function ModelPage() {
                   {model.family ? <Badge variant="secondary">{model.family}</Badge> : null}
                   {!priced ? <Badge variant="destructive">Unpriced</Badge> : null}
                 </div>
-                <h1 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">{model.displayName}</h1>
+                <h1 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">{model.displayName}</h1>
                 <p className="mt-1 truncate font-mono text-sm text-muted-foreground">{model.provider}/{model.id}</p>
               </div>
             </div>
@@ -184,7 +184,7 @@ export function ModelPage() {
             Prices per 1,000,000 tokens in {currency}. Context tiers apply when the context size is at or above the threshold.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-5">
+        <CardContent className="min-w-0 space-y-5">
           {!priced ? (
             <Alert>
               <AlertTriangleIcon aria-hidden="true" />
@@ -195,12 +195,36 @@ export function ModelPage() {
             </Alert>
           ) : null}
 
-          <div className="table-scroll">
+          <Table>
+            <TableCaption>Baseline price line for {model.displayName}.</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Line</TableHead>
+                <TableHead className="text-end">Input</TableHead>
+                <TableHead className="text-end">Output</TableHead>
+                <TableHead className="text-end">Cache read</TableHead>
+                <TableHead className="text-end">Cache write</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell className="font-medium">Baseline</TableCell>
+                <TableCell className="price-figure text-end">{formatCurrency(baseline?.input ?? null, currency)}</TableCell>
+                <TableCell className="price-figure text-end">{formatCurrency(baseline?.output ?? null, currency)}</TableCell>
+                <TableCell className="price-figure text-end">{formatCurrency(baseline?.cacheRead ?? null, currency)}</TableCell>
+                <TableCell className="price-figure text-end">{formatCurrency(baseline?.cacheWrite ?? null, currency)}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+
+          {tierLines.length > 0 ? (
             <Table>
-              <TableCaption>Baseline price line for {model.displayName}.</TableCaption>
+              <TableCaption>
+                Effective price line at each context threshold. A blank tier field inherits the baseline.
+              </TableCaption>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Line</TableHead>
+                  <TableHead>Context tier</TableHead>
                   <TableHead className="text-end">Input</TableHead>
                   <TableHead className="text-end">Output</TableHead>
                   <TableHead className="text-end">Cache read</TableHead>
@@ -208,45 +232,17 @@ export function ModelPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                <TableRow>
-                  <TableCell className="font-medium">Baseline</TableCell>
-                  <TableCell className="price-figure text-end">{formatCurrency(baseline?.input ?? null, currency)}</TableCell>
-                  <TableCell className="price-figure text-end">{formatCurrency(baseline?.output ?? null, currency)}</TableCell>
-                  <TableCell className="price-figure text-end">{formatCurrency(baseline?.cacheRead ?? null, currency)}</TableCell>
-                  <TableCell className="price-figure text-end">{formatCurrency(baseline?.cacheWrite ?? null, currency)}</TableCell>
-                </TableRow>
+                {tierLines.map((tier) => (
+                  <TableRow key={tier.minContextTokens}>
+                    <TableCell>≥ {formatTokens(tier.minContextTokens)} tokens</TableCell>
+                    <TableCell className="price-figure text-end">{formatCurrency(tier.line.input, currency)}</TableCell>
+                    <TableCell className="price-figure text-end">{formatCurrency(tier.line.output, currency)}</TableCell>
+                    <TableCell className="price-figure text-end">{formatCurrency(tier.line.cacheRead, currency)}</TableCell>
+                    <TableCell className="price-figure text-end">{formatCurrency(tier.line.cacheWrite, currency)}</TableCell>
+                  </TableRow>
+                ))}
               </TableBody>
             </Table>
-          </div>
-
-          {tierLines.length > 0 ? (
-            <div className="table-scroll">
-              <Table>
-                <TableCaption>
-                  Effective price line at each context threshold. A blank tier field inherits the baseline.
-                </TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Context tier</TableHead>
-                    <TableHead className="text-end">Input</TableHead>
-                    <TableHead className="text-end">Output</TableHead>
-                    <TableHead className="text-end">Cache read</TableHead>
-                    <TableHead className="text-end">Cache write</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {tierLines.map((tier) => (
-                    <TableRow key={tier.minContextTokens}>
-                      <TableCell>≥ {formatTokens(tier.minContextTokens)} tokens</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(tier.line.input, currency)}</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(tier.line.output, currency)}</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(tier.line.cacheRead, currency)}</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(tier.line.cacheWrite, currency)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
           ) : (
             <p className="text-sm text-muted-foreground">No catalog price tiers are published for this model.</p>
           )}

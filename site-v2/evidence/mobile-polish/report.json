@@ -1,0 +1,308 @@
+{
+  "baseUrl": "http://127.0.0.1:13681",
+  "generatedAt": "2026-12-17T05:15:33.902Z",
+  "checks": [
+    {
+      "width": 320,
+      "name": "no nested non-scrollable pricing wrapper",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing table overflows its container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "programmatic scroll reaches the last column",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "heading text stays inside the card",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "no page-level horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "no nested non-scrollable pricing wrapper",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing table overflows its container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "programmatic scroll reaches the last column",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "heading text stays inside the card",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "no page-level horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "no nested non-scrollable pricing wrapper",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing table overflows its container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "programmatic scroll reaches the last column",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "heading text stays inside the card",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "no page-level horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "no nested non-scrollable pricing wrapper",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing table fits at 1280",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "programmatic scroll reaches the last column",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "table needs no wheel at 1280",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "heading text stays inside the card",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "no page-level horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    }
+  ],
+  "measurements": [
+    {
+      "width": 320,
+      "tableStart": {
+        "missing": false,
+        "clientWidth": 256,
+        "scrollWidth": 384,
+        "scrollLeft": 0,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 416,
+        "containerRight": 288,
+        "pageOverflow": 0
+      },
+      "tableEnd": {
+        "missing": false,
+        "clientWidth": 256,
+        "scrollWidth": 384,
+        "scrollLeft": 128,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 288,
+        "containerRight": 288,
+        "pageOverflow": 0
+      },
+      "wheelScrollLeft": 128,
+      "heading": {
+        "missing": false,
+        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
+        "scrollWidth": 196,
+        "clientWidth": 196,
+        "textRight": 277.765625,
+        "cardRight": 304,
+        "pageOverflow": 0
+      },
+      "consoleErrors": [],
+      "screenshots": {
+        "start": "pricing-320-start.png",
+        "end": "pricing-320-end.png",
+        "heading": "heading-320.png"
+      }
+    },
+    {
+      "width": 360,
+      "tableStart": {
+        "missing": false,
+        "clientWidth": 296,
+        "scrollWidth": 384,
+        "scrollLeft": 0,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 416,
+        "containerRight": 328,
+        "pageOverflow": 0
+      },
+      "tableEnd": {
+        "missing": false,
+        "clientWidth": 296,
+        "scrollWidth": 384,
+        "scrollLeft": 88,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 328,
+        "containerRight": 328,
+        "pageOverflow": 0
+      },
+      "wheelScrollLeft": 88,
+      "heading": {
+        "missing": false,
+        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
+        "scrollWidth": 236,
+        "clientWidth": 236,
+        "textRight": 326.671875,
+        "cardRight": 344,
+        "pageOverflow": 0
+      },
+      "consoleErrors": [],
+      "screenshots": {
+        "start": "pricing-360-start.png",
+        "end": "pricing-360-end.png",
+        "heading": "heading-360.png"
+      }
+    },
+    {
+      "width": 390,
+      "tableStart": {
+        "missing": false,
+        "clientWidth": 326,
+        "scrollWidth": 384,
+        "scrollLeft": 0,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 416,
+        "containerRight": 358,
+        "pageOverflow": 0
+      },
+      "tableEnd": {
+        "missing": false,
+        "clientWidth": 326,
+        "scrollWidth": 384,
+        "scrollLeft": 58,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 358,
+        "containerRight": 358,
+        "pageOverflow": 0
+      },
+      "wheelScrollLeft": 58,
+      "heading": {
+        "missing": false,
+        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
+        "scrollWidth": 266,
+        "clientWidth": 266,
+        "textRight": 356.640625,
+        "cardRight": 374,
+        "pageOverflow": 0
+      },
+      "consoleErrors": [],
+      "screenshots": {
+        "start": "pricing-390-start.png",
+        "end": "pricing-390-end.png",
+        "heading": "heading-390.png"
+      }
+    },
+    {
+      "width": 1280,
+      "tableStart": {
+        "missing": false,
+        "clientWidth": 1152,
+        "scrollWidth": 1152,
+        "scrollLeft": 0,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 1216,
+        "containerRight": 1216,
+        "pageOverflow": 0
+      },
+      "tableEnd": {
+        "missing": false,
+        "clientWidth": 1152,
+        "scrollWidth": 1152,
+        "scrollLeft": 0,
+        "nestedScrollWrapper": false,
+        "cacheWriteRight": 1216,
+        "containerRight": 1216,
+        "pageOverflow": 0
+      },
+      "wheelScrollLeft": null,
+      "heading": {
+        "missing": false,
+        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
+        "scrollWidth": 938,
+        "clientWidth": 938,
+        "textRight": 556.25,
+        "cardRight": 1232,
+        "pageOverflow": 0
+      },
+      "consoleErrors": [],
+      "screenshots": {
+        "start": "pricing-1280-start.png",
+        "end": "pricing-1280-end.png",
+        "heading": "heading-1280.png"
+      }
+    }
+  ]
+}

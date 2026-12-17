@@ -215,10 +215,6 @@
     font-family: var(--font-sans);
   }
 
-  .table-scroll {
-    overflow-x: auto;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .model-card,
     .skip-link {
