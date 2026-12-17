@@ -99,6 +99,11 @@ function assertClose(actual, expected, epsilon = 1e-9, message = '') {
   );
 }
 
+function assertSearchIndexCoverage(catalog, index) {
+  assert.equal(index.count, catalog.models.length);
+  assert.equal(index.models.length, catalog.models.length);
+}
+
 test('per-token decimal strings convert exactly to per-1M USD', () => {
   assert.equal(perMillionFromPerTokenString('0.0000008'), 0.8);
   assert.equal(perMillionFromPerTokenString('0.0000025'), 2.5);
@@ -982,8 +987,7 @@ test('catalog, single-model, custom-set and attachment configs import and round-
 
 test('search index carries one compact row per model and search filters/ranks', () => {
   const index = buildSearchIndex(FULL);
-  assert.equal(index.count, FULL.models.length);
-  assert.equal(index.models.length, 10_387);
+  assertSearchIndexCoverage(FULL, index);
   assert.equal(index.source, 'dist/models.json');
 
   const gpt = index.models.find((model) => model.provider === 'openai' && model.id === 'gpt-4.1');
@@ -1025,6 +1029,39 @@ test('search index carries one compact row per model and search filters/ranks', 
   assert.equal(searchModels(fixture, { q: 'claude' }).results[0].displayName, 'Claude');
   assert.equal(searchModels(fixture, { q: 'claude sonnet' }).total, 1);
   assert.equal(searchModels(fixture, { q: 'claude', kind: 'image' }).total, 0);
+});
+
+test('search index and site data counts follow a catalog grown by +N models', () => {
+  // Regression for issue #17: the daily rebuild changes the catalog size, so
+  // every count assertion must derive from the catalog instead of a snapshot
+  // constant. This uses the committed catalog plus 16 in-memory models and
+  // never touches the network.
+  const addedModels = 16;
+  const prototype = FULL.models[0];
+  const grown = {
+    ...FULL,
+    models: [
+      ...FULL.models,
+      ...Array.from({ length: addedModels }, (_, index) => ({
+        ...prototype,
+        id: 'zz-synthetic-regression-' + index,
+        displayName: 'Synthetic regression model ' + index,
+      })),
+    ],
+  };
+
+  const index = buildSearchIndex(grown);
+  assertSearchIndexCoverage(grown, index);
+  assert.equal(index.models.length, FULL.models.length + addedModels);
+
+  const grownData = buildSiteData(grown, LITE);
+  assert.equal(grownData.meta.counts.models, grown.models.length);
+  assert.equal(grownData.searchIndex.count, grown.models.length);
+  let shardModels = 0;
+  for (const chunkText of grownData.chunkTexts.values()) {
+    shardModels += JSON.parse(chunkText).models.length;
+  }
+  assert.equal(shardModels, grown.models.length);
 });
 
 test('route parsing round-trips model ids with slashes and keeps query state', () => {
