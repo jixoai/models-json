@@ -18,6 +18,7 @@ import {
   findMissingMainstreamProviders,
   loadMainstreamConfig,
 } from './lib/lite.mjs';
+import { validateCreatorArtifact } from './build-creators.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -29,6 +30,8 @@ const DEFAULTS = {
   liteCsv: path.join(DIST, 'models.lite.csv'),
   columns: path.join(DIST, 'models.csv.columns.json'),
   config: path.join(ROOT, DEFAULT_CONFIG_PATH),
+  creators: path.join(DIST, 'creators', 'deepseek.json'),
+  creatorSchema: path.join(ROOT, 'schema', 'creator', 'v1', 'deepseek.schema.json'),
 };
 
 const KINDS = ['llm', 'realtime', 'image', 'audio', 'embedding', 'systemone', 'video'];
@@ -53,6 +56,8 @@ function parseArgs(argv) {
     '--lite-csv': 'liteCsv',
     '--columns': 'columns',
     '--config': 'config',
+    '--creators': 'creators',
+    '--creator-schema': 'creatorSchema',
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
@@ -246,7 +251,8 @@ async function main() {
   if (args.help) {
     console.log(
       'Usage: node scripts/validate.mjs [--catalog <path>] [--schema <path>] [--lite <path>] ' +
-      '[--csv <path>] [--lite-csv <path>] [--columns <path>] [--config <path>]',
+      '[--csv <path>] [--lite-csv <path>] [--columns <path>] [--config <path>] ' +
+      '[--creators <path>] [--creator-schema <path>]',
     );
     return;
   }
@@ -258,10 +264,16 @@ async function main() {
     readFile(args.liteCsv, 'utf8'),
     readFile(args.columns, 'utf8'),
   ]);
+  const [creatorSchemaText, creatorText] = await Promise.all([
+    readFile(args.creatorSchema, 'utf8'),
+    readFile(args.creators, 'utf8'),
+  ]);
   const schema = JSON.parse(schemaText);
   const catalog = JSON.parse(catalogText);
   const lite = JSON.parse(liteText);
   const columnsSidecar = JSON.parse(columnsText);
+  const creatorSchema = JSON.parse(creatorSchemaText);
+  const creator = JSON.parse(creatorText);
   const config = await loadMainstreamConfig(args.config);
 
   const errors = [];
@@ -269,6 +281,12 @@ async function main() {
     errors.push({ path: error.path, message: error.message });
   }
   semanticChecks(catalog, errors);
+  for (const error of validateCreatorArtifact(creator, creatorSchema)) {
+    errors.push({
+      path: '/creators/deepseek.json' + (error.path || ''),
+      message: error.message,
+    });
+  }
   if (Object.prototype.hasOwnProperty.call(catalog, 'asOf') || Object.prototype.hasOwnProperty.call(catalog, 'selection')) {
     errors.push({ path: '/asOf', message: 'full catalog must not include lite-only asOf/selection metadata' });
   }
@@ -355,6 +373,13 @@ async function main() {
     ', liteCsvRows=' + liteCsvValidation.rowCount +
     ', csvColumns=' + columnsSidecar.columns.length +
     ', mainstreamProviders=' + config.ids.length,
+  );
+  console.log(
+    'creator ok: ' + creator.models.length + ' active models' +
+    ', providers=' + creator.providers.length +
+    ', thirdPartyProviders=' + creator.audit.artifact.thirdPartyProviders +
+    ', aliases=' + creator.audit.artifact.aliasesFolded +
+    ', asOf=' + creator.asOf,
   );
 }
 

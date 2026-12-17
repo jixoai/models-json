@@ -1,0 +1,80 @@
+{
+  "source": "DeepSeek official pricing page",
+  "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+  "retrievedAt": "2026-12-17",
+  "officialPageSha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
+  "officialPageBytes": 29608,
+  "currency": "USD",
+  "currencyAssumption": "The official pricing page writes prices with a $ sign but no ISO currency code; this artifact records them as USD.",
+  "contextWindow": 1048576,
+  "maxOutput": 393216,
+  "officialLabels": {
+    "context": "1M",
+    "maxOutput": "MAXIMUM: 384K"
+  },
+  "peakPolicy": {
+    "timezone": "UTC",
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "ranges": [
+      {
+        "start": "01:00",
+        "end": "04:00"
+      },
+      {
+        "start": "06:00",
+        "end": "10:00"
+      }
+    ],
+    "excludes": "Chinese public holidays"
+  },
+  "models": [
+    {
+      "id": "deepseek-flash",
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "vision": true,
+      "jsonOutput": true,
+      "toolCalls": true,
+      "prices": {
+        "cacheHit": {
+          "offPeak": 0.003,
+          "peak": 0.006
+        },
+        "input": {
+          "offPeak": 0.15,
+          "peak": 0.3
+        },
+        "output": {
+          "offPeak": 0.6,
+          "peak": 1.2
+        }
+      }
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "version": "DeepSeek-V4-Pro-0813",
+      "vision": false,
+      "jsonOutput": true,
+      "toolCalls": true,
+      "prices": {
+        "cacheHit": {
+          "offPeak": 0.022,
+          "peak": 0.044
+        },
+        "input": {
+          "offPeak": 0.66,
+          "peak": 1.32
+        },
+        "output": {
+          "offPeak": 1.98,
+          "peak": 3.96
+        }
+      }
+    }
+  ]
+}
