@@ -1,11 +1,17 @@
 #!/usr/bin/env node
-// Narrow-viewport regressions for the model detail page (#14, #15).
+// Narrow-viewport regressions for the model detail and calculator tables
+// (#14, #15, #21).
 //
 // Expects a running preview server (pnpm --prefix site-v2 preview) and a local
-// Chrome/Chromium. Asserts that the pricing table scrolls horizontally with the
-// last column reachable at 320/360/390, and that long unbroken model names wrap
-// inside the heading card. Writes screenshots and report.json to
-// site-v2/evidence/mobile-polish/.
+// Chrome/Chromium. Asserts at 320/360/390/1280 that:
+// - the baseline pricing table, the tier table on a tiered model, and the
+//   calculator Tier boundaries table each use one horizontally scrollable
+//   shadcn container;
+// - the last column is reachable by scrolling at narrow widths;
+// - a horizontal wheel scrolls an overflowing table and leaves a fitting table
+//   at scrollLeft 0 on 1280;
+// - long unbroken model names wrap inside the heading card.
+// Writes screenshots and report.json to site-v2/evidence/mobile-polish/.
 
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -18,8 +24,46 @@ const SITE_ROOT = path.resolve(HERE, "..");
 const OUT = path.join(SITE_ROOT, "evidence", "mobile-polish");
 const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:13681";
 const WIDTHS = [320, 360, 390, 1280];
-const TABLE_PATH = "/models/deepseek/deepseek-flash/";
+
+const BASELINE_PATH = "/models/deepseek/deepseek-flash/";
+const TIERED_PATH = "/models/302ai/MiniMax-M3/";
+const CALCULATOR_PATH = "/calculator/?model=302ai%2FMiniMax-M3";
 const LONG_H1_PATH = "/models/siliconflow-cn/PaddlePaddle/PaddleOCR-VL-1.5/";
+
+const TABLE_CASES = [
+  {
+    key: "baseline",
+    label: "pricing baseline table",
+    path: BASELINE_PATH,
+    heading: "DeepSeek",
+    cardTitle: "Pricing",
+    lastHeader: "Cache write",
+    expectedTables: 1,
+    wheelIndex: 0,
+    screenshotPrefix: "pricing",
+  },
+  {
+    key: "tiered",
+    label: "pricing tables on a tiered model",
+    path: TIERED_PATH,
+    heading: "MiniMax-M3",
+    cardTitle: "Pricing",
+    lastHeader: "Cache write",
+    expectedTables: 2,
+    wheelIndex: 1,
+    screenshotPrefix: "tier-pricing",
+  },
+  {
+    key: "calculator",
+    label: "calculator Tier boundaries table",
+    path: CALCULATOR_PATH,
+    cardTitle: "Tier boundaries",
+    lastHeader: "Total",
+    expectedTables: 1,
+    wheelIndex: 0,
+    screenshotPrefix: "calculator-tier",
+  },
+];
 
 function chromePath() {
   const candidates = [
@@ -49,58 +93,96 @@ async function waitForHeading(page, text) {
   await page.waitForTimeout(150);
 }
 
-async function readTable(page) {
-  return page.evaluate(() => {
-    const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
-      [...node.querySelectorAll('[data-slot="card-title"]')].some(
-        (title) => title.textContent?.trim() === "Pricing",
-      ),
-    );
-    const container = card?.querySelector('[data-slot="table-container"]');
-    const cacheWrite = [...(card?.querySelectorAll('[data-slot="table-head"]') || [])].find(
-      (node) => node.textContent?.trim() === "Cache write",
-    );
-    if (!container || !cacheWrite) return { missing: true };
-    const containerRect = container.getBoundingClientRect();
-    const cacheRect = cacheWrite.getBoundingClientRect();
-    return {
-      missing: false,
-      clientWidth: container.clientWidth,
-      scrollWidth: container.scrollWidth,
-      scrollLeft: container.scrollLeft,
-      nestedScrollWrapper: Boolean(card.querySelector(".table-scroll")),
-      cacheWriteRight: cacheRect.right,
-      containerRight: containerRect.right,
-      pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    };
-  });
+async function waitForCardTable(page, cardTitle, lastHeader) {
+  await page.waitForFunction(
+    ({ cardTitle: title, lastHeader: header }) => {
+      const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
+        [...node.querySelectorAll('[data-slot="card-title"]')].some(
+          (node) => node.textContent?.trim() === title,
+        ),
+      );
+      const container = card?.querySelector('[data-slot="table-container"]');
+      return Boolean(
+        container &&
+          [...container.querySelectorAll('[data-slot="table-head"]')].some(
+            (node) => node.textContent?.trim() === header,
+          ),
+      );
+    },
+    { cardTitle, lastHeader },
+    { timeout: 30000 },
+  );
+  await page.evaluate(() => document.fonts?.ready);
+  await page.waitForTimeout(150);
 }
 
-async function scrollTable(page, toEnd) {
-  await page.evaluate((end) => {
-    const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
-      [...node.querySelectorAll('[data-slot="card-title"]')].some(
-        (title) => title.textContent?.trim() === "Pricing",
-      ),
-    );
-    const container = card.querySelector('[data-slot="table-container"]');
-    container.scrollLeft = end ? container.scrollWidth : 0;
-  }, toEnd);
+async function readCardTables(page, cardTitle, lastHeader) {
+  return page.evaluate(
+    ({ cardTitle: title, lastHeader: header }) => {
+      const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
+        [...node.querySelectorAll('[data-slot="card-title"]')].some(
+          (node) => node.textContent?.trim() === title,
+        ),
+      );
+      if (!card) return { cardMissing: true, tableCount: 0, tables: [], pageOverflow: 0 };
+      const containers = [...card.querySelectorAll('[data-slot="table-container"]')];
+      const tables = containers.map((container) => {
+        const lastHeaderNode = [...container.querySelectorAll('[data-slot="table-head"]')].find(
+          (node) => node.textContent?.trim() === header,
+        );
+        const containerRect = container.getBoundingClientRect();
+        return {
+          clientWidth: container.clientWidth,
+          scrollWidth: container.scrollWidth,
+          scrollLeft: container.scrollLeft,
+          lastHeaderRight: lastHeaderNode ? lastHeaderNode.getBoundingClientRect().right : null,
+          containerRight: containerRect.right,
+          nestedScrollWrapper: Boolean(container.closest(".table-scroll")),
+        };
+      });
+      return {
+        cardMissing: false,
+        tableCount: containers.length,
+        tables,
+        pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    },
+    { cardTitle, lastHeader },
+  );
+}
+
+async function scrollCardTables(page, cardTitle, toEnd) {
+  await page.evaluate(
+    ({ cardTitle: title, toEnd: end }) => {
+      const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
+        [...node.querySelectorAll('[data-slot="card-title"]')].some(
+          (node) => node.textContent?.trim() === title,
+        ),
+      );
+      for (const container of card?.querySelectorAll('[data-slot="table-container"]') || []) {
+        container.scrollLeft = end ? container.scrollWidth : 0;
+      }
+    },
+    { cardTitle, toEnd },
+  );
   await page.waitForTimeout(100);
 }
 
-async function wheelTable(page) {
-  const box = await page.evaluate(() => {
-    const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
-      [...node.querySelectorAll('[data-slot="card-title"]')].some(
-        (title) => title.textContent?.trim() === "Pricing",
-      ),
-    );
-    const container = card.querySelector('[data-slot="table-container"]');
-    container.scrollIntoView({ block: "center" });
-    const rect = container.getBoundingClientRect();
-    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-  });
+async function wheelCardTable(page, cardTitle, tableIndex) {
+  const box = await page.evaluate(
+    ({ cardTitle: title, tableIndex: index }) => {
+      const card = [...document.querySelectorAll('[data-slot="card"]')].find((node) =>
+        [...node.querySelectorAll('[data-slot="card-title"]')].some(
+          (node) => node.textContent?.trim() === title,
+        ),
+      );
+      const container = [...card.querySelectorAll('[data-slot="table-container"]')][index];
+      container.scrollIntoView({ block: "center" });
+      const rect = container.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    },
+    { cardTitle, tableIndex },
+  );
   await page.mouse.move(box.x, box.y);
   await page.mouse.wheel(200, 0);
   await page.waitForTimeout(250);
@@ -128,11 +210,64 @@ async function readHeading(page) {
   });
 }
 
-function pricingCard(page) {
+function cardByTitle(page, title) {
   return page
     .locator('[data-slot="card"]')
-    .filter({ has: page.locator('[data-slot="card-title"]', { hasText: /^Pricing$/ }) })
+    .filter({ has: page.locator('[data-slot="card-title"]', { hasText: title }) })
     .first();
+}
+
+async function measureTableCase(page, tableCase, width, pushCheck) {
+  await page.goto(BASE_URL + tableCase.path, { waitUntil: "networkidle" });
+  if (tableCase.heading) await waitForHeading(page, tableCase.heading);
+  await waitForCardTable(page, tableCase.cardTitle, tableCase.lastHeader);
+
+  const start = await readCardTables(page, tableCase.cardTitle, tableCase.lastHeader);
+  await scrollCardTables(page, tableCase.cardTitle, true);
+  const end = await readCardTables(page, tableCase.cardTitle, tableCase.lastHeader);
+  const endScreenshot = tableCase.screenshotPrefix + "-" + width + "-end.png";
+  await cardByTitle(page, tableCase.cardTitle).screenshot({ path: path.join(OUT, endScreenshot) });
+  await scrollCardTables(page, tableCase.cardTitle, false);
+  const startScreenshot = tableCase.screenshotPrefix + "-" + width + "-start.png";
+  await cardByTitle(page, tableCase.cardTitle).screenshot({ path: path.join(OUT, startScreenshot) });
+  await wheelCardTable(page, tableCase.cardTitle, tableCase.wheelIndex);
+  const afterWheel = await readCardTables(page, tableCase.cardTitle, tableCase.lastHeader);
+
+  pushCheck(tableCase.label + " has " + tableCase.expectedTables + " table(s)", start.tableCount === tableCase.expectedTables);
+
+  start.tables.forEach((table, index) => {
+    const label = tableCase.label + " table " + (index + 1);
+    pushCheck(label + ": single scroll container", !table.nestedScrollWrapper);
+    pushCheck(
+      label + (width < 1280 ? ": overflows its container" : ": fits at 1280"),
+      width < 1280 ? table.scrollWidth > table.clientWidth : table.scrollWidth <= table.clientWidth + 1,
+    );
+    const endTable = end.tables[index];
+    pushCheck(
+      label + ": programmatic scroll reaches " + tableCase.lastHeader,
+      Boolean(
+        endTable &&
+          endTable.lastHeaderRight !== null &&
+          endTable.lastHeaderRight <= endTable.containerRight + 0.5 &&
+          (width >= 1280 || endTable.scrollLeft > 0),
+      ),
+    );
+  });
+
+  const wheeled = afterWheel.tables[tableCase.wheelIndex];
+  pushCheck(
+    tableCase.label +
+      (width < 1280 ? ": horizontal wheel scrolls the table" : ": wheel leaves a fitting table at scrollLeft 0"),
+    Boolean(wheeled && (width < 1280 ? wheeled.scrollLeft > 0 : wheeled.scrollLeft === 0)),
+  );
+
+  return {
+    path: tableCase.path,
+    start,
+    end,
+    afterWheel,
+    screenshots: { start: startScreenshot, end: endScreenshot },
+  };
 }
 
 async function main() {
@@ -150,23 +285,20 @@ async function main() {
       page.on("console", (message) => {
         if (message.type() === "error") consoleErrors.push(message.text());
       });
+      const checks = [];
+      const pushCheck = (name, pass) => {
+        checks.push({ width, name, pass });
+        if (!pass) console.error("FAIL " + width + "px: " + name);
+      };
 
-      await page.goto(BASE_URL + TABLE_PATH, { waitUntil: "networkidle" });
-      await waitForHeading(page, "DeepSeek");
-      const tableStart = await readTable(page);
-      await scrollTable(page, true);
-      const tableEnd = await readTable(page);
-      const endScreenshot = "pricing-" + width + "-end.png";
-      await pricingCard(page).screenshot({ path: path.join(OUT, endScreenshot) });
-      await scrollTable(page, false);
-      const startScreenshot = "pricing-" + width + "-start.png";
-      await pricingCard(page).screenshot({ path: path.join(OUT, startScreenshot) });
-      let wheelScrollLeft = null;
-      if (width < 1280) {
-        await wheelTable(page);
-        wheelScrollLeft = (await readTable(page)).scrollLeft;
+      const cases = {};
+      for (const tableCase of TABLE_CASES) {
+        consoleErrors.length = 0;
+        cases[tableCase.key] = await measureTableCase(page, tableCase, width, pushCheck);
+        pushCheck(tableCase.label + ": no console errors", consoleErrors.length === 0);
       }
 
+      consoleErrors.length = 0;
       await page.goto(BASE_URL + LONG_H1_PATH, { waitUntil: "networkidle" });
       await waitForHeading(page, "PaddleOCR");
       const heading = await readHeading(page);
@@ -177,55 +309,22 @@ async function main() {
         .first()
         .screenshot({ path: path.join(OUT, headingScreenshot) });
 
-      const tableScrolls = tableStart.scrollWidth > tableStart.clientWidth;
-      const checks = [
-        {
-          name: "no nested non-scrollable pricing wrapper",
-          pass: !tableStart.nestedScrollWrapper,
-        },
-        {
-          name: width < 1280 ? "pricing table overflows its container" : "pricing table fits at 1280",
-          pass: width < 1280 ? tableScrolls : tableStart.scrollWidth <= tableStart.clientWidth + 1,
-        },
-        {
-          name: "programmatic scroll reaches the last column",
-          pass: !tableEnd.missing && tableEnd.cacheWriteRight <= tableEnd.containerRight + 0.5,
-        },
-        {
-          name: width < 1280 ? "horizontal wheel scrolls the table" : "table needs no wheel at 1280",
-          pass: width < 1280 ? wheelScrollLeft > 0 : wheelScrollLeft === null,
-        },
-        {
-          name: "heading text stays inside the card",
-          pass:
-            !heading.missing &&
-            heading.scrollWidth <= heading.clientWidth + 1 &&
-            heading.textRight <= heading.cardRight + 0.5,
-        },
-        {
-          name: "no page-level horizontal overflow",
-          pass: tableStart.pageOverflow <= 0 && heading.pageOverflow <= 0,
-        },
-        {
-          name: "heading uses explicit word breaking",
-          pass: !heading.missing && heading.className.includes("break-words"),
-        },
-      ];
-      for (const check of checks) {
-        report.checks.push({ width, ...check });
-        if (!check.pass) {
-          console.error("FAIL " + width + "px: " + check.name);
-        }
-      }
-      report.measurements.push({
-        width,
-        tableStart,
-        tableEnd,
-        wheelScrollLeft,
-        heading,
-        consoleErrors,
-        screenshots: { start: startScreenshot, end: endScreenshot, heading: headingScreenshot },
-      });
+      pushCheck(
+        "heading text stays inside the card",
+        !heading.missing &&
+          heading.scrollWidth <= heading.clientWidth + 1 &&
+          heading.textRight <= heading.cardRight + 0.5,
+      );
+      pushCheck("heading uses explicit word breaking", !heading.missing && heading.className.includes("break-words"));
+      pushCheck(
+        "no page-level horizontal overflow",
+        Object.values(cases).every((measurement) => measurement.start.pageOverflow <= 0) &&
+          heading.pageOverflow <= 0,
+      );
+      pushCheck("heading page: no console errors", consoleErrors.length === 0);
+
+      report.checks.push(...checks);
+      report.measurements.push({ width, cases, heading, consoleErrors, screenshots: { heading: headingScreenshot } });
       await context.close();
     }
   } finally {

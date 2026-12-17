@@ -1,25 +1,110 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-17T05:15:33.902Z",
+  "generatedAt": "2026-12-17T05:37:48.904Z",
   "checks": [
     {
       "width": 320,
-      "name": "no nested non-scrollable pricing wrapper",
+      "name": "pricing baseline table has 1 table(s)",
       "pass": true
     },
     {
       "width": 320,
-      "name": "pricing table overflows its container",
+      "name": "pricing baseline table table 1: single scroll container",
       "pass": true
     },
     {
       "width": 320,
-      "name": "programmatic scroll reaches the last column",
+      "name": "pricing baseline table table 1: overflows its container",
       "pass": true
     },
     {
       "width": 320,
-      "name": "horizontal wheel scrolls the table",
+      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing baseline table: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing baseline table: no console errors",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model has 2 table(s)",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model table 1: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model table 2: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model table 2: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing tables on a tiered model: no console errors",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "calculator Tier boundaries table has 1 table(s)",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "calculator Tier boundaries table table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "calculator Tier boundaries table table 1: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "calculator Tier boundaries table table 1: programmatic scroll reaches Total",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "calculator Tier boundaries table: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "calculator Tier boundaries table: no console errors",
       "pass": true
     },
     {
@@ -29,32 +114,122 @@
     },
     {
       "width": 320,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 320,
       "name": "no page-level horizontal overflow",
       "pass": true
     },
     {
       "width": 320,
-      "name": "heading uses explicit word breaking",
+      "name": "heading page: no console errors",
       "pass": true
     },
     {
       "width": 360,
-      "name": "no nested non-scrollable pricing wrapper",
+      "name": "pricing baseline table has 1 table(s)",
       "pass": true
     },
     {
       "width": 360,
-      "name": "pricing table overflows its container",
+      "name": "pricing baseline table table 1: single scroll container",
       "pass": true
     },
     {
       "width": 360,
-      "name": "programmatic scroll reaches the last column",
+      "name": "pricing baseline table table 1: overflows its container",
       "pass": true
     },
     {
       "width": 360,
-      "name": "horizontal wheel scrolls the table",
+      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing baseline table: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing baseline table: no console errors",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model has 2 table(s)",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model table 1: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model table 2: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model table 2: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing tables on a tiered model: no console errors",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "calculator Tier boundaries table has 1 table(s)",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "calculator Tier boundaries table table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "calculator Tier boundaries table table 1: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "calculator Tier boundaries table table 1: programmatic scroll reaches Total",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "calculator Tier boundaries table: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "calculator Tier boundaries table: no console errors",
       "pass": true
     },
     {
@@ -64,32 +239,122 @@
     },
     {
       "width": 360,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 360,
       "name": "no page-level horizontal overflow",
       "pass": true
     },
     {
       "width": 360,
-      "name": "heading uses explicit word breaking",
+      "name": "heading page: no console errors",
       "pass": true
     },
     {
       "width": 390,
-      "name": "no nested non-scrollable pricing wrapper",
+      "name": "pricing baseline table has 1 table(s)",
       "pass": true
     },
     {
       "width": 390,
-      "name": "pricing table overflows its container",
+      "name": "pricing baseline table table 1: single scroll container",
       "pass": true
     },
     {
       "width": 390,
-      "name": "programmatic scroll reaches the last column",
+      "name": "pricing baseline table table 1: overflows its container",
       "pass": true
     },
     {
       "width": 390,
-      "name": "horizontal wheel scrolls the table",
+      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing baseline table: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing baseline table: no console errors",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model has 2 table(s)",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model table 1: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model table 2: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model table 2: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing tables on a tiered model: no console errors",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "calculator Tier boundaries table has 1 table(s)",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "calculator Tier boundaries table table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "calculator Tier boundaries table table 1: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "calculator Tier boundaries table table 1: programmatic scroll reaches Total",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "calculator Tier boundaries table: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "calculator Tier boundaries table: no console errors",
       "pass": true
     },
     {
@@ -99,32 +364,122 @@
     },
     {
       "width": 390,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 390,
       "name": "no page-level horizontal overflow",
       "pass": true
     },
     {
       "width": 390,
-      "name": "heading uses explicit word breaking",
+      "name": "heading page: no console errors",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "no nested non-scrollable pricing wrapper",
+      "name": "pricing baseline table has 1 table(s)",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "pricing table fits at 1280",
+      "name": "pricing baseline table table 1: single scroll container",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "programmatic scroll reaches the last column",
+      "name": "pricing baseline table table 1: fits at 1280",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "table needs no wheel at 1280",
+      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing baseline table: wheel leaves a fitting table at scrollLeft 0",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing baseline table: no console errors",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model has 2 table(s)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model table 1: fits at 1280",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model table 1: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model table 2: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model table 2: fits at 1280",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model: wheel leaves a fitting table at scrollLeft 0",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing tables on a tiered model: no console errors",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "calculator Tier boundaries table has 1 table(s)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "calculator Tier boundaries table table 1: single scroll container",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "calculator Tier boundaries table table 1: fits at 1280",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "calculator Tier boundaries table table 1: programmatic scroll reaches Total",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "calculator Tier boundaries table: wheel leaves a fitting table at scrollLeft 0",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "calculator Tier boundaries table: no console errors",
       "pass": true
     },
     {
@@ -134,39 +489,205 @@
     },
     {
       "width": 1280,
+      "name": "heading uses explicit word breaking",
+      "pass": true
+    },
+    {
+      "width": 1280,
       "name": "no page-level horizontal overflow",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "heading uses explicit word breaking",
+      "name": "heading page: no console errors",
       "pass": true
     }
   ],
   "measurements": [
     {
       "width": 320,
-      "tableStart": {
-        "missing": false,
-        "clientWidth": 256,
-        "scrollWidth": 384,
-        "scrollLeft": 0,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 416,
-        "containerRight": 288,
-        "pageOverflow": 0
+      "cases": {
+        "baseline": {
+          "path": "/models/deepseek/deepseek-flash/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 384,
+                "scrollLeft": 128,
+                "lastHeaderRight": 288,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 384,
+                "scrollLeft": 128,
+                "lastHeaderRight": 288,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "pricing-320-start.png",
+            "end": "pricing-320-end.png"
+          }
+        },
+        "tiered": {
+          "path": "/models/302ai/MiniMax-M3/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 256,
+                "scrollWidth": 420,
+                "scrollLeft": 0,
+                "lastHeaderRight": 451.96875,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 384,
+                "scrollLeft": 128,
+                "lastHeaderRight": 288,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 256,
+                "scrollWidth": 420,
+                "scrollLeft": 164,
+                "lastHeaderRight": 287.96875,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 256,
+                "scrollWidth": 420,
+                "scrollLeft": 164,
+                "lastHeaderRight": 287.96875,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "tier-pricing-320-start.png",
+            "end": "tier-pricing-320-end.png"
+          }
+        },
+        "calculator": {
+          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 545,
+                "scrollLeft": 0,
+                "lastHeaderRight": 577.328125,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 545,
+                "scrollLeft": 289,
+                "lastHeaderRight": 288.328125,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 256,
+                "scrollWidth": 545,
+                "scrollLeft": 200,
+                "lastHeaderRight": 377.328125,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "calculator-tier-320-start.png",
+            "end": "calculator-tier-320-end.png"
+          }
+        }
       },
-      "tableEnd": {
-        "missing": false,
-        "clientWidth": 256,
-        "scrollWidth": 384,
-        "scrollLeft": 128,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 288,
-        "containerRight": 288,
-        "pageOverflow": 0
-      },
-      "wheelScrollLeft": 128,
       "heading": {
         "missing": false,
         "text": "PaddlePaddle/PaddleOCR-VL-1.5",
@@ -179,34 +700,193 @@
       },
       "consoleErrors": [],
       "screenshots": {
-        "start": "pricing-320-start.png",
-        "end": "pricing-320-end.png",
         "heading": "heading-320.png"
       }
     },
     {
       "width": 360,
-      "tableStart": {
-        "missing": false,
-        "clientWidth": 296,
-        "scrollWidth": 384,
-        "scrollLeft": 0,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 416,
-        "containerRight": 328,
-        "pageOverflow": 0
+      "cases": {
+        "baseline": {
+          "path": "/models/deepseek/deepseek-flash/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 384,
+                "scrollLeft": 88,
+                "lastHeaderRight": 328,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 384,
+                "scrollLeft": 88,
+                "lastHeaderRight": 328,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "pricing-360-start.png",
+            "end": "pricing-360-end.png"
+          }
+        },
+        "tiered": {
+          "path": "/models/302ai/MiniMax-M3/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 296,
+                "scrollWidth": 420,
+                "scrollLeft": 0,
+                "lastHeaderRight": 451.96875,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 384,
+                "scrollLeft": 88,
+                "lastHeaderRight": 328,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 296,
+                "scrollWidth": 420,
+                "scrollLeft": 124,
+                "lastHeaderRight": 327.96875,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 296,
+                "scrollWidth": 420,
+                "scrollLeft": 124,
+                "lastHeaderRight": 327.96875,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "tier-pricing-360-start.png",
+            "end": "tier-pricing-360-end.png"
+          }
+        },
+        "calculator": {
+          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 545,
+                "scrollLeft": 0,
+                "lastHeaderRight": 577.328125,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 545,
+                "scrollLeft": 249,
+                "lastHeaderRight": 328.328125,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 296,
+                "scrollWidth": 545,
+                "scrollLeft": 200,
+                "lastHeaderRight": 377.328125,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "calculator-tier-360-start.png",
+            "end": "calculator-tier-360-end.png"
+          }
+        }
       },
-      "tableEnd": {
-        "missing": false,
-        "clientWidth": 296,
-        "scrollWidth": 384,
-        "scrollLeft": 88,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 328,
-        "containerRight": 328,
-        "pageOverflow": 0
-      },
-      "wheelScrollLeft": 88,
       "heading": {
         "missing": false,
         "text": "PaddlePaddle/PaddleOCR-VL-1.5",
@@ -219,34 +899,193 @@
       },
       "consoleErrors": [],
       "screenshots": {
-        "start": "pricing-360-start.png",
-        "end": "pricing-360-end.png",
         "heading": "heading-360.png"
       }
     },
     {
       "width": 390,
-      "tableStart": {
-        "missing": false,
-        "clientWidth": 326,
-        "scrollWidth": 384,
-        "scrollLeft": 0,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 416,
-        "containerRight": 358,
-        "pageOverflow": 0
+      "cases": {
+        "baseline": {
+          "path": "/models/deepseek/deepseek-flash/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 384,
+                "scrollLeft": 58,
+                "lastHeaderRight": 358,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 384,
+                "scrollLeft": 58,
+                "lastHeaderRight": 358,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "pricing-390-start.png",
+            "end": "pricing-390-end.png"
+          }
+        },
+        "tiered": {
+          "path": "/models/302ai/MiniMax-M3/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 326,
+                "scrollWidth": 420,
+                "scrollLeft": 0,
+                "lastHeaderRight": 451.96875,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 384,
+                "scrollLeft": 58,
+                "lastHeaderRight": 358,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 326,
+                "scrollWidth": 420,
+                "scrollLeft": 94,
+                "lastHeaderRight": 357.96875,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 384,
+                "scrollLeft": 0,
+                "lastHeaderRight": 416,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 326,
+                "scrollWidth": 420,
+                "scrollLeft": 94,
+                "lastHeaderRight": 357.96875,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "tier-pricing-390-start.png",
+            "end": "tier-pricing-390-end.png"
+          }
+        },
+        "calculator": {
+          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 545,
+                "scrollLeft": 0,
+                "lastHeaderRight": 577.328125,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 545,
+                "scrollLeft": 219,
+                "lastHeaderRight": 358.328125,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 326,
+                "scrollWidth": 545,
+                "scrollLeft": 200,
+                "lastHeaderRight": 377.328125,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "calculator-tier-390-start.png",
+            "end": "calculator-tier-390-end.png"
+          }
+        }
       },
-      "tableEnd": {
-        "missing": false,
-        "clientWidth": 326,
-        "scrollWidth": 384,
-        "scrollLeft": 58,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 358,
-        "containerRight": 358,
-        "pageOverflow": 0
-      },
-      "wheelScrollLeft": 58,
       "heading": {
         "missing": false,
         "text": "PaddlePaddle/PaddleOCR-VL-1.5",
@@ -259,34 +1098,193 @@
       },
       "consoleErrors": [],
       "screenshots": {
-        "start": "pricing-390-start.png",
-        "end": "pricing-390-end.png",
         "heading": "heading-390.png"
       }
     },
     {
       "width": 1280,
-      "tableStart": {
-        "missing": false,
-        "clientWidth": 1152,
-        "scrollWidth": 1152,
-        "scrollLeft": 0,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 1216,
-        "containerRight": 1216,
-        "pageOverflow": 0
+      "cases": {
+        "baseline": {
+          "path": "/models/deepseek/deepseek-flash/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "pricing-1280-start.png",
+            "end": "pricing-1280-end.png"
+          }
+        },
+        "tiered": {
+          "path": "/models/302ai/MiniMax-M3/",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 2,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "tier-pricing-1280-start.png",
+            "end": "tier-pricing-1280-end.png"
+          }
+        },
+        "calculator": {
+          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "start": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "end": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "afterWheel": {
+            "cardMissing": false,
+            "tableCount": 1,
+            "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              }
+            ],
+            "pageOverflow": 0
+          },
+          "screenshots": {
+            "start": "calculator-tier-1280-start.png",
+            "end": "calculator-tier-1280-end.png"
+          }
+        }
       },
-      "tableEnd": {
-        "missing": false,
-        "clientWidth": 1152,
-        "scrollWidth": 1152,
-        "scrollLeft": 0,
-        "nestedScrollWrapper": false,
-        "cacheWriteRight": 1216,
-        "containerRight": 1216,
-        "pageOverflow": 0
-      },
-      "wheelScrollLeft": null,
       "heading": {
         "missing": false,
         "text": "PaddlePaddle/PaddleOCR-VL-1.5",
@@ -299,8 +1297,6 @@
       },
       "consoleErrors": [],
       "screenshots": {
-        "start": "pricing-1280-start.png",
-        "end": "pricing-1280-end.png",
         "heading": "heading-1280.png"
       }
     }

@@ -72,6 +72,29 @@ jobs:
         run: pnpm --prefix site-v2 build
       - name: Validate site-v2 shells, CSP, canonical URLs, external links and data budgets
         run: node scripts/build-site-v2.mjs --skip-build
+      - name: Check narrow viewports in Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            cd site-v2
+            exec node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 13681 --strictPort
+          ) > /tmp/site-v2-preview.log 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
+          READY=false
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:13681/ >/dev/null 2>&1; then
+              READY=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$READY" != "true" ]; then
+            cat /tmp/site-v2-preview.log
+            exit 1
+          fi
+          pnpm --prefix site-v2 check:mobile
 
   update:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
