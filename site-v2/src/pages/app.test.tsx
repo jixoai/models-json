@@ -113,6 +113,21 @@ describe("site routes", () => {
     expect(pricingCard?.querySelector('[data-slot="card-content"]')).toHaveClass("min-w-0");
   });
 
+  it("keeps baseline and tier pricing tables in one scroll container on a tiered model", async () => {
+    renderApp("/models/minimax/MiniMax-M3/");
+    expect(await screen.findByRole("heading", { level: 1, name: "MiniMax-M3" })).toBeInTheDocument();
+    const pricingCard = screen.getByText("Pricing").closest('[data-slot="card"]');
+    const containers = pricingCard?.querySelectorAll('[data-slot="table-container"]') ?? [];
+    expect(containers).toHaveLength(2);
+    for (const container of containers) {
+      expect(container).toHaveClass("overflow-x-auto");
+      expect(container.closest(".table-scroll")).toBeNull();
+      expect(within(container as HTMLElement).getByText(/price line/)).toBeInTheDocument();
+    }
+    expect(within(pricingCard as HTMLElement).getByText(/Effective price line at each context threshold/)).toBeInTheDocument();
+    expect(pricingCard?.querySelector('[data-slot="card-content"]')).toHaveClass("min-w-0");
+  });
+
   it("allows long model names to wrap inside the detail heading", async () => {
     renderApp("/models/deepseek/deepseek-flash/");
     const heading = await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
@@ -125,6 +140,20 @@ describe("site routes", () => {
     expect(await screen.findByText("Selected: deepseek/deepseek-flash")).toBeInTheDocument();
     expect((await screen.findAllByText("$0.0036")).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Single-turn cost curve/ })).toBeInTheDocument();
+  });
+
+  it("keeps the calculator Tier boundaries table in one scroll container", async () => {
+    renderApp("/calculator/?model=minimax/MiniMax-M3");
+    await screen.findAllByText("Total per turn");
+    const card = (await screen.findByText("Tier boundaries")).closest('[data-slot="card"]');
+    expect(card).not.toBeNull();
+    const table = within(card as HTMLElement).getByRole("table");
+    const container = table.parentElement;
+    expect(container?.getAttribute("data-slot")).toBe("table-container");
+    expect(container).toHaveClass("overflow-x-auto");
+    expect(container?.closest(".table-scroll")).toBeNull();
+    expect(within(card as HTMLElement).getByRole("columnheader", { name: "Total" })).toBeInTheDocument();
+    expect(card?.querySelector('[data-slot="card-content"]')).toHaveClass("min-w-0");
   });
 
   it("does not load the full search index until the calculator picker is used", async () => {

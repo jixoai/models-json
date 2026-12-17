@@ -96,7 +96,7 @@ values, plus a manifest bound to `codeHead`, the Node version, the build-test
 count, the artifact-hash algorithm/file count and the `dist/` hash. It also
 refuses a dirty worktree.
 
-For the #14/#15 narrow-viewport checks:
+For the #14/#15/#21 narrow-viewport checks:
 
 ```bash
 pnpm build
@@ -104,10 +104,13 @@ pnpm preview
 pnpm check:mobile
 ```
 
-Asserts at 320/360/390 that the detail pricing table scrolls to its last column
-(Cache write) and that `PaddlePaddle/PaddleOCR-VL-1.5` wraps inside the heading
-card, and that 1280 keeps the original one-line heading and fitting table.
-Writes screenshots and `report.json` to `evidence/mobile-polish/`.
+Asserts at 320/360/390 that the baseline pricing table, the tier table on
+`302ai/MiniMax-M3`, and the calculator `Tier boundaries` table each scroll to
+their last column (Cache write / Total), that `PaddlePaddle/PaddleOCR-VL-1.5`
+wraps inside the heading card, and that 1280 keeps the original one-line heading
+and fitting tables (a real wheel must leave scrollLeft at 0). Writes screenshots
+and `report.json` to `evidence/mobile-polish/`. The PR `site-v2` job runs the
+same check against a Vite preview using the runner's Chrome.
 
 Model path segments use a reversible `~HH` escape (`:` → `~3A`, `@` → `~40`,
 `+` → `~2B`). The URL text and the static shell directory text are identical, so

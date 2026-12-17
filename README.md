@@ -763,9 +763,10 @@ Pages configuration and DNS:
   It has read-only permissions and never releases.
 - The `site-v2` job (PR only) installs `site-v2` dependencies from the frozen
   lockfile, runs typecheck, unit tests, the build-script tests, the site-v2
-  build, and `node scripts/build-site-v2.mjs --skip-build` to validate shells,
-  CSP, canonical URLs and data budgets. It has read-only permissions and does
-  not deploy.
+  build, `node scripts/build-site-v2.mjs --skip-build` to validate shells,
+  CSP, canonical URLs and data budgets, and `pnpm --prefix site-v2 check:mobile`
+  against a Vite preview in the runner's Chrome. It has read-only permissions
+  and does not deploy.
 - The `update` job (schedule/dispatch) rebuilds from upstream with explicit
   `asOf`, verifies a deterministic live rebuild (`node scripts/build.mjs
   --check --as-of=...`), validates, tests, and commits `dist/` only if
