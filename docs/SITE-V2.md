@@ -521,8 +521,9 @@ write a shell for an unsafe raw segment rather than inventing a lossy slug. The
 URL text and the shell directory text are identical, so a colon or `@` never
 appears in a directory name and a standard static server resolves the URL after
 one decode. The slice-1 build was sampled with `python3 -m http.server` for
-`~3A`, `~40`, and slash-containing ids; GitHub Pages is not deployed by this
-change and its handling of these names has not been verified.
+`~3A`, `~40`, and slash-containing ids. `.github/workflows/pages.yml` now
+deploys these shells to GitHub Pages; the first post-deploy deep-link
+verification is tracked in jixoai/models-json#8.
 
 Shell size estimate: about 2.0 to 2.5 KB each after minification, so 10,387
 shells add about 21 to 26 MB to the published site. The current site is 9.5 MB;

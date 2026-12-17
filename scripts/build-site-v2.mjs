@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Build the isolated site v2 output (not deployed yet).
+// Build the site v2 artifact that GitHub Pages deploys.
 //
-// Steps: run the site-v2 Vite build, copy it to _site-v2, write the same
-// generated site-data payloads the live site uses, add static route shells and
-// model detail shells, then validate the artifact. The live site/ pipeline and
-// Pages workflow are untouched.
+// Steps: run the site-v2 Vite build, copy it to _site-v2, add the GitHub Pages
+// hosting files (CNAME and .nojekyll), write the same generated site-data
+// payloads the live site uses, add static route shells and model detail shells,
+// then validate the artifact. The v1 site/ pipeline stays buildable.
 
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -18,6 +18,8 @@ import { searchNamesText } from "./build-site-v2-data.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUT = path.join(ROOT, "_site-v2");
 const SITE_V2_DIR = path.join(ROOT, "site-v2");
+const CNAME_SOURCE = path.join(ROOT, "site", "CNAME");
+const CUSTOM_DOMAIN = "models.jixoai.com";
 
 const ROUTES = [
   {
@@ -172,6 +174,18 @@ async function copyBuilt(clientDir, outDir) {
     throw new Error("site-v2 build output is missing index.html: " + clientDir);
   }
   await cp(clientDir, outDir, { recursive: true });
+}
+
+export async function writeHostingFiles(outDir) {
+  const cname = (await readFile(CNAME_SOURCE, "utf8")).trim();
+  if (cname !== CUSTOM_DOMAIN) {
+    throw new Error(
+      "site/CNAME must contain exactly " + CUSTOM_DOMAIN + ", got " + JSON.stringify(cname),
+    );
+  }
+  await writeFile(path.join(outDir, "CNAME"), cname + "\n", "utf8");
+  await writeFile(path.join(outDir, ".nojekyll"), "", "utf8");
+  return { cname, hostingFiles: ["CNAME", ".nojekyll"] };
 }
 
 async function writeSiteData(outDir, catalog, lite) {
@@ -396,6 +410,7 @@ export async function buildSiteV2({
   await rm(resolvedOut, { recursive: true, force: true });
   await mkdir(resolvedOut, { recursive: true });
   await copyBuilt(clientDir, resolvedOut);
+  const hosting = await writeHostingFiles(resolvedOut);
 
   const { data, meta } = await writeSiteData(resolvedOut, catalog, lite);
   const searchIndex = data.searchIndex;
@@ -424,6 +439,7 @@ export async function buildSiteV2({
     payloads: data.payloads,
     bundles,
     dataBudgets,
+    ...hosting,
   };
 }
 
@@ -459,6 +475,8 @@ async function main() {
         htmlShells: result.htmlShells,
         detailShells: result.detailShells,
         models: result.models,
+        cname: result.cname,
+        hostingFiles: result.hostingFiles,
         payloads: result.payloads,
         bundles: {
           js: result.bundles.js,

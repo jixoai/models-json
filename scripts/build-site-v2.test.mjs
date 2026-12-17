@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import test from "node:test";
 import {
   assertNoInlineScript,
@@ -6,6 +9,7 @@ import {
   modelShellPath,
   parseAssetReferences,
   renderShell,
+  writeHostingFiles,
 } from "./build-site-v2.mjs";
 import { buildSearchNames } from "./build-site-v2-data.mjs";
 
@@ -94,4 +98,16 @@ test("asset references are absolute and inline scripts are rejected", () => {
   assert.deepEqual(refs.sort(), ["/assets/index-abc.css", "/assets/index-abc.js"]);
   assert.throws(() => assertNoInlineScript("<script>alert(1)</script>", "test"), /inline script/);
   assert.doesNotThrow(() => assertNoInlineScript('<script type="module" src="/assets/app.js"></script>', "test"));
+});
+
+test("GitHub Pages hosting files are written from site/CNAME", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "site-v2-hosting-"));
+  try {
+    const result = await writeHostingFiles(dir);
+    assert.equal(result.cname, "models.jixoai.com");
+    assert.equal((await readFile(path.join(dir, "CNAME"), "utf8")).trim(), "models.jixoai.com");
+    assert.equal(await readFile(path.join(dir, ".nojekyll"), "utf8"), "");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

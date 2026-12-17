@@ -773,6 +773,20 @@ Pages configuration and DNS:
   `SHA256SUMS.txt`, and notes. `contents: write` is granted only to this job and
   only the built-in `GITHUB_TOKEN` is used; there are no repository secrets.
 
+`.github/workflows/pages.yml` deploys site v2:
+
+- Runs on pushes to `main` that touch the site, catalog, schema, config, or
+  scripts, on manual dispatch, and after a successful non-PR `Update model
+  catalog` run (schedule or dispatch on `main`). The `workflow_run` gate checks
+  `head_repository.full_name` and explicitly allows `schedule`, because a
+  scheduled run does not report `head_branch` reliably.
+- Installs `site-v2` dependencies from the frozen lockfile, runs the Vite build,
+  assembles `_site-v2` with `node scripts/build-site-v2.mjs --skip-build`
+  (shells, CNAME, `.nojekyll`, `404.html`, `site-data`), verifies the artifact
+  with `node scripts/verify-site-v2-artifact.mjs`, and uploads `_site-v2` to
+  Pages. The v1 `node scripts/build-site.mjs --out _site` build remains
+  available and is still exercised by the PR `verify` job.
+
 The build is deterministic for fixed upstream bytes and fixed `asOf`: sorted
 providers and models, fixed field order, exact decimal conversion, explicit
 `asOf` in lite, and no wall-clock timestamps.
