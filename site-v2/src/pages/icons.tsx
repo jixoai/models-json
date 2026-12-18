@@ -193,7 +193,7 @@ export function IconsPage() {
     if (formats.size > 0) next.set("formats", [...formats].join(","));
     if (sizes.size > 0) next.set("sizes", [...sizes].sort((a, b) => a - b).join(","));
     const text = next.toString();
-    if (text !== params.toString()) setParams(next, { replace: true });
+    if (text !== params.toString()) setParams(next, { replace: true, preventScrollReset: true });
   }, [detail, selection, params, setParams]);
 
   // Draw the custom-size canvas whenever the source, target size or ink mode changes.
