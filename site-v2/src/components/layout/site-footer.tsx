@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { LogoMark } from "@/components/logo";
 import { useI18n } from "@/i18n";
 import { GITHUB_URL, RELEASE_ASSETS, RELEASE_BASE } from "@/lib/constants";
 
@@ -9,8 +10,8 @@ export function SiteFooter() {
       <div className="page-wrap grid gap-8 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="space-y-2">
           <p className="flex items-center gap-2 text-sm font-semibold">
-            <span className="brand-mark size-6 text-[0.625rem]" aria-hidden="true">M</span>
-            models-json
+            <LogoMark size={26} className="shrink-0" />
+            <span className="brand-wordmark">JixoAI <span>Models</span></span>
           </p>
           <p className="max-w-sm text-sm text-muted-foreground">{t("footer.description")}</p>
         </div>

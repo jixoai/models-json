@@ -26,23 +26,23 @@ export const LOCALE_CODES = ["en", "zh-CN", "zh-TW", "ja", "ko", "fr", "de", "ru
 const ROUTES = [
   {
     rel: "index.html",
-    title: "models-json — public AI model catalog snapshot",
+    title: "JixoAI Models — public AI model catalog snapshot",
     description:
-      "Browse AI models, inspect context windows and pricing tiers, and calculate token costs with the Owner price-chart formula.",
+      "Browse AI models from creators, inspect context windows and pricing tiers, and explore token costs in an interactive price curve.",
     canonical: SITE_ORIGIN + "/",
     alternates: true,
   },
   {
     rel: "models/index.html",
-    title: "Models — models-json",
+    title: "Models — JixoAI Models",
     description:
-      "Browse the public models-json catalog by name, provider and model kind. Compare context windows and baseline prices.",
+      "Browse the JixoAI Models catalog by name, provider and model kind. Compare context windows and baseline prices.",
     canonical: SITE_ORIGIN + "/models/",
     alternates: true,
   },
   {
     rel: "calculator/index.html",
-    title: "Token price calculator — models-json",
+    title: "Token price calculator — JixoAI Models",
     description:
       "Calculate the cost of a model turn from published prices, context size, cache hit rate and output volume.",
     canonical: SITE_ORIGIN + "/calculator/",
@@ -50,7 +50,7 @@ const ROUTES = [
   },
   {
     rel: "icons/index.html",
-    title: "Brand icon service — models-json",
+    title: "Brand icon service — JixoAI Models",
     description:
       "Browse creator and vendor brand marks, inspect the static SVG/PNG/WebP/AVIF matrix, and copy, download or ZIP icons in the browser.",
     canonical: SITE_ORIGIN + "/icons/",
@@ -58,15 +58,15 @@ const ROUTES = [
   },
   {
     rel: "search/index.html",
-    title: "Search models — models-json",
+    title: "Search models — JixoAI Models",
     description: "Compatibility alias for the models browser.",
     canonical: SITE_ORIGIN + "/models/",
     alternates: true,
   },
   {
     rel: "404.html",
-    title: "Page not found — models-json",
-    description: "The requested page is not part of the models-json site.",
+    title: "Page not found — JixoAI Models",
+    description: "The requested page is not part of the JixoAI Models site.",
     canonical: SITE_ORIGIN + "/404.html",
     noindex: true,
   },
@@ -261,7 +261,7 @@ async function writeShells(outDir, template, searchRows, options) {
   for (const model of searchRows) {
     const rel = modelShellPath(model.provider, model.id);
     const html = renderShell(template, {
-      title: model.displayName + " — models-json",
+      title: model.displayName + " — JixoAI Models",
       description:
         model.displayName +
         " — " +

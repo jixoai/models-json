@@ -25,7 +25,7 @@ function dialogContent(): HTMLElement | null {
 }
 
 async function openSearchByClick(user: ReturnType<typeof userEvent.setup>) {
-  const trigger = screen.getAllByRole("button", { name: "Search models" })[0];
+  const trigger = screen.getAllByRole("textbox", { name: "Search models" })[0];
   await user.click(trigger);
   await screen.findByText("Search models", { selector: '[data-slot="dialog-title"]' });
   const content = dialogContent() as HTMLElement;
@@ -78,6 +78,7 @@ describe("site routes", () => {
       await router.navigate("/models/");
     });
     expect(await screen.findByRole("heading", { level: 1, name: "モデル" })).toBeInTheDocument();
+    expect((await screen.findAllByText("コンテキスト")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("lang=ja"));
   });
 
@@ -124,7 +125,7 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/models/");
     expect(await screen.findByRole("heading", { level: 1, name: "Models" })).toBeInTheDocument();
-    expect(await screen.findByText("Showing 1–24 of 34 models")).toBeInTheDocument();
+    expect(await screen.findByText("Showing 1–34 of 34 models")).toBeInTheDocument();
 
     await user.type(screen.getByLabelText("Filter models"), "minimax");
     await waitFor(() => {
@@ -133,19 +134,24 @@ describe("site routes", () => {
     expect((await screen.findAllByText("MiniMax-M3")).length).toBeGreaterThan(0);
   });
 
-  it("pushes pagination entries so back restores the previous page", async () => {
+  it("lists all models without pagination and groups with sortable sticky navigation", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/models/");
-    await screen.findByText("Showing 1–24 of 34 models");
-    await user.click(screen.getByRole("button", { name: /Next/ }));
-    await screen.findByText("Page 2 of 2");
-    expect(router.state.location.search).toContain("page=2");
+    expect(await screen.findByText("Showing 1–34 of 34 models")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Next/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Page 2 of/)).not.toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Jump to group" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /deepseek/ })).toBeInTheDocument();
 
-    await act(async () => {
-      await router.navigate(-1);
-    });
-    await screen.findByText("Page 1 of 2");
-    expect(router.state.location.search).not.toContain("page=2");
+    await user.click(screen.getByLabelText("Group by"));
+    await user.click(await screen.findByRole("option", { name: "Model kind" }));
+    await waitFor(() => expect(router.state.location.search).toContain("group=kind"));
+    expect(await screen.findByRole("heading", { level: 2, name: /^llm/ })).toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("Sort models"));
+    await user.click(await screen.findByRole("option", { name: "Output price (lowest)" }));
+    await waitFor(() => expect(router.state.location.search).toContain("sort=output"));
+    expect(router.state.location.search).not.toContain("page=");
   });
 
   it("loads a detail page from the lazy shard", async () => {
@@ -154,7 +160,7 @@ describe("site routes", () => {
     expect(screen.getByText("Pricing")).toBeInTheDocument();
     expect(screen.getAllByText("$0.150").length).toBeGreaterThan(0);
     expect(screen.getByText("1.0M tokens")).toBeInTheDocument();
-    expect(document.title).toBe("DeepSeek V4.1 Flash — models-json");
+    expect(document.title).toBe("DeepSeek V4.1 Flash — JixoAI Models");
   });
 
   it("renders a catalog detail with slash-containing ids", async () => {
@@ -386,7 +392,7 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/");
     await screen.findByRole("heading", { level: 1, name: /Every model/ });
-    const trigger = screen.getAllByRole("button", { name: "Search models" })[0];
+    const trigger = screen.getAllByRole("textbox", { name: "Search models" })[0];
     await openSearchByKeyboard(user);
     await user.keyboard("{Escape}");
     await waitFor(() => expect(document.activeElement).toBe(trigger));
@@ -431,6 +437,69 @@ describe("site routes", () => {
     expect(close).not.toBeNull();
     await user.click(close as HTMLButtonElement);
     await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+});
+
+describe("redesigned surfaces", () => {
+  it("uses the JixoAI Models brand, InputGroup search and official GitHub mark", async () => {
+    renderApp("/");
+    expect(await screen.findByRole("heading", { level: 1, name: /Every model/ })).toBeInTheDocument();
+    expect(document.title).toBe("JixoAI Models — public AI model catalog snapshot");
+    const wordmarks = [...document.querySelectorAll(".brand-wordmark")].map((node) =>
+      node.textContent?.replace(/\s+/g, " ").trim(),
+    );
+    expect(wordmarks).toContain("JixoAI Models");
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-slot="input-group"]')];
+    expect(groups.length).toBeGreaterThanOrEqual(2);
+    expect(groups.some((group) => group.className.includes("h-12"))).toBe(true);
+    expect(screen.getAllByRole("textbox", { name: "Search models" }).length).toBeGreaterThanOrEqual(2);
+    const github = screen.getByRole("link", { name: "JixoAI Models on GitHub" });
+    expect(github.querySelector("svg path")?.getAttribute("d")).toMatch(/^M12 \.297c/);
+    expect(document.querySelector(".logo-mark")).not.toBeNull();
+  });
+
+  it("provides an interactive price explorer on the detail page", async () => {
+    const user = userEvent.setup();
+    renderApp("/models/deepseek/deepseek-flash/");
+    await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
+    const explorer = document.querySelector<HTMLElement>(".price-explorer");
+    expect(explorer).not.toBeNull();
+    const panel = explorer as HTMLElement;
+    expect(within(panel).getByText("Interactive price explorer")).toBeInTheDocument();
+    expect(within(panel).getByRole("img", { name: /Single-turn cost curve from 0 to 1\.0M context tokens in USD/ })).toBeInTheDocument();
+    expect(within(panel).getAllByText("$0.0026").length).toBeGreaterThan(0);
+    const contextInput = within(panel).getByLabelText("Context (K tokens)");
+    expect(contextInput).toHaveValue(32);
+
+    fireEvent.change(within(panel).getByLabelText("Adjust Context (K tokens)"), { target: { value: "64" } });
+    expect(contextInput).toHaveValue(64);
+    expect(within(panel).getAllByText("$0.0028").length).toBeGreaterThan(0);
+
+    await user.click(within(panel).getByLabelText("Time-of-day pricing"));
+    await user.click(await screen.findByRole("option", { name: /Peak/ }));
+    expect(within(panel).getAllByText("$0.0056").length).toBeGreaterThan(0);
+
+    await user.click(within(panel).getByRole("button", { name: "Reset" }));
+    expect(contextInput).toHaveValue(32);
+    expect(within(panel).getAllByText("$0.0026").length).toBeGreaterThan(0);
+  });
+
+  it("does not trap scrolling in nested icon lists or calculator cards", async () => {
+    const first = renderApp("/icons/?icon=deepseek");
+    await screen.findByRole("heading", { level: 1, name: "Brand icon service" });
+    const list = screen.getByRole("button", { name: /deepseek/i }).closest("ul");
+    expect(list?.className).not.toMatch(/overflow-y-auto|max-h-/);
+    expect(document.querySelector(".overflow-y-auto")).toBeNull();
+    first.unmount();
+
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    expect(document.querySelector(".overflow-y-auto")).toBeNull();
+    expect(
+      [...document.querySelectorAll<HTMLElement>("*")].some((node) =>
+        node.className.includes?.("max-h-[28rem]"),
+      ),
+    ).toBe(false);
   });
 });
 

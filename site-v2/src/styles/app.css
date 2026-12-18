@@ -58,6 +58,25 @@
     box-shadow: inset 0 -1px 0 var(--glass-edge);
   }
 
+  .logo-mark {
+    display: inline-block;
+    flex: none;
+    overflow: visible;
+    filter: drop-shadow(0 1px 2px color-mix(in oklch, var(--foreground) 16%, transparent));
+  }
+
+  .brand-wordmark {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .brand-wordmark > span {
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
   .brand-mark {
     display: inline-flex;
     width: 2rem;
@@ -101,6 +120,32 @@
 
   .hero-glow {
     position: relative;
+  }
+
+  .hero-cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 2.4);
+    border: 1px solid var(--glass-edge);
+    background:
+      radial-gradient(120% 120% at 12% 0%, color-mix(in oklch, var(--brand) 20%, transparent), transparent 55%),
+      color-mix(in oklch, var(--card) 78%, transparent);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim),
+      inset 0 -1px 0 var(--glass-inner),
+      0 24px 60px -34px var(--glass-lift);
+  }
+
+  .hero-cover::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background:
+      linear-gradient(180deg, color-mix(in oklch, var(--background) 8%, transparent) 0%, color-mix(in oklch, var(--background) 72%, transparent) 100%),
+      radial-gradient(60% 70% at 78% 36%, color-mix(in oklch, var(--brand) 18%, transparent), transparent 70%);
   }
 
   .hero-glow::after {
@@ -288,6 +333,37 @@
     stroke-width: 2;
   }
 
+  .cost-chart .hover-line {
+    stroke: color-mix(in oklch, var(--brand) 45%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .cost-chart .hover-point {
+    fill: var(--popover);
+    stroke: var(--brand);
+    stroke-width: 2.5;
+  }
+
+  .price-explorer .range-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    border: 2px solid var(--popover);
+    background: var(--brand);
+    box-shadow: 0 1px 4px color-mix(in oklch, var(--foreground) 25%, transparent);
+  }
+
+  .price-explorer .range-input::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    border: 2px solid var(--popover);
+    background: var(--brand);
+    box-shadow: 0 1px 4px color-mix(in oklch, var(--foreground) 25%, transparent);
+  }
+
   .cost-chart text {
     fill: var(--muted-foreground);
     font-size: 10px;
@@ -299,5 +375,27 @@
     .skip-link {
       transition: none;
     }
+  }
+}
+
+@layer base {
+  :root {
+    --logo-a: #3b82f6;
+    --logo-b: #22d3ee;
+    --logo-c: #34d399;
+    --logo-blob-a: #60a5fa;
+    --logo-blob-b: #a78bfa;
+    --logo-blob-c: #2dd4bf;
+    --logo-shadow: #0f172a;
+  }
+
+  .dark {
+    --logo-a: #4f8cff;
+    --logo-b: #2dd4bf;
+    --logo-c: #5eead4;
+    --logo-blob-a: #67e8f9;
+    --logo-blob-b: #c084fc;
+    --logo-blob-c: #34d399;
+    --logo-shadow: #000000;
   }
 }

@@ -2,6 +2,7 @@ import { AlertTriangleIcon, CalculatorIcon, ExternalLinkIcon } from "lucide-reac
 import { useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { ModelIcon } from "@/components/model-icon";
+import { PriceExplorer } from "@/components/price-explorer";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +12,7 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { loadMeta, loadModel } from "@/data/catalog";
 import { normalizeModelConfig, resolveTierLines } from "@/pricing/pricing";
 import { useI18n } from "@/i18n";
-import { formatContext, formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
+import { formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { calculatorPath, parseRoute } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -29,7 +30,7 @@ export function ModelPage() {
   );
   const titleName =
     modelState.data?.displayName ?? (route.name === "detail" ? provider + "/" + id : t("model.notFound"));
-  usePageMeta(titleName + " — models-json", t("model.metaDescription"));
+  usePageMeta(titleName + " — JixoAI Models", t("model.metaDescription"));
   const metaState = useAsyncData(loadMeta, []);
   const sourceUrls = useMemo(() => {
     const map = new Map<string, string>();
@@ -74,7 +75,7 @@ export function ModelPage() {
 
   return (
     <article className="space-y-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+      <nav aria-label={t("common.breadcrumb")} className="text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li><Link className="hover:text-foreground" to="/models/">{t("nav.models")}</Link></li>
           <li aria-hidden="true">/</li>
@@ -118,70 +119,21 @@ export function ModelPage() {
             </div>
           </div>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Fact label={t("model.contextWindow")} value={formatContext(caps.contextWindow)} />
-          <Fact label={t("model.maxOutput")} value={caps.maxOutput ? formatTokens(caps.maxOutput) + " tokens" : "—"} />
+        <CardContent className="grid grid-cols-2 gap-3 border-t border-border/60 pt-4 lg:grid-cols-4">
+          <Fact
+            label={t("model.contextWindow")}
+            value={caps.contextWindow ? formatTokens(caps.contextWindow) + " " + t("model.tokensUnit") : "—"}
+          />
+          <Fact
+            label={t("model.maxOutput")}
+            value={caps.maxOutput ? formatTokens(caps.maxOutput) + " " + t("model.tokensUnit") : "—"}
+          />
           <Fact label={t("model.released")} value={formatDate(caps.releaseDate)} />
           <Fact label={t("model.knowledgeCutoff")} value={formatDate(caps.knowledgeCutoff)} />
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("model.capabilities")}</CardTitle>
-            <CardDescription>{t("model.capabilitiesDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Fact label={t("model.inputModalities")} value={(caps.modalities?.input || []).join(", ") || "—"} />
-              <Fact label={t("model.outputModalities")} value={(caps.modalities?.output || []).join(", ") || "—"} />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {caps.reasoning ? <Badge variant="secondary">{t("model.reasoning")}</Badge> : null}
-              {caps.toolCall ? <Badge variant="secondary">{t("model.toolCall")}</Badge> : null}
-              {caps.structuredOutput ? <Badge variant="secondary">{t("model.structuredOutput")}</Badge> : null}
-              {caps.attachment ? <Badge variant="secondary">{t("model.attachment")}</Badge> : null}
-              {caps.temperature ? <Badge variant="secondary">{t("model.temperature")}</Badge> : null}
-              {caps.openWeights ? <Badge variant="secondary">{t("model.openWeights")}</Badge> : null}
-            </div>
-            {model.subcategories?.length ? (
-              <div>
-                <p className="text-xs text-muted-foreground">{t("model.subcategories")}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {model.subcategories.map((subcategory) => (
-                    <Badge key={subcategory} variant="outline">{subcategory}</Badge>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("model.provenance")}</CardTitle>
-            <CardDescription>{t("model.provenanceDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            {(model.sources || []).length === 0 ? <p className="text-muted-foreground">{t("model.noSources")}</p> : null}
-            {(model.sources || []).map((source) => {
-              const url = sourceUrls.get(source);
-              return url ? (
-                <a key={source} className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground" href={url}>
-                  {source}
-                  <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <p key={source} className="text-muted-foreground">{source}</p>
-              );
-            })}
-            {model.pricing?.source ? (
-              <p className="pt-2 text-xs text-muted-foreground">{t("model.pricingSource", { source: model.pricing.source })}</p>
-            ) : null}
-          </CardContent>
-        </Card>
-      </div>
+      {priced && normalized ? <PriceExplorer key={normalized.key} model={normalized} /> : null}
 
       <Card>
         <CardHeader>
@@ -320,15 +272,73 @@ export function ModelPage() {
           )}
         </CardContent>
       </Card>
+
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("model.capabilities")}</CardTitle>
+            <CardDescription>{t("model.capabilitiesDesc")}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Fact label={t("model.inputModalities")} value={(caps.modalities?.input || []).join(", ") || "—"} />
+              <Fact label={t("model.outputModalities")} value={(caps.modalities?.output || []).join(", ") || "—"} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {caps.reasoning ? <Badge variant="secondary">{t("model.reasoning")}</Badge> : null}
+              {caps.toolCall ? <Badge variant="secondary">{t("model.toolCall")}</Badge> : null}
+              {caps.structuredOutput ? <Badge variant="secondary">{t("model.structuredOutput")}</Badge> : null}
+              {caps.attachment ? <Badge variant="secondary">{t("model.attachment")}</Badge> : null}
+              {caps.temperature ? <Badge variant="secondary">{t("model.temperature")}</Badge> : null}
+              {caps.openWeights ? <Badge variant="secondary">{t("model.openWeights")}</Badge> : null}
+            </div>
+            {model.subcategories?.length ? (
+              <div>
+                <p className="text-xs text-muted-foreground">{t("model.subcategories")}</p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {model.subcategories.map((subcategory) => (
+                    <Badge key={subcategory} variant="outline">{subcategory}</Badge>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("model.provenance")}</CardTitle>
+            <CardDescription>{t("model.provenanceDesc")}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm">
+            {(model.sources || []).length === 0 ? <p className="text-muted-foreground">{t("model.noSources")}</p> : null}
+            {(model.sources || []).map((source) => {
+              const url = sourceUrls.get(source);
+              return url ? (
+                <a key={source} className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground" href={url}>
+                  {source}
+                  <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <p key={source} className="text-muted-foreground">{source}</p>
+              );
+            })}
+            {model.pricing?.source ? (
+              <p className="pt-2 text-xs text-muted-foreground">{t("model.pricingSource", { source: model.pricing.source })}</p>
+            ) : null}
+          </CardContent>
+        </Card>
+      </div>
+
     </article>
   );
 }
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div>
+    <div className="rounded-lg border border-border/60 bg-background/40 px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-0.5 text-sm">{value}</p>
+      <p className="mt-0.5 text-sm font-medium">{value}</p>
     </div>
   );
 }

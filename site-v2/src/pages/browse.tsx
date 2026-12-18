@@ -1,11 +1,12 @@
-import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, XIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { SearchIcon, XIcon } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ModelCard } from "@/components/model-card";
 import { BrowseLoadingPanel, EmptyPanel, ErrorPanel } from "@/components/state-panel";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { loadSearchIndex } from "@/data/catalog";
 import type { SearchIndexRow } from "@/data/types";
@@ -14,8 +15,20 @@ import { formatCount } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 
-const PAGE_SIZE = 24;
 const ALL = "all";
+
+type GroupMode = "vendor" | "provider" | "kind" | "month" | "letter" | "family";
+type SortMode = "name" | "newest" | "context" | "input" | "output" | "provider" | "vendor";
+
+const GROUP_MODES: GroupMode[] = ["vendor", "provider", "kind", "month", "letter", "family"];
+const SORT_MODES: SortMode[] = ["name", "newest", "context", "input", "output", "provider", "vendor"];
+
+interface ModelGroup {
+  id: string;
+  key: string;
+  label: string;
+  rows: SearchIndexRow[];
+}
 
 function compareNullable(a: number | null | undefined, b: number | null | undefined): number {
   const left = typeof a === "number" && Number.isFinite(a) ? a : null;
@@ -35,30 +48,45 @@ function filterRows(rows: SearchIndexRow[], query: string, kind: string): Search
       row.displayName.toLowerCase().includes(needle) ||
       row.id.toLowerCase().includes(needle) ||
       row.provider.toLowerCase().includes(needle) ||
+      (row.vendor || "").toLowerCase().includes(needle) ||
       (row.family || "").toLowerCase().includes(needle)
     );
   });
 }
 
-function sortRows(rows: SearchIndexRow[], sort: string): SearchIndexRow[] {
+function sortRows(rows: SearchIndexRow[], sort: SortMode): SearchIndexRow[] {
   const sorted = [...rows];
+  const byName = (a: SearchIndexRow, b: SearchIndexRow) =>
+    a.displayName.localeCompare(b.displayName) || a.provider.localeCompare(b.provider);
   sorted.sort((a, b) => {
-    if (sort === "provider") {
-      const provider = a.provider.localeCompare(b.provider);
-      return provider !== 0 ? provider : a.displayName.localeCompare(b.displayName);
-    }
-    if (sort === "context") {
-      const context = compareNullable(b.contextWindow, a.contextWindow);
-      return context !== 0 ? context : a.displayName.localeCompare(b.displayName);
-    }
+    if (sort === "provider") return a.provider.localeCompare(b.provider) || byName(a, b);
+    if (sort === "vendor") return (a.vendor || "").localeCompare(b.vendor || "") || byName(a, b);
+    if (sort === "context") return compareNullable(b.contextWindow, a.contextWindow) || byName(a, b);
     if (sort === "input") {
-      const input = compareNullable(a.pricing?.input, b.pricing?.input);
-      return input !== 0 ? input : a.displayName.localeCompare(b.displayName);
+      return compareNullable(a.pricing?.input, b.pricing?.input) || byName(a, b);
     }
-    const name = a.displayName.localeCompare(b.displayName);
-    return name !== 0 ? name : a.provider.localeCompare(b.provider);
+    if (sort === "output") {
+      return compareNullable(a.pricing?.output, b.pricing?.output) || byName(a, b);
+    }
+    if (sort === "newest") {
+      const left = a.releaseDate || "";
+      const right = b.releaseDate || "";
+      if (left !== right) {
+        if (!left) return 1;
+        if (!right) return -1;
+        return right.localeCompare(left);
+      }
+      return byName(a, b);
+    }
+    return byName(a, b);
   });
   return sorted;
+}
+
+function firstGrapheme(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "#";
+  return (Array.from(trimmed)[0] ?? "#").toLocaleUpperCase();
 }
 
 function BrowseHeader() {
@@ -74,19 +102,17 @@ function BrowseHeader() {
 
 export function BrowsePage() {
   const { t, locale } = useI18n();
-  const sortOptions = [
-    { value: "name", label: t("browse.sortName") },
-    { value: "provider", label: t("browse.sortProvider") },
-    { value: "context", label: t("browse.sortContext") },
-    { value: "input", label: t("browse.sortInput") },
-  ];
   const [params, setParams] = useSearchParams();
   const q = params.get("q") || "";
   const kind = params.get("kind") || ALL;
-  const sort = params.get("sort") || "name";
-  const pageParam = Number(params.get("page") || "1");
+  const rawGroup = params.get("group") || "vendor";
+  const groupMode: GroupMode = (GROUP_MODES as string[]).includes(rawGroup) ? (rawGroup as GroupMode) : "vendor";
+  const rawSort = params.get("sort") || "name";
+  const sort: SortMode = (SORT_MODES as string[]).includes(rawSort) ? (rawSort as SortMode) : "name";
   const state = useAsyncData(loadSearchIndex, []);
   const [queryInput, setQueryInput] = useState(q);
+  const [activeGroup, setActiveGroup] = useState<string>("");
+  const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setQueryInput(q);
@@ -109,6 +135,31 @@ export function BrowsePage() {
     t("browse.metaDescription"),
   );
 
+  const groupOptions = useMemo(
+    () => [
+      { value: "vendor", label: t("browse.groupVendor") },
+      { value: "provider", label: t("browse.groupProvider") },
+      { value: "kind", label: t("browse.groupKind") },
+      { value: "month", label: t("browse.groupMonth") },
+      { value: "letter", label: t("browse.groupLetter") },
+      { value: "family", label: t("browse.groupFamily") },
+    ],
+    [t],
+  );
+
+  const sortOptions = useMemo(
+    () => [
+      { value: "name", label: t("browse.sortName") },
+      { value: "newest", label: t("browse.sortNewest") },
+      { value: "context", label: t("browse.sortContext") },
+      { value: "input", label: t("browse.sortInput") },
+      { value: "output", label: t("browse.sortOutput") },
+      { value: "provider", label: t("browse.sortProvider") },
+      { value: "vendor", label: t("browse.sortVendor") },
+    ],
+    [t],
+  );
+
   const kinds = useMemo(() => {
     if (!state.data) return [{ value: ALL, label: t("browse.allKinds") }];
     const counts = new Map<string, number>();
@@ -117,32 +168,113 @@ export function BrowsePage() {
       { value: ALL, label: t("browse.allKinds") },
       ...[...counts.entries()]
         .sort((a, b) => b[1] - a[1])
-        .map(([value, count]) => ({ value, label: value + " (" + formatCount(count) + ")" })),
+        .map(([value, count]) => ({ value, label: value + " (" + formatCount(count, locale) + ")" })),
     ];
-  }, [state.data, t]);
+  }, [state.data, t, locale]);
 
   const filtered = useMemo(() => {
     if (!state.data) return [];
     return sortRows(filterRows(state.data.models, q, kind), sort);
   }, [state.data, q, kind, sort]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const page = Math.min(Math.max(1, Number.isFinite(pageParam) ? pageParam : 1), totalPages);
-  const rows = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const first = filtered.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const last = Math.min(page * PAGE_SIZE, filtered.length);
+  const groups = useMemo<ModelGroup[]>(() => {
+    const buckets = new Map<string, SearchIndexRow[]>();
+    for (const row of filtered) {
+      let key: string;
+      if (groupMode === "provider") key = row.provider;
+      else if (groupMode === "kind") key = row.kind;
+      else if (groupMode === "month") key = row.releaseDate ? row.releaseDate.slice(0, 7) : "__unknown";
+      else if (groupMode === "letter") key = firstGrapheme(row.displayName);
+      else if (groupMode === "family") key = row.family || "__unknown";
+      else key = row.vendor || "__unknown";
+      const list = buckets.get(key);
+      if (list) list.push(row);
+      else buckets.set(key, [row]);
+    }
+    const entries = [...buckets.entries()];
+    if (groupMode === "month") {
+      entries.sort((a, b) => {
+        if (a[0] === "__unknown") return 1;
+        if (b[0] === "__unknown") return -1;
+        return b[0].localeCompare(a[0]);
+      });
+    } else {
+      entries.sort((a, b) => {
+        if (a[0] === "__unknown") return 1;
+        if (b[0] === "__unknown") return -1;
+        return a[0].localeCompare(b[0]);
+      });
+    }
+    return entries.map(([key, rows], index) => ({
+      id: "group-" + index,
+      key,
+      label:
+        key === "__unknown"
+          ? groupMode === "month"
+            ? t("browse.unknownDate")
+            : t("browse.ungrouped")
+          : key,
+      rows,
+    }));
+  }, [filtered, groupMode, t]);
+
+  useEffect(() => {
+    setActiveGroup(groups[0]?.id ?? "");
+    if (groups.length === 0) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = groups[0].id;
+      for (const group of groups) {
+        const element = document.getElementById(group.id);
+        if (element && element.getBoundingClientRect().top <= 168) current = group.id;
+        else if (element) break;
+      }
+      setActiveGroup(current);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [groups]);
+
+  const jumpTo = useCallback((id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    setActiveGroup(id);
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    const chip = navRef.current?.querySelector<HTMLElement>('[data-group="' + id + '"]');
+    chip?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, []);
 
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);
-    if (!value || value === ALL || (key === "sort" && value === "name")) next.delete(key);
-    else next.set(key, value);
-    if (key !== "page") next.delete("page");
+    if (!value || value === ALL || (key === "sort" && value === "name") || (key === "group" && value === "vendor")) {
+      next.delete(key);
+    } else {
+      next.set(key, value);
+    }
+    next.delete("page");
     setParams(next);
   };
 
   const clear = () => {
     setQueryInput("");
-    setParams(new URLSearchParams());
+    const next = new URLSearchParams();
+    const lang = params.get("lang");
+    if (lang) next.set("lang", lang);
+    setParams(next);
   };
 
   if (state.status === "loading") {
@@ -162,25 +294,28 @@ export function BrowsePage() {
     );
   }
 
+  const hasFilters = Boolean(q) || kind !== ALL || sort !== "name" || groupMode !== "vendor";
+
   return (
     <div className="space-y-6">
       <BrowseHeader />
 
       <Card>
-        <CardContent className="grid gap-2 p-3 md:grid-cols-[minmax(0,1fr)_11rem_12rem_auto]">
-          <div className="relative">
-            <SearchIcon className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" aria-hidden="true" />
-            <Input
+        <CardContent className="grid gap-2 p-3 md:grid-cols-[minmax(0,1fr)_10rem_11rem_11rem_auto] md:items-center">
+          <InputGroup>
+            <InputGroupAddon className="pointer-events-none">
+              <SearchIcon className="size-4" aria-hidden="true" />
+            </InputGroupAddon>
+            <InputGroupInput
               type="search"
               aria-label={t("browse.filterLabel")}
               placeholder={t("browse.filterPlaceholder")}
               value={queryInput}
               onChange={(event) => setQueryInput(event.target.value)}
-              className="ps-8"
             />
-          </div>
+          </InputGroup>
           <Select items={kinds} value={kind} onValueChange={(value) => update("kind", value || ALL)}>
-            <SelectTrigger aria-label={t("browse.kindLabel")} className="w-full">
+            <SelectTrigger aria-label={t("browse.kindLabel")} className="h-11 w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -191,8 +326,20 @@ export function BrowsePage() {
               ))}
             </SelectContent>
           </Select>
+          <Select items={groupOptions} value={groupMode} onValueChange={(value) => update("group", value || "vendor")}>
+            <SelectTrigger aria-label={t("browse.groupLabel")} className="h-11 w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {groupOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Select items={sortOptions} value={sort} onValueChange={(value) => update("sort", value || "name")}>
-            <SelectTrigger aria-label={t("browse.sortLabel")} className="w-full">
+            <SelectTrigger aria-label={t("browse.sortLabel")} className="h-11 w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -203,7 +350,7 @@ export function BrowsePage() {
               ))}
             </SelectContent>
           </Select>
-          <Button variant="ghost" onClick={clear} disabled={!q && kind === ALL && sort === "name"}>
+          <Button variant="ghost" className="h-11" onClick={clear} disabled={!hasFilters}>
             <XIcon aria-hidden="true" />
             {t("browse.clear")}
           </Button>
@@ -215,18 +362,65 @@ export function BrowsePage() {
           {filtered.length === 0
             ? t("browse.noMatch")
             : t("browse.showing", {
-                first: formatCount(first, locale),
-                last: formatCount(last, locale),
+                first: formatCount(1, locale),
+                last: formatCount(filtered.length, locale),
                 total: formatCount(filtered.length, locale),
               })}
         </p>
-        <p className="text-xs text-muted-foreground">{t("browse.page", { page, totalPages })}</p>
+        <p className="text-xs text-muted-foreground">
+          {t("browse.groupCount", { count: formatCount(groups.length, locale) })}
+        </p>
       </div>
 
-      {rows.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map((model) => (
-            <ModelCard key={model.provider + "/" + model.id} model={model} />
+      {groups.length > 0 ? (
+        <div
+          ref={navRef}
+          className="glass-panel sticky top-[4.5rem] z-30 -mx-1 flex items-center gap-1.5 overflow-x-auto rounded-xl px-2 py-1.5 sm:top-[4.75rem] md:top-[5rem]"
+          role="navigation"
+          aria-label={t("browse.jumpTo")}
+        >
+          {groups.map((group) => {
+            const active = group.id === activeGroup;
+            return (
+              <button
+                key={group.id}
+                type="button"
+                data-group={group.id}
+                onClick={() => jumpTo(group.id)}
+                aria-current={active ? "true" : undefined}
+                className={
+                  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors " +
+                  (active
+                    ? "bg-brand-muted text-foreground ring-1 ring-brand/40"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")
+                }
+              >
+                <span className="max-w-40 truncate">{group.label}</span>
+                <span className="font-mono text-[0.65rem] opacity-70">{formatCount(group.rows.length, locale)}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {groups.length > 0 ? (
+        <div className="space-y-10">
+          {groups.map((group) => (
+            <section key={group.id} id={group.id} aria-labelledby={group.id + "-title"} className="scroll-mt-36 space-y-3">
+              <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
+                <h2 id={group.id + "-title"} className="flex min-w-0 items-center gap-2 text-lg font-semibold tracking-tight">
+                  <span className="truncate">{group.label}</span>
+                  <Badge variant="secondary" className="font-mono text-[0.65rem]">
+                    {formatCount(group.rows.length, locale)}
+                  </Badge>
+                </h2>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {group.rows.map((model) => (
+                  <ModelCard key={model.provider + "/" + model.id} model={model} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       ) : (
@@ -237,30 +431,6 @@ export function BrowsePage() {
           {q ? t("browse.nothingMatched", { query: q }) : t("browse.tryKind")}
         </EmptyPanel>
       )}
-
-      {totalPages > 1 ? (
-        <nav className="flex items-center justify-center gap-2" aria-label={t("browse.pagination")}>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page <= 1}
-            onClick={() => update("page", String(page - 1))}
-          >
-            <ChevronLeftIcon className="rtl-flip" aria-hidden="true" />
-            {t("browse.previous")}
-          </Button>
-          <span className="px-2 text-sm text-muted-foreground">{page} / {totalPages}</span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page >= totalPages}
-            onClick={() => update("page", String(page + 1))}
-          >
-            {t("browse.next")}
-            <ChevronRightIcon className="rtl-flip" aria-hidden="true" />
-          </Button>
-        </nav>
-      ) : null}
     </div>
   );
 }

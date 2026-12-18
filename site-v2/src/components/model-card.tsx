@@ -4,20 +4,23 @@ import { ModelIcon } from "@/components/model-icon";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { SearchIndexRow } from "@/data/types";
-import { formatContext, formatCurrency } from "@/lib/format";
+import { useI18n } from "@/i18n";
+import { formatCurrency, formatTokens } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
 
-function tierLabel(pricing: SearchIndexRow["pricing"]): string {
-  const parts: string[] = [];
-  const contextTiers = pricing?.tierCount ?? 0;
-  const timeTiers = pricing?.timeTierCount ?? 0;
-  if (contextTiers > 0) parts.push(contextTiers === 1 ? "1 tier" : contextTiers + " tiers");
-  if (timeTiers > 0) parts.push("time-of-day");
-  return parts.length > 0 ? parts.join(" · ") : "Baseline only";
-}
-
 export function ModelCard({ model }: { model: SearchIndexRow }) {
+  const { t } = useI18n();
   const priced = Boolean(model.pricing && (model.pricing.input != null || model.pricing.output != null));
+  const timingParts: string[] = [];
+  const contextTiers = model.pricing?.tierCount ?? 0;
+  const timeTiers = model.pricing?.timeTierCount ?? 0;
+  if (contextTiers > 0) {
+    timingParts.push(
+      contextTiers === 1 ? t("model.cardTierOne") : t("model.cardTierMany", { count: contextTiers }),
+    );
+  }
+  if (timeTiers > 0) timingParts.push(t("model.cardTimeOfDay"));
+  const tierLabel = timingParts.length > 0 ? timingParts.join(" · ") : t("model.cardBaselineOnly");
   const offPeakDefault = model.pricing?.defaultTimeTier === "off-peak";
   return (
     <Link
@@ -59,16 +62,20 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
           <div>
-            <p className="text-xs text-muted-foreground">Context</p>
-            <p className="price-figure">{formatContext(model.contextWindow)}</p>
+            <p className="text-xs text-muted-foreground">{t("calc.context")}</p>
+            <p className="price-figure">
+              {model.contextWindow
+                ? formatTokens(model.contextWindow) + " " + t("model.tokensUnit")
+                : "—"}
+            </p>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Price tiers</p>
-            <p className="price-figure">{tierLabel(model.pricing)}</p>
+            <p className="text-xs text-muted-foreground">{t("model.cardPriceTiers")}</p>
+            <p className="price-figure">{tierLabel}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">
-              {offPeakDefault ? "Off-peak input / 1M" : "Input / 1M"}
+              {offPeakDefault ? t("calc.offPeakInput") : t("calc.inputPerM")}
             </p>
             <p className="price-figure">
               {priced ? formatCurrency(model.pricing?.input ?? null, "USD") : "—"}
@@ -76,7 +83,7 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">
-              {offPeakDefault ? "Off-peak output / 1M" : "Output / 1M"}
+              {offPeakDefault ? t("calc.offPeakOutput") : t("calc.outputPerM")}
             </p>
             <p className="price-figure">
               {priced ? formatCurrency(model.pricing?.output ?? null, "USD") : "—"}
@@ -85,11 +92,11 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
           {model.pricing?.peak ? (
             <>
               <div>
-                <p className="text-xs text-muted-foreground">Peak input / 1M</p>
+                <p className="text-xs text-muted-foreground">{t("calc.peakInputPerM")}</p>
                 <p className="price-figure">{formatCurrency(model.pricing.peak.input ?? null, "USD")}</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Peak output / 1M</p>
+                <p className="text-xs text-muted-foreground">{t("calc.peakOutputPerM")}</p>
                 <p className="price-figure">{formatCurrency(model.pricing.peak.output ?? null, "USD")}</p>
               </div>
             </>
