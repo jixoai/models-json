@@ -445,12 +445,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -492,12 +489,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -541,12 +535,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -590,12 +581,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -1720,12 +1708,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -1769,12 +1754,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -2341,7 +2323,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 11.0179640718563
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -2388,7 +2370,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 4.40718562874251
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -2434,8 +2416,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 3000,
+          "output": 7.185628742514971
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -2481,8 +2463,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 3000,
+          "output": 9.580838323353289
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6072,7 +6054,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 2.69461077844311
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6119,12 +6101,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6168,7 +6147,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 9.82035928143713
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6215,7 +6194,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 1.91616766467066
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6261,12 +6240,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6307,12 +6283,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6353,12 +6326,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6402,7 +6372,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 14.6484375
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6449,7 +6419,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 3.41796875
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6496,7 +6466,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 17.08984375
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6543,7 +6513,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 7.32421875
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -6590,12 +6560,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6639,12 +6606,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6688,12 +6652,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6737,12 +6698,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -6786,12 +6744,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -7156,7 +7111,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 9.580838323353289
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -7203,7 +7158,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 4.31137724550898
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -7250,7 +7205,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 8.38323353293413
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -7296,8 +7251,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 3000,
+          "output": 10.7784431137725
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -7343,8 +7298,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 8000,
+          "output": 4.79041916167665
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -8675,12 +8630,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -8718,12 +8670,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -8847,12 +8796,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13359,12 +13305,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13406,12 +13349,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13453,12 +13393,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13500,12 +13437,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13548,12 +13482,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13597,12 +13528,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13646,12 +13574,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13695,12 +13620,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -13953,8 +13875,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 20000,
+          "output": 14.3712574850299
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14001,7 +13923,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 14.3712574850299
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14048,7 +13970,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 7.185628742514971
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14095,7 +14017,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 3.59281437125749
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14521,7 +14443,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 2.39520958083832
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14568,7 +14490,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 2.39520958083832
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14863,12 +14785,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -15140,7 +15059,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 5,
-          "output": 0
+          "output": 38
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -15187,7 +15106,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 1.75,
-          "output": 0
+          "output": 19
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -15234,7 +15153,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 5,
-          "output": 0
+          "output": 34
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -15281,7 +15200,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 1.75,
-          "output": 0
+          "output": 10
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -15919,12 +15838,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -15968,12 +15884,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -16015,12 +15928,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -16064,7 +15974,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 2.3,
-          "output": 0
+          "output": 3.8
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -16111,7 +16021,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 2.3,
-          "output": 0
+          "output": 7.6
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22476,7 +22386,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 5.26946107784431
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22523,7 +22433,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 9.580838323353289
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22570,7 +22480,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 9.580838323353289
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22617,7 +22527,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 59.8802395209581
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22664,7 +22574,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 71.8562874251497
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22711,7 +22621,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 8.38323353293413
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22758,7 +22668,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 23.9520958083832
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22805,7 +22715,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 28.742514970059897
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22852,7 +22762,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 11.9760479041916
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22899,7 +22809,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 19.1616766467066
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22946,7 +22856,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 8.38323353293413
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -22991,7 +22901,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 1.67664670658683
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23036,7 +22946,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 1.67664670658683
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23083,7 +22993,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 50.2994011976048
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23130,7 +23040,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 71.8562874251497
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23177,7 +23087,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 8.38323353293413
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23224,7 +23134,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 50.2994011976048
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23271,7 +23181,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 19.1616766467066
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23316,7 +23226,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 2.39520958083832
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23362,12 +23272,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -23409,12 +23316,9 @@
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "openrouter-models-json"
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -23458,7 +23362,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 4.79041916167665
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23505,7 +23409,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 35.9281437125749
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23552,7 +23456,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 4.55089820359281
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23599,7 +23503,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 31.1377245508982
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -23646,7 +23550,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0,
-          "output": 0
+          "output": 31.1377245508982
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -24575,8 +24479,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 10000,
+          "output": 9.580838323353289
         },
         "tiers": [],
         "source": "openrouter-models-json"

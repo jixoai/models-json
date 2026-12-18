@@ -117,6 +117,27 @@ export function baselineSummary(pricing) {
   };
 }
 
+const SEARCH_CAPABILITY_KEYS = [
+  'reasoning',
+  'toolCall',
+  'structuredOutput',
+  'attachment',
+  'temperature',
+  'openWeights',
+];
+
+function searchModalities(model) {
+  const modalities = model.capabilities?.modalities || {};
+  return {
+    input: Array.isArray(modalities.input) ? modalities.input.slice() : [],
+    output: Array.isArray(modalities.output) ? modalities.output.slice() : [],
+  };
+}
+
+function searchCapabilities(model) {
+  return SEARCH_CAPABILITY_KEYS.filter((key) => model.capabilities?.[key] === true);
+}
+
 export function buildSearchIndex(catalog, source = 'dist/models.json') {
   const models = catalog.models.map((model) => ({
     provider: model.provider,
@@ -126,6 +147,8 @@ export function buildSearchIndex(catalog, source = 'dist/models.json') {
     family: model.family,
     contextWindow: model.capabilities?.contextWindow ?? null,
     releaseDate: model.capabilities?.releaseDate ?? null,
+    modalities: searchModalities(model),
+    capabilities: searchCapabilities(model),
     pricing: baselineSummary(model.pricing),
     ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
     ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
@@ -181,24 +204,37 @@ export function buildDetailChunks(catalog, shardCount = SHARD_COUNT) {
 }
 
 export function selectFeatured(catalog, limit = 6) {
+  const eligible = catalog.models
+    .map((model, index) => ({ model, index }))
+    .filter(({ model }) => model.pricing?.baseline
+      && model.pricing.baseline.input !== undefined
+      && model.pricing.baseline.output !== undefined);
+  // Newest first; ties keep catalog order. Prefer one model per creator so the
+  // home row is a fresh cross-creator snapshot rather than six old flagships.
+  eligible.sort((a, b) => {
+    const left = a.model.capabilities?.releaseDate || a.model.capabilities?.lastUpdated || '';
+    const right = b.model.capabilities?.releaseDate || b.model.capabilities?.lastUpdated || '';
+    if (left !== right) return right.localeCompare(left);
+    return a.index - b.index;
+  });
   const picked = [];
   const seen = new Set();
-  const eligible = catalog.models.filter(
-    (model) => model.pricing?.baseline
-      && model.pricing.baseline.input !== undefined
-      && model.pricing.baseline.output !== undefined,
-  );
-  for (const provider of FEATURED_PROVIDERS) {
-    const model = eligible.find((entry) => entry.provider === provider && !seen.has(entry.provider + '/' + entry.id));
-    if (model) {
-      seen.add(model.provider + '/' + model.id);
-      picked.push(model);
-    }
-  }
-  for (const model of eligible) {
+  const seenCreators = new Set();
+  for (const { model } of eligible) {
+    const creator = model.vendor || model.creator || model.provider;
+    if (seenCreators.has(creator)) continue;
+    const key = model.provider + '/' + model.id;
+    if (seen.has(key)) continue;
+    seenCreators.add(creator);
+    seen.add(key);
+    picked.push(model);
     if (picked.length >= limit) break;
-    if (seen.has(model.provider + '/' + model.id)) continue;
-    seen.add(model.provider + '/' + model.id);
+  }
+  for (const { model } of eligible) {
+    if (picked.length >= limit) break;
+    const key = model.provider + '/' + model.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
     picked.push(model);
   }
   return picked.slice(0, limit).map((model) => ({
@@ -206,7 +242,11 @@ export function selectFeatured(catalog, limit = 6) {
     id: model.id,
     displayName: model.displayName,
     kind: model.kind,
+    family: model.family ?? null,
     contextWindow: model.capabilities?.contextWindow ?? null,
+    releaseDate: model.capabilities?.releaseDate ?? null,
+    modalities: searchModalities(model),
+    capabilities: searchCapabilities(model),
     pricing: baselineSummary(model.pricing),
     ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
     ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
