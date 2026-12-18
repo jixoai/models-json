@@ -72,6 +72,8 @@ export function ModelPage() {
   const pricing = model.pricing;
   const baseline = pricing?.baseline;
   const timeTiers = pricing?.timeTiers ?? [];
+  const defaultTimeTier = timeTiers.find((tier) => tier.default) ?? timeTiers[0] ?? null;
+  const baselineIsOffPeak = defaultTimeTier?.id === "off-peak";
   const currency = pricing?.currency || "USD";
   const priced = Boolean(baseline && (baseline.input != null || baseline.output != null));
   const caps = model.capabilities || {};
@@ -199,7 +201,7 @@ export function ModelPage() {
 
           <Table>
             <TableCaption>
-              {timeTiers.length > 0
+              {baselineIsOffPeak
                 ? "Off-peak baseline price line for " + model.displayName + "."
                 : "Baseline price line for " + model.displayName + "."}
             </TableCaption>
@@ -215,7 +217,7 @@ export function ModelPage() {
             <TableBody>
               <TableRow>
                 <TableCell className="font-medium">
-                  {timeTiers.length > 0 ? "Off-peak baseline" : "Baseline"}
+                  {baselineIsOffPeak ? "Off-peak baseline" : "Baseline"}
                 </TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.input ?? null, currency)}</TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.output ?? null, currency)}</TableCell>
@@ -229,7 +231,8 @@ export function ModelPage() {
             <>
               <p className="text-sm text-muted-foreground">
                 Official time-of-day pricing is published. The baseline above is the default
-                off-peak line; the peak line applies during the published window.
+                {baselineIsOffPeak ? " off-peak" : ""} line; the peak line applies during the
+                published window.
               </p>
               <Table>
                 <TableCaption>

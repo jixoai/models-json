@@ -74,6 +74,9 @@ export interface CustomModelExport {
   };
   contextWindow: number | null;
   maxContextTokens: number | null;
+  // Preserve the v1-compatible optional default context when present; omitted
+  // for ordinary custom models so the v1 export shape stays byte-identical.
+  defaultContextK?: number | null;
 }
 
 export interface CustomSetExport {
@@ -171,6 +174,7 @@ export function customModelToExport(model: NormalizedModel): CustomModelExport {
     },
     contextWindow: model.contextWindow ?? null,
     maxContextTokens: model.maxContextTokens ?? null,
+    ...(model.defaultContextK != null ? { defaultContextK: model.defaultContextK } : {}),
   };
 }
 
@@ -410,6 +414,42 @@ function invalidOutcome(existing: NormalizedModel[], errors: string[]): ImportOu
   };
 }
 
+function catalogOutcome(existing: NormalizedModel[], rawEntries: unknown[]): ImportOutcome {
+  const entries: Array<Record<string, unknown>> = [];
+  const rows: SearchIndexRow[] = [];
+  let skipped = 0;
+  for (const entry of rawEntries) {
+    if (!isRecord(entry)) {
+      skipped += 1;
+      continue;
+    }
+    const row = importedRow(entry);
+    if (!row) {
+      skipped += 1;
+      continue;
+    }
+    entries.push(entry);
+    rows.push(row);
+  }
+  if (rows.length === 0) {
+    return invalidOutcome(existing, [
+      "The catalog has no usable models; each model needs an id, model or name field.",
+    ]);
+  }
+  return {
+    kind: "catalog",
+    entries,
+    rows,
+    models: existing,
+    imported: [],
+    errors: [],
+    warnings:
+      skipped > 0
+        ? ["Skipped " + skipped + " invalid catalog row(s) without an id, model or name field."]
+        : [],
+  };
+}
+
 export function importJsonText(text: string, existing: NormalizedModel[] = []): ImportOutcome {
   if (!text.trim()) return invalidOutcome(existing, ["Paste JSON or choose a .json file first."]);
 
@@ -428,9 +468,9 @@ export function importJsonText(text: string, existing: NormalizedModel[] = []): 
   if (Array.isArray(parsed)) {
     if (parsed.length === 0) return invalidOutcome(existing, ["Imported JSON is an empty array."]);
     if (parsed.length > CATALOG_IMPORT_THRESHOLD) {
-      return invalidOutcome(existing, [
-        "A catalog import must be an object with a models array, not a large array.",
-      ]);
+      // v1 treats a large top-level array as a session catalog and skips rows
+      // that cannot form an identity instead of rejecting the whole file.
+      return catalogOutcome(existing, parsed);
     }
     const invalidIndex = parsed.findIndex((entry) => !isRecord(entry));
     if (invalidIndex >= 0) {
@@ -445,33 +485,14 @@ export function importJsonText(text: string, existing: NormalizedModel[] = []): 
       return invalidOutcome(existing, ['The "models" field must be an array.']);
     }
     if (parsed.models.length === 0) return invalidOutcome(existing, ["The catalog has no models."]);
+    if (parsed.models.length > CATALOG_IMPORT_THRESHOLD) {
+      return catalogOutcome(existing, parsed.models);
+    }
     const invalidIndex = parsed.models.findIndex((entry) => !isRecord(entry));
     if (invalidIndex >= 0) {
       return invalidOutcome(existing, [
         "Model " + (invalidIndex + 1) + " in the catalog is not an object.",
       ]);
-    }
-    if (parsed.models.length > CATALOG_IMPORT_THRESHOLD) {
-      const entries = parsed.models as Array<Record<string, unknown>>;
-      const rows: SearchIndexRow[] = [];
-      for (let index = 0; index < entries.length; index += 1) {
-        const row = importedRow(entries[index]);
-        if (!row) {
-          return invalidOutcome(existing, [
-            "Model " + (index + 1) + " in the catalog has no id, model or name field.",
-          ]);
-        }
-        rows.push(row);
-      }
-      return {
-        kind: "catalog",
-        entries,
-        rows,
-        models: existing,
-        imported: [],
-        errors: [],
-        warnings: [],
-      };
     }
   }
 
@@ -623,6 +644,29 @@ export function buildShareUrl(origin: string, state: ShareUrlState): ShareUrlRes
       ". Export the JSON instead of sharing a URL.";
   }
   return { url, length, withinBudget: withinBudget && error === null, error };
+}
+
+/**
+ * Build the query params used by the calculator's internal URL sync.
+ * Drops cfg= when either the cfg budget or the whole-URL budget would be
+ * exceeded; returns null when even the non-cfg URL is over budget (the caller
+ * must leave the address bar alone in that case).
+ */
+export function calculatorSyncParams(
+  state: ShareUrlState,
+  origin: string,
+): URLSearchParams | null {
+  let candidate: ShareUrlState = state;
+  if (candidate.cfg && candidate.cfg.length > MAX_SHARE_CFG_LENGTH) {
+    candidate = { ...candidate, cfg: null };
+  }
+  let result = buildShareUrl(origin, candidate);
+  if (!result.withinBudget && candidate.cfg) {
+    candidate = { ...candidate, cfg: null };
+    result = buildShareUrl(origin, candidate);
+  }
+  if (!result.withinBudget) return null;
+  return calculatorSearchParams(candidate);
 }
 
 export function parsePricingMode(value: string | null | undefined): PricingMode | null {

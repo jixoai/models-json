@@ -89,6 +89,8 @@ export function baselineSummary(pricing) {
   const baseline = pricing.baseline;
   const timeTiers = Array.isArray(pricing.timeTiers) ? pricing.timeTiers : [];
   const peak = timeTiers.find((tier) => tier && tier.id === 'peak') || null;
+  const defaultTimeTier =
+    timeTiers.find((tier) => tier && tier.default === true) || timeTiers[0] || null;
   return {
     input: baseline.input ?? null,
     output: baseline.output ?? null,
@@ -98,6 +100,8 @@ export function baselineSummary(pricing) {
     ...(timeTiers.length > 0
       ? {
           timeTierCount: timeTiers.length,
+          defaultTimeTier:
+            defaultTimeTier && typeof defaultTimeTier.id === 'string' ? defaultTimeTier.id : null,
           peak: peak && peak.prices
             ? {
                 input: peak.prices.input ?? null,

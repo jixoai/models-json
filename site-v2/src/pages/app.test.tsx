@@ -143,6 +143,31 @@ describe("site routes", () => {
     expect(screen.getByText(/Peak applies during/)).toBeInTheDocument();
   });
 
+  it("switches the calculator to Peak and puts tt=peak in the share URL", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    expect((await screen.findAllByText("$0.0036")).length).toBeGreaterThan(0);
+
+    await user.click(screen.getByLabelText("Time-of-day pricing"));
+    const peakOption = await screen.findByRole("option", { name: /Peak/ });
+    await user.click(peakOption);
+
+    expect((await screen.findAllByText("$0.0072")).length).toBeGreaterThan(0);
+    await waitFor(() => expect(router.state.location.search).toContain("tt=peak"));
+  });
+
+  it("marks time-of-day pricing distinctly on model cards", async () => {
+    renderApp("/");
+    expect(await screen.findByRole("heading", { level: 1, name: /Every model/ })).toBeInTheDocument();
+    const title = (await screen.findAllByText("DeepSeek V4.1 Flash"))[0];
+    const card = title.closest("a") as HTMLElement;
+    expect(card).not.toBeNull();
+    expect(within(card).getByText("time-of-day")).toBeInTheDocument();
+    expect(within(card).getByText("Off-peak input / 1M")).toBeInTheDocument();
+    expect(within(card).queryByText("Baseline only")).not.toBeInTheDocument();
+  });
+
   it("keeps baseline and tier pricing tables in one scroll container on a tiered model", async () => {
     renderApp("/models/minimax/MiniMax-M3/");
     expect(await screen.findByRole("heading", { level: 1, name: "MiniMax-M3" })).toBeInTheDocument();
@@ -443,8 +468,73 @@ describe("calculator custom models", () => {
     expect((await screen.findAllByText("Total per turn")).length).toBeGreaterThan(0);
     first.unmount();
 
-    renderApp("/calculator/?cfg=not-base64!");
+    const second = renderApp("/calculator/?cfg=not-base64!");
     expect(await screen.findByText(/not a valid shared configuration/)).toBeInTheDocument();
+    await waitFor(
+      () => expect(second.router.state.location.search).not.toContain("cfg=not-base64"),
+      { timeout: 1000 },
+    );
+    expect(screen.getByText(/not a valid shared configuration/)).toBeInTheDocument();
+  });
+
+  it("falls back to a valid cfg model when the requested catalog model is unavailable", async () => {
+    const model = newCustomModel(
+      { id: "shared-fallback", displayName: "Shared fallback", input: 5, output: 10, cacheRead: 0.5 },
+      [],
+    );
+    const cfg = encodeShareConfig(model);
+    const { router } = renderApp("/calculator/?model=deepseek/missing-model&cfg=" + cfg);
+    expect(await screen.findByText("Selected: custom:shared-fallback")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Display name")).toHaveValue("Shared fallback");
+    expect((await screen.findAllByText("Total per turn")).length).toBeGreaterThan(0);
+    await waitFor(() =>
+      expect(router.state.location.search).toContain("model=custom%3Ashared-fallback"),
+    );
+  });
+
+  it("selects the first saved custom model by default on /calculator/ like v1", async () => {
+    const stored = newCustomModel(
+      { id: "first-saved", displayName: "First saved", input: 7, output: 14, cacheRead: 0.7 },
+      [],
+    );
+    saveCustomModels([stored]);
+    const { router } = renderApp("/calculator/");
+    expect(await screen.findByText("Selected: custom:first-saved")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Display name")).toHaveValue("First saved");
+    await waitFor(() =>
+      expect(router.state.location.search).toContain("model=custom%3Afirst-saved"),
+    );
+  });
+
+  it("keeps no selection after deleting the last custom model like v1", async () => {
+    const model = newCustomModel({ id: "only-one", displayName: "Only one" }, []);
+    saveCustomModels([model]);
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=custom:only-one");
+    await screen.findByLabelText("Display name");
+
+    await user.click(screen.getByRole("button", { name: "Delete custom model" }));
+    expect(await screen.findByText(/Custom model deleted/)).toBeInTheDocument();
+    expect(screen.queryByText(/Selected:/)).not.toBeInTheDocument();
+    expect(screen.getByText("Choose a model to begin.")).toBeInTheDocument();
+  });
+
+  it("clears the storage notice after a later save succeeds", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    const spy = vi.spyOn(Storage.prototype, "setItem");
+    spy.mockImplementationOnce(() => {
+      throw new Error("blocked");
+    });
+    await user.click(screen.getByRole("button", { name: "New custom model" }));
+    expect(await screen.findByText(/blocked localStorage/)).toBeInTheDocument();
+    spy.mockRestore();
+
+    const name = screen.getByLabelText("Display name");
+    await user.clear(name);
+    await user.type(name, "Saved again");
+    await waitFor(() => expect(screen.queryByText(/blocked localStorage/)).not.toBeInTheDocument());
   });
 
   it("deletes a custom model and clears its stored payload", async () => {

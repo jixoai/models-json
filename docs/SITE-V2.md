@@ -296,10 +296,13 @@ Additional targets: LCP at most 2.0 s on a simulated 4G mobile profile, CLS belo
 requests to another origin.
 
 Slice 2 lowers the data column by switching site-v2 to the creator-only catalog:
-187 models, 17 official providers, search index 53,570 bytes raw / 5,348 bytes
-gzip (level 9), largest detail shard 12,722 bytes raw / 1,604 bytes gzip, meta
-7,431 bytes raw / 2,699 bytes gzip and name index 14,038 bytes raw / 2,378
-bytes gzip at the 2026-12-18 creator snapshot. The budgets above are unchanged
+187 models, 17 official providers, search index 53,628 bytes raw / 5,362 bytes
+gzip (level 9), meta 7,460 bytes raw / 2,712 bytes gzip and name index 14,038
+bytes raw / 2,378 bytes gzip at the 2026-12-18 creator snapshot (including the
+time-tier follow-ups; re-measure after later slices). For detail shards, the
+largest by raw size is `1f.json` at 12,722 bytes raw / 1,604 bytes gzip, while
+the largest by gzip is `05.json` at 10,551 bytes raw / 1,746 bytes gzip; the
+budget uses the max gzip shard (1,746 bytes). The budgets above are unchanged
 ceilings, not targets to fill; they leave room for the 12-locale and icon
 slices.
 
@@ -1586,6 +1589,41 @@ slice 1, then 2 and 3 in parallel, then 4, then 5 and 6 in parallel, then 7.
 - No product code is merged in the design PR; implementation lands in separate
   reviewed changes.
 
+### 9.6 Calculator follow-ups and time-tier semantics (2026-12-18)
+
+The calculator follow-ups (#28) align v2 with the v1 store/calculator where the
+follow-ups ask for it:
+
+- a large catalog (`> 200` models) or a large top-level array is imported into
+  session memory while invalid rows (non-objects or rows without an
+  id/model/name) are skipped with a warning, instead of rejecting the whole
+  file;
+- a valid `cfg=` link opens its shared model when the requested model parameter
+  is unavailable (catalog miss or custom id miss);
+- deleting the last custom model keeps no selection (the empty state applies)
+  rather than auto-selecting a featured catalog model;
+- `/calculator/` with no `model=` or `cfg=` selects the first saved custom model
+  before falling back to a featured catalog model;
+- internal URL sync enforces both the `cfg=` length budget and the 6000-character
+  whole-URL budget (dropping `cfg=` first; never writing an over-budget URL);
+- a malformed `cfg=` notice persists across the URL rewrite until the next user
+  action or valid `cfg=`;
+- a successful save clears a previous storage-failure notice, and an optional
+  non-null `defaultContextK` survives custom export/edit/import while the plain
+  v1 export shape stays byte-identical.
+
+Time-of-day pricing layering is now explicit (#29): context tiers and the
+long-context multiplier resolve first; then the selected time tier applies. An
+explicit time-tier price replaces the resolved line for that price key; a
+time-tier without explicit prices multiplies the resolved line by its
+multiplier; an unknown/missing `timeTierId` falls back to the default tier. The
+baseline and search rows carry `defaultTimeTier` so “Off-peak” labels are only
+shown when the default tier is actually `off-peak`, and model cards distinguish
+context tiers from time-of-day tiers (`time-of-day` instead of “Baseline only”
+when only time tiers exist). The 2026-12-18 creator snapshot has no model with
+both context and time tiers, so the combo layering is covered by a dedicated
+pricing fixture test.
+
 ## 10. Open questions for the Owner
 
 These are the only decisions that materially change the plan and cannot be
@@ -1670,7 +1708,7 @@ Internationalization:
   10,399 to 187 until the creator set grows.
 - Current site build: `node scripts/build-site.mjs --out /tmp/models-json-site-current`
   produced 55 files and 9.5 MB.
-- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 82 passed (including the calculator custom-model and time-tier tests).
+- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 93 passed (including the calculator custom-model, time-tier and follow-up tests).
 - Name-only index: 10,387 rows of `[displayName, provider, id, kind]` serialize
   to 0.62 MB raw and 93.0 KB gzip. Adding vendor and iconName fields (measured
   with family values as a proxy) gives 0.85 MB raw and 112 KB gzip; this is the

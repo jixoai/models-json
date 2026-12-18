@@ -11,6 +11,7 @@ import {
   buildShareUrl,
   calculatorHref,
   calculatorSearchParams,
+  calculatorSyncParams,
   clearStoredCustomModels,
   customModelToExport,
   customSetToExport,
@@ -121,6 +122,17 @@ describe("v1 export contract", () => {
       outputMultiplier: 1.5,
     });
     expect(ours.maxContextTokens).toBe(1_000_000);
+  });
+
+  it("preserves defaultContextK only when present without changing the ordinary export shape", () => {
+    const plain = makeModel({ id: "plain", displayName: "Plain" });
+    expect(customModelToExport(plain)).toEqual(oracleStoreApi.customModelToExport(plain));
+
+    const contextual = makeModel({ id: "ctx", displayName: "Ctx", defaultContextK: 128 });
+    const exported = customModelToExport(contextual);
+    expect(exported.defaultContextK).toBe(128);
+    const roundTripped = normalizeModelConfig(exported, { custom: true }).model;
+    expect(roundTripped?.defaultContextK).toBe(128);
   });
 
   it("upserts and removes models like v1", () => {
@@ -313,9 +325,8 @@ describe("import and export round-trip", () => {
       [{ models: [null] }, /Model 1 in the catalog is not an object/],
       [
         { models: Array.from({ length: CATALOG_IMPORT_THRESHOLD + 1 }, () => ({ nope: true })) },
-        /has no id/,
+        /no usable models/,
       ],
-      [Array.from({ length: CATALOG_IMPORT_THRESHOLD + 1 }, () => ({ id: "x" })), /must be an object with a models array/],
       [{ nope: true }, /No model fields found/],
     ];
     for (const [value, pattern] of cases) {
@@ -327,6 +338,28 @@ describe("import and export round-trip", () => {
 
     expect(importJsonText("").kind).toBe("invalid");
     expect(importJsonText("{broken").errors[0]).toMatch(/Import failed:/);
+  });
+
+  it("skips bad rows in large catalogs and accepts large top-level arrays like v1", () => {
+    const valid = Array.from({ length: 201 }, (_, index) => ({
+      provider: "demo",
+      id: "ok-" + index,
+      displayName: "Ok " + index,
+      pricing: { baseline: { input: 1, output: 2 }, tiers: [] },
+    }));
+    const withBadRows = [null, valid[0], { nope: true }, ...valid.slice(1)];
+    const catalog = importJsonText(JSON.stringify({ models: withBadRows }), []);
+    expect(catalog.kind).toBe("catalog");
+    expect(catalog.rows).toHaveLength(201);
+    expect(catalog.entries).toHaveLength(201);
+    expect(catalog.entries[0]).toMatchObject({ id: "ok-0" });
+    expect(catalog.warnings.join(" ")).toMatch(/Skipped 2 invalid catalog row/);
+    expect(findImportedEntry(catalog.entries, "demo", "ok-0")).toMatchObject({ id: "ok-0" });
+
+    const arrayCatalog = importJsonText(JSON.stringify(valid), []);
+    expect(arrayCatalog.kind).toBe("catalog");
+    expect(arrayCatalog.rows).toHaveLength(201);
+    expect(arrayCatalog.rows[0]).toMatchObject({ provider: "demo", id: "ok-0" });
   });
 
   it("imports a small catalog as a custom set like v1", () => {
@@ -431,6 +464,57 @@ describe("cfg= share links", () => {
     const tooLong = buildShareUrl(longOrigin, state);
     expect(tooLong.withinBudget).toBe(false);
     expect(tooLong.error).toMatch(/budget is/);
+  });
+
+  it("round-trips the selected time-of-day tier in share params and sync URLs", () => {
+    const state: ShareUrlState = {
+      model: "deepseek/deepseek-flash",
+      cfg: null,
+      contextK: 200,
+      hitRatePct: 98,
+      outPerTurnK: 4,
+      displayCurrency: "USD",
+      fxRate: 7.2,
+      mode: "auto",
+      timeTierId: "peak",
+    };
+    expect(calculatorSearchParams(state).get("tt")).toBe("peak");
+    expect(calculatorHref(state)).toContain("tt=peak");
+    expect(buildShareUrl("https://models.jixoai.com", state).url).toContain("tt=peak");
+    expect(calculatorSyncParams(state, "https://models.jixoai.com")?.get("tt")).toBe("peak");
+  });
+
+  it("drops cfg when the internal sync URL would exceed its budgets", () => {
+    const model = makeModel({ id: "sync-model", displayName: "Sync model" });
+    const cfg = encodeShareConfig(model);
+    const state: ShareUrlState = {
+      model: "custom:" + model.id,
+      cfg,
+      contextK: 200,
+      hitRatePct: 98,
+      outPerTurnK: 4,
+      displayCurrency: "USD",
+      fxRate: 7.2,
+      mode: "auto",
+    };
+    const normal = calculatorSyncParams(state, "https://models.jixoai.com");
+    expect(normal?.get("cfg")).toBe(cfg);
+
+    const oversizedCfg = calculatorSyncParams(
+      { ...state, cfg: "A".repeat(MAX_SHARE_CFG_LENGTH + 1) },
+      "https://models.jixoai.com",
+    );
+    expect(oversizedCfg?.get("cfg")).toBeNull();
+
+    // cfg alone is under 4096 chars, but origin + path + query exceed 6000.
+    const longOrigin = "https://" + "a".repeat(4900) + ".example";
+    const budgeted = calculatorSyncParams({ ...state, cfg: "B".repeat(1200) }, longOrigin);
+    expect(budgeted).not.toBeNull();
+    expect(budgeted?.get("cfg")).toBeNull();
+    expect(budgeted?.get("model")).toBe("custom:sync-model");
+
+    const impossibleOrigin = "https://" + "a".repeat(MAX_SHARE_URL_LENGTH) + ".example";
+    expect(calculatorSyncParams({ ...state, cfg: null }, impossibleOrigin)).toBeNull();
   });
 
   it("parses pricing modes and clamps input helpers like v1", () => {
