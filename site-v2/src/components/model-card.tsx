@@ -20,7 +20,11 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
     );
   }
   if (timeTiers > 0) timingParts.push(t("model.cardTimeOfDay"));
-  const tierLabel = timingParts.length > 0 ? timingParts.join(" · ") : t("model.cardBaselineOnly");
+  const tierLabel = !priced
+    ? t("model.unpriced")
+    : timingParts.length > 0
+      ? timingParts.join(" · ")
+      : t("model.cardBaselineOnly");
   const offPeakDefault = model.pricing?.defaultTimeTier === "off-peak";
   return (
     <Link
@@ -42,6 +46,7 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
               <CardTitle className="line-clamp-2 text-sm leading-snug">{model.displayName}</CardTitle>
               <p className="mt-0.5 truncate font-mono text-[0.6875rem] text-muted-foreground">
                 {model.provider}/{model.id}
+                {model.releaseDate ? " · " + model.releaseDate : ""}
               </p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
@@ -60,7 +65,44 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
             </div>
           </div>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <CardContent className="space-y-3">
+          {model.modalities ? (
+            <div className="flex flex-wrap items-center gap-1 text-[0.65rem] text-muted-foreground" aria-label={t("model.inputModalities")}>
+              {model.modalities.input.map((modality) => (
+                <Badge key={"in-" + modality} variant="outline" className="h-5 px-1.5 font-mono text-[0.6rem] uppercase">
+                  {modality}
+                </Badge>
+              ))}
+              <span aria-hidden="true">→</span>
+              {model.modalities.output.map((modality) => (
+                <Badge key={"out-" + modality} variant="secondary" className="h-5 px-1.5 font-mono text-[0.6rem] uppercase">
+                  {modality}
+                </Badge>
+              ))}
+            </div>
+          ) : null}
+          {model.capabilities?.length ? (
+            <div className="flex flex-wrap gap-1">
+              {model.capabilities.slice(0, 5).map((capability) => (
+                <Badge key={capability} variant="secondary" className="h-5 px-1.5 text-[0.6rem] font-normal">
+                  {t(
+                    capability === "reasoning"
+                      ? "model.reasoning"
+                      : capability === "toolCall"
+                        ? "model.toolCall"
+                        : capability === "structuredOutput"
+                          ? "model.structuredOutput"
+                          : capability === "attachment"
+                            ? "model.attachment"
+                            : capability === "openWeights"
+                              ? "model.openWeights"
+                              : "model.temperature",
+                  )}
+                </Badge>
+              ))}
+            </div>
+          ) : null}
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
           <div>
             <p className="text-xs text-muted-foreground">{t("calc.context")}</p>
             <p className="price-figure">
@@ -101,6 +143,7 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
               </div>
             </>
           ) : null}
+          </div>
         </CardContent>
       </Card>
     </Link>

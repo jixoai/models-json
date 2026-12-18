@@ -134,6 +134,41 @@ describe("site routes", () => {
     expect((await screen.findAllByText("MiniMax-M3")).length).toBeGreaterThan(0);
   });
 
+  it("filters by modality and capability and groups by output modality", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/models/");
+    expect(await screen.findByText("Showing 1–34 of 34 models")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /^image/ }));
+    await waitFor(() => expect(router.state.location.search).toContain("kind=image"));
+    expect(await screen.findByText("Showing 1–1 of 1 models")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await screen.findByText("Showing 1–34 of 34 models");
+
+    await user.click(screen.getByLabelText("Input modality"));
+    await user.click(await screen.findByRole("option", { name: "image" }));
+    await waitFor(() => expect(router.state.location.search).toContain("in=image"));
+    expect(await screen.findByText("Showing 1–2 of 2 models")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await screen.findByText("Showing 1–34 of 34 models");
+    await user.click(screen.getByLabelText("Capability"));
+    await user.click(await screen.findByRole("option", { name: "Reasoning" }));
+    await waitFor(() => expect(router.state.location.search).toContain("cap=reasoning"));
+
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await screen.findByText("Showing 1–34 of 34 models");
+    await user.click(screen.getByLabelText("Group by"));
+    await user.click(await screen.findByRole("option", { name: "Output modality" }));
+    await waitFor(() => expect(router.state.location.search).toContain("group=modality"));
+    expect(await screen.findByRole("heading", { level: 2, name: /^text/ })).toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("Sort models"));
+    await user.click(await screen.findByRole("option", { name: "Oldest release" }));
+    await waitFor(() => expect(router.state.location.search).toContain("sort=oldest"));
+  });
+
   it("lists all models without pagination and groups with sortable sticky navigation", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/models/");
@@ -160,7 +195,7 @@ describe("site routes", () => {
     expect(screen.getByText("Pricing")).toBeInTheDocument();
     expect(screen.getAllByText("$0.150").length).toBeGreaterThan(0);
     expect(screen.getByText("1.0M tokens")).toBeInTheDocument();
-    expect(document.title).toBe("DeepSeek V4.1 Flash — JixoAI Models");
+    await waitFor(() => expect(document.title).toBe("DeepSeek V4.1 Flash — JixoAI Models"));
   });
 
   it("renders a catalog detail with slash-containing ids", async () => {

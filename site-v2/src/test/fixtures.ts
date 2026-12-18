@@ -15,6 +15,18 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
     family: model.family,
     contextWindow: model.capabilities.contextWindow ?? null,
     releaseDate: model.capabilities.releaseDate ?? null,
+    modalities: {
+      input: model.capabilities.modalities?.input ?? ["text"],
+      output: model.capabilities.modalities?.output ?? ["text"],
+    },
+    capabilities: [
+      "reasoning",
+      "toolCall",
+      "structuredOutput",
+      "attachment",
+      "temperature",
+      "openWeights",
+    ].filter((key) => model.capabilities[key as keyof typeof model.capabilities] === true),
     ...(model.vendor !== undefined ? { vendor: model.vendor ?? null } : {}),
     ...(model.iconName !== undefined ? { iconName: model.iconName ?? null } : {}),
     pricing: baseline
@@ -182,6 +194,8 @@ const bulkRows: SearchIndexRow[] = Array.from({ length: 30 }, (_, index) => ({
   family: null,
   contextWindow: 128_000,
   releaseDate: null,
+  modalities: { input: ["text"], output: ["text"] },
+  capabilities: [],
   pricing: { input: 1, output: 2, cacheRead: null, cacheWrite: null, tierCount: 0 },
 }));
 

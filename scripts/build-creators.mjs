@@ -1005,23 +1005,30 @@ function openRouterPriceLine(pricing) {
     return value * 1_000_000;
   };
   const line = {};
-  const input = perM('prompt');
+  let input = perM('prompt');
+  if (input === null || input === 0) {
+    const mediaInput = perM('image');
+    if (mediaInput !== null && mediaInput > 0) input = mediaInput;
+  }
   let output = perM('completion');
-  if (output === null) {
+  if (output === null || output === 0) {
     for (const key of ['image_output', 'audio_output', 'output']) {
       const candidate = perM(key);
-      if (candidate !== null) {
+      if (candidate !== null && candidate > 0) {
         output = candidate;
         break;
       }
     }
   }
+  // Per-second / per-request media pricing is not token pricing; do not emit
+  // a fabricated $0 token line when the provider's token fields are all zero.
+  if ((input ?? 0) <= 0 && (output ?? 0) <= 0) return null;
   const cacheRead = perM('input_cache_read');
   const cacheWrite = perM('input_cache_write');
   if (input !== null) line.input = input;
   if (output !== null) line.output = output;
-  if (cacheRead !== null) line.cacheRead = cacheRead;
-  if (cacheWrite !== null) line.cacheWrite = cacheWrite;
+  if (cacheRead !== null && cacheRead > 0) line.cacheRead = cacheRead;
+  if (cacheWrite !== null && cacheWrite > 0) line.cacheWrite = cacheWrite;
   return Object.keys(line).length > 0 ? line : null;
 }
 

@@ -102,6 +102,11 @@ export interface SearchIndexRow {
   family: string | null;
   contextWindow: number | null;
   releaseDate: string | null;
+  modalities?: {
+    input: string[];
+    output: string[];
+  } | null;
+  capabilities?: string[];
   pricing: SearchRowPricing | null;
   // Creator-only fields, carried on the compact browse/search rows so the
   // overlay and cards can show the creator without a provider lookup.
