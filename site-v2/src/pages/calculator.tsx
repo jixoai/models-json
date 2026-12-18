@@ -500,13 +500,18 @@ export function CalculatorPage() {
         typeof window === "undefined" ? "https://models.jixoai.com" : window.location.origin;
       const nextParams = calculatorSyncParams(shareState, origin);
       if (!nextParams) return;
+      // Preserve the active locale parameter; dropping it makes LocaleProvider
+      // add lang= back on the next render and creates an endless
+      // replaceState ping-pong (add lang -> remove lang -> add lang...).
+      const lang = new URLSearchParams(currentSearch).get("lang");
+      if (lang) nextParams.set("lang", lang);
       const next = nextParams.toString();
       if (next !== currentSearch) {
         lastSyncedUrlRef.current = {
           model: nextParams.get("model") || "",
           cfg: nextParams.get("cfg") || "",
         };
-        setParams(new URLSearchParams(next), { replace: true, preventScrollReset: true });
+        setParams(nextParams, { replace: true });
       }
     }, 200);
     return () => clearTimeout(timer);

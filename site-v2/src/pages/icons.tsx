@@ -192,8 +192,12 @@ export function IconsPage() {
     next.set("icon", detail.iconName);
     if (formats.size > 0) next.set("formats", [...formats].join(","));
     if (sizes.size > 0) next.set("sizes", [...sizes].sort((a, b) => a - b).join(","));
+    // Keep the locale parameter so LocaleProvider does not immediately add it
+    // back and trigger an endless route replacement loop.
+    const lang = params.get("lang");
+    if (lang) next.set("lang", lang);
     const text = next.toString();
-    if (text !== params.toString()) setParams(next, { replace: true, preventScrollReset: true });
+    if (text !== params.toString()) setParams(next, { replace: true });
   }, [detail, selection, params, setParams]);
 
   // Draw the custom-size canvas whenever the source, target size or ink mode changes.

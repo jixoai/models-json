@@ -125,7 +125,7 @@ export function BrowsePage() {
       if (queryInput) next.set("q", queryInput);
       else next.delete("q");
       next.delete("page");
-      setParams(next, { replace: true, preventScrollReset: true });
+      setParams(next, { replace: true });
     }, 200);
     return () => window.clearTimeout(timer);
   }, [queryInput, q, params, setParams]);
@@ -230,7 +230,7 @@ export function BrowsePage() {
         if (element && element.getBoundingClientRect().top <= 168) current = group.id;
         else if (element) break;
       }
-      setActiveGroup((previous) => (previous === current ? previous : current));
+      setActiveGroup(current);
     };
     const onScroll = () => {
       if (frame) return;
@@ -266,7 +266,7 @@ export function BrowsePage() {
       next.set(key, value);
     }
     next.delete("page");
-    setParams(next, { preventScrollReset: true });
+    setParams(next);
   };
 
   const clear = () => {
@@ -274,7 +274,7 @@ export function BrowsePage() {
     const next = new URLSearchParams();
     const lang = params.get("lang");
     if (lang) next.set("lang", lang);
-    setParams(next, { preventScrollReset: true });
+    setParams(next);
   };
 
   if (state.status === "loading") {
