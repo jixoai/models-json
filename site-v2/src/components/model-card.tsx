@@ -1,5 +1,4 @@
 import { ArrowUpRightIcon } from "lucide-react";
-import { memo } from "react";
 import { Link } from "react-router";
 import { ModelIcon } from "@/components/model-icon";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +8,7 @@ import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
 
-function ModelCardView({ model }: { model: SearchIndexRow }) {
+export function ModelCard({ model }: { model: SearchIndexRow }) {
   const { t } = useI18n();
   const priced = Boolean(model.pricing && (model.pricing.input != null || model.pricing.output != null));
   const timingParts: string[] = [];
@@ -107,5 +106,3 @@ function ModelCardView({ model }: { model: SearchIndexRow }) {
     </Link>
   );
 }
-
-export const ModelCard = memo(ModelCardView);
