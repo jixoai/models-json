@@ -55,16 +55,33 @@ into `_site-v2/`. No runtime request leaves the origin.
 ## Scope
 
 Slice 1 covers the shell, browse, model detail, calculator and SearchModel
-overlay. Vendor data, the icon service, i18n and the calculator's custom-model
-import/export are later slices; the data types already reserve `vendor` and
-`iconName` fields for them.
+overlay. The calculator now also restores the v1 custom-model workflow. Vendor
+data, the icon service and i18n remain later slices; the data types already
+reserve `vendor` and `iconName` fields for them.
 
 The calculator ports `../site/assets/lib/pricing.mjs` without changing the
 formula. `src/pricing/pricing.test.ts` compares the port with the original module
-on real catalog models, randomized cases and non-numeric boundaries. The
-calculator loads the full browse index only when its picker is focused or typed
-into; the overlay uses the compact name index. Data budgets are enforced by
+on real catalog models, 30,000 randomized custom configs (tiers, multipliers,
+FX, clamps) and non-numeric boundaries. The calculator loads the full browse
+index only when its picker is focused or typed into; the overlay uses the
+compact name index. Data budgets are enforced by
 `../scripts/build-site-v2.mjs` and are recorded in `../docs/SITE-V2.md`.
+
+### Calculator custom models
+
+- `src/calculator/storage.ts` owns the v1-compatible export format
+  (`models-json-calculator-model`, version 1), the localStorage key
+  `models-json.calculator.custom.v1`, safe parsing (corrupt/unsupported payloads
+  fall back to an empty set) and the `cfg=` base64url codec.
+- The page can add/edit/delete custom models (prices, tiers, long-context
+  multiplier, max context and currency), import a single model or a full
+  catalog JSON (catalogs above 200 models stay in memory for the session
+  picker), export the custom set or one model as re-importable JSON, and copy a
+  share URL.
+- Share URLs keep the v1 query contract (`model`, `cfg`, `ctx`, `hit`, `out`,
+  `cur`, `fx`, `mode`). `cfg=` is capped at 4,096 characters and the whole URL
+  at 6,000; over-budget configs show an error and direct the user to the JSON
+  export instead of emitting a broken link.
 
 ## Evidence
 
@@ -122,7 +139,7 @@ a standard static server resolves them after one URL decode.
   slice 1.
 - The model shells are generated now (the plan assigns them to slice 4) so the
   static artifact can be validated without changing the Pages workflow.
-- The calculator uses catalog models only; custom models, import/export and the
-  `cfg=` share format remain for slice 6.
+- The calculator uses catalog models plus v1-compatible custom models,
+  import/export and the `cfg=` share format.
 - The browse data budget is revised from the design estimate to the measured
   223 KB search index (260 KB with metadata); see `../docs/SITE-V2.md` section 2.4.

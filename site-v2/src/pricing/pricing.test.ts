@@ -5,10 +5,15 @@ import * as oraclePricing from "@oracle-pricing";
 import {
   calcModelCost,
   calcTurnCost,
+  clampMultiplier,
   effectivePrices,
   formatTokens,
+  normalizeFxRate,
+  normalizeImport,
   normalizeModelConfig,
+  resolveTierLines,
   tierBoundaryRows,
+  toDisplayCurrency,
   type NormalizedModel,
 } from "./pricing";
 
@@ -27,7 +32,13 @@ const oracle = oraclePricing as unknown as {
   calcTurnCost: (input: Record<string, unknown>) => unknown;
   effectivePrices: (model: unknown, contextK: number, mode?: string) => unknown;
   normalizeModelConfig: (raw: unknown, options?: Record<string, unknown>) => unknown;
+  normalizeImport: (raw: unknown, options?: Record<string, unknown>) => unknown;
   tierBoundaryRows: (model: unknown, options?: Record<string, unknown>) => unknown;
+  resolveTierLines: (model: unknown) => unknown;
+  sampleCostCurve: (model: unknown, options?: Record<string, unknown>, count?: number) => unknown;
+  toDisplayCurrency: (value: number, from: string, to: string, fx?: number) => number;
+  normalizeFxRate: (value: unknown, fallback?: number) => number;
+  clampMultiplier: (value: unknown, fallback?: number) => number;
 };
 
 function close(a: number, b: number, digits = 10) {
@@ -252,5 +263,145 @@ describe("pricing port matches the current site kernel", () => {
     expect(formatTokens(128_000)).toBe("128K");
     expect(formatTokens(1_000_000)).toBe("1M");
     expect(formatTokens(1_048_576)).toBe("1.0M");
+  });
+});
+
+describe("custom-model differential against the v1 kernel", () => {
+  it("matches v1 on 30,000 randomized custom configs across tiers, multipliers and FX", () => {
+    let seed = 0xc0ffee;
+    const random = () => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed / 0x7fffffff;
+    };
+    const maybePrice = (scale: number) =>
+      random() > 0.22 ? Number((random() * scale).toFixed(6)) : null;
+    const modes = ["auto", "tiers", "multiplier", "base"] as const;
+    const modeCount = 30_000;
+
+    for (let index = 0; index < modeCount; index += 1) {
+      const tierCount = Math.floor(random() * 4);
+      const tiers = Array.from({ length: tierCount }, () => ({
+        minContextTokens: Math.floor(random() * 400_000) + 1,
+        input: maybePrice(8),
+        output: maybePrice(20),
+        cacheRead: maybePrice(4),
+        cacheWrite: maybePrice(5),
+      }));
+      const raw = {
+        id: "custom-" + index,
+        provider: index % 7 === 0 ? "paper" : "custom",
+        displayName: "Custom " + index,
+        currency: random() > 0.25 ? "USD" : "CNY",
+        family: random() > 0.9 ? 42 : null,
+        kind: "llm",
+        input: maybePrice(10),
+        output: maybePrice(30),
+        cacheRead: maybePrice(5),
+        cacheWrite: maybePrice(6),
+        defaultContextK: random() > 0.85 ? Math.floor(random() * 300) : null,
+        contextWindow: index % 5 === 0 ? 1_048_576 : null,
+        maxContextTokens: random() > 0.1 ? Math.floor(random() * 2_000_000) : null,
+        tiers,
+        multiplier: {
+          enabled: random() > 0.5,
+          thresholdTokens: Math.floor(random() * 500_000),
+          inputMultiplier: random() > 0.2 ? 1 + random() * 3 : 0.5,
+          outputMultiplier: random() > 0.2 ? 1 + random() * 3 : 0,
+        },
+      };
+
+      const ours = normalizeModelConfig(raw, { custom: true });
+      const theirs = oracle.normalizeModelConfig(raw, { custom: true });
+      expect(ours).toEqual(theirs);
+      const model = ours.model as NormalizedModel;
+      expect(model).not.toBeNull();
+
+      const options = {
+        contextK: random() * 1_200,
+        hitRatePct: random() * 130 - 15,
+        outPerTurnK: random() * 80,
+        displayCurrency: random() > 0.5 ? "USD" : "CNY",
+        fxRate: random() > 0.1 ? 0.5 + random() * 10 : random() > 0.5 ? 0 : 0.00001,
+        mode: modes[Math.floor(random() * modes.length)],
+      };
+      expect(calcModelCost(model, options)).toEqual(oracle.calcModelCost(model, options));
+      expect(effectivePrices(model, options.contextK, options.mode)).toEqual(
+        oracle.effectivePrices(model, options.contextK, options.mode),
+      );
+      expect(resolveTierLines(model)).toEqual(oracle.resolveTierLines(model));
+
+      if (index % 20 === 0) {
+        expect(tierBoundaryRows(model, options)).toEqual(oracle.tierBoundaryRows(model, options));
+      }
+      if (index % 50 === 0) {
+        expect(normalizeImport({ models: [raw] }, { custom: true })).toEqual(
+          oracle.normalizeImport({ models: [raw] }, { custom: true }),
+        );
+      }
+    }
+  });
+
+  it("keeps the v1 clamp and FX floor semantics", () => {
+    for (const value of [0.5, 0, -2, 0.0001, "nope"]) {
+      expect(clampMultiplier(value)).toBe(oracle.clampMultiplier(value));
+      expect(clampMultiplier(value)).toBe(1);
+    }
+    expect(clampMultiplier(1)).toBe(1);
+    expect(clampMultiplier(2.5)).toBe(2.5);
+    expect(clampMultiplier(-1, 2)).toBe(1);
+
+    for (const value of [0.00001, 0.0001, 0, -1, "nope", "7.2"]) {
+      expect(normalizeFxRate(value)).toBe(oracle.normalizeFxRate(value));
+    }
+    expect(normalizeFxRate(0)).toBe(7.2);
+    expect(normalizeFxRate(0.00001)).toBe(0.0001);
+    expect(normalizeFxRate(-1)).toBe(0.0001);
+
+    for (const [value, from, to, fx] of [
+      [1, "USD", "CNY", 7.2],
+      [7.2, "CNY", "USD", 7.2],
+      [1, "USD", "USD", 7.2],
+      [1, "USD", "CNY", 0],
+      [1, "USD", "CNY", 0.00001],
+      [1, "USD", "CNY", -1],
+      [1, "EUR", "USD", 7.2],
+    ] as const) {
+      expect(toDisplayCurrency(value, from, to, fx)).toBe(
+        oracle.toDisplayCurrency(value, from, to, fx),
+      );
+    }
+  });
+
+  it("uses integer tier thresholds and stable decimal text", () => {
+    const raw = {
+      id: "decimal",
+      provider: "paper",
+      input: 0.1,
+      output: 0.2,
+      cacheRead: 0.03,
+      tiers: [
+        { minContextTokens: 128_000.4, input: "0.1" },
+        { minContextTokens: 256_000.6, output: 0.2 },
+      ],
+      multiplier: {
+        enabled: true,
+        thresholdTokens: 272_000.4,
+        inputMultiplier: 2,
+        outputMultiplier: 1.5,
+      },
+    };
+    const ours = normalizeModelConfig(raw, { custom: true });
+    expect(ours).toEqual(oracle.normalizeModelConfig(raw, { custom: true }));
+    const model = ours.model as NormalizedModel;
+    for (const tier of model.tiers) {
+      expect(Number.isInteger(tier.minContextTokens)).toBe(true);
+    }
+    expect(model.tiers.map((tier) => tier.minContextTokens)).toEqual([128_000, 256_001]);
+    expect(model.multiplier.thresholdTokens).toBe(272_000.4);
+    const exported = JSON.parse(JSON.stringify(model));
+    const again = normalizeModelConfig(exported, { custom: true }).model as NormalizedModel;
+    expect(again.input).toBe(0.1);
+    expect(again.output).toBe(0.2);
+    expect(again.multiplier.thresholdTokens).toBe(272_000.4);
   });
 });

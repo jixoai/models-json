@@ -602,7 +602,9 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     provider,
     displayName,
     kind: String(record.kind ?? options.kind ?? "llm"),
-    family: typeof record.family === "string" ? record.family : null,
+    // Keep the v1 normalization exactly: a non-string family or
+    // defaultContextK is passed through rather than silently dropped.
+    family: (record.family ?? null) as string | null,
     currency,
     input,
     output,
@@ -612,7 +614,7 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     multiplier,
     contextWindow,
     maxContextTokens,
-    defaultContextK: typeof record.defaultContextK === "number" ? record.defaultContextK : null,
+    defaultContextK: (record.defaultContextK ?? null) as number | null,
     custom: options.custom ?? Boolean(record.custom),
     sourceLabel: String(
       record.sourceLabel ?? options.sourceLabel ?? (record.provider ? "Catalog · " + record.provider : "Custom"),
@@ -623,6 +625,9 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
   if (input === null) warnings.push("Input price is missing; treated as 0 until one is entered.");
   if (output === null) warnings.push("Output price is missing; treated as 0 until one is entered.");
   if (cacheRead === null) warnings.push("Cache-read price is missing; cache hits are priced as uncached input.");
+  if (multiplier.enabled && multiplier.thresholdTokens === null) {
+    warnings.push("Long-context multiplier has no threshold; it will not apply.");
+  }
 
   return { model, errors, warnings };
 }
