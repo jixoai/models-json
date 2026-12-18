@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useI18n } from "@/i18n";
 
 export function LoadingPanel({ label, rows = 4 }: { label: string; rows?: number }) {
   return (
@@ -59,6 +60,7 @@ export function ErrorPanel({
   error: Error;
   onRetry: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <Card role="alert">
       <CardContent className="flex flex-col items-start gap-4 py-8">
@@ -67,19 +69,17 @@ export function ErrorPanel({
         </span>
         <div>
           <h2 className="text-base font-medium">{title}</h2>
-          <p className="mt-1 max-w-md text-sm text-muted-foreground">
-            This data could not be loaded. Check your connection and try again.
-          </p>
+          <p className="mt-1 max-w-md text-sm text-muted-foreground">{t("common.errorBody")}</p>
           {import.meta.env.DEV ? (
             <details className="mt-3 text-xs text-muted-foreground">
-              <summary>Technical details</summary>
+              <summary>{t("common.technicalDetails")}</summary>
               <code className="mt-1 block break-all">{error.message}</code>
             </details>
           ) : null}
         </div>
         <Button variant="outline" onClick={onRetry}>
           <RefreshCwIcon aria-hidden="true" />
-          Retry
+          {t("common.retry")}
         </Button>
       </CardContent>
     </Card>

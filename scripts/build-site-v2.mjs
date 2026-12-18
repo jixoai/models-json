@@ -21,6 +21,7 @@ const DEFAULT_OUT = path.join(ROOT, "_site-v2");
 const SITE_V2_DIR = path.join(ROOT, "site-v2");
 const CNAME_SOURCE = path.join(ROOT, "site", "CNAME");
 const CUSTOM_DOMAIN = "models.jixoai.com";
+export const LOCALE_CODES = ["en", "zh-CN", "zh-TW", "ja", "ko", "fr", "de", "ru", "es", "ar", "pt-BR", "it"];
 
 const ROUTES = [
   {
@@ -29,6 +30,7 @@ const ROUTES = [
     description:
       "Browse AI models, inspect context windows and pricing tiers, and calculate token costs with the Owner price-chart formula.",
     canonical: SITE_ORIGIN + "/",
+    alternates: true,
   },
   {
     rel: "models/index.html",
@@ -36,6 +38,7 @@ const ROUTES = [
     description:
       "Browse the public models-json catalog by name, provider and model kind. Compare context windows and baseline prices.",
     canonical: SITE_ORIGIN + "/models/",
+    alternates: true,
   },
   {
     rel: "calculator/index.html",
@@ -43,6 +46,7 @@ const ROUTES = [
     description:
       "Calculate the cost of a model turn from published prices, context size, cache hit rate and output volume.",
     canonical: SITE_ORIGIN + "/calculator/",
+    alternates: true,
   },
   {
     rel: "icons/index.html",
@@ -50,12 +54,14 @@ const ROUTES = [
     description:
       "Browse creator and vendor brand marks, inspect the static SVG/PNG/WebP/AVIF matrix, and copy, download or ZIP icons in the browser.",
     canonical: SITE_ORIGIN + "/icons/",
+    alternates: true,
   },
   {
     rel: "search/index.html",
     title: "Search models — models-json",
     description: "Compatibility alias for the models browser.",
     canonical: SITE_ORIGIN + "/models/",
+    alternates: true,
   },
   {
     rel: "404.html",
@@ -113,7 +119,19 @@ export function modelShellPath(provider, id) {
   );
 }
 
-export function renderShell(template, { title, description, canonical, noindex = false }) {
+export function localizedAlternates(canonical) {
+  const links = LOCALE_CODES.map((code) => ({
+    hreflang: code,
+    href: code === "en" ? canonical : canonical + "?lang=" + code,
+  }));
+  links.push({ hreflang: "x-default", href: canonical });
+  return links;
+}
+
+export function renderShell(
+  template,
+  { title, description, canonical, noindex = false, alternates = false, xDefault = null },
+) {
   let html = template;
   const safeTitle = escapeHtml(title);
   html = html.replace(/<title>[\s\S]*?<\/title>/, () => "<title>" + safeTitle + "</title>");
@@ -133,8 +151,25 @@ export function renderShell(template, { title, description, canonical, noindex =
     /<meta property="og:description" content="[^"]*" \/>/,
     () => '<meta property="og:description" content="' + escapeHtml(description) + '" />',
   );
-  if (noindex) {
-    html = html.replace("</head>", () => '    <meta name="robots" content="noindex" />\n  </head>');
+  const headLinks = [];
+  if (alternates) {
+    for (const link of localizedAlternates(canonical)) {
+      headLinks.push(
+        '    <link rel="alternate" hreflang="' +
+          escapeHtml(link.hreflang) +
+          '" href="' +
+          escapeHtml(link.href) +
+          '" />',
+      );
+    }
+  } else if (xDefault) {
+    headLinks.push(
+      '    <link rel="alternate" hreflang="x-default" href="' + escapeHtml(xDefault) + '" />',
+    );
+  }
+  if (noindex) headLinks.push('    <meta name="robots" content="noindex" />');
+  if (headLinks.length > 0) {
+    html = html.replace("</head>", () => headLinks.join("\n") + "\n  </head>");
   }
   if (!html.includes("<title>" + safeTitle + "</title>")) {
     throw new Error("shell title was not replaced: " + title);
@@ -211,7 +246,11 @@ async function writeSiteData(outDir, creatorCatalog) {
 
 async function writeShells(outDir, template, searchRows, options) {
   for (const route of ROUTES) {
-    const html = renderShell(template, route);
+    const html = renderShell(template, {
+      ...route,
+      alternates: route.alternates === true,
+      xDefault: route.noindex ? null : route.canonical,
+    });
     const target = path.join(outDir, route.rel);
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, html, "utf8");
@@ -231,6 +270,7 @@ async function writeShells(outDir, template, searchRows, options) {
         model.id +
         ". Context window, capabilities and published prices.",
       canonical: SITE_ORIGIN + "/" + rel.replace(/index\.html$/, ""),
+      xDefault: SITE_ORIGIN + "/" + rel.replace(/index\.html$/, ""),
     });
     const target = path.join(outDir, rel);
     await mkdir(path.dirname(target), { recursive: true });
@@ -238,6 +278,37 @@ async function writeShells(outDir, template, searchRows, options) {
     count += 1;
   }
   return count;
+}
+
+function xmlEscape(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+export function buildSitemapXml(modelUrls) {
+  const topUrls = [...new Set(ROUTES.filter((route) => !route.noindex).map((route) => route.canonical))];
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ];
+  for (const url of topUrls) {
+    lines.push("  <url>");
+    lines.push("    <loc>" + xmlEscape(url) + "</loc>");
+    for (const link of localizedAlternates(url)) {
+      lines.push(
+        '    <xhtml:link rel="alternate" hreflang="' +
+          xmlEscape(link.hreflang) +
+          '" href="' +
+          xmlEscape(link.href) +
+          '" />',
+      );
+    }
+    lines.push("  </url>");
+  }
+  for (const url of modelUrls) {
+    lines.push("  <url><loc>" + xmlEscape(url) + "</loc></url>");
+  }
+  lines.push("</urlset>");
+  return lines.join("\n") + "\n";
 }
 
 async function validateShell(html, label, outDir) {
@@ -421,6 +492,10 @@ export async function buildSiteV2({
   const { data, meta } = await writeSiteData(resolvedOut, creatorCatalog);
   const searchIndex = data.searchIndex;
   const detailShellCount = await writeShells(resolvedOut, template, searchIndex.models, { detailShells });
+  const modelUrls = searchIndex.models.map(
+    (model) => SITE_ORIGIN + "/" + modelShellPath(model.provider, model.id).replace(/index\.html$/, ""),
+  );
+  await writeFile(path.join(resolvedOut, "sitemap.xml"), buildSitemapXml(modelUrls), "utf8");
 
   const htmlFiles = await collectHtml(resolvedOut);
   for (const file of htmlFiles) {

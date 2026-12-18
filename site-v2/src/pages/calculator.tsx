@@ -61,6 +61,7 @@ import {
   type ShareUrlState,
 } from "@/calculator/storage";
 import { loadMeta, loadModel, loadSearchIndex } from "@/data/catalog";
+import { useI18n } from "@/i18n";
 import type { SearchIndexRow } from "@/data/types";
 import { formatCurrency, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
@@ -72,6 +73,8 @@ const currencyOptions = [
   { value: "USD", label: "USD" },
   { value: "CNY", label: "CNY" },
 ];
+
+type Translate = (key: string, params?: Record<string, string | number>) => string;
 
 type StatusKind = "info" | "success" | "warning" | "error";
 
@@ -95,25 +98,25 @@ function numberValue(value: string, fallback: number): number {
   return Number.isFinite(number) ? number : fallback;
 }
 
-function modeOptionsFor(model: NormalizedModel | null): Array<{ value: PricingMode; label: string }> {
+function modeOptionsFor(model: NormalizedModel | null, t: Translate): Array<{ value: PricingMode; label: string }> {
   const options: Array<{ value: PricingMode; label: string }> = [
-    { value: "auto", label: "Automatic" },
+    { value: "auto", label: t("calc.modeAuto") },
   ];
-  if (model?.tiers.length) options.push({ value: "tiers", label: "Catalog tiers" });
+  if (model?.tiers.length) options.push({ value: "tiers", label: t("calc.modeTiers") });
   if (model?.multiplier.enabled) {
-    options.push({ value: "multiplier", label: "Long-context multiplier" });
+    options.push({ value: "multiplier", label: t("calc.modeMultiplier") });
   }
-  options.push({ value: "base", label: "Baseline only" });
+  options.push({ value: "base", label: t("calc.modeBase") });
   return options;
 }
 
-function timeTierOptionsFor(model: NormalizedModel | null): Array<{ value: string; label: string }> {
+function timeTierOptionsFor(model: NormalizedModel | null, t: Translate): Array<{ value: string; label: string }> {
   return (model?.timeTiers ?? []).map((tier) => ({
     value: tier.id,
     label:
-      (tier.id === "off-peak" ? "Off-peak" : tier.id === "peak" ? "Peak" : tier.id) +
+      (tier.id === "off-peak" ? t("model.offPeak") : tier.id === "peak" ? t("model.peak") : tier.id) +
       (tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
-      (tier.default ? " (default)" : ""),
+      (tier.default ? " " + t("model.defaultSuffix") : ""),
   }));
 }
 
@@ -122,14 +125,14 @@ function defaultTimeTierId(model: NormalizedModel | null): string {
   return tiers.find((tier) => tier.default)?.id ?? tiers[0]?.id ?? "";
 }
 
-function appliedTierLabel(result: ReturnType<typeof calcModelCost>): string {
+function appliedTierLabel(result: ReturnType<typeof calcModelCost>, t: Translate): string {
   const tier = result.prices.appliedTier;
   const timeTier = result.prices.appliedTimeTier;
   const timeLabel = timeTier
-    ? (timeTier.id === "off-peak" ? "Off-peak" : timeTier.id === "peak" ? "Peak" : timeTier.id) +
+    ? (timeTier.id === "off-peak" ? t("model.offPeak") : timeTier.id === "peak" ? t("model.peak") : timeTier.id) +
       (timeTier.multiplier && timeTier.multiplier !== 1 ? " ×" + timeTier.multiplier : "")
     : "";
-  if (!tier) return timeLabel || "Baseline";
+  if (!tier) return timeLabel || t("model.baseline");
   const baseLabel =
     tier.kind === "catalog-tier"
       ? "≥ " + formatTokens(tier.minContextTokens) + " tokens tier"
@@ -179,10 +182,8 @@ interface CustomPatch {
 }
 
 export function CalculatorPage() {
-  usePageMeta(
-    "Token price calculator — models-json",
-    "Calculate the cost of a model turn from published prices, context size, cache hit rate and output volume. Import a catalog, add custom models, and share a cfg= link.",
-  );
+  const { t } = useI18n();
+  usePageMeta(t("calc.title") + " — models-json", t("calc.description"));
 
   const [params, setParams] = useSearchParams();
   const requestedKey = params.get("model") || "";
@@ -389,7 +390,7 @@ export function CalculatorPage() {
     contextFromUrlRef.current = false;
     const requestedMode = modeFromUrlRef.current ? initialUrlMode : null;
     modeFromUrlRef.current = false;
-    const allowed = modeOptionsFor(activeModel).map((option) => option.value);
+    const allowed = modeOptionsFor(activeModel, t).map((option) => option.value);
     setMode(requestedMode && allowed.includes(requestedMode) ? requestedMode : "auto");
     const allowedTimeTiers = (activeModel.timeTiers ?? []).map((tier) => tier.id);
     const requestedTimeTier = requestedTimeTierRef.current;
@@ -406,7 +407,7 @@ export function CalculatorPage() {
 
   useEffect(() => {
     if (!activeModel) return;
-    const allowed = modeOptionsFor(activeModel).map((option) => option.value);
+    const allowed = modeOptionsFor(activeModel, t).map((option) => option.value);
     if (!allowed.includes(mode)) setMode("auto");
   }, [activeModel, mode]);
 
@@ -854,21 +855,18 @@ export function CalculatorPage() {
     }
   }
 
-  const modeOptions = modeOptionsFor(activeModel);
-  const timeTierOptions = timeTierOptionsFor(activeModel);
+  const modeOptions = modeOptionsFor(activeModel, t);
+  const timeTierOptions = timeTierOptionsFor(activeModel, t);
 
   return (
     <div className="space-y-6">
       <header className="max-w-3xl">
-        <p className="section-label">Calculator</p>
+        <p className="section-label">{t("calc.calculator")}</p>
         <h1 className="mt-1 flex items-center gap-2 text-3xl font-semibold tracking-tight md:text-4xl">
           <CalculatorIcon className="size-7 text-muted-foreground" aria-hidden="true" />
-          Token price calculator
+          {t("calc.title")}
         </h1>
-        <p className="mt-2 text-muted-foreground">
-          The Owner price-chart formula, unchanged: mixed input price at the cache hit rate, plus output cost.
-          Prices are per 1,000,000 tokens; context and output are in thousands of tokens.
-        </p>
+        <p className="mt-2 text-muted-foreground">{t("calc.description")}</p>
       </header>
 
       {storageNotice ? (
@@ -921,16 +919,16 @@ export function CalculatorPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Model</CardTitle>
-          <CardDescription>Search the catalog by name, or pick a featured model.</CardDescription>
+          <CardTitle>{t("calc.model")}</CardTitle>
+          <CardDescription>{t("calc.modelDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="relative max-w-xl">
             <SearchIcon className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" aria-hidden="true" />
             <Input
               type="search"
-              aria-label="Search models for the calculator"
-              placeholder="Search by model name…"
+              aria-label={t("calc.searchLabel")}
+              placeholder={t("calc.searchPlaceholder")}
               value={pickerQuery}
               onFocus={() => setPickerRequested(true)}
               onChange={(event) => {
@@ -941,11 +939,11 @@ export function CalculatorPage() {
             />
           </div>
           {pickerRequested && indexState.status === "loading" ? (
-            <p role="status" className="text-sm text-muted-foreground">Loading the model index…</p>
+            <p role="status" className="text-sm text-muted-foreground">{t("calc.loadingIndex")}</p>
           ) : null}
           {indexState.status === "error" ? (
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <span>Could not load the model index.</span>
+              <span>{t("calc.indexError")}</span>
               <Button variant="outline" size="sm" onClick={indexState.retry}>
                 <RefreshCwIcon aria-hidden="true" />
                 Retry
@@ -972,12 +970,12 @@ export function CalculatorPage() {
               })}
             </div>
           ) : pickerQuery.trim() && pickerRequested && indexState.status === "success" ? (
-            <p className="text-sm text-muted-foreground">No model name matches “{pickerQuery.trim()}”.</p>
+            <p className="text-sm text-muted-foreground">{t("calc.noMatches", { query: pickerQuery.trim() })}</p>
           ) : null}
           {modelKey ? (
-            <p className="font-mono text-xs text-muted-foreground">Selected: {modelKey}</p>
+            <p className="font-mono text-xs text-muted-foreground">{t("calc.selected", { key: modelKey })}</p>
           ) : (
-            <p className="text-sm text-muted-foreground">Choose a model to begin.</p>
+            <p className="text-sm text-muted-foreground">{t("calc.chooseModel")}</p>
           )}
           {activeModel ? (
             <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -992,32 +990,30 @@ export function CalculatorPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Custom models</CardTitle>
-          <CardDescription>
-            Saved in this browser. Import a full catalog or a single model, edit prices, tiers and multipliers, then export JSON.
-          </CardDescription>
+          <CardTitle>{t("calc.customModels")}</CardTitle>
+          <CardDescription>{t("calc.customModelsDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex flex-wrap gap-2">
             <Button type="button" onClick={createCustom}>
               <PlusIcon aria-hidden="true" />
-              New custom model
+              {t("calc.newCustom")}
             </Button>
             <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
               <UploadIcon aria-hidden="true" />
-              Import JSON
+              {t("calc.importJson")}
             </Button>
             <Button type="button" variant="outline" onClick={exportCustomSet}>
               <DownloadIcon aria-hidden="true" />
-              Export custom set
+              {t("calc.exportSet")}
             </Button>
             <Button type="button" variant="outline" onClick={exportActiveModel} disabled={!activeCustom}>
               <DownloadIcon aria-hidden="true" />
-              Export this model
+              {t("calc.exportModel")}
             </Button>
             <Button type="button" onClick={copyShareUrl} disabled={!shareState}>
               <CopyIcon aria-hidden="true" />
-              Copy share URL
+              {t("calc.copyShare")}
             </Button>
             <input
               ref={fileInputRef}
@@ -1052,17 +1048,17 @@ export function CalculatorPage() {
           ) : null}
 
           <details className="rounded-lg border border-border/70 p-3">
-            <summary className="cursor-pointer text-sm font-medium">Paste model or catalog JSON</summary>
+            <summary className="cursor-pointer text-sm font-medium">{t("calc.pasteSummary")}</summary>
             <div className="mt-3 space-y-2">
               <Textarea
-                aria-label="Paste model or catalog JSON"
+                aria-label={t("calc.pasteSummary")}
                 placeholder='{"models":[...]} or a single model object'
                 value={importText}
                 onChange={(event) => setImportText(event.target.value)}
                 rows={5}
               />
               <Button type="button" variant="outline" onClick={() => applyImport(importText)}>
-                Import pasted JSON
+                {t("calc.importPasted")}
               </Button>
             </div>
           </details>
@@ -1081,15 +1077,13 @@ export function CalculatorPage() {
                   setImportedRows([]);
                 }}
               >
-                Clear imported catalog
+                {t("calc.clearImported")}
               </Button>
             </div>
           ) : null}
 
           {customModels.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No custom models yet. Import a catalog/single-model JSON or create one.
-            </p>
+            <p className="text-sm text-muted-foreground">{t("calc.noCustom")}</p>
           ) : (
             <ul className="space-y-2">
               {customModels.map((model) => {
@@ -1113,7 +1107,7 @@ export function CalculatorPage() {
                       onClick={() => removeStoredCustom(model)}
                     >
                       <Trash2Icon aria-hidden="true" />
-                      Remove
+                      {t("calc.remove")}
                     </Button>
                   </li>
                 );
@@ -1124,16 +1118,16 @@ export function CalculatorPage() {
           {activeCustom && !storedCustom ? (
             <Button type="button" variant="outline" onClick={saveAsCustom}>
               <SaveIcon aria-hidden="true" />
-              Save this model to custom models
+              {t("calc.saveThis")}
             </Button>
           ) : null}
 
           {share ? (
             <div className="space-y-2">
-              <Label htmlFor="share-url">Share URL</Label>
-              <Input id="share-url" aria-label="Share URL" readOnly value={share.url} onFocus={(event) => event.target.select()} />
+              <Label htmlFor="share-url">{t("calc.shareUrl")}</Label>
+              <Input id="share-url" aria-label={t("calc.shareUrl")} readOnly value={share.url} onFocus={(event) => event.target.select()} />
               <p className={share.withinBudget ? "text-xs text-muted-foreground" : "text-xs text-destructive"}>
-                URL length: {share.length} / {MAX_SHARE_URL_LENGTH} characters.
+                {t("calc.urlLength", { length: share.length, max: MAX_SHARE_URL_LENGTH })}
               </p>
               {share.withinBudget ? null : (
                 <p className="text-sm text-destructive">{share.error}</p>
@@ -1144,14 +1138,14 @@ export function CalculatorPage() {
       </Card>
 
       {modelState.status === "loading" && !isCustomKey ? (
-        <LoadingPanel label="Loading the selected model" rows={2} />
+        <LoadingPanel label={t("calc.loadingModel")} rows={2} />
       ) : null}
       {modelState.status === "error" && !isCustomKey ? (
-        <ErrorPanel title="Could not load the selected model" error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />
+        <ErrorPanel title={t("calc.modelLoadError")} error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />
       ) : null}
 
       {modelState.status === "success" && !isCustomKey && modelKey && !modelState.data ? (
-        <EmptyPanel title="Model not found" action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">Browse models</Link>}>
+        <EmptyPanel title={t("model.notFound")} action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>}>
           No catalog entry matches {modelKey}.
         </EmptyPanel>
       ) : null}
@@ -1161,7 +1155,7 @@ export function CalculatorPage() {
           title="Custom model not found"
           action={
             <div className="flex flex-wrap justify-center gap-2">
-              <Button type="button" onClick={createCustom}>New custom model</Button>
+              <Button type="button" onClick={createCustom}>{t("calc.newCustom")}</Button>
               <Link className={buttonVariants({ variant: "outline" })} to="/models/">Browse models</Link>
             </div>
           }
@@ -1175,10 +1169,8 @@ export function CalculatorPage() {
           {isCustomKey ? (
             <Card>
               <CardHeader>
-                <CardTitle>Custom model prices</CardTitle>
-                <CardDescription>
-                  Edits save to this browser. Blank price fields are treated as missing; blank tier fields fall back to the baseline.
-                </CardDescription>
+                <CardTitle>{t("calc.customPrices")}</CardTitle>
+                <CardDescription>{t("calc.editsSave")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-5">
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1198,7 +1190,7 @@ export function CalculatorPage() {
                       onChange={(event) => applyCustomPatch({ provider: event.target.value.trim() || "custom" })}
                     />
                   </Field>
-                  <Field label="Currency" htmlFor="custom-currency">
+                  <Field label={t("calc.currencyLabel")} htmlFor="custom-currency">
                     <Select
                       items={currencyOptions}
                       value={activeCustom?.currency ?? "USD"}
@@ -1232,7 +1224,7 @@ export function CalculatorPage() {
                 <div>
                   <h3 className="text-sm font-medium">Base prices per 1M tokens</h3>
                   <div className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <Field label="Input (uncached)" htmlFor="custom-input">
+                    <Field label={t("calc.inputUncached")} htmlFor="custom-input">
                       <Input
                         id="custom-input"
                         type="number"
@@ -1242,7 +1234,7 @@ export function CalculatorPage() {
                         onChange={(event) => applyCustomPatch({ input: numberOrNull(event.target.value) })}
                       />
                     </Field>
-                    <Field label="Output" htmlFor="custom-output">
+                    <Field label={t("calc.output")} htmlFor="custom-output">
                       <Input
                         id="custom-output"
                         type="number"
@@ -1252,7 +1244,7 @@ export function CalculatorPage() {
                         onChange={(event) => applyCustomPatch({ output: numberOrNull(event.target.value) })}
                       />
                     </Field>
-                    <Field label="Cache read (hit)" htmlFor="custom-cache-read">
+                    <Field label={t("calc.cacheRead")} htmlFor="custom-cache-read">
                       <Input
                         id="custom-cache-read"
                         type="number"
@@ -1262,7 +1254,7 @@ export function CalculatorPage() {
                         onChange={(event) => applyCustomPatch({ cacheRead: numberOrNull(event.target.value) })}
                       />
                     </Field>
-                    <Field label="Cache write" htmlFor="custom-cache-write">
+                    <Field label={t("calc.cacheWrite")} htmlFor="custom-cache-write">
                       <Input
                         id="custom-cache-write"
                         type="number"
@@ -1290,7 +1282,7 @@ export function CalculatorPage() {
                     <Label htmlFor="multiplier-enabled">Apply input/output multipliers above the threshold</Label>
                   </div>
                   <div className="mt-3 grid gap-4 sm:grid-cols-3">
-                    <Field label="Threshold (K tokens)" htmlFor="multiplier-threshold">
+                    <Field label={t("calc.thresholdK")} htmlFor="multiplier-threshold">
                       <DraftNumberInput
                         id="multiplier-threshold"
                         min="1"
@@ -1305,7 +1297,7 @@ export function CalculatorPage() {
                         }
                       />
                     </Field>
-                    <Field label="Input ×" htmlFor="multiplier-input">
+                    <Field label={t("calc.inputMultiplier")} htmlFor="multiplier-input">
                       <DraftNumberInput
                         id="multiplier-input"
                         min="1"
@@ -1318,7 +1310,7 @@ export function CalculatorPage() {
                         }
                       />
                     </Field>
-                    <Field label="Output ×" htmlFor="multiplier-output">
+                    <Field label={t("calc.outputMultiplier")} htmlFor="multiplier-output">
                       <DraftNumberInput
                         id="multiplier-output"
                         min="1"
@@ -1344,7 +1336,7 @@ export function CalculatorPage() {
                     )}
                     {activeCustom?.tiers.map((tier, index) => (
                       <div key={index} className="grid gap-3 rounded-lg border border-border/70 p-3 sm:grid-cols-2 lg:grid-cols-6">
-                        <Field label="Min context (K)" htmlFor={"tier-" + index + "-min"}>
+                        <Field label={t("calc.minContextK")} htmlFor={"tier-" + index + "-min"}>
                           <DraftNumberInput
                             id={"tier-" + index + "-min"}
                             min="0"
@@ -1358,7 +1350,7 @@ export function CalculatorPage() {
                             }}
                           />
                         </Field>
-                        <Field label="Input / 1M" htmlFor={"tier-" + index + "-input"}>
+                        <Field label={t("calc.inputPerM")} htmlFor={"tier-" + index + "-input"}>
                           <Input
                             id={"tier-" + index + "-input"}
                             type="number"
@@ -1368,7 +1360,7 @@ export function CalculatorPage() {
                             onChange={(event) => updateTier(index, { input: numberOrNull(event.target.value) })}
                           />
                         </Field>
-                        <Field label="Output / 1M" htmlFor={"tier-" + index + "-output"}>
+                        <Field label={t("calc.outputPerM")} htmlFor={"tier-" + index + "-output"}>
                           <Input
                             id={"tier-" + index + "-output"}
                             type="number"
@@ -1378,7 +1370,7 @@ export function CalculatorPage() {
                             onChange={(event) => updateTier(index, { output: numberOrNull(event.target.value) })}
                           />
                         </Field>
-                        <Field label="Cache read / 1M" htmlFor={"tier-" + index + "-cache-read"}>
+                        <Field label={t("calc.cacheRead")} htmlFor={"tier-" + index + "-cache-read"}>
                           <Input
                             id={"tier-" + index + "-cache-read"}
                             type="number"
@@ -1388,7 +1380,7 @@ export function CalculatorPage() {
                             onChange={(event) => updateTier(index, { cacheRead: numberOrNull(event.target.value) })}
                           />
                         </Field>
-                        <Field label="Cache write / 1M" htmlFor={"tier-" + index + "-cache-write"}>
+                        <Field label={t("calc.cacheWrite")} htmlFor={"tier-" + index + "-cache-write"}>
                           <Input
                             id={"tier-" + index + "-cache-write"}
                             type="number"
@@ -1410,11 +1402,11 @@ export function CalculatorPage() {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button type="button" size="sm" variant="outline" onClick={addTier}>
                       <PlusIcon aria-hidden="true" />
-                      Add tier
+                      {t("calc.addTier")}
                     </Button>
                     <Button type="button" size="sm" variant="ghost" onClick={deleteActiveCustom}>
                       <Trash2Icon aria-hidden="true" />
-                      Delete custom model
+                      {t("calc.deleteCustom")}
                     </Button>
                   </div>
                 </div>
@@ -1474,7 +1466,7 @@ export function CalculatorPage() {
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" onClick={cloneActive}>
                     <PlusIcon aria-hidden="true" />
-                    Clone as custom model
+                    {t("calc.clone")}
                   </Button>
                   <Link
                     className={buttonVariants({ variant: "outline" })}
@@ -1491,12 +1483,12 @@ export function CalculatorPage() {
             <Card>
               <CardContent className="flex items-center justify-between gap-3 py-4">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total per turn</p>
+                  <p className="text-xs text-muted-foreground">{t("calc.totalPerTurn")}</p>
                   <p className="price-figure text-2xl font-semibold">
                     {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
                   </p>
                 </div>
-                <Badge variant="outline">{appliedTierLabel(result)}</Badge>
+                <Badge variant="outline">{appliedTierLabel(result, t)}</Badge>
               </CardContent>
             </Card>
           </div>
@@ -1506,22 +1498,22 @@ export function CalculatorPage() {
               <CardDescription className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs">{activeModel.provider}/{activeModel.id}</span>
                 <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{activeModel.kind}</Badge>
-                <span>{activeModel.currency} prices · {appliedTierLabel(result)}</span>
+                <span>{activeModel.currency} prices · {appliedTierLabel(result, t)}</span>
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Field label="Context (K tokens)" htmlFor="context-k">
+              <Field label={t("calc.contextK")} htmlFor="context-k">
                 <Input id="context-k" type="number" min="0" step="1" value={contextK} onChange={(event) => setContextK(event.target.value)} />
               </Field>
-              <Field label="Cache hit rate (%)" htmlFor="hit-rate">
+              <Field label={t("calc.hitRate")} htmlFor="hit-rate">
                 <Input id="hit-rate" type="number" min="0" max="100" step="1" value={hitRatePct} onChange={(event) => setHitRatePct(event.target.value)} />
               </Field>
-              <Field label="Output per turn (K tokens)" htmlFor="out-per-turn">
+              <Field label={t("calc.outPerTurn")} htmlFor="out-per-turn">
                 <Input id="out-per-turn" type="number" min="0" step="1" value={outPerTurnK} onChange={(event) => setOutPerTurnK(event.target.value)} />
               </Field>
-              <Field label="Display currency" htmlFor="currency">
+              <Field label={t("calc.displayCurrency")} htmlFor="currency">
                 <Select items={currencyOptions} value={displayCurrency} onValueChange={(value) => setDisplayCurrency(value || "USD")}>
-                  <SelectTrigger id="currency" aria-label="Display currency" className="w-full">
+                  <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -1534,9 +1526,9 @@ export function CalculatorPage() {
               <Field label="USD → CNY rate" htmlFor="fx-rate">
                 <Input id="fx-rate" type="number" min="0.0001" step="0.01" value={fxRate} onChange={(event) => setFxRate(event.target.value)} disabled={displayCurrency !== "CNY"} />
               </Field>
-              <Field label="Pricing mode" htmlFor="pricing-mode">
+              <Field label={t("calc.pricingMode")} htmlFor="pricing-mode">
                 <Select items={modeOptions} value={mode} onValueChange={(value) => setMode((value || "auto") as PricingMode)}>
-                  <SelectTrigger id="pricing-mode" aria-label="Pricing mode" className="w-full">
+                  <SelectTrigger id="pricing-mode" aria-label={t("calc.pricingMode")} className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -1547,13 +1539,13 @@ export function CalculatorPage() {
                 </Select>
               </Field>
               {timeTierOptions.length > 0 ? (
-                <Field label="Time-of-day pricing" htmlFor="time-tier">
+                <Field label={t("calc.timeOfDay")} htmlFor="time-tier">
                   <Select
                     items={timeTierOptions}
                     value={timeTierId}
                     onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
                   >
-                    <SelectTrigger id="time-tier" aria-label="Time-of-day pricing" className="w-full">
+                    <SelectTrigger id="time-tier" aria-label={t("calc.timeOfDay")} className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1580,7 +1572,7 @@ export function CalculatorPage() {
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <ResultStat className="hidden sm:block" label="Total per turn" value={formatCurrency(result.metrics.totalCost, result.displayCurrency)} emphasis />
+            <ResultStat className="hidden sm:block" label={t("calc.totalPerTurn")} value={formatCurrency(result.metrics.totalCost, result.displayCurrency)} emphasis />
             <ResultStat label="Input cost" value={formatCurrency(result.metrics.inputCost, result.displayCurrency)} />
             <ResultStat label="Output cost" value={formatCurrency(result.metrics.outputCost, result.displayCurrency)} />
             <ResultStat label="Mixed input / 1M" value={formatCurrency(result.metrics.mixedInputPricePer1M, result.displayCurrency)} />
@@ -1589,7 +1581,7 @@ export function CalculatorPage() {
           <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <Card>
               <CardHeader>
-                <CardTitle>Cost curve</CardTitle>
+                <CardTitle>{t("calc.costCurve")}</CardTitle>
                 <CardDescription>
                   Single-turn cost across the published context window. Dashed lines mark price tiers.
                 </CardDescription>
@@ -1613,7 +1605,7 @@ export function CalculatorPage() {
                 <Row label="Cache hit" value={formatCurrency(result.money.hit, result.displayCurrency)} />
                 <Row label="Input (miss)" value={formatCurrency(result.money.miss, result.displayCurrency)} />
                 <Row label="Output" value={formatCurrency(result.money.out, result.displayCurrency)} />
-                <Row label="Applied tier" value={appliedTierLabel(result)} />
+                <Row label="Applied tier" value={appliedTierLabel(result, t)} />
                 <Row label="Per-1M equivalent" value={formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)} />
                 <Row label="Effective hit rate" value={(result.metrics.hitRate * 100).toFixed(0) + "%"} />
               </CardContent>
@@ -1622,7 +1614,7 @@ export function CalculatorPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Tier boundaries</CardTitle>
+              <CardTitle>{t("calc.tierBoundaries")}</CardTitle>
               <CardDescription>Each row applies the same inputs at a tier boundary.</CardDescription>
             </CardHeader>
             <CardContent className="min-w-0">

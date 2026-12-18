@@ -75,6 +75,7 @@ pnpm --prefix site-v2 build
 node scripts/build-site-v2.mjs --skip-build
 node scripts/verify-site-v2-artifact.mjs --dir _site-v2
 node scripts/build-icons.mjs --check       # verify committed icon matrix/manifests
+node scripts/i18n-check.mjs                # verify 12 locale catalogs, keys, plurals
 node scripts/build-icons.mjs               # regenerate icons explicitly when sources change
 ```
 

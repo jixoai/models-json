@@ -18,7 +18,9 @@
     "evidence": "node scripts/evidence.mjs",
     "evidence:taste": "node scripts/evidence-taste.mjs",
     "evidence:icons": "node scripts/evidence-icons.mjs",
-    "check:mobile": "node scripts/check-mobile-polish.mjs"
+    "check:mobile": "node scripts/check-mobile-polish.mjs",
+    "check:i18n": "node ../scripts/i18n-check.mjs",
+    "evidence:i18n": "node scripts/evidence-i18n.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

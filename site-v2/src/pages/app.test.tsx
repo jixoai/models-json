@@ -64,6 +64,62 @@ describe("site routes", () => {
     expect((await screen.findAllByText(/2026-12-16/)).length).toBeGreaterThan(0);
   });
 
+  it("applies ?lang=ja, localizes chrome and preserves lang on navigation", async () => {
+    const { router } = renderApp("/?lang=ja");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "すべてのモデルと価格を一か所に。" }),
+    ).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("ja");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(screen.getAllByRole("link", { name: "モデル" }).length).toBeGreaterThan(0);
+    expect(router.state.location.search).toContain("lang=ja");
+
+    await act(async () => {
+      await router.navigate("/models/");
+    });
+    expect(await screen.findByRole("heading", { level: 1, name: "モデル" })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.search).toContain("lang=ja"));
+  });
+
+  it("sets RTL for Arabic and localizes the icon service", async () => {
+    const { router } = renderApp("/icons/?lang=ar");
+    expect(await screen.findByRole("heading", { level: 1, name: "خدمة أيقونات العلامات" })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("ar");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(router.state.location.search).toContain("lang=ar");
+    expect(await screen.findByText(/3 من 3 شعار منشئين/)).toBeInTheDocument();
+  });
+
+  it("canonicalizes ?lang=en to the unprefixed URL", async () => {
+    const { router } = renderApp("/?lang=en");
+    expect(await screen.findByRole("heading", { level: 1, name: /Every model/ })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.search).not.toContain("lang="));
+    expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("persists the selected locale in localStorage across visits", async () => {
+    localStorage.setItem("models-json.site-v2.locale", "ja");
+    const { router } = renderApp("/");
+    expect(await screen.findByRole("heading", { level: 1, name: /すべてのモデル/ })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.search).toContain("lang=ja"));
+    expect(document.documentElement.lang).toBe("ja");
+  });
+
+  it("switches language through the switcher without losing path or filters", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/models/?q=minimax");
+    await screen.findByRole("heading", { level: 1, name: "Models" });
+    await user.click(screen.getByLabelText("Language"));
+    const option = await screen.findByRole("option", { name: "日本語" });
+    await user.click(option);
+    await waitFor(() => expect(document.documentElement.lang).toBe("ja"));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe("/models/");
+      expect(router.state.location.search).toContain("q=minimax");
+      expect(router.state.location.search).toContain("lang=ja");
+    });
+  });
+
   it("filters the browse list from search-index.json", async () => {
     const user = userEvent.setup();
     renderApp("/models/");

@@ -6,6 +6,8 @@ import test from "node:test";
 import {
   assertNoInlineScript,
   assertSafeModelSegment,
+  buildSitemapXml,
+  localizedAlternates,
   modelShellPath,
   parseAssetReferences,
   renderShell,
@@ -110,4 +112,47 @@ test("GitHub Pages hosting files are written from site/CNAME", async () => {
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("top-level shells emit reciprocal locale alternates and detail shells only x-default", () => {
+  const alternates = localizedAlternates("https://models.jixoai.com/models/");
+  for (const code of ["en", "zh-CN", "zh-TW", "ja", "ko", "fr", "de", "ru", "es", "ar", "pt-BR", "it", "x-default"]) {
+    assert.ok(alternates.some((entry) => entry.hreflang === code), "alternate " + code);
+  }
+  assert.equal(
+    alternates.find((entry) => entry.hreflang === "ar")?.href,
+    "https://models.jixoai.com/models/?lang=ar",
+  );
+  assert.equal(
+    alternates.find((entry) => entry.hreflang === "en")?.href,
+    "https://models.jixoai.com/models/",
+  );
+  const top = renderShell(TEMPLATE, {
+    title: "Models",
+    description: "D",
+    canonical: "https://models.jixoai.com/models/",
+    alternates: true,
+    xDefault: "https://models.jixoai.com/models/",
+  });
+  assert.equal((top.match(/rel="alternate"/g) || []).length, 13);
+  assert.ok(top.includes('hreflang="ar" href="https://models.jixoai.com/models/?lang=ar"'));
+  assert.ok(top.includes('hreflang="x-default" href="https://models.jixoai.com/models/"'));
+
+  const detail = renderShell(TEMPLATE, {
+    title: "Model",
+    description: "D",
+    canonical: "https://models.jixoai.com/models/deepseek/deepseek-flash/",
+    xDefault: "https://models.jixoai.com/models/deepseek/deepseek-flash/",
+  });
+  assert.equal((detail.match(/rel="alternate"/g) || []).length, 1);
+  assert.ok(detail.includes('hreflang="x-default"'));
+  assert.ok(!detail.includes('hreflang="ar"'));
+});
+
+test("sitemap lists canonical routes with locale alternates and model URLs", () => {
+  const xml = buildSitemapXml(["https://models.jixoai.com/models/deepseek/deepseek-flash/"]);
+  assert.ok(xml.includes("<loc>https://models.jixoai.com/models/</loc>"));
+  assert.ok(xml.includes('xhtml:link rel="alternate" hreflang="ja" href="https://models.jixoai.com/?lang=ja"'));
+  assert.ok(xml.includes('hreflang="x-default"'));
+  assert.ok(xml.includes("<loc>https://models.jixoai.com/models/deepseek/deepseek-flash/</loc>"));
 });

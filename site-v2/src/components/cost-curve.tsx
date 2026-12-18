@@ -1,3 +1,4 @@
+import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens } from "@/lib/format";
 import {
   sampleCostCurve,
@@ -16,9 +17,10 @@ export function CostCurve({
   currentContextK: number;
   currentCost: number;
 }) {
+  const { t } = useI18n();
   const maxContextK = model.maxContextTokens ? model.maxContextTokens / 1000 : null;
   if (!maxContextK || maxContextK <= 0) {
-    return <p className="text-sm text-muted-foreground">No maximum context is published, so no curve is drawn.</p>;
+    return <p className="text-sm text-muted-foreground">{t("calc.noMaxCurve")}</p>;
   }
 
   const points = sampleCostCurve(model, options, 96);

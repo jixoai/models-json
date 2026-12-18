@@ -64,6 +64,8 @@ jobs:
         run: pnpm --prefix site-v2 install --frozen-lockfile
       - name: Check the committed icon matrix
         run: node scripts/build-icons.mjs --check
+      - name: Check i18n catalogs and key usage
+        run: node scripts/i18n-check.mjs
       - name: Typecheck site-v2
         run: pnpm --prefix site-v2 typecheck
       - name: Run site-v2 unit tests

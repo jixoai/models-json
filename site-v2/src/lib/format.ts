@@ -24,9 +24,9 @@ export function formatCurrency(value: number | null | undefined, currency: strin
   return currencySymbol(currency) + formatMoney(value);
 }
 
-export function formatCount(value: number | null | undefined): string {
+export function formatCount(value: number | null | undefined, locale = "en-US"): string {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
-  return new Intl.NumberFormat("en-US").format(value);
+  return new Intl.NumberFormat(locale || "en-US").format(value);
 }
 
 export function formatDate(value: string | null | undefined): string {
