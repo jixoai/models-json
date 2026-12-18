@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "openai",
+  "displayName": "OpenAI",
+  "vendorIds": [
+    "openai"
+  ],
+  "kind": "brand",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "9ac01a6a",
+  "sourceSha256": "9ac01a6a1c2e4dd9c9fea22d1add945b69403bfbc9d1eb23a1dc94316382b305",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/openai.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "OpenAI is a trademark of OpenAI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/openai/9ac01a6a/vector.svg",
+      "stablePath": "/icons/openai/vector.svg",
+      "bytes": 1610,
+      "sha256": "9ac01a6a1c2e4dd9c9fea22d1add945b69403bfbc9d1eb23a1dc94316382b305"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/openai/9ac01a6a/32.png",
+      "stablePath": "/icons/openai/32.png",
+      "bytes": 1895,
+      "sha256": "168d7a46696d13092f39b2921f5ec056709843fcc0a58edd34bf7787bd69d0f1"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/openai/9ac01a6a/48.png",
+      "stablePath": "/icons/openai/48.png",
+      "bytes": 2961,
+      "sha256": "d38a8c74c84dadc7ae58bd9b8e7a1e18ea2623e69049752bd5b76d4a1474eed6"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/openai/9ac01a6a/64.png",
+      "stablePath": "/icons/openai/64.png",
+      "bytes": 3917,
+      "sha256": "0ea38407c29f03c735a81a452c83279f3fa1dbb8a10e1ffc5b1439d761c5c268"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/openai/9ac01a6a/96.png",
+      "stablePath": "/icons/openai/96.png",
+      "bytes": 5893,
+      "sha256": "747174c47e83ff3fae59ad31bae0772c2e079492ea6ccd1798620d3b11c83141"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/openai/9ac01a6a/128.png",
+      "stablePath": "/icons/openai/128.png",
+      "bytes": 7785,
+      "sha256": "7b9ddbcdd4d63ee121b052dd5c1faa76a0f417d6fe26ce72a568df3d9ac81b44"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/openai/9ac01a6a/192.png",
+      "stablePath": "/icons/openai/192.png",
+      "bytes": 11867,
+      "sha256": "2e2a6efb847095b6c23d5f7d21fc92599b4b48800420673825c3b1ef3b27b007"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/openai/9ac01a6a/256.png",
+      "stablePath": "/icons/openai/256.png",
+      "bytes": 16040,
+      "sha256": "c381fb3a45b0c529601101ad22fb862fd89528f2ca155e45e6fa2d3980cdc042"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/openai/9ac01a6a/512.png",
+      "stablePath": "/icons/openai/512.png",
+      "bytes": 34648,
+      "sha256": "38ec9849424182bb734693bcb02cdeb0f373a8afcf524b35ce50fe17b79f1e0c"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/openai/9ac01a6a/32.webp",
+      "stablePath": "/icons/openai/32.webp",
+      "bytes": 864,
+      "sha256": "1c86df2661fad68499074a484b39b2dfccb0d96695ee4413054cae05dea3721d"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/openai/9ac01a6a/48.webp",
+      "stablePath": "/icons/openai/48.webp",
+      "bytes": 1244,
+      "sha256": "14e93971e9723fe1f6fb35767c3e94c66e3cd189d614694a02a019931100aca2"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/openai/9ac01a6a/64.webp",
+      "stablePath": "/icons/openai/64.webp",
+      "bytes": 1642,
+      "sha256": "a11e1a5e1e291389ebe83a8bc83ce69126a96369497994b564d95c344fdf1df5"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/openai/9ac01a6a/96.webp",
+      "stablePath": "/icons/openai/96.webp",
+      "bytes": 2350,
+      "sha256": "0f4078acc93966b5a0cc759e2188817c9d2c9755bb87584127459bb8e59b598e"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/openai/9ac01a6a/128.webp",
+      "stablePath": "/icons/openai/128.webp",
+      "bytes": 3072,
+      "sha256": "01ac904d407d97d3893418848bfb9d70feccc4e802ceeffbe6218636ffa0f98a"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/openai/9ac01a6a/192.webp",
+      "stablePath": "/icons/openai/192.webp",
+      "bytes": 4524,
+      "sha256": "803ee599667a92b69757d6306f1ebc076e87422d3fbc8248a075a7ec3da35d88"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/openai/9ac01a6a/256.webp",
+      "stablePath": "/icons/openai/256.webp",
+      "bytes": 5998,
+      "sha256": "9790bc9e024fd372a205fb7a1990c315f5dc6de0bfa067d30e28b24d12dc2d6b"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/openai/9ac01a6a/512.webp",
+      "stablePath": "/icons/openai/512.webp",
+      "bytes": 12016,
+      "sha256": "f24935ffa543922283e3036b93673c92257f3c86ac0213a60f2b2ee8199c9426"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/openai/9ac01a6a/32.avif",
+      "stablePath": "/icons/openai/32.avif",
+      "bytes": 2604,
+      "sha256": "7f8b1d185c481fdd7a252ab75ddb09805243a0e912b8a63b78245a0103c0e075"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/openai/9ac01a6a/48.avif",
+      "stablePath": "/icons/openai/48.avif",
+      "bytes": 4213,
+      "sha256": "123ac4552e038138780765942dfad5a35782746e8c18476c70137e69c1030f5d"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/openai/9ac01a6a/64.avif",
+      "stablePath": "/icons/openai/64.avif",
+      "bytes": 5225,
+      "sha256": "43093795f45c80f14f6e2dc6f39197f3b8f1f99ae1aabfd189e016eb8f181daa"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/openai/9ac01a6a/96.avif",
+      "stablePath": "/icons/openai/96.avif",
+      "bytes": 7837,
+      "sha256": "b2c071415d7146af23296a29b218732a7bb1785ac2279e22242a57b1b51c0510"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/openai/9ac01a6a/128.avif",
+      "stablePath": "/icons/openai/128.avif",
+      "bytes": 10399,
+      "sha256": "4314e44eeda69bf21091873d88f69a508cf130f8909020022bfbbb30bdd00bc3"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/openai/9ac01a6a/192.avif",
+      "stablePath": "/icons/openai/192.avif",
+      "bytes": 15514,
+      "sha256": "3b24941bf00273ab302c36bc58ff4434f5f722cae5bf706e40a0d83791a64368"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/openai/9ac01a6a/256.avif",
+      "stablePath": "/icons/openai/256.avif",
+      "bytes": 20040,
+      "sha256": "5beba6f2c6db84ffd7407721cfa74b5b5239d59976cd9a9a6ceaae8d41a3c0f0"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/openai/9ac01a6a/512.avif",
+      "stablePath": "/icons/openai/512.avif",
+      "bytes": 39860,
+      "sha256": "a209d2f1693cd02db7cd93ec37c8d727af5312494545ecf36739eed772a85149"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/openai/9ac01a6a/32-q60.avif",
+      "stablePath": "/icons/openai/32-q60.avif",
+      "bytes": 1027,
+      "sha256": "d37aa41a4d54ec423d1645b3ff13462812f934bb764e299947642ecd43e54aac"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/openai/9ac01a6a/48-q60.avif",
+      "stablePath": "/icons/openai/48-q60.avif",
+      "bytes": 1410,
+      "sha256": "3ce0e9f03a568290d4a618148fab36f94525e7436161569eebafbf625e553d36"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/openai/9ac01a6a/64-q60.avif",
+      "stablePath": "/icons/openai/64-q60.avif",
+      "bytes": 1653,
+      "sha256": "5984d361130e9a51cbaf8df7e4372e940176e7ed5d05df845fe21f9bb2abd5be"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/openai/9ac01a6a/96-q60.avif",
+      "stablePath": "/icons/openai/96-q60.avif",
+      "bytes": 2295,
+      "sha256": "0d8c36fb3ae08157c132d5cb6f9d56055908a61d6bce9edc067a98124a5007fc"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/openai/9ac01a6a/128-q60.avif",
+      "stablePath": "/icons/openai/128-q60.avif",
+      "bytes": 2931,
+      "sha256": "d753195c3cf569019c16955b8f85595db1f856f1c42fbd13124e479ffa54e887"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/openai/9ac01a6a/192-q60.avif",
+      "stablePath": "/icons/openai/192-q60.avif",
+      "bytes": 4340,
+      "sha256": "029a153d613476409c71d37c9ef36762221df0493f49b4db8ba9aa91a3f891d1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/openai/9ac01a6a/256-q60.avif",
+      "stablePath": "/icons/openai/256-q60.avif",
+      "bytes": 5631,
+      "sha256": "517f0b03b25d7dce7b9e00e14a7c48b7d0e3847537bd34297d40c2f76030701a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/openai/9ac01a6a/512-q60.avif",
+      "stablePath": "/icons/openai/512-q60.avif",
+      "bytes": 10744,
+      "sha256": "c8e7b2f2cd8ceb4b513e2478798228bf242d04402c0099f72006d43cc0be6091"
+    }
+  ]
+}

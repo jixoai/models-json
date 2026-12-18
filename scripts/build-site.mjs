@@ -208,6 +208,8 @@ export function selectFeatured(catalog, limit = 6) {
     kind: model.kind,
     contextWindow: model.capabilities?.contextWindow ?? null,
     pricing: baselineSummary(model.pricing),
+    ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
+    ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
   }));
 }
 

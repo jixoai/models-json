@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "alibaba",
+  "displayName": "Alibaba",
+  "vendorIds": [
+    "alibaba"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "47d801c3",
+  "sourceSha256": "47d801c39062debc75a4042bfcc4aef1b68f00669f9779030b0287925efa03e5",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/alibaba-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Alibaba and Qwen are trademarks of Alibaba Group; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/alibaba/47d801c3/vector.svg",
+      "stablePath": "/icons/alibaba/vector.svg",
+      "bytes": 1329,
+      "sha256": "47d801c39062debc75a4042bfcc4aef1b68f00669f9779030b0287925efa03e5"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/alibaba/47d801c3/32.png",
+      "stablePath": "/icons/alibaba/32.png",
+      "bytes": 814,
+      "sha256": "f1d08cc9392117a7ca88de07915ed7ae1eab9f09073621b2f35afe225225421a"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/alibaba/47d801c3/48.png",
+      "stablePath": "/icons/alibaba/48.png",
+      "bytes": 1250,
+      "sha256": "8626f9b471415abfaabf249abb169284267ace09f197539a3258ddd767f4e9bd"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/alibaba/47d801c3/64.png",
+      "stablePath": "/icons/alibaba/64.png",
+      "bytes": 1663,
+      "sha256": "5489167d40f4953e2db073933091d056b23276e97d28ba7f001ee33b42ef6a65"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/alibaba/47d801c3/96.png",
+      "stablePath": "/icons/alibaba/96.png",
+      "bytes": 2444,
+      "sha256": "25838f36bfe7fdc6a48bcc38e4a871cfe01293794496c6ec6aeb4c45e17b00aa"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/alibaba/47d801c3/128.png",
+      "stablePath": "/icons/alibaba/128.png",
+      "bytes": 3313,
+      "sha256": "d779e613241b354e332e977b6529a0d8b85e12c70f4152c74fe39f5459845376"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/alibaba/47d801c3/192.png",
+      "stablePath": "/icons/alibaba/192.png",
+      "bytes": 5079,
+      "sha256": "e6f10621408a8637702f96a8af3ac2643b6b58c30bff8f0ae8445d73f4482a4f"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/alibaba/47d801c3/256.png",
+      "stablePath": "/icons/alibaba/256.png",
+      "bytes": 6928,
+      "sha256": "62d896aad0f186314c0470b135a8b56e5d4e993d810da462f20768123da3747c"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/alibaba/47d801c3/512.png",
+      "stablePath": "/icons/alibaba/512.png",
+      "bytes": 14966,
+      "sha256": "594e7bdbb6e8e34f2b61b5f8b9d146e9b559873c9800706c061c5f4a83c88c60"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/alibaba/47d801c3/32.webp",
+      "stablePath": "/icons/alibaba/32.webp",
+      "bytes": 452,
+      "sha256": "9c192a722a35fb073a05c5acf5488efc22c6a9f19c33078d78c60c72c315b888"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/alibaba/47d801c3/48.webp",
+      "stablePath": "/icons/alibaba/48.webp",
+      "bytes": 648,
+      "sha256": "176a9fb27faeacfe8e14b332a454899b46a8bf6c50afb5a04793fec832eaf8e1"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/alibaba/47d801c3/64.webp",
+      "stablePath": "/icons/alibaba/64.webp",
+      "bytes": 816,
+      "sha256": "2f2c0181b114e36cbd70a86614870769d8c72f9e34727bd282c754c11d2552a6"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/alibaba/47d801c3/96.webp",
+      "stablePath": "/icons/alibaba/96.webp",
+      "bytes": 1134,
+      "sha256": "20d307ee9097d004567221787c63b4e6898a1a15a1384d52578aafc65ef98873"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/alibaba/47d801c3/128.webp",
+      "stablePath": "/icons/alibaba/128.webp",
+      "bytes": 1466,
+      "sha256": "dd060307946fff2b4e5c3a2529cfdb8ab27bb16d9a002a83432905f2edaf852f"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/alibaba/47d801c3/192.webp",
+      "stablePath": "/icons/alibaba/192.webp",
+      "bytes": 2122,
+      "sha256": "691e03c9982ed047553bc97155ddfdd6f43bb5d213be272c8148547e8a2e33a9"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/alibaba/47d801c3/256.webp",
+      "stablePath": "/icons/alibaba/256.webp",
+      "bytes": 2804,
+      "sha256": "fab667a36baeeb72fdee211f268b06077ac3a47bd111fd0b4b31d3adccbdf39d"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/alibaba/47d801c3/512.webp",
+      "stablePath": "/icons/alibaba/512.webp",
+      "bytes": 5532,
+      "sha256": "f058318ce47f95b5c52e23fe14603388a4473eb4f2b7bb7599d9924d4e197540"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/alibaba/47d801c3/32.avif",
+      "stablePath": "/icons/alibaba/32.avif",
+      "bytes": 1248,
+      "sha256": "64a41665f06ad1b275d67a602d14eecc86c13240c0a028b76973544873366f01"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/alibaba/47d801c3/48.avif",
+      "stablePath": "/icons/alibaba/48.avif",
+      "bytes": 1776,
+      "sha256": "cb2dd9aac54e7e33e2cf78c784c02dfe5ff6715d3dcd229b8a8f41b5357d49dd"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/alibaba/47d801c3/64.avif",
+      "stablePath": "/icons/alibaba/64.avif",
+      "bytes": 2285,
+      "sha256": "926fdea5af9cc5d3c9ec27797b38e7a407b1e72a3c61648351a94d14a8b3b68e"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/alibaba/47d801c3/96.avif",
+      "stablePath": "/icons/alibaba/96.avif",
+      "bytes": 3398,
+      "sha256": "0e52ff9ec037ddd072a9b21ed859ecefcbaa7fac59448830466ef2d461d4187e"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/alibaba/47d801c3/128.avif",
+      "stablePath": "/icons/alibaba/128.avif",
+      "bytes": 4380,
+      "sha256": "c3b75d1ebfd94e6067d61822aa55ea342ecd1001d37dbe8cc2701a2c4cf5a5a9"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/alibaba/47d801c3/192.avif",
+      "stablePath": "/icons/alibaba/192.avif",
+      "bytes": 6759,
+      "sha256": "2531ea40d1d6004f52104fb406c19a44b4b97b8610d168251f892a00b2c8aab0"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/alibaba/47d801c3/256.avif",
+      "stablePath": "/icons/alibaba/256.avif",
+      "bytes": 8754,
+      "sha256": "5e2eeb92b30ec7129d1f6382d6ebc5ddf96b1da4a112e29057ac9c25ef02d35e"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/alibaba/47d801c3/512.avif",
+      "stablePath": "/icons/alibaba/512.avif",
+      "bytes": 16942,
+      "sha256": "5f530d3f6e468e01eae4433dce2201d9ce7b0528ff99ba553fd8cc57130439c2"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/alibaba/47d801c3/32-q60.avif",
+      "stablePath": "/icons/alibaba/32-q60.avif",
+      "bytes": 777,
+      "sha256": "de3420aa940c3753bc58fbc7c0a69c2b792d08fb03043ab63bcfe4d05ca7d067"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/alibaba/47d801c3/48-q60.avif",
+      "stablePath": "/icons/alibaba/48-q60.avif",
+      "bytes": 982,
+      "sha256": "7021cadec123cefd808812ebd1baba6d0550b2d88e42e1d2da848e7694232a2d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/alibaba/47d801c3/64-q60.avif",
+      "stablePath": "/icons/alibaba/64-q60.avif",
+      "bytes": 1110,
+      "sha256": "ae929422ec76f95f6514a976bb4c3e926bb7aa7b35c75ac8d901ca1bf6d781e4"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/alibaba/47d801c3/96-q60.avif",
+      "stablePath": "/icons/alibaba/96-q60.avif",
+      "bytes": 1547,
+      "sha256": "ab6e74af0254744481aebf302b8ff37d6017de7adbba454f438378d037c29bed"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/alibaba/47d801c3/128-q60.avif",
+      "stablePath": "/icons/alibaba/128-q60.avif",
+      "bytes": 1886,
+      "sha256": "cd6e1982de426ad28b61c636113c8a0921060edc605fa657adc54ec4843745b9"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/alibaba/47d801c3/192-q60.avif",
+      "stablePath": "/icons/alibaba/192-q60.avif",
+      "bytes": 2679,
+      "sha256": "cab477687788d1fe2d6a9aaa564f25d12b28a199ec4ed09a8acb62e8eba9a6c3"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/alibaba/47d801c3/256-q60.avif",
+      "stablePath": "/icons/alibaba/256-q60.avif",
+      "bytes": 3360,
+      "sha256": "f170d7944399e2fb4c1983a1133f117cacc7c927e3c36c34a6a7410c83947420"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/alibaba/47d801c3/512-q60.avif",
+      "stablePath": "/icons/alibaba/512-q60.avif",
+      "bytes": 6606,
+      "sha256": "527d36bda1f5077a28ddb76ca030531553b3178002058f58cf35621985387800"
+    }
+  ]
+}

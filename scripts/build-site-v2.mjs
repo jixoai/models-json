@@ -45,6 +45,13 @@ const ROUTES = [
     canonical: SITE_ORIGIN + "/calculator/",
   },
   {
+    rel: "icons/index.html",
+    title: "Brand icon service — models-json",
+    description:
+      "Browse creator and vendor brand marks, inspect the static SVG/PNG/WebP/AVIF matrix, and copy, download or ZIP icons in the browser.",
+    canonical: SITE_ORIGIN + "/icons/",
+  },
+  {
     rel: "search/index.html",
     title: "Search models — models-json",
     description: "Compatibility alias for the models browser.",

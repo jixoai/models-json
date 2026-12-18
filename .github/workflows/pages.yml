@@ -56,6 +56,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: Install site-v2 dependencies
         run: pnpm --prefix site-v2 install --frozen-lockfile
+      - name: Check the committed icon matrix
+        run: node scripts/build-icons.mjs --check
       - name: Build site-v2 (typecheck and Vite)
         run: pnpm --prefix site-v2 build
       - name: Assemble and validate site-v2 artifact

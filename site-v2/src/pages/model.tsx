@@ -1,6 +1,7 @@
 import { AlertTriangleIcon, CalculatorIcon, ExternalLinkIcon } from "lucide-react";
 import { useMemo } from "react";
 import { Link, useParams } from "react-router";
+import { ModelIcon } from "@/components/model-icon";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -13,12 +14,6 @@ import { formatContext, formatCurrency, formatDate, formatTimeTierWindow, format
 import { calculatorPath, parseRoute } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
-
-function monogram(name: string): string {
-  const parts = name.trim().split(/[\s._-]+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return name.slice(0, 2).toUpperCase();
-}
 
 export function ModelPage() {
   const params = useParams();
@@ -94,7 +89,15 @@ export function ModelPage() {
         <CardHeader>
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
             <div className="flex min-w-0 flex-1 items-start gap-3">
-              <span className="monogram size-12 shrink-0 text-sm" aria-hidden="true">{monogram(model.displayName)}</span>
+              <ModelIcon
+                iconName={model.iconName}
+                vendorId={model.vendor}
+                name={model.vendor ?? model.provider}
+                size={48}
+                priority
+                decorative
+                className="shrink-0"
+              />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{model.kind}</Badge>

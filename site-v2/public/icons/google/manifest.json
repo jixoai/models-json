@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "google",
+  "displayName": "Google",
+  "vendorIds": [
+    "google"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "e0197976",
+  "sourceSha256": "e0197976fca7310705e3c2808e19835b80adec067b23a89b64ffa6d1be3e9a46",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/google-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Google and Gemini are trademarks of Google LLC; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/google/e0197976/vector.svg",
+      "stablePath": "/icons/google/vector.svg",
+      "bytes": 843,
+      "sha256": "e0197976fca7310705e3c2808e19835b80adec067b23a89b64ffa6d1be3e9a46"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/google/e0197976/32.png",
+      "stablePath": "/icons/google/32.png",
+      "bytes": 1156,
+      "sha256": "b08f09961389f5172390f6cb4a83d839cd16135b09d5b2a985575910dfcada51"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/google/e0197976/48.png",
+      "stablePath": "/icons/google/48.png",
+      "bytes": 1640,
+      "sha256": "9b191f8ee654de44bba6e63e8ff7c4c19750d48ade62b312cb638eac33fa9b74"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/google/e0197976/64.png",
+      "stablePath": "/icons/google/64.png",
+      "bytes": 2201,
+      "sha256": "502d35788120da271fc07eb198bcd3171ab65ffb9037ff08287cd86a54bbe4ee"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/google/e0197976/96.png",
+      "stablePath": "/icons/google/96.png",
+      "bytes": 3182,
+      "sha256": "41d6d78ac0216cb95d9ac49f5ea0473d9cfe9c03e3c4f8d7e02015755552eecc"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/google/e0197976/128.png",
+      "stablePath": "/icons/google/128.png",
+      "bytes": 4312,
+      "sha256": "ad3e8c5da7996827c91f6fb6affbc602eb42a857370fb5178e0694195e68f8be"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/google/e0197976/192.png",
+      "stablePath": "/icons/google/192.png",
+      "bytes": 6429,
+      "sha256": "ed91d3c29cfe5a9fed12ca29740eda7f83f32533c316d68fc1d39f50906d4a0c"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/google/e0197976/256.png",
+      "stablePath": "/icons/google/256.png",
+      "bytes": 8762,
+      "sha256": "de6ccc9757a1f3514602e911c22d8d9463c45e87aee92e9fc94db48116f372fe"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/google/e0197976/512.png",
+      "stablePath": "/icons/google/512.png",
+      "bytes": 18697,
+      "sha256": "8ba5e524110443704f581fb68b58cde6c7769ca1276c4e0d8519294ac9bc14e0"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/google/e0197976/32.webp",
+      "stablePath": "/icons/google/32.webp",
+      "bytes": 790,
+      "sha256": "0f62bdd8aff91f3a3629df84e11bf25632188744635cfbc1d7bd8b16c3eade23"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/google/e0197976/48.webp",
+      "stablePath": "/icons/google/48.webp",
+      "bytes": 1048,
+      "sha256": "2bfa284e0199d2766d6b40207ff2b03bb6e051b3d9d3b77b9caa2f1b68b2b526"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/google/e0197976/64.webp",
+      "stablePath": "/icons/google/64.webp",
+      "bytes": 1462,
+      "sha256": "b950623cbf81561d75a9a6b4a79c0245496296d2b1ee0e4f12af479e270047c9"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/google/e0197976/96.webp",
+      "stablePath": "/icons/google/96.webp",
+      "bytes": 2054,
+      "sha256": "a3ef0aafaf143f8ddcba4d918993dc8bca451911eafaab38db3824df5b6ba575"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/google/e0197976/128.webp",
+      "stablePath": "/icons/google/128.webp",
+      "bytes": 2718,
+      "sha256": "e7a23ad9db095fce150e042d7f460b5a39468bcc251ddb3abeb5856ff6f807a2"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/google/e0197976/192.webp",
+      "stablePath": "/icons/google/192.webp",
+      "bytes": 3900,
+      "sha256": "5b7266c92931ca4a3e7384fb60399b5a9a7133294657d2556bde650a977f2c14"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/google/e0197976/256.webp",
+      "stablePath": "/icons/google/256.webp",
+      "bytes": 5056,
+      "sha256": "ff05f63d76d48b2a18f49ed143168abbf9381ceddc2272ca951fc6be238e1c56"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/google/e0197976/512.webp",
+      "stablePath": "/icons/google/512.webp",
+      "bytes": 9112,
+      "sha256": "0710f88f2518d6d0346a2b2e3eb94b4f58b2c83939a0bb261448edd9980fe88c"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/google/e0197976/32.avif",
+      "stablePath": "/icons/google/32.avif",
+      "bytes": 2974,
+      "sha256": "e651bb0b663b6e3c3f66211c093d34c28ba1609e1f99bfe6f89cf61e57aaf49d"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/google/e0197976/48.avif",
+      "stablePath": "/icons/google/48.avif",
+      "bytes": 2513,
+      "sha256": "b06b7aa7a8d4845056919e01d5326bd09c8ada7a5f2f4245b5ccf18d596e35dc"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/google/e0197976/64.avif",
+      "stablePath": "/icons/google/64.avif",
+      "bytes": 3468,
+      "sha256": "c19ad04a8244f8dedc7970e42af74cd8c07f610b5f9882e8749f8b8840a9fd12"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/google/e0197976/96.avif",
+      "stablePath": "/icons/google/96.avif",
+      "bytes": 4499,
+      "sha256": "3c75ed6fefdde33e93aaf03fc83018ec2f371376470ee7ad33a138be15558e38"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/google/e0197976/128.avif",
+      "stablePath": "/icons/google/128.avif",
+      "bytes": 5980,
+      "sha256": "49e5e4e0f28bd55db0f2a65064d9547c3f4d1e2b06abd6dcaa100b752dd1ecad"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/google/e0197976/192.avif",
+      "stablePath": "/icons/google/192.avif",
+      "bytes": 8496,
+      "sha256": "0980ec8b35febec097769baecc3b45eaad52b70bf03ecfd57d2790d415510736"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/google/e0197976/256.avif",
+      "stablePath": "/icons/google/256.avif",
+      "bytes": 11091,
+      "sha256": "49ed3577b73413c83e784237880d0bbb55df71804ace6096ec736d734a9b6bdf"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/google/e0197976/512.avif",
+      "stablePath": "/icons/google/512.avif",
+      "bytes": 20960,
+      "sha256": "3723410df8088ca1afa564b368711d5481b64806895df4acd6e1e8fd47a54512"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/google/e0197976/32-q60.avif",
+      "stablePath": "/icons/google/32-q60.avif",
+      "bytes": 960,
+      "sha256": "184b9d96a0d093b76a598e5e2c050bb7ca7ceab79f5026e1cb8220479f1ccaa1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/google/e0197976/48-q60.avif",
+      "stablePath": "/icons/google/48-q60.avif",
+      "bytes": 1100,
+      "sha256": "019b1e0581f709f762ba0ed9b3c484319da7cdfced133105287bdbb9356a573d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/google/e0197976/64-q60.avif",
+      "stablePath": "/icons/google/64-q60.avif",
+      "bytes": 1293,
+      "sha256": "e34e992322d30af44e1f80fe0c15b4f7864983a3ac6ddd0cf12cf8639bb1a977"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/google/e0197976/96-q60.avif",
+      "stablePath": "/icons/google/96-q60.avif",
+      "bytes": 1678,
+      "sha256": "5b69b4f3a9f1da0ce7af474166d03309d2120716b53554f44e94e0f6801bc426"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/google/e0197976/128-q60.avif",
+      "stablePath": "/icons/google/128-q60.avif",
+      "bytes": 2087,
+      "sha256": "b9365db0f4c4d792416bd13b13bce4eef753fd8a4532f691016ee30678aada71"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/google/e0197976/192-q60.avif",
+      "stablePath": "/icons/google/192-q60.avif",
+      "bytes": 2956,
+      "sha256": "9b27a103222a571795a0f7d5b7885cbc4b1b299bd13346fdfe9b997bcfca4333"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/google/e0197976/256-q60.avif",
+      "stablePath": "/icons/google/256-q60.avif",
+      "bytes": 3748,
+      "sha256": "a248cf4e8082da150650da0f00e11a988c95dba9bdf8146ac5882eec4d2bb68a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/google/e0197976/512-q60.avif",
+      "stablePath": "/icons/google/512-q60.avif",
+      "bytes": 6676,
+      "sha256": "b31a47d8acde311f5d716f60d97dc66e25b54b5bac39faca3c8dc2ba247922c8"
+    }
+  ]
+}

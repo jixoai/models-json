@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "stepfun",
+  "displayName": "StepFun",
+  "vendorIds": [
+    "stepfun"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "e2596ba2",
+  "sourceSha256": "e2596ba2d84079b7474b81c20991b7ee0bd19edf387ea08879875af4f1d252d1",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/stepfun-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "StepFun is a trademark of StepFun; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/stepfun/e2596ba2/vector.svg",
+      "stablePath": "/icons/stepfun/vector.svg",
+      "bytes": 598,
+      "sha256": "e2596ba2d84079b7474b81c20991b7ee0bd19edf387ea08879875af4f1d252d1"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/stepfun/e2596ba2/32.png",
+      "stablePath": "/icons/stepfun/32.png",
+      "bytes": 551,
+      "sha256": "2fa4d4556b365b01c36a7d69c37886ab1d005145fa3138806f4cf67af70635f3"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/stepfun/e2596ba2/48.png",
+      "stablePath": "/icons/stepfun/48.png",
+      "bytes": 738,
+      "sha256": "729e0bcf73323cce017176cd32d0f69575fd22abc7a04d88820c7ce2d8a3ec30"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/stepfun/e2596ba2/64.png",
+      "stablePath": "/icons/stepfun/64.png",
+      "bytes": 820,
+      "sha256": "25026fb8a31ea9afb4f8a7488c027316b5ca6245d87c741f17b107a615ac8893"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/stepfun/e2596ba2/96.png",
+      "stablePath": "/icons/stepfun/96.png",
+      "bytes": 1133,
+      "sha256": "c45fe00bdf51de0b1a332d27f1dda0f2a71b6063afa887fb969ddc92559cced0"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/stepfun/e2596ba2/128.png",
+      "stablePath": "/icons/stepfun/128.png",
+      "bytes": 1101,
+      "sha256": "200d9925645a8a895c03541e45c795dad5addef0a62786a7376c239e6e1d8399"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/stepfun/e2596ba2/192.png",
+      "stablePath": "/icons/stepfun/192.png",
+      "bytes": 1768,
+      "sha256": "e680222e9da74f2ec3a76b68aa4d2948616ddc8d88f4bf55ea5bd0df36107c6e"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/stepfun/e2596ba2/256.png",
+      "stablePath": "/icons/stepfun/256.png",
+      "bytes": 2121,
+      "sha256": "f7aee04f2b8915c1f6ffa3f80f4ff9f83cce88ee9d3a3d696f6482bb33b56538"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/stepfun/e2596ba2/512.png",
+      "stablePath": "/icons/stepfun/512.png",
+      "bytes": 5450,
+      "sha256": "f14e8eaee746b5fb9117727524c2c1062654793f8fba9c743f0264b8d2379e92"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/stepfun/e2596ba2/32.webp",
+      "stablePath": "/icons/stepfun/32.webp",
+      "bytes": 368,
+      "sha256": "b9af573e697aed8e7bc2f7948b49f137101de19e632b6cffb0c12b4766340742"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/stepfun/e2596ba2/48.webp",
+      "stablePath": "/icons/stepfun/48.webp",
+      "bytes": 542,
+      "sha256": "f8c6ba43bd145437444914758b46d6dbd8b5caeecedef445e5cc39bf31f1b046"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/stepfun/e2596ba2/64.webp",
+      "stablePath": "/icons/stepfun/64.webp",
+      "bytes": 636,
+      "sha256": "6e628fad60b364bbd14fc09582e239da3f9c1c840a74f79b7fa3b7dd09ad6ec0"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/stepfun/e2596ba2/96.webp",
+      "stablePath": "/icons/stepfun/96.webp",
+      "bytes": 762,
+      "sha256": "ba7ab69c6bf3de1b960d682f4b4a44785907d4d4174d1e30246c551cd973ece6"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/stepfun/e2596ba2/128.webp",
+      "stablePath": "/icons/stepfun/128.webp",
+      "bytes": 736,
+      "sha256": "1f6d74fa3d36c7f76d45dec4be60b948394bcebf5b27b11871a1964ca1c5fe30"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/stepfun/e2596ba2/192.webp",
+      "stablePath": "/icons/stepfun/192.webp",
+      "bytes": 1414,
+      "sha256": "1b6787a5b65bcd6da164c5da5d775e157f27795b9f5a5029f7031bddb22315dc"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/stepfun/e2596ba2/256.webp",
+      "stablePath": "/icons/stepfun/256.webp",
+      "bytes": 1204,
+      "sha256": "92ef04fdb1f15ce124dbbdd978d711c639582d748f6de510b6832a0266b05506"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/stepfun/e2596ba2/512.webp",
+      "stablePath": "/icons/stepfun/512.webp",
+      "bytes": 2074,
+      "sha256": "9643c79cc3dab159d4154515d583682333dcda15e35c729dddf414ad9a84c571"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/stepfun/e2596ba2/32.avif",
+      "stablePath": "/icons/stepfun/32.avif",
+      "bytes": 1243,
+      "sha256": "d23502671d2c53fc5531279642511d60d545355cab1d6b33f4143ffb1e66d245"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/stepfun/e2596ba2/48.avif",
+      "stablePath": "/icons/stepfun/48.avif",
+      "bytes": 1428,
+      "sha256": "7ccdea79418919640c9d1fa074d9414dff77c8b08d54498448f98fb5b9fc0183"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/stepfun/e2596ba2/64.avif",
+      "stablePath": "/icons/stepfun/64.avif",
+      "bytes": 1803,
+      "sha256": "223e219fdc8ffcaa9da60e3a6de98cca655bf3468bf4528c604ed0b8ebfddb5e"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/stepfun/e2596ba2/96.avif",
+      "stablePath": "/icons/stepfun/96.avif",
+      "bytes": 1878,
+      "sha256": "21cc332498c2742e361a8dd3c620b736d4a2fe6018ce8cd1099e72508e949bf4"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/stepfun/e2596ba2/128.avif",
+      "stablePath": "/icons/stepfun/128.avif",
+      "bytes": 2284,
+      "sha256": "83defd69755a048ffbe84748e7d9bd005015e846ad40722f922c243deafd8219"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/stepfun/e2596ba2/192.avif",
+      "stablePath": "/icons/stepfun/192.avif",
+      "bytes": 3428,
+      "sha256": "54f9b4ded09ce00113e0d4b26b8ec5a1f0da51ef95a118e348138ddc989ee3f0"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/stepfun/e2596ba2/256.avif",
+      "stablePath": "/icons/stepfun/256.avif",
+      "bytes": 4113,
+      "sha256": "b8c5b4615c4950caea1e3103cc6055c285a3bae7a641ddbdfa2b0ba37eeafa8e"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/stepfun/e2596ba2/512.avif",
+      "stablePath": "/icons/stepfun/512.avif",
+      "bytes": 6736,
+      "sha256": "6841be41719f34c30558058b082380865e8af84915119b1e3c956ac088cbca8d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/stepfun/e2596ba2/32-q60.avif",
+      "stablePath": "/icons/stepfun/32-q60.avif",
+      "bytes": 710,
+      "sha256": "76b336c55c07c2a0dfcb7ee678582ddbc024d0c680c67ccacc1741ab406e7279"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/stepfun/e2596ba2/48-q60.avif",
+      "stablePath": "/icons/stepfun/48-q60.avif",
+      "bytes": 752,
+      "sha256": "5e0e7d4f148f9d57ce6f779ba6532b43bc1a2a871a3235c777bd05bc8006c378"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/stepfun/e2596ba2/64-q60.avif",
+      "stablePath": "/icons/stepfun/64-q60.avif",
+      "bytes": 768,
+      "sha256": "3500cfbced0b5e6fecd9b98736bd2e7af41a05dfda396cce88665628825ac481"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/stepfun/e2596ba2/96-q60.avif",
+      "stablePath": "/icons/stepfun/96-q60.avif",
+      "bytes": 859,
+      "sha256": "1b4fc1f4ac88f5e9085aa3855df464949ab05fcba04560fe67527070b6c9c7ed"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/stepfun/e2596ba2/128-q60.avif",
+      "stablePath": "/icons/stepfun/128-q60.avif",
+      "bytes": 920,
+      "sha256": "4fea5be16c603e3ffa9ac8c8e915488b036f9265aeb31d8e5d46eff009baf986"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/stepfun/e2596ba2/192-q60.avif",
+      "stablePath": "/icons/stepfun/192-q60.avif",
+      "bytes": 1160,
+      "sha256": "0976ef6e533a7658b42b1d87340628b701717a3027b82620bdd0a8de4af2b383"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/stepfun/e2596ba2/256-q60.avif",
+      "stablePath": "/icons/stepfun/256-q60.avif",
+      "bytes": 1334,
+      "sha256": "e0d4fb92bf1f35c61ecf6496e3ca6ec31f1bee97f3ae4ebfceb4c82786c7415b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/stepfun/e2596ba2/512-q60.avif",
+      "stablePath": "/icons/stepfun/512-q60.avif",
+      "bytes": 1936,
+      "sha256": "123077b4d57914d889fbfe88bff00dadab01415bfb7df3a222266b47a3b729a3"
+    }
+  ]
+}

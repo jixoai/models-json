@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "mistral",
+  "displayName": "Mistral",
+  "vendorIds": [
+    "mistral"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "4ab21d14",
+  "sourceSha256": "4ab21d14a355a3740c00d86d465b235a8697ed8f347efac7f7a89c62e49c0f10",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/mistral-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Mistral is a trademark of Mistral AI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/mistral/4ab21d14/vector.svg",
+      "stablePath": "/icons/mistral/vector.svg",
+      "bytes": 577,
+      "sha256": "4ab21d14a355a3740c00d86d465b235a8697ed8f347efac7f7a89c62e49c0f10"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/mistral/4ab21d14/32.png",
+      "stablePath": "/icons/mistral/32.png",
+      "bytes": 511,
+      "sha256": "542dbcae1029f1048aa26cc7ab55bac31c2a3707dc51a52d4690a083706da6d9"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/mistral/4ab21d14/48.png",
+      "stablePath": "/icons/mistral/48.png",
+      "bytes": 552,
+      "sha256": "e6de98f504d7b55220f28140ae22c69e475711917b5d243a1ab13f5d50f0179d"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/mistral/4ab21d14/64.png",
+      "stablePath": "/icons/mistral/64.png",
+      "bytes": 583,
+      "sha256": "9ee6b3ebe67788219f1592d05863351e1991e2fc9bef632a0d366837f0bb0fd4"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/mistral/4ab21d14/96.png",
+      "stablePath": "/icons/mistral/96.png",
+      "bytes": 634,
+      "sha256": "2e5c26dad8d0b95904cb5799e262950a62223a59575468c186fa86141347d34b"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/mistral/4ab21d14/128.png",
+      "stablePath": "/icons/mistral/128.png",
+      "bytes": 679,
+      "sha256": "a89e80bf5adeb7275ee306e4bba3ffd9aa01d56afd926d0090a1868ec8f04273"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/mistral/4ab21d14/192.png",
+      "stablePath": "/icons/mistral/192.png",
+      "bytes": 821,
+      "sha256": "9790f2e38c101149952fa811af99d8f0d5c06787af02f6b9358ce9e9020add43"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/mistral/4ab21d14/256.png",
+      "stablePath": "/icons/mistral/256.png",
+      "bytes": 1021,
+      "sha256": "adfac7e93b4c63556dd77d6066993e3137a68f3a273da895cf17c8d83faffe0f"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/mistral/4ab21d14/512.png",
+      "stablePath": "/icons/mistral/512.png",
+      "bytes": 2053,
+      "sha256": "ab3a4cf070f88c31548b4d04014fab0861df92962f8c18d4e7d7e3dac8c55441"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/mistral/4ab21d14/32.webp",
+      "stablePath": "/icons/mistral/32.webp",
+      "bytes": 310,
+      "sha256": "e15d59e8727571b7ef4f57ebbf156fa2d0e901533c4e375529b5895271b270be"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/mistral/4ab21d14/48.webp",
+      "stablePath": "/icons/mistral/48.webp",
+      "bytes": 294,
+      "sha256": "3577ceb721f4af9241ae18102300d54bc76d7d7154bb195a3cbb22ec3fb61766"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/mistral/4ab21d14/64.webp",
+      "stablePath": "/icons/mistral/64.webp",
+      "bytes": 310,
+      "sha256": "8b048cced02dcdbff27f4c444cb76d0cb03fe4b6f0ca18329c6352e08c848395"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/mistral/4ab21d14/96.webp",
+      "stablePath": "/icons/mistral/96.webp",
+      "bytes": 304,
+      "sha256": "4169fb8d862e9d710464b8c9ab74e75cb4b4dfb9b0e23ca4619407bcb2fc8c82"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/mistral/4ab21d14/128.webp",
+      "stablePath": "/icons/mistral/128.webp",
+      "bytes": 302,
+      "sha256": "657cda6c74ad4163e82c95715f1f5d72f7d87d61e4fe7dfb79cc9f08e916b5db"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/mistral/4ab21d14/192.webp",
+      "stablePath": "/icons/mistral/192.webp",
+      "bytes": 326,
+      "sha256": "a321c660c20d11fe5b8143c9e8d840111ef2c3227c893700a0d4cee9ec137eca"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/mistral/4ab21d14/256.webp",
+      "stablePath": "/icons/mistral/256.webp",
+      "bytes": 352,
+      "sha256": "1e65d5ef36d36ccf47d2797dc66d76208c758184d944bba39b634909f4dc891f"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/mistral/4ab21d14/512.webp",
+      "stablePath": "/icons/mistral/512.webp",
+      "bytes": 410,
+      "sha256": "e98ea797ba3c03d6d284e965130db4277d0ee488a6f33f01dec5754a0a0c576f"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/mistral/4ab21d14/32.avif",
+      "stablePath": "/icons/mistral/32.avif",
+      "bytes": 1163,
+      "sha256": "464f8c21fe2246d5af2442a1f3107ca0a98fe110a89d722960846bc66a3ece35"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/mistral/4ab21d14/48.avif",
+      "stablePath": "/icons/mistral/48.avif",
+      "bytes": 1197,
+      "sha256": "c8b23ea20c3b67a5756184742a067c014a6a7d8cdf73b42e0df1c8ec7b7139c7"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/mistral/4ab21d14/64.avif",
+      "stablePath": "/icons/mistral/64.avif",
+      "bytes": 1246,
+      "sha256": "9bcc076f4f2f0a563875b4f9bf20e9284cbd08561a13626d1b73c61bc83ddfd4"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/mistral/4ab21d14/96.avif",
+      "stablePath": "/icons/mistral/96.avif",
+      "bytes": 1242,
+      "sha256": "cc100c0de4b4744ebfb75d56601ba343d950432c3f63be554d47b277370d55db"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/mistral/4ab21d14/128.avif",
+      "stablePath": "/icons/mistral/128.avif",
+      "bytes": 1326,
+      "sha256": "a358928b0d669ce8fb5ccbb3656d3f56c32d278d394d8359e621823d0e5bcd16"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/mistral/4ab21d14/192.avif",
+      "stablePath": "/icons/mistral/192.avif",
+      "bytes": 1511,
+      "sha256": "07641213e3a2665376b937dff2b19037dca04df6ec44ff866d47936a22eb7052"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/mistral/4ab21d14/256.avif",
+      "stablePath": "/icons/mistral/256.avif",
+      "bytes": 1613,
+      "sha256": "c33a5c69ddd5ca899e02de71651db89a27dd3ebd591858ea64aec890a29cdb5d"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/mistral/4ab21d14/512.avif",
+      "stablePath": "/icons/mistral/512.avif",
+      "bytes": 1790,
+      "sha256": "83ece5a7d4819520085a72cf647b1542c1b827edd4180f5350902fa5b5535e39"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/mistral/4ab21d14/32-q60.avif",
+      "stablePath": "/icons/mistral/32-q60.avif",
+      "bytes": 660,
+      "sha256": "bc8273f2631aa9dbed7288aa9f3fdbb58b3330afec81c56946e5db94f7ca7c4a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/mistral/4ab21d14/48-q60.avif",
+      "stablePath": "/icons/mistral/48-q60.avif",
+      "bytes": 755,
+      "sha256": "fbf3666679672a8bb42c1ad59f4b91eb093c78fde7c0286c880b2e78adfdff2f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/mistral/4ab21d14/64-q60.avif",
+      "stablePath": "/icons/mistral/64-q60.avif",
+      "bytes": 839,
+      "sha256": "2bf94de7cc6e692fb505148caccdda179757edb52a57e028bd9b034d3f8b78ac"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/mistral/4ab21d14/96-q60.avif",
+      "stablePath": "/icons/mistral/96-q60.avif",
+      "bytes": 901,
+      "sha256": "96a7ed4a35acfe280d59c42c7b9d4c39703864e161952134e0e0f636b70cefbc"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/mistral/4ab21d14/128-q60.avif",
+      "stablePath": "/icons/mistral/128-q60.avif",
+      "bytes": 996,
+      "sha256": "f0a654460ba9fea21fa7f887cb732f541f76134203e7b48a1ff79a34e2668ac9"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/mistral/4ab21d14/192-q60.avif",
+      "stablePath": "/icons/mistral/192-q60.avif",
+      "bytes": 1272,
+      "sha256": "16b2cc209ad7da4519ecf61e6e0645002e2c35cd57eef34fe7940378df98141e"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/mistral/4ab21d14/256-q60.avif",
+      "stablePath": "/icons/mistral/256-q60.avif",
+      "bytes": 1284,
+      "sha256": "dc149f505e4146c74669444067d5e632aa79933d703e373825703be239d2242f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/mistral/4ab21d14/512-q60.avif",
+      "stablePath": "/icons/mistral/512-q60.avif",
+      "bytes": 1494,
+      "sha256": "27be00ec7618b0e6ba718061642f5948caf82be04aa6a86280c7ca23465106c0"
+    }
+  ]
+}

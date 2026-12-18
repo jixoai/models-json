@@ -22,7 +22,7 @@ pnpm install
 pnpm dev        # http://127.0.0.1:13680
 pnpm typecheck
 pnpm test
-pnpm build      # dist/, including generated site-data for preview
+pnpm build      # dist/, including generated site-data and public/icons for preview
 pnpm preview    # http://127.0.0.1:13681, serves dist/ with same-origin site-data
 ```
 
@@ -35,9 +35,11 @@ node scripts/build-site-v2.mjs --no-detail-shells
 ```
 
 `_site-v2/` contains static shells for `/`, `/models/`, `/calculator/`,
-`/search/`, `404.html`, and (by default) one shell per model path. The build
-validates asset references, CSP, canonical URLs, shard coverage, bundle gzip
-budgets and that runtime JavaScript does not fetch another origin.
+`/icons/`, `/search/`, `404.html`, and (by default) one shell per model path.
+The build validates asset references, CSP, canonical URLs, shard coverage,
+bundle gzip budgets and that runtime JavaScript does not fetch another origin.
+The root `scripts/build-icons.mjs --check` validates the committed icon matrix
+before build/deploy (`node scripts/build-icons.mjs` regenerates it explicitly).
 
 ## Data
 
@@ -69,8 +71,9 @@ Slice 1 covers the shell, browse, model detail, calculator and SearchModel
 overlay. The calculator now also restores the v1 custom-model workflow. Slice 2
 switches the data source to the creator-only catalog: 16 creators, official
 provider rows only, `vendor`/`iconName` filled from the creator registry, zero
-third-party providers. The icon service and i18n remain later slices; the
-iconName values are creator marks but no icon assets are served yet.
+third-party providers. The brand icon service and its creator marks are now
+implemented (16 marks from the catalog's creators, including the empty
+Perplexity gap); i18n remains a later slice.
 
 The calculator ports `../site/assets/lib/pricing.mjs` without changing the
 formula. `src/pricing/pricing.test.ts` compares the port with the original module
@@ -79,6 +82,43 @@ FX, clamps) and non-numeric boundaries. The calculator loads the full browse
 index only when its picker is focused or typed into; the overlay uses the
 compact name index. Data budgets are enforced by
 `../scripts/build-site-v2.mjs` and are recorded in `../docs/SITE-V2.md`.
+
+### Brand icons and the `/icons/` service
+
+- Sources are vendored under `icons/src/<iconName>.svg` from
+  `@lobehub/icons-static-svg@1.107.0` (MIT, `Copyright (c) 2023 LobeHub`), with
+  `icons/registry.json` recording per-icon source, license, trademark and
+  vendorIds. `icons/LICENSE-lobe-icons` and `icons/NOTICE` are copied to
+  `/icons/` and shipped in every ZIP. The 16 creator marks match the creator-only
+  catalog's `iconName` values (including the empty Perplexity gap); a missing
+  icon renders a neutral monogram fallback, never a guessed provider logo.
+- `node scripts/build-icons.mjs` normalizes each vector (strip title/metadata,
+  remove width/height/style, require viewBox, reject scripts/foreignObject)
+  and renders `32,48,64,96,128,192,256,512` px in PNG, WebP lossless, AVIF
+  lossless and AVIF q60 directly from the vector, writing content-hashed paths
+  `/icons/<icon>/<hash8>/…`, stable download aliases `/icons/<icon>/…`,
+  per-icon manifests at `/icons/<icon>/manifest.json`, the index
+  `/icons/manifest.json`, and compact `src/data/icons.generated.ts` records for
+  `ModelIcon`. `node scripts/build-icons.mjs --check` verifies files, hashes,
+  magic bytes, pixel sizes/alpha (when sharp is installed), manifests, orphan
+  files and the generated TS; CI runs it after the frozen install.
+- `ModelIcon` renders color marks with `<picture>` (SVG → WebP `srcset`+`sizes`
+  → PNG fallback), mono marks (`openai`, `xai`) with a CSS mask that inherits
+  `currentColor`, fixed width/height and `loading`/`fetchPriority` from
+  priority. Model cards use 32 px and the detail header 48 px (eager, high
+  priority). The asset matrix is 16 icons / 1,075 files / 2.03 MB of variant
+  bytes (plus stable aliases and manifests on disk).
+- `/icons/` is a client page fed by `/icons/manifest.json` and per-icon
+  manifests: search/filter, preview, row/column/cell selection, Shift-click and
+  drag range, web/favicon/full/clear presets, URL state
+  (`?icon=&formats=&sizes=`), single SVG/PNG download and copy with fallback,
+  browser ZIP via lazy-loaded `client-zip` (selection manifest + LICENSE +
+  NOTICE; confirmation above 512 files or 25 MB), and a canvas custom-size
+  re-render (PNG/WebP/AVIF-if-supported; checks `blob.type` and never labels a
+  fallback as the requested format). No upload or third-party origin is used.
+- Licensing/trademark: nominative use, NOTICE with takedown process. Owner
+  decision (2026-12-18, issue #6): brand marks ship directly; a legal complaint
+  replaces the mark and updates the registry without component changes.
 
 ### Calculator custom models
 

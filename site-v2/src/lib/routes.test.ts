@@ -9,6 +9,8 @@ describe("route contract", () => {
     expect(parseRoute("/models/")).toEqual({ name: "browse" });
     expect(parseRoute("/calculator")).toEqual({ name: "calculator" });
     expect(parseRoute("/calculator/")).toEqual({ name: "calculator" });
+    expect(parseRoute("/icons")).toEqual({ name: "icons" });
+    expect(parseRoute("/icons/")).toEqual({ name: "icons" });
     expect(parseRoute("/search")).toEqual({ name: "browse" });
     expect(parseRoute("/nope")).toEqual({ name: "not-found" });
   });
@@ -68,6 +70,7 @@ describe("route contract", () => {
 
   it("canonicalizes to the production origin", () => {
     expect(canonicalFor("/")).toBe("https://models.jixoai.com/");
+    expect(canonicalFor("/icons")).toBe("https://models.jixoai.com/icons/");
     expect(canonicalFor("/models")).toBe("https://models.jixoai.com/models/");
     expect(canonicalFor("/models/deepseek/deepseek-flash")).toBe(
       "https://models.jixoai.com/models/deepseek/deepseek-flash/",

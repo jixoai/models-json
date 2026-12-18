@@ -1,6 +1,7 @@
 # models-json site v2: 图标来源、静态矩阵与响应式加载设计
-Status: research and design proposal (docs only). No product code, catalog data,
-schema, or build script is changed.
+Status: research and design proposal (2026-12-17); the brand-icon slice was
+implemented in `site-v2/` on 2026-12-18 (see "Implementation status" below).
+No catalog data or schema is changed.
 
 - Owner issue: [jixoai/keel#428](https://github.com/jixoai/keel/issues/428)
   (the task text said `models-json#428`; the real issue is in `jixoai/keel`)
@@ -14,6 +15,37 @@ schema, or build script is changed.
 Evidence labels: **[已验证]** official docs/package metadata read on 2026-12-17;
 **[实测]** reproduced in this worktree; **[建议]** design recommendation;
 **[UNVERIFIED]** must be checked in implementation.
+
+## Implementation status (2026-12-18)
+
+- Owner decision (issue #6): this is a fully MIT, public-good service; brand
+  marks ship directly (nominative use + NOTICE/LICENSE + takedown on complaint).
+  AVIF is optional/experimental. Implemented in `site-v2/`, not `site/`.
+- Sources: 16 creator marks matching `dist/creators/catalog.json` iconNames,
+  vendored under `site-v2/icons/src/` from
+  `@lobehub/icons-static-svg@1.107.0` (MIT); registry at
+  `site-v2/icons/registry.json`; `site-v2/icons/{LICENSE-lobe-icons,NOTICE}`.
+  Generation-specific marks (kimi/qwen/doubao/etc.) are deferred until the
+  catalog data references them; the multi-source Simple Icons/Gilbarbara
+  fallback is not needed for these 16 marks.
+- Build: `scripts/build-icons.mjs` normalizes the SVGs and renders
+  `32,48,64,96,128,192,256,512` px in PNG, WebP lossless, AVIF lossless and
+  AVIF q60 from the vector; outputs `site-v2/public/icons/<icon>/<hash8>/…`,
+  stable aliases, `/icons/manifest.json` and `/icons/<icon>/manifest.json`.
+  `scripts/build-icons.mjs --check` verifies hashes, magic bytes, pixel sizes
+  and alpha (when sharp is present), manifests, orphan files and the generated
+  compact TS module; CI runs it after the frozen install. Measured output:
+  16 icons, 1,075 files, 2.03 MB of variant bytes (single path).
+- UI: `ModelIcon` renders color marks with `<picture>` (SVG → WebP srcset →
+  PNG), mono marks (`openai`, `xai`) with a CSS mask, and a neutral monogram
+  fallback when missing; used on model cards and the model detail header.
+  `/icons/` implements search/filter, preview, row/column/cell/range selection,
+  presets, URL state, single download/copy, lazy `client-zip` ZIPs with
+  selection manifest + LICENSE + NOTICE, and a canvas custom-size re-render
+  that checks `blob.type`. No upload or third-party origin.
+- Deferred: generation marks, usage audit/old hash cleanup, optional fixed
+  bundles/CDN long-cache; GitHub Pages MIME for webp/avif is checked after
+  deploy (see PR evidence).
 ## 0. 结论先行
 | 领域 | 决策 |
 | --- | --- |

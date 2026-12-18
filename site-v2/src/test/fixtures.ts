@@ -15,6 +15,8 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
     family: model.family,
     contextWindow: model.capabilities.contextWindow ?? null,
     releaseDate: model.capabilities.releaseDate ?? null,
+    ...(model.vendor !== undefined ? { vendor: model.vendor ?? null } : {}),
+    ...(model.iconName !== undefined ? { iconName: model.iconName ?? null } : {}),
     pricing: baseline
       ? {
           input: baseline.input ?? null,
@@ -92,6 +94,8 @@ export const testModels: CatalogModelDetail[] = [
       sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing",
       status: "official-time-tiers",
     },
+    vendor: "deepseek",
+    iconName: "deepseek",
     sources: ["deepseek-pricing", "models.dev"],
   },
   {
@@ -121,6 +125,8 @@ export const testModels: CatalogModelDetail[] = [
       ],
       source: "models.dev",
     },
+    vendor: "minimax",
+    iconName: "minimax",
     sources: ["models.dev"],
   },
   {
@@ -141,6 +147,8 @@ export const testModels: CatalogModelDetail[] = [
       tiers: [],
       source: "openrouter-models-json",
     },
+    vendor: "minimax",
+    iconName: "minimax",
     sources: ["models.dev", "openrouter-models-json"],
   },
   {
@@ -160,6 +168,8 @@ export const testModels: CatalogModelDetail[] = [
       tiers: [],
       source: null,
     },
+    vendor: "example",
+    iconName: null,
     sources: [],
   },
 ];
@@ -241,6 +251,76 @@ export const testMeta: CatalogMeta = {
   payloads: {},
 };
 
+const ICON_SIZES_FIXTURE = [32, 48, 64, 96, 128, 192, 256, 512];
+const ICON_INDEX_FIXTURE = {
+  schemaVersion: 1,
+  sourceVersion: "@lobehub/icons-static-svg@1.107.0",
+  sourceUrl: "https://github.com/lobehub/lobe-icons",
+  generatedAt: "2026-12-18",
+  license: "/icons/LICENSE-lobe-icons",
+  notice: "/icons/NOTICE",
+  trademarkNotice:
+    "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively; no endorsement is claimed.",
+  sizes: ICON_SIZES_FIXTURE,
+  formats: ["svg", "png", "webp", "avif", "avif-q60"],
+  icons: [
+    { iconName: "deepseek", displayName: "DeepSeek", vendorIds: ["deepseek"], kind: "brand", ink: "color", license: "MIT", sourceHash: "e93b1cf3", manifest: "/icons/deepseek/manifest.json" },
+    { iconName: "minimax", displayName: "MiniMax", vendorIds: ["minimax"], kind: "brand", ink: "color", license: "MIT", sourceHash: "11aa22bb", manifest: "/icons/minimax/manifest.json" },
+    { iconName: "openai", displayName: "OpenAI", vendorIds: ["openai"], kind: "brand", ink: "mono", license: "MIT", sourceHash: "33cc44dd", manifest: "/icons/openai/manifest.json" },
+  ],
+};
+
+function iconDetailFixture(iconName: string): Record<string, unknown> | null {
+  const entry = ICON_INDEX_FIXTURE.icons.find((icon) => icon.iconName === iconName);
+  if (!entry) return null;
+  const hash = entry.sourceHash;
+  const variants: Array<Record<string, unknown>> = [
+    {
+      format: "svg",
+      path: "/icons/" + iconName + "/" + hash + "/vector.svg",
+      stablePath: "/icons/" + iconName + "/vector.svg",
+      bytes: 200,
+      sha256: "a".repeat(64),
+    },
+  ];
+  for (const format of ["png", "webp", "avif", "avif-q60"]) {
+    for (const size of ICON_SIZES_FIXTURE) {
+      const ext = format === "avif-q60" ? "avif" : format;
+      const file =
+        format === "avif-q60" ? size + "-q60.avif" : size + "." + ext;
+      variants.push({
+        format,
+        size,
+        path: "/icons/" + iconName + "/" + hash + "/" + file,
+        stablePath: "/icons/" + iconName + "/" + file,
+        bytes: 100,
+        sha256: "b".repeat(64),
+      });
+    }
+  }
+  return {
+    schemaVersion: 1,
+    iconName,
+    displayName: entry.displayName,
+    vendorIds: entry.vendorIds,
+    kind: entry.kind,
+    ink: entry.ink,
+    viewBox: "0 0 24 24",
+    sourceHash: hash,
+    sourceSha256: hash + "0".repeat(56),
+    attribution: {
+      license: "MIT",
+      copyright: "Copyright (c) 2023 LobeHub",
+      source: "https://github.com/lobehub/lobe-icons",
+      sourceUrl: "@lobehub/icons-static-svg@1.107.0/icons/" + iconName + ".svg",
+      notice: "/icons/LICENSE-lobe-icons",
+      trademark: entry.displayName + " is a trademark of its owner; used nominatively.",
+      trademarkNotice: ICON_INDEX_FIXTURE.trademarkNotice,
+    },
+    variants,
+  };
+}
+
 function json(data: unknown, status = 200) {
   return {
     ok: status >= 200 && status < 300,
@@ -277,6 +357,12 @@ export function installFetchMock() {
     if (shardMatch) {
       const shard = Number.parseInt(shardMatch[1], 16);
       return json({ schemaVersion: 1, shard, models: shards.get(shard) || [] });
+    }
+    if (path === "/icons/manifest.json") return json(ICON_INDEX_FIXTURE);
+    const iconMatch = /^\/icons\/([a-z0-9-]+)\/manifest\.json$/.exec(path);
+    if (iconMatch) {
+      const detail = iconDetailFixture(iconMatch[1]);
+      if (detail) return json(detail);
     }
     void shardName;
     return json({ error: "not found" }, 404);

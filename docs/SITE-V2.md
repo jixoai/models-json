@@ -297,14 +297,16 @@ requests to another origin.
 
 Slice 2 lowers the data column by switching site-v2 to the creator-only catalog:
 187 models, 17 official providers, search index 53,628 bytes raw / 5,362 bytes
-gzip (level 9), meta 7,460 bytes raw / 2,712 bytes gzip and name index 14,038
-bytes raw / 2,378 bytes gzip at the 2026-12-18 creator snapshot (including the
-time-tier follow-ups; re-measure after later slices). For detail shards, the
+gzip (level 9), meta 7,665 bytes raw / 2,750 bytes gzip (featured rows carry
+vendor/iconName and defaultTimeTier) and name index 14,038 bytes raw / 2,378
+bytes gzip at the 2026-12-18 creator snapshot. The icon slice adds a committed
+static asset matrix (not in the initial route payload): 16 creator marks, 1,075
+files, 2.03 MB of variant bytes (single path; stable aliases and manifests add
+disk copies) with per-icon models served on demand. For detail shards, the
 largest by raw size is `1f.json` at 12,722 bytes raw / 1,604 bytes gzip, while
 the largest by gzip is `05.json` at 10,551 bytes raw / 1,746 bytes gzip; the
 budget uses the max gzip shard (1,746 bytes). The budgets above are unchanged
-ceilings, not targets to fill; they leave room for the 12-locale and icon
-slices.
+ceilings, not targets to fill; they leave room for the 12-locale slice.
 
 Enforcement:
 
@@ -1624,6 +1626,36 @@ when only time tiers exist). The 2026-12-18 creator snapshot has no model with
 both context and time tiers, so the combo layering is covered by a dedicated
 pricing fixture test.
 
+### 9.7 Brand icon implementation (2026-12-18)
+
+The brand icon slice is implemented in the `site-v2/` architecture:
+
+- `site-v2/icons/src/<iconName>.svg` holds the normalized vendored vectors
+  from `@lobehub/icons-static-svg@1.107.0` (MIT); `site-v2/icons/registry.json`
+  records source/license/trademark/vendorIds; `LICENSE-lobe-icons` and `NOTICE`
+  are copied to `/icons/` and ZIPs. The current set is the 16 catalog creator
+  `iconName` marks (`alibaba`, `anthropic`, `bytedance`, `cohere`, `deepseek`,
+  `google`, `meta`, `minimax`, `mistral`, `moonshot`, `openai`, `perplexity`,
+  `stepfun`, `tencent`, `xai`, `zhipu`); generation-specific marks are deferred
+  with the catalog data that would reference them.
+- `scripts/build-icons.mjs` renders `32,48,64,96,128,192,256,512` px in PNG,
+  WebP lossless, AVIF lossless (optional/experimental per Owner) and AVIF q60
+  from the vector, writing hashed and stable paths, per-icon manifests and the
+  index `/icons/manifest.json`; `--check` verifies files/hashes/dimensions/
+  manifests/orphans/generated TS and runs in the PR and Pages workflows after a
+  frozen install.
+- `ModelIcon` renders color marks as `<picture>` (SVG → WebP `srcset`+`sizes`
+  → PNG; fixed dimensions; lazy by default, eager/high for the detail heading)
+  and mono marks with a CSS mask; any missing icon falls back to a neutral
+  monogram. The `/icons/` route provides search/filter, preview, matrix
+  selection (cell/row/column/range, presets), URL state, single download/copy,
+  lazy `client-zip` browser ZIPs (selection manifest + LICENSE + NOTICE, >512
+  files or >25 MB confirmation) and canvas custom-size re-renders that verify
+  `blob.type`. Measured matrix: 16 icons, 1,075 files, 2.03 MB variant bytes.
+- Licensing/trademark: nominative use with NOTICE/LICENSE and a takedown path;
+  Owner decision (issue #6, 2026-12-18) is to ship the marks directly and
+  replace/remove on complaint without component changes.
+
 ## 10. Open questions for the Owner
 
 These are the only decisions that materially change the plan and cannot be
@@ -1708,7 +1740,7 @@ Internationalization:
   10,399 to 187 until the creator set grows.
 - Current site build: `node scripts/build-site.mjs --out /tmp/models-json-site-current`
   produced 55 files and 9.5 MB.
-- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 93 passed (including the calculator custom-model, time-tier and follow-up tests).
+- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 98 passed (including calculator custom-model/time-tier/follow-up and icon tests); `node scripts/build-icons.mjs --check` passes.
 - Name-only index: 10,387 rows of `[displayName, provider, id, kind]` serialize
   to 0.62 MB raw and 93.0 KB gzip. Adding vendor and iconName fields (measured
   with family values as a proxy) gives 0.85 MB raw and 112 KB gzip; this is the

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "deepseek",
+  "displayName": "DeepSeek",
+  "vendorIds": [
+    "deepseek"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "e93b1cf3",
+  "sourceSha256": "e93b1cf3e9c54f1b8453b6beebb873a4faa52e773386f8d1cb231a4ba4addbf7",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/deepseek-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "DeepSeek is a trademark of DeepSeek; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/deepseek/e93b1cf3/vector.svg",
+      "stablePath": "/icons/deepseek/vector.svg",
+      "bytes": 2085,
+      "sha256": "e93b1cf3e9c54f1b8453b6beebb873a4faa52e773386f8d1cb231a4ba4addbf7"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/deepseek/e93b1cf3/32.png",
+      "stablePath": "/icons/deepseek/32.png",
+      "bytes": 1164,
+      "sha256": "744a8c04375bf26ce1bb9421cb1add75a7c15b34ed1f10684fbb7dcef2e1d505"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/deepseek/e93b1cf3/48.png",
+      "stablePath": "/icons/deepseek/48.png",
+      "bytes": 1766,
+      "sha256": "7f5f8cdfd80461cf79bab5eb5954c08f7084d17f51fbbd208a45d9b737c6fff2"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/deepseek/e93b1cf3/64.png",
+      "stablePath": "/icons/deepseek/64.png",
+      "bytes": 2393,
+      "sha256": "ec6612fab81447f715ace6c6381bfe162330f93b6752392f5926bb02381aeb06"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/deepseek/e93b1cf3/96.png",
+      "stablePath": "/icons/deepseek/96.png",
+      "bytes": 3507,
+      "sha256": "92f3456a98149ad0603025953ef6c1c139b01d91bab2920659b1003e0976f2b9"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/deepseek/e93b1cf3/128.png",
+      "stablePath": "/icons/deepseek/128.png",
+      "bytes": 4784,
+      "sha256": "cf80b2efa5c50782109c616073169c08ef20e55b64230d32349940e1d8d0b14f"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/deepseek/e93b1cf3/192.png",
+      "stablePath": "/icons/deepseek/192.png",
+      "bytes": 7248,
+      "sha256": "a13179d40b6c86b5597208d65bd09377f47b1ff2ddbdeaa4a276f7daf433ce0e"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/deepseek/e93b1cf3/256.png",
+      "stablePath": "/icons/deepseek/256.png",
+      "bytes": 9849,
+      "sha256": "6a9028a8b193e1cc2fe7bed15b3abd1d42b43f73d3c801d5b21b49ba71256fad"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/deepseek/e93b1cf3/512.png",
+      "stablePath": "/icons/deepseek/512.png",
+      "bytes": 21409,
+      "sha256": "a8af3da3153c95ac6df4eac54d93922709163ddff172fe422351173035b88040"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/deepseek/e93b1cf3/32.webp",
+      "stablePath": "/icons/deepseek/32.webp",
+      "bytes": 586,
+      "sha256": "6fc36f90ffc1017e043736a3268c5a5660aec3600ad46d755ba91dd8ed435d45"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/deepseek/e93b1cf3/48.webp",
+      "stablePath": "/icons/deepseek/48.webp",
+      "bytes": 858,
+      "sha256": "5b0667b9a0455b1160da83c493d3fffac422e93678bd66d3ee3f9ffe817cd645"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/deepseek/e93b1cf3/64.webp",
+      "stablePath": "/icons/deepseek/64.webp",
+      "bytes": 1074,
+      "sha256": "981d48804e61e2deb04d701c35a70d735f8171ee3df23e72c66b475b1575dee2"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/deepseek/e93b1cf3/96.webp",
+      "stablePath": "/icons/deepseek/96.webp",
+      "bytes": 1498,
+      "sha256": "c18608d5c22e31e24e69eb30ce5c2f6286a0b176e0cdbf596d0a0623433870ef"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/deepseek/e93b1cf3/128.webp",
+      "stablePath": "/icons/deepseek/128.webp",
+      "bytes": 1950,
+      "sha256": "948f450d8950d9bed299ca33b2a84c56a788efc5141d48eee22840e0f5ad5d6d"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/deepseek/e93b1cf3/192.webp",
+      "stablePath": "/icons/deepseek/192.webp",
+      "bytes": 2814,
+      "sha256": "22c851c5f4c052379878e0bc914c379cf86ababd71be5c078c53b44b8deffd46"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/deepseek/e93b1cf3/256.webp",
+      "stablePath": "/icons/deepseek/256.webp",
+      "bytes": 3656,
+      "sha256": "2570d20d181fb443052f136f224407cd82ec982ecc90c96372913391c0807803"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/deepseek/e93b1cf3/512.webp",
+      "stablePath": "/icons/deepseek/512.webp",
+      "bytes": 7236,
+      "sha256": "b7beded650d9ecf6bb932382cf88846bd871f57770e613a28879819caaeb7c8e"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/deepseek/e93b1cf3/32.avif",
+      "stablePath": "/icons/deepseek/32.avif",
+      "bytes": 1909,
+      "sha256": "9ce42489c89482586abd414b0e17647c105adf396aa6e7ae5ae8267f8eaa9a4f"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/deepseek/e93b1cf3/48.avif",
+      "stablePath": "/icons/deepseek/48.avif",
+      "bytes": 2459,
+      "sha256": "cd7d74ce84aba4ffebcb51a5da569f69513c1d77a65a5913e0de6688fbd16435"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/deepseek/e93b1cf3/64.avif",
+      "stablePath": "/icons/deepseek/64.avif",
+      "bytes": 3231,
+      "sha256": "1bbd05906d36f1f5737755f63eed4fe24144581a75cbdf4fb391a32a68e027a4"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/deepseek/e93b1cf3/96.avif",
+      "stablePath": "/icons/deepseek/96.avif",
+      "bytes": 4804,
+      "sha256": "30265977d803f4cdc2abf9b56fe0b03d3f6ac404a37ac018ef45fa1bdff93d57"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/deepseek/e93b1cf3/128.avif",
+      "stablePath": "/icons/deepseek/128.avif",
+      "bytes": 6255,
+      "sha256": "65f434d8214211c2c24733ed91fd0d01f25c59d5841b79d41a35396dee2fcd73"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/deepseek/e93b1cf3/192.avif",
+      "stablePath": "/icons/deepseek/192.avif",
+      "bytes": 9533,
+      "sha256": "1e5ddb94d479803975be38faa88b2f81bf1ae9c30203dfa115720c23977deb9a"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/deepseek/e93b1cf3/256.avif",
+      "stablePath": "/icons/deepseek/256.avif",
+      "bytes": 12154,
+      "sha256": "23ec5f8bfd95ede412ad5fe70ee5e289b89b0ba8094287f2a5d32868cedc138b"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/deepseek/e93b1cf3/512.avif",
+      "stablePath": "/icons/deepseek/512.avif",
+      "bytes": 24029,
+      "sha256": "5d59b7dadc2191771bce3b26898d4df0e443d9113af09e3c55d6c1ca3c98d218"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/deepseek/e93b1cf3/32-q60.avif",
+      "stablePath": "/icons/deepseek/32-q60.avif",
+      "bytes": 849,
+      "sha256": "85e67c517150c63d65c3c9eddf06f13530a59664f94e6364ee6f756d4d17b826"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/deepseek/e93b1cf3/48-q60.avif",
+      "stablePath": "/icons/deepseek/48-q60.avif",
+      "bytes": 1077,
+      "sha256": "b1ca444c43221c93beecfee7153469b1d4e1a8c145508aa126fea9ab6141ddb6"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/deepseek/e93b1cf3/64-q60.avif",
+      "stablePath": "/icons/deepseek/64-q60.avif",
+      "bytes": 1303,
+      "sha256": "518f9e2e7e355eec010eefad3b385b85ef91349153a8babb8d8b22bc80d3cbcf"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/deepseek/e93b1cf3/96-q60.avif",
+      "stablePath": "/icons/deepseek/96-q60.avif",
+      "bytes": 1736,
+      "sha256": "b2c229d3a23cd6b8833cb59f8180dfac810431f13570734919a2d5e8dc433ea4"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/deepseek/e93b1cf3/128-q60.avif",
+      "stablePath": "/icons/deepseek/128-q60.avif",
+      "bytes": 2162,
+      "sha256": "fe74cd6e594f2f10c59c250b4e6643a974f6d0a841e9daa9de3cacec54cdfa91"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/deepseek/e93b1cf3/192-q60.avif",
+      "stablePath": "/icons/deepseek/192-q60.avif",
+      "bytes": 3146,
+      "sha256": "869cee0462458769b90fa87df6278de03017380c002650475bd693d2590313eb"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/deepseek/e93b1cf3/256-q60.avif",
+      "stablePath": "/icons/deepseek/256-q60.avif",
+      "bytes": 4039,
+      "sha256": "6b2d127155139f12c2b46eaeaaa7f0e2721ee312e6c3ff1639afd2e039083409"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/deepseek/e93b1cf3/512-q60.avif",
+      "stablePath": "/icons/deepseek/512-q60.avif",
+      "bytes": 7528,
+      "sha256": "9ad5a1f381f8e3d1e6c6736d37df43a87caae4542e7dd3b117129cbe50e83ca5"
+    }
+  ]
+}

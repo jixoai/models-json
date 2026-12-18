@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "bytedance",
+  "displayName": "ByteDance",
+  "vendorIds": [
+    "bytedance"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "5648e57f",
+  "sourceSha256": "5648e57fa16326c99910c6e03b9c3cd29e8c18c4050636c2b2a2b024f182d706",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/bytedance-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "ByteDance and Doubao are trademarks of ByteDance; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/bytedance/5648e57f/vector.svg",
+      "stablePath": "/icons/bytedance/vector.svg",
+      "bytes": 873,
+      "sha256": "5648e57fa16326c99910c6e03b9c3cd29e8c18c4050636c2b2a2b024f182d706"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/bytedance/5648e57f/32.png",
+      "stablePath": "/icons/bytedance/32.png",
+      "bytes": 667,
+      "sha256": "fb5176d485bf5ed1d379af1b09dbec2b85a7361d34cbce74d12df4c535e0a713"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/bytedance/5648e57f/48.png",
+      "stablePath": "/icons/bytedance/48.png",
+      "bytes": 842,
+      "sha256": "5d12047ed1952aa70f3a2e5360d7fe8858486c7b05b43aca7216085a5cde8744"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/bytedance/5648e57f/64.png",
+      "stablePath": "/icons/bytedance/64.png",
+      "bytes": 1168,
+      "sha256": "e710135390cea6f3da1a8b231f8593403147762edec4ca3a01c41691ea5507d9"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/bytedance/5648e57f/96.png",
+      "stablePath": "/icons/bytedance/96.png",
+      "bytes": 1621,
+      "sha256": "16897748e0dd5f6e41579cd8bb7c1bd1ab6a13e7bc95020e27ea9329a380d2d5"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/bytedance/5648e57f/128.png",
+      "stablePath": "/icons/bytedance/128.png",
+      "bytes": 2134,
+      "sha256": "82f62930ac4ef053394249ce508e1458d31ab255f7fc198c100a81e789e2f5a7"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/bytedance/5648e57f/192.png",
+      "stablePath": "/icons/bytedance/192.png",
+      "bytes": 2960,
+      "sha256": "29037ff72703f5e3ddd08595e842da09124065fb3f78bca42ed81d4e1ddbf9f3"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/bytedance/5648e57f/256.png",
+      "stablePath": "/icons/bytedance/256.png",
+      "bytes": 4100,
+      "sha256": "8162db9e309d4e50da29e88e9897bbf200777d05ba770bd426cb78a450de7bd4"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/bytedance/5648e57f/512.png",
+      "stablePath": "/icons/bytedance/512.png",
+      "bytes": 8408,
+      "sha256": "14a40df149c16202579c34222034cbb60af79641340815f935b0983bc8f4c8ab"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/bytedance/5648e57f/32.webp",
+      "stablePath": "/icons/bytedance/32.webp",
+      "bytes": 514,
+      "sha256": "25f0290b5d8033618e14b947f3855ca4e56ab5285c807ab48e3788b0741a95f3"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/bytedance/5648e57f/48.webp",
+      "stablePath": "/icons/bytedance/48.webp",
+      "bytes": 644,
+      "sha256": "b7ec3810c17b8fec7a556d6f179b43083810ac166dd32c5e2a948bbbed95263b"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/bytedance/5648e57f/64.webp",
+      "stablePath": "/icons/bytedance/64.webp",
+      "bytes": 896,
+      "sha256": "5c70dac1a7ca13d92bda587c037ef3c8718bc76ce060ff995155ed18d4dfd7ed"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/bytedance/5648e57f/96.webp",
+      "stablePath": "/icons/bytedance/96.webp",
+      "bytes": 1154,
+      "sha256": "692300142f45dc2de9bd708a37c1e96c2738faa0e548808e6ca8d7f85dcf8f36"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/bytedance/5648e57f/128.webp",
+      "stablePath": "/icons/bytedance/128.webp",
+      "bytes": 1642,
+      "sha256": "d0158858be8b484a15000d880a9b319f1f7d714c04207ea7f250cea701592bb4"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/bytedance/5648e57f/192.webp",
+      "stablePath": "/icons/bytedance/192.webp",
+      "bytes": 2168,
+      "sha256": "be62e703efabf89b42916a76a99fe4f5751507fb2341c1af08e6d7fa51e35a8a"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/bytedance/5648e57f/256.webp",
+      "stablePath": "/icons/bytedance/256.webp",
+      "bytes": 2910,
+      "sha256": "d26526e3928f8a4162ba4ae5538f0c1073eb01823b823b20b59e1ff969e5b86c"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/bytedance/5648e57f/512.webp",
+      "stablePath": "/icons/bytedance/512.webp",
+      "bytes": 5128,
+      "sha256": "75b6a2d7926328bd585fa87a937e2b6358712697156c13955262684b254c1551"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/bytedance/5648e57f/32.avif",
+      "stablePath": "/icons/bytedance/32.avif",
+      "bytes": 1167,
+      "sha256": "c95e83b597a85978c9d0f815a23d6d6a4521ee9157b07c4dc47e580372a966df"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/bytedance/5648e57f/48.avif",
+      "stablePath": "/icons/bytedance/48.avif",
+      "bytes": 1432,
+      "sha256": "3ba8f1749a4009ddf779e4ed6e798961244b7fabc8709c18fadbd7450e7b27bf"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/bytedance/5648e57f/64.avif",
+      "stablePath": "/icons/bytedance/64.avif",
+      "bytes": 1795,
+      "sha256": "696d7a529e92c89a01bc1478ba47eed847e771768ee3baaa2f733464d22983e8"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/bytedance/5648e57f/96.avif",
+      "stablePath": "/icons/bytedance/96.avif",
+      "bytes": 2378,
+      "sha256": "09c269a2b44d6af7e6e76c2294a5ecbd0cb52b6bbce2e78cfbf83d1dd634deb9"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/bytedance/5648e57f/128.avif",
+      "stablePath": "/icons/bytedance/128.avif",
+      "bytes": 2958,
+      "sha256": "66804ad8af176e151c2cb0372ae6e03b5901af82b0cebd195843945eb9e378d4"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/bytedance/5648e57f/192.avif",
+      "stablePath": "/icons/bytedance/192.avif",
+      "bytes": 3914,
+      "sha256": "b1b23375713414aa6b60ad7d4ef80999950dfe86f4cb5111e40e4e4dee5d14cd"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/bytedance/5648e57f/256.avif",
+      "stablePath": "/icons/bytedance/256.avif",
+      "bytes": 5257,
+      "sha256": "61a8ef7a0e0f46bf7daa02700c5804490d85b1db1e099f397622dc249191da2d"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/bytedance/5648e57f/512.avif",
+      "stablePath": "/icons/bytedance/512.avif",
+      "bytes": 9393,
+      "sha256": "5a9899d2ace2e70e4d140b4f2434afcd773bf3b616aaa79355c8626a5f854ba0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/bytedance/5648e57f/32-q60.avif",
+      "stablePath": "/icons/bytedance/32-q60.avif",
+      "bytes": 668,
+      "sha256": "43f38d31e1bfa267cf807f0c80524c4a8a36d2d95ed1831758562367a5ab20ac"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/bytedance/5648e57f/48-q60.avif",
+      "stablePath": "/icons/bytedance/48-q60.avif",
+      "bytes": 791,
+      "sha256": "18ee8a191c0843691cdbb84ed06755fd98b4ae9d34e8c1141f765bd83ff0a5c6"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/bytedance/5648e57f/64-q60.avif",
+      "stablePath": "/icons/bytedance/64-q60.avif",
+      "bytes": 840,
+      "sha256": "05d982c8c7f53e3f55704e799ba498e2496f644593bf4e2ec481a57fc718efe5"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/bytedance/5648e57f/96-q60.avif",
+      "stablePath": "/icons/bytedance/96-q60.avif",
+      "bytes": 1081,
+      "sha256": "9bd932641fdace3de9fea7e174d4d1c51570a6724ce3fb1a676c363980403d11"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/bytedance/5648e57f/128-q60.avif",
+      "stablePath": "/icons/bytedance/128-q60.avif",
+      "bytes": 1091,
+      "sha256": "e6e74f958e76e832db26d62cd1785ab39bfa66802abfe57b2bfc8c5228c323be"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/bytedance/5648e57f/192-q60.avif",
+      "stablePath": "/icons/bytedance/192-q60.avif",
+      "bytes": 1497,
+      "sha256": "43a3c8666fa42d7b470471592d51e80425242df6c5a05aaa014c35f9fd730a87"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/bytedance/5648e57f/256-q60.avif",
+      "stablePath": "/icons/bytedance/256-q60.avif",
+      "bytes": 1650,
+      "sha256": "f0cca60b137eb1035147845dc278548c2ec9b274ba393d07156b228d9a87b7bf"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/bytedance/5648e57f/512-q60.avif",
+      "stablePath": "/icons/bytedance/512-q60.avif",
+      "bytes": 2790,
+      "sha256": "c68cded122ad205105f22bd2a5b2964d22e2bd7690918ad0fc55fa30f043442c"
+    }
+  ]
+}

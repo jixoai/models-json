@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "anthropic",
+  "displayName": "Anthropic (Claude)",
+  "vendorIds": [
+    "anthropic"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "aefd539d",
+  "sourceSha256": "aefd539dc3a69c8100205303945f69557d7228bfff7b2097e6153e43ea32e3d6",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Anthropic and Claude are trademarks of Anthropic PBC; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/anthropic/aefd539d/vector.svg",
+      "stablePath": "/icons/anthropic/vector.svg",
+      "bytes": 1619,
+      "sha256": "aefd539dc3a69c8100205303945f69557d7228bfff7b2097e6153e43ea32e3d6"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/anthropic/aefd539d/32.png",
+      "stablePath": "/icons/anthropic/32.png",
+      "bytes": 1669,
+      "sha256": "c8d55af62d10fda7bfbfed1fea3950437057239186f1cf760aeb21a75d6ad719"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/anthropic/aefd539d/48.png",
+      "stablePath": "/icons/anthropic/48.png",
+      "bytes": 2575,
+      "sha256": "c21eef9a6ff622290efd549a7cbbf5b6b0d20cafd86eee5d80ed97fe8f66a39e"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/anthropic/aefd539d/64.png",
+      "stablePath": "/icons/anthropic/64.png",
+      "bytes": 3508,
+      "sha256": "b272c2d96a8e3553579f5489d89d955eb80cdc79bbc29d88787c309e8932c312"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/anthropic/aefd539d/96.png",
+      "stablePath": "/icons/anthropic/96.png",
+      "bytes": 5228,
+      "sha256": "56006ee5dfc4504a611a912909afeb23ec4d2cbbe3fba553c31175ec5dd97663"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/anthropic/aefd539d/128.png",
+      "stablePath": "/icons/anthropic/128.png",
+      "bytes": 7053,
+      "sha256": "6f3aa7d8b1dd802f9335024881838f6ed8d829f6298144f9397b22ea5c49f4c2"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/anthropic/aefd539d/192.png",
+      "stablePath": "/icons/anthropic/192.png",
+      "bytes": 10691,
+      "sha256": "1fc1732580a11fc3cc9f1d7da6055b48a5e77f04221278af2ea9f296b378aa21"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/anthropic/aefd539d/256.png",
+      "stablePath": "/icons/anthropic/256.png",
+      "bytes": 14527,
+      "sha256": "eb5bff8749a589ca14ab63d8c2888e7d916bf2951a8b87c5a9cfbef3e1244ed8"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/anthropic/aefd539d/512.png",
+      "stablePath": "/icons/anthropic/512.png",
+      "bytes": 30497,
+      "sha256": "838c450c410c1b198ee8f68c05844c14f604d6720a1e5f1bf14309d6e955dd2b"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/anthropic/aefd539d/32.webp",
+      "stablePath": "/icons/anthropic/32.webp",
+      "bytes": 850,
+      "sha256": "0953606aaac43367376f579cc41e4024f99bdeb21bd904aa0d098e674af83e7c"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/anthropic/aefd539d/48.webp",
+      "stablePath": "/icons/anthropic/48.webp",
+      "bytes": 1214,
+      "sha256": "ecc2d100c6878ee8bfc0e26bfec87aba1c6d232a4572bfa7f59c3764f29049c8"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/anthropic/aefd539d/64.webp",
+      "stablePath": "/icons/anthropic/64.webp",
+      "bytes": 1576,
+      "sha256": "e536746fd5237acaacbf1d45d8e10f946d463da747d2209ab1eedec4dfffabb2"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/anthropic/aefd539d/96.webp",
+      "stablePath": "/icons/anthropic/96.webp",
+      "bytes": 2236,
+      "sha256": "996ae69ea733beab3fcdbe3a662720cad510b3a627c0bc94a384e4b1551cce01"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/anthropic/aefd539d/128.webp",
+      "stablePath": "/icons/anthropic/128.webp",
+      "bytes": 2908,
+      "sha256": "d3c9cd3ea86fb761612e678b1e75a7c3c7ddadd647b8f209118f2a5e639dfcad"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/anthropic/aefd539d/192.webp",
+      "stablePath": "/icons/anthropic/192.webp",
+      "bytes": 4232,
+      "sha256": "9eccd06084c2f3b9b1c27119f86a0546157b0c983b35a683b0779640a7622d92"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/anthropic/aefd539d/256.webp",
+      "stablePath": "/icons/anthropic/256.webp",
+      "bytes": 5588,
+      "sha256": "27bf5c8557389852052f1e0d7749188408a85a1205d7348fcd670d90a1c97770"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/anthropic/aefd539d/512.webp",
+      "stablePath": "/icons/anthropic/512.webp",
+      "bytes": 11028,
+      "sha256": "38081952a5a9106e10e33fa2a37e1fbf818262d333afcb2fe4d7b3d58f7b7990"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/anthropic/aefd539d/32.avif",
+      "stablePath": "/icons/anthropic/32.avif",
+      "bytes": 2573,
+      "sha256": "ce97f049c803f1690e38a9359810867b3e4806864ff496d63b29019b1f8abb68"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/anthropic/aefd539d/48.avif",
+      "stablePath": "/icons/anthropic/48.avif",
+      "bytes": 3492,
+      "sha256": "fef1dcec66bc1ca5d0a3a9479398033272f81e87a293f137cca9840fe9f3d987"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/anthropic/aefd539d/64.avif",
+      "stablePath": "/icons/anthropic/64.avif",
+      "bytes": 4862,
+      "sha256": "28e864472d1ef84094e7258da656f71ce6c8fc5a4943fef3bbbd727155db3a36"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/anthropic/aefd539d/96.avif",
+      "stablePath": "/icons/anthropic/96.avif",
+      "bytes": 7365,
+      "sha256": "10002371aaaac31be9cc1003d21411515c15b1b699dc1f36e8ac9210a808c47d"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/anthropic/aefd539d/128.avif",
+      "stablePath": "/icons/anthropic/128.avif",
+      "bytes": 9715,
+      "sha256": "f81904ce2ce094dd24a5e9ba5767df4f6c3ef8017926ae169c25b59c7a77af05"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/anthropic/aefd539d/192.avif",
+      "stablePath": "/icons/anthropic/192.avif",
+      "bytes": 14619,
+      "sha256": "adcf12118b231507bbef0be63c73609a6437cc02326fbfe6e66608b1585b476b"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/anthropic/aefd539d/256.avif",
+      "stablePath": "/icons/anthropic/256.avif",
+      "bytes": 19468,
+      "sha256": "9e6eec6a1fd100cf6861ff22835aae5a714bdf8c7d2c930d7892edb6b9ba9ba7"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/anthropic/aefd539d/512.avif",
+      "stablePath": "/icons/anthropic/512.avif",
+      "bytes": 38107,
+      "sha256": "fbeb5d571e83176c18c83651a07927d5a27d72837a9c4aebbd8286e4deef5ac7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/anthropic/aefd539d/32-q60.avif",
+      "stablePath": "/icons/anthropic/32-q60.avif",
+      "bytes": 1054,
+      "sha256": "00125885e529bf53bf464346b8a1c117a4064ea05e06d141c0f79c2e5b86bc70"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/anthropic/aefd539d/48-q60.avif",
+      "stablePath": "/icons/anthropic/48-q60.avif",
+      "bytes": 1327,
+      "sha256": "953e7a69a558edb9691f83242f4b3ccbe7e79159efd9a288d4e4165bdbc08f88"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/anthropic/aefd539d/64-q60.avif",
+      "stablePath": "/icons/anthropic/64-q60.avif",
+      "bytes": 1688,
+      "sha256": "cf12245c4be53d977cf8ea9c3e0e1debfc95807362319339b4c9d0c6ac1cec4f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/anthropic/aefd539d/96-q60.avif",
+      "stablePath": "/icons/anthropic/96-q60.avif",
+      "bytes": 2319,
+      "sha256": "7fb1437e84131862580b35aea1346bfa13827423bcb14bff99d24eff0a34e6d1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/anthropic/aefd539d/128-q60.avif",
+      "stablePath": "/icons/anthropic/128-q60.avif",
+      "bytes": 2964,
+      "sha256": "bb3305316d47be34575ad938988f00073620dd35a0d6d489443be4503343916c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/anthropic/aefd539d/192-q60.avif",
+      "stablePath": "/icons/anthropic/192-q60.avif",
+      "bytes": 4359,
+      "sha256": "d6058fca4b8424e8f9f25ad561f079c3c08d8f2a7a7b753acc8f79e565a0d041"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/anthropic/aefd539d/256-q60.avif",
+      "stablePath": "/icons/anthropic/256-q60.avif",
+      "bytes": 5769,
+      "sha256": "2bd2ff09036c48e8b2ce9e093422001b143fd4551a79800227d9459309a4618a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/anthropic/aefd539d/512-q60.avif",
+      "stablePath": "/icons/anthropic/512-q60.avif",
+      "bytes": 11432,
+      "sha256": "8166f8aad24ce8620fea2de2e491301c2f8dc4fb611aa149222fdb7fff50a8e1"
+    }
+  ]
+}

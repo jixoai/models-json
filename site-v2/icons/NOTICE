@@ -1,0 +1,22 @@
+models-json brand icon attribution and trademark notice
+========================================================
+
+Icon source
+-----------
+The SVG brand marks in /icons/ are derived from LobeHub Icons
+(@lobehub/icons-static-svg 1.107.0), licensed under the MIT License.
+Copyright (c) 2023 LobeHub
+Source: https://github.com/lobehub/lobe-icons
+Full license text: /icons/LICENSE-lobe-icons
+
+All brand names, logos and marks are trademarks of their respective owners.
+They are used here nominatively to identify the models, creators and vendors
+being discussed. No endorsement, sponsorship or affiliation is claimed.
+
+Takedown / complaint process
+----------------------------
+If you are a trademark owner and want a mark changed or removed, open an issue
+or contact the repository owner. The mark is replaced by a neutral monogram
+placeholder (or an explicitly licensed replacement) and the icon registry is
+updated without component code changes. The stable /icons/<iconName>/ URLs
+make the replacement transparent to the site.

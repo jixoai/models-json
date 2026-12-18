@@ -168,6 +168,66 @@ describe("site routes", () => {
     expect(within(card).queryByText("Baseline only")).not.toBeInTheDocument();
   });
 
+  it("renders creator brand marks with a picture srcset and a neutral fallback", async () => {
+    const first = renderApp("/models/deepseek/deepseek-flash/");
+    await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
+    const picture = document.querySelector("picture.model-icon");
+    expect(picture).not.toBeNull();
+    const img = picture?.querySelector("img");
+    expect(img).toHaveAttribute("src", expect.stringContaining("/icons/deepseek/e93b1cf3/"));
+    expect(img).toHaveAttribute("width", "48");
+    expect(img).toHaveAttribute("height", "48");
+    expect(img).toHaveAttribute("loading", "eager");
+    expect(picture?.querySelector('source[type="image/svg+xml"]')?.getAttribute("srcset")).toBe(
+      "/icons/deepseek/e93b1cf3/vector.svg",
+    );
+    expect(picture?.querySelector('source[type="image/webp"]')?.getAttribute("srcset")).toContain(
+      "/icons/deepseek/e93b1cf3/48.webp 48w",
+    );
+    first.unmount();
+
+    renderApp("/models/example/unpriced-model/");
+    await screen.findByRole("heading", { level: 1, name: "Unpriced Model" });
+    const fallback = document.querySelector(".model-icon-fallback");
+    expect(fallback).not.toBeNull();
+    expect(fallback?.textContent?.toLowerCase()).toBe("e");
+    expect(fallback).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("shows brand marks on home model cards", async () => {
+    renderApp("/");
+    await screen.findByRole("heading", { level: 1, name: /Every model/ });
+    const title = (await screen.findAllByText("DeepSeek V4.1 Flash"))[0];
+    const card = title.closest("a") as HTMLElement;
+    expect(card).not.toBeNull();
+    expect(card.querySelector("picture.model-icon")).not.toBeNull();
+    expect(card.querySelector('source[type="image/svg+xml"]')?.getAttribute("srcset")).toContain(
+      "/icons/deepseek/",
+    );
+    expect(within(card).getByText("Off-peak input / 1M")).toBeInTheDocument();
+  });
+
+  it("renders the icon service with matrix selection and monochrome preview", async () => {
+    const user = userEvent.setup();
+    renderApp("/icons/?icon=deepseek");
+    expect(await screen.findByRole("heading", { level: 1, name: "Brand icon service" })).toBeInTheDocument();
+    expect(await screen.findByText(/Static matrix files/)).toBeInTheDocument();
+    expect(screen.getByText(/3 of 3 creator marks/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "SVG 32 px" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/4 files · 500 bytes selected/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Favicon set" }));
+    expect(await screen.findByText(/3 files · 300 bytes selected/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "PNG 32 px" }));
+    expect(await screen.findByText(/2 files · 200 bytes selected/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "PNG 32 px" })).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(screen.getByRole("button", { name: /openai/i }));
+    expect(await screen.findByText(/Preview ink: light/)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "OpenAI logo" })).toBeInTheDocument();
+    expect(screen.getByText(/OpenAI is a trademark of its owner/)).toBeInTheDocument();
+  });
+
   it("keeps baseline and tier pricing tables in one scroll container on a tiered model", async () => {
     renderApp("/models/minimax/MiniMax-M3/");
     expect(await screen.findByRole("heading", { level: 1, name: "MiniMax-M3" })).toBeInTheDocument();

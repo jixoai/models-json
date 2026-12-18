@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { to: "/models/", label: "Models" },
   { to: "/calculator/", label: "Calculator" },
+  { to: "/icons/", label: "Icons" },
 ];
 
 function navLinkClass(isActive: boolean): string {
