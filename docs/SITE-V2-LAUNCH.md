@@ -56,10 +56,11 @@ generated from the manifest.
   horizontal overflow; document `lang`/`dir`, title, description, canonical,
   main heading, image width/height/alt, interactive accessible names and form
   control labels all pass; no debug/fixture text matched.
-- **LCP**: max 424 ms locally (all cells < 2.0 s target).
-- **CLS**: max 0.0327 (all cells < 0.05 target). The footer is rendered only
-  with the Suspense-rendered page and the main shell reserves
-  `calc(100svh - 8rem)`, so the initial loading shell does not push visible
+- **LCP**: max 408 ms locally (all cells < 2.0 s target).
+- **CLS**: max 0.0325 (all cells < 0.05 target). The footer is rendered only
+  with the Suspense-resolved page, the main shell reserves
+  `calc(100svh - 3rem)`, and the calculator featured quick-picks render only
+  after the picker is focused/searched, so loading data does not push visible
   content.
 - **INP**: not measured synthetically in this local audit; it needs field or a
   dedicated synthetic interaction harness. Recorded as a residual follow-up.
