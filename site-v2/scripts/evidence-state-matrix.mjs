@@ -177,6 +177,9 @@ async function captureCell(context, theme, viewport, route, state) {
   const page = await context.newPage();
   const consoleErrors = [];
   page.on("console", (message) => {
+    // Aborting the same-origin request is the real error-state trigger; the
+    // browser's expected net::ERR_FAILED resource log is not an app error.
+    if (state === "error" && /Failed to load resource: net::ERR_FAILED/.test(message.text())) return;
     if (message.type() === "error") consoleErrors.push({ theme, width: viewport.width, route: route.key, state, text: message.text() });
   });
   page.on("pageerror", (error) => consoleErrors.push({ theme, width: viewport.width, route: route.key, state, text: String(error) }));
