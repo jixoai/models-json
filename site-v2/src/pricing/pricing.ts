@@ -342,6 +342,10 @@ export function effectivePriceLine(
     }
   }
 
+  // Time-of-day pricing is layered after context tiers and the long-context
+  // multiplier: an explicit time-tier price replaces the resolved line for
+  // that key; a time-tier without explicit prices scales the resolved line by
+  // its multiplier. Missing/unknown timeTierId falls back to the default tier.
   let appliedTimeTier: AppliedTimeTier | null = null;
   if (Array.isArray(model.timeTiers) && model.timeTiers.length > 0) {
     const tier =

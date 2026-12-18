@@ -146,6 +146,46 @@ describe("pricing port matches the current site kernel", () => {
     expect(unknownTier.appliedTimeTier?.id).toBe("off-peak");
   });
 
+  it("defines time-tier stacking over context tiers (explicit override, multiplier scales)", () => {
+    const raw = {
+      id: "combo-time-context",
+      provider: "test",
+      displayName: "Combo",
+      input: 1,
+      output: 2,
+      cacheRead: 0.1,
+      maxContextTokens: 1_000_000,
+      tiers: [{ minContextTokens: 128_000, input: 3, output: 6 }],
+      timeTiers: [
+        { id: "off-peak", default: true, multiplier: 1 },
+        { id: "peak-scale", multiplier: 2 },
+        { id: "peak-explicit", multiplier: 2, prices: { input: 8, output: 16, cacheRead: 0.8 } },
+      ],
+    };
+    const model = normalizeModelConfig(raw, { custom: true }).model as NormalizedModel;
+
+    // Below the context threshold the base line is used; the multiplier-only
+    // time tier scales that line, while explicit time prices replace it.
+    const base = effectivePrices(model, 10, "auto", "off-peak");
+    expect(base.line).toMatchObject({ input: 1, output: 2, cacheRead: 0.1 });
+    const scaledBase = effectivePrices(model, 10, "auto", "peak-scale");
+    expect(scaledBase.line).toMatchObject({ input: 2, output: 4, cacheRead: 0.2 });
+    const explicitBase = effectivePrices(model, 10, "auto", "peak-explicit");
+    expect(explicitBase.line).toMatchObject({ input: 8, output: 16, cacheRead: 0.8 });
+
+    // At/above the context threshold the context tier resolves first; a
+    // multiplier-only time tier scales the tiered line, and explicit time
+    // prices are authoritative for that time window (documented semantic).
+    const tiered = effectivePrices(model, 200, "auto", "off-peak");
+    expect(tiered.appliedTier?.kind).toBe("catalog-tier");
+    expect(tiered.line).toMatchObject({ input: 3, output: 6, cacheRead: 0.1 });
+    const scaledTiered = effectivePrices(model, 200, "auto", "peak-scale");
+    expect(scaledTiered.line).toMatchObject({ input: 6, output: 12, cacheRead: 0.2 });
+    const explicitTiered = effectivePrices(model, 200, "auto", "peak-explicit");
+    expect(explicitTiered.line).toMatchObject({ input: 8, output: 16, cacheRead: 0.8 });
+    expect(explicitTiered.appliedTimeTier?.id).toBe("peak-explicit");
+  });
+
   it("matches the oracle on randomized models and options", () => {
     let seed = 0x5eed;
     const random = () => {

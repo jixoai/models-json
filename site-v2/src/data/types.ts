@@ -85,8 +85,10 @@ export interface SearchRowPricing {
   cacheWrite?: number | null;
   tierCount?: number | null;
   // Official time-of-day pricing, when published. `peak` is the peak tier's
-  // explicit line; `peakMultiplier` is the tier multiplier (2 for DeepSeek).
+  // explicit line; `peakMultiplier` is the tier multiplier (2 for DeepSeek);
+  // `defaultTimeTier` identifies which tier the baseline line actually is.
   timeTierCount?: number | null;
+  defaultTimeTier?: string | null;
   peak?: BaselinePrices | null;
   peakMultiplier?: number | null;
   pricingStatus?: string | null;

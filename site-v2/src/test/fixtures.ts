@@ -6,6 +6,7 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
   const baseline = model.pricing?.baseline;
   const timeTiers = model.pricing?.timeTiers ?? [];
   const peak = timeTiers.find((tier) => tier.id === "peak") ?? null;
+  const defaultTimeTier = timeTiers.find((tier) => tier.default) ?? timeTiers[0] ?? null;
   return {
     provider: model.provider,
     id: model.id,
@@ -24,6 +25,7 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
           ...(timeTiers.length > 0
             ? {
                 timeTierCount: timeTiers.length,
+                defaultTimeTier: defaultTimeTier?.id ?? null,
                 peak: peak
                   ? {
                       input: peak.prices.input ?? null,

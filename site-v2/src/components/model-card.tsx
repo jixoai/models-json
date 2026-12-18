@@ -12,13 +12,18 @@ function monogram(name: string): string {
   return name.slice(0, 2).toUpperCase();
 }
 
-function tierLabel(tierCount: number | null | undefined): string {
-  if (!tierCount) return "Baseline only";
-  return tierCount === 1 ? "1 tier" : tierCount + " tiers";
+function tierLabel(pricing: SearchIndexRow["pricing"]): string {
+  const parts: string[] = [];
+  const contextTiers = pricing?.tierCount ?? 0;
+  const timeTiers = pricing?.timeTierCount ?? 0;
+  if (contextTiers > 0) parts.push(contextTiers === 1 ? "1 tier" : contextTiers + " tiers");
+  if (timeTiers > 0) parts.push("time-of-day");
+  return parts.length > 0 ? parts.join(" · ") : "Baseline only";
 }
 
 export function ModelCard({ model }: { model: SearchIndexRow }) {
   const priced = Boolean(model.pricing && (model.pricing.input != null || model.pricing.output != null));
+  const offPeakDefault = model.pricing?.defaultTimeTier === "off-peak";
   return (
     <Link
       to={modelPath(model.provider, model.id)}
@@ -57,11 +62,11 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Price tiers</p>
-            <p className="price-figure">{tierLabel(model.pricing?.tierCount)}</p>
+            <p className="price-figure">{tierLabel(model.pricing)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">
-              {model.pricing?.peak ? "Off-peak input / 1M" : "Input / 1M"}
+              {offPeakDefault ? "Off-peak input / 1M" : "Input / 1M"}
             </p>
             <p className="price-figure">
               {priced ? formatCurrency(model.pricing?.input ?? null, "USD") : "—"}
@@ -69,7 +74,7 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">
-              {model.pricing?.peak ? "Off-peak output / 1M" : "Output / 1M"}
+              {offPeakDefault ? "Off-peak output / 1M" : "Output / 1M"}
             </p>
             <p className="price-figure">
               {priced ? formatCurrency(model.pricing?.output ?? null, "USD") : "—"}

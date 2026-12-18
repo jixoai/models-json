@@ -33,10 +33,9 @@ import {
   type PricingMode,
 } from "@/pricing/pricing";
 import {
-  MAX_SHARE_CFG_LENGTH,
   MAX_SHARE_URL_LENGTH,
   buildShareUrl,
-  calculatorSearchParams,
+  calculatorSyncParams,
   clearStoredCustomModels,
   customModelToExport,
   customSetToExport,
@@ -192,6 +191,10 @@ export function CalculatorPage() {
     () => (cfgParam ? decodeShareConfig(cfgParam) : null),
     [cfgParam],
   );
+  const cfgNoticeEligible = !requestedKey || requestedKey.startsWith("custom:");
+  const [cfgErrorNotice, setCfgErrorNotice] = useState<string | null>(() =>
+    cfgNoticeEligible && cfgDecoded?.error ? cfgDecoded.error : null,
+  );
 
   const initialConfigRef = useRef<{ draft: NormalizedModel | null } | null>(null);
   if (!initialConfigRef.current) {
@@ -207,16 +210,26 @@ export function CalculatorPage() {
   }
   const initialDraft = initialConfigRef.current.draft;
 
+  const [customModels, setCustomModels] = useState<NormalizedModel[]>(() => loadCustomModels());
   const [modelKey, setModelKey] = useState(
-    () => requestedKey || (initialDraft ? "custom:" + initialDraft.id : ""),
+    () =>
+      requestedKey ||
+      (initialDraft
+        ? "custom:" + initialDraft.id
+        : customModels[0]
+          ? "custom:" + customModels[0].id
+          : ""),
   );
   const [customDraft, setCustomDraft] = useState<NormalizedModel | null>(() => initialDraft);
-  const [customModels, setCustomModels] = useState<NormalizedModel[]>(() => loadCustomModels());
   const [storageNotice, setStorageNotice] = useState<string | null>(
     () => readStoredCustomModels().error,
   );
   const customModelsRef = useRef(customModels);
   customModelsRef.current = customModels;
+  // After deleting the last custom model v1 keeps no selection instead of
+  // auto-selecting a featured catalog model; this ref blocks the default pick.
+  const keepEmptySelectionRef = useRef(false);
+  const cfgFallbackAppliedRef = useRef(false);
 
   const [pickerRequested, setPickerRequested] = useState(false);
   const [pickerQuery, setPickerQuery] = useState("");
@@ -292,8 +305,38 @@ export function CalculatorPage() {
     : modelKey;
 
   useEffect(() => {
-    if (!modelKey && defaultKey) setModelKey(defaultKey);
+    if (!modelKey && defaultKey && !keepEmptySelectionRef.current) setModelKey(defaultKey);
   }, [modelKey, defaultKey]);
+
+  // A valid cfg= link still opens when the requested model cannot be loaded
+  // (v1 falls back to the shared configuration instead of an empty page).
+  useEffect(() => {
+    const cfgModel = cfgDecoded?.model ?? null;
+    if (!cfgModel || cfgFallbackAppliedRef.current) return;
+    let modelUnavailable = false;
+    if (isCustomKey) {
+      modelUnavailable = !activeCustom;
+    } else if (modelKey) {
+      modelUnavailable =
+        (modelState.status === "success" && (!modelState.data || !catalogModel)) ||
+        modelState.status === "error";
+    }
+    if (!modelUnavailable) return;
+    cfgFallbackAppliedRef.current = true;
+    keepEmptySelectionRef.current = false;
+    setModelKey("custom:" + cfgModel.id);
+    setCustomDraft(cfgModel);
+    setStatus({
+      kind: "info",
+      messages: ["The requested model is unavailable; opened the shared configuration instead."],
+    });
+  }, [cfgDecoded, isCustomKey, activeCustom, modelKey, modelState.status, modelState.data, catalogModel]);
+
+  // Keep a malformed-cfg notice visible even after the 200 ms URL rewrite
+  // drops the unusable cfg= parameter (v1 shows it until the next action).
+  useEffect(() => {
+    if (cfgParam && cfgNoticeEligible) setCfgErrorNotice(cfgDecoded?.error ?? null);
+  }, [cfgParam, cfgDecoded?.error, cfgNoticeEligible]);
 
   // Reconcile external URL changes (back/forward, pasted links) without
   // fighting our own debounced URL sync: only a requestedKey/cfg change that
@@ -436,14 +479,16 @@ export function CalculatorPage() {
   useEffect(() => {
     if (!shareState) return;
     const timer = setTimeout(() => {
-      const encoded = shareState.cfg;
-      const nextState: ShareUrlState = {
-        ...shareState,
-        cfg: encoded && encoded.length <= MAX_SHARE_CFG_LENGTH ? encoded : null,
-      };
-      const next = calculatorSearchParams(nextState).toString();
+      const origin =
+        typeof window === "undefined" ? "https://models.jixoai.com" : window.location.origin;
+      const nextParams = calculatorSyncParams(shareState, origin);
+      if (!nextParams) return;
+      const next = nextParams.toString();
       if (next !== currentSearch) {
-        lastSyncedUrlRef.current = { model: nextState.model, cfg: nextState.cfg ?? "" };
+        lastSyncedUrlRef.current = {
+          model: nextParams.get("model") || "",
+          cfg: nextParams.get("cfg") || "",
+        };
         setParams(new URLSearchParams(next), { replace: true });
       }
     }, 200);
@@ -491,7 +536,9 @@ export function CalculatorPage() {
   function commitCustomModels(next: NormalizedModel[]): void {
     customModelsRef.current = next;
     setCustomModels(next);
-    if (!saveCustomModels(next)) {
+    if (saveCustomModels(next)) {
+      setStorageNotice(null);
+    } else {
       setStorageNotice("This browser blocked localStorage; custom models are kept in memory only.");
     }
   }
@@ -521,6 +568,8 @@ export function CalculatorPage() {
       }
       setModelKey("custom:" + model.id);
       setCustomDraft(model);
+      keepEmptySelectionRef.current = false;
+      setCfgErrorNotice(null);
       setStatus({
         kind: "info",
         messages: [
@@ -533,11 +582,15 @@ export function CalculatorPage() {
     }
     setModelKey(key);
     setCustomDraft(null);
+    keepEmptySelectionRef.current = false;
+    setCfgErrorNotice(null);
   }
 
   function selectStoredCustom(model: NormalizedModel): void {
     setModelKey("custom:" + model.id);
     setCustomDraft(null);
+    keepEmptySelectionRef.current = false;
+    setCfgErrorNotice(null);
     setStatus({ kind: "info", messages: ["Editing " + model.displayName + "."] });
   }
 
@@ -595,12 +648,14 @@ export function CalculatorPage() {
     commitCustomModels(remaining);
     setCustomDraft(null);
     if (remaining.length > 0) {
+      keepEmptySelectionRef.current = false;
       setModelKey("custom:" + remaining[0].id);
       setStatus({
         kind: "info",
         messages: ["Deleted. Selected " + remaining[0].displayName + "."],
       });
     } else {
+      keepEmptySelectionRef.current = true;
       setModelKey("");
       setStatus({
         kind: "info",
@@ -613,8 +668,13 @@ export function CalculatorPage() {
     const remaining = removeCustomModel(customModelsRef.current, model.key);
     commitCustomModels(remaining);
     if (activeCustom?.key === model.key) {
-      if (remaining.length > 0) setModelKey("custom:" + remaining[0].id);
-      else setModelKey("");
+      if (remaining.length > 0) {
+        keepEmptySelectionRef.current = false;
+        setModelKey("custom:" + remaining[0].id);
+      } else {
+        keepEmptySelectionRef.current = true;
+        setModelKey("");
+      }
       setCustomDraft(null);
     }
     setStatus({ kind: "info", messages: ["Removed " + model.key + "."] });
@@ -626,6 +686,8 @@ export function CalculatorPage() {
       customModelsRef.current,
     );
     commitCustomModels(upsertCustomModel(customModelsRef.current, model));
+    keepEmptySelectionRef.current = false;
+    setCfgErrorNotice(null);
     setModelKey("custom:" + model.id);
     setCustomDraft(null);
     setStatus({
@@ -675,6 +737,8 @@ export function CalculatorPage() {
       customModelsRef.current,
     );
     commitCustomModels(upsertCustomModel(customModelsRef.current, model));
+    keepEmptySelectionRef.current = false;
+    setCfgErrorNotice(null);
     setModelKey("custom:" + model.id);
     setCustomDraft(null);
     setStatus({
@@ -706,6 +770,8 @@ export function CalculatorPage() {
     commitCustomModels(outcome.models);
     const first = outcome.imported[0];
     if (first) {
+      keepEmptySelectionRef.current = false;
+      setCfgErrorNotice(null);
       setModelKey("custom:" + first.id);
       setCustomDraft(null);
     }
@@ -834,12 +900,12 @@ export function CalculatorPage() {
         </Alert>
       ) : null}
 
-      {cfgDecoded?.error && (!requestedKey || requestedKey.startsWith("custom:")) ? (
+      {cfgErrorNotice ? (
         <Alert>
           <AlertTriangleIcon aria-hidden="true" />
           <AlertTitle>Shared configuration</AlertTitle>
           <AlertDescription>
-            {cfgDecoded.error} The link still opens; pick a model or create a custom one.
+            {cfgErrorNotice} The link still opens; pick a model or create a custom one.
           </AlertDescription>
         </Alert>
       ) : null}

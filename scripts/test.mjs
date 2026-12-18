@@ -1698,6 +1698,7 @@ test('creator site data carries vendor/iconName independently and never deployer
   );
   assert.ok(deepseekSearch, 'DeepSeek search row is present');
   assert.equal(deepseekSearch.pricing.timeTierCount, 2);
+  assert.equal(deepseekSearch.pricing.defaultTimeTier, 'off-peak');
   assert.deepEqual(deepseekSearch.pricing.peak, {
     input: 0.3,
     output: 1.2,
