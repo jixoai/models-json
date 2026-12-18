@@ -131,10 +131,8 @@
   "icons.metaDescription": "クリエイターマークを閲覧し、静的な SVG/PNG/WebP/AVIF マトリクスを確認して、ブラウザでコピー・ダウンロード・ZIP 化します。",
   "icons.label": "アイコンサービス",
   "icons.title": "ブランドアイコンサービス",
-  "icons.description": "クリエイター限定カタログのマークを 1 つの同梱ベクターから静的 SVG / PNG / WebP / AVIF マトリクスに描画。閲覧し、行・列・セルを選んでブラウザで ZIP を作成します。",
   "icons.noticeTitle": "帰属および商標に関する通知",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "アイコン",
   "icons.count": "{total} 件中 {shown} 件のクリエイターマーク。",
   "icons.filterLabel": "アイコンを絞り込み",
   "icons.filterPlaceholder": "iconName またはベンダーを検索…",
@@ -409,5 +407,8 @@
   "browse.sortContextAsc": "コンテキスト（小さい順）",
   "browse.groupModality": "出力モダリティ",
   "browse.groupPrice": "価格帯",
-  "browse.groupContext": "コンテキスト長"
+  "browse.groupContext": "コンテキスト長",
+  "browse.filters": "フィルター",
+  "calc.inputs": "入力条件",
+  "calc.results": "結果"
 }

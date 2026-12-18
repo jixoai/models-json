@@ -1,11 +1,11 @@
-import { CheckIcon, SearchIcon, XIcon } from "lucide-react";
+import { CheckIcon, SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ModelCard } from "@/components/model-card";
 import { BrowseLoadingPanel, EmptyPanel, ErrorPanel } from "@/components/state-panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { loadSearchIndex } from "@/data/catalog";
@@ -273,6 +273,7 @@ export function BrowsePage() {
   const state = useAsyncData(loadSearchIndex, []);
   const [queryInput, setQueryInput] = useState(q);
   const [activeGroup, setActiveGroup] = useState<string>("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -601,15 +602,94 @@ export function BrowsePage() {
     minContext !== ALL ||
     sort !== DEFAULT_SORT ||
     groupMode !== "vendor";
+  const activeFilterCount = [
+    vendor,
+    provider,
+    inputModality,
+    outputModality,
+    capability,
+    maxPrice,
+    minContext,
+  ].filter((value) => value !== ALL).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <BrowseHeader />
 
-      <Card>
-        <CardContent className="space-y-4 p-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <InputGroup className="min-w-0 flex-1">
+      <div className="grid gap-5 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
+        <aside
+          className={
+            "min-w-0 " +
+            (filtersOpen ? "block" : "hidden lg:block") +
+            " lg:sticky lg:top-20"
+          }
+          aria-label={t("browse.filters")}
+        >
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">{t("browse.filterLabel")}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <FilterSelect
+                id="browse-vendor"
+                label={t("browse.groupVendor")}
+                items={optionSets.vendorOptions}
+                value={vendor}
+                onChange={(value) => update("vendor", value || ALL)}
+              />
+              <FilterSelect
+                id="browse-provider"
+                label={t("browse.groupProvider")}
+                items={optionSets.providerOptions}
+                value={provider}
+                onChange={(value) => update("provider", value || ALL)}
+              />
+              <FilterSelect
+                id="browse-in"
+                label={t("browse.inputModality")}
+                items={optionSets.modalityOptions}
+                value={inputModality}
+                onChange={(value) => update("in", value || ALL)}
+              />
+              <FilterSelect
+                id="browse-out"
+                label={t("browse.outputModality")}
+                items={optionSets.modalityOptions}
+                value={outputModality}
+                onChange={(value) => update("out", value || ALL)}
+              />
+              <FilterSelect
+                id="browse-cap"
+                label={t("browse.capabilityLabel")}
+                items={capabilityOptions}
+                value={capability}
+                onChange={(value) => update("cap", value || ALL)}
+              />
+              <FilterSelect
+                id="browse-price"
+                label={t("browse.priceLabel")}
+                items={priceOptions}
+                value={maxPrice}
+                onChange={(value) => update("maxPrice", value || ALL)}
+              />
+              <FilterSelect
+                id="browse-context"
+                label={t("browse.contextFilterLabel")}
+                items={contextOptions}
+                value={minContext}
+                onChange={(value) => update("minContext", value || ALL)}
+              />
+              <Button variant="outline" className="h-10 w-full" onClick={clear} disabled={!hasFilters}>
+                <XIcon aria-hidden="true" />
+                {t("browse.clear")}
+              </Button>
+            </CardContent>
+          </Card>
+        </aside>
+
+        <div className="min-w-0 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <InputGroup className="min-w-48 flex-1">
               <InputGroupAddon className="pointer-events-none">
                 <SearchIcon className="size-4" aria-hidden="true" />
               </InputGroupAddon>
@@ -621,9 +701,52 @@ export function BrowsePage() {
                 onChange={(event) => setQueryInput(event.target.value)}
               />
             </InputGroup>
-            <Button variant="outline" className="h-11" onClick={clear} disabled={!hasFilters}>
-              <XIcon aria-hidden="true" />
-              {t("browse.clear")}
+            <Select
+              items={groupOptions}
+              value={groupMode}
+              onValueChange={(value) => update("group", value || "vendor")}
+            >
+              <SelectTrigger aria-label={t("browse.groupLabel")} className="h-11 w-32 sm:w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {groupOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              items={sortOptions}
+              value={sort}
+              onValueChange={(value) => update("sort", value || DEFAULT_SORT)}
+            >
+              <SelectTrigger aria-label={t("browse.sortLabel")} className="h-11 w-36 sm:w-44">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {sortOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 lg:hidden"
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen((open) => !open)}
+            >
+              <SlidersHorizontalIcon aria-hidden="true" />
+              {t("browse.filters")}
+              {activeFilterCount > 0 ? (
+                <Badge variant="secondary" className="font-mono text-[0.65rem]">
+                  {formatCount(activeFilterCount, locale)}
+                </Badge>
+              ) : null}
             </Button>
           </div>
 
@@ -651,148 +774,82 @@ export function BrowsePage() {
             })}
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            <FilterSelect
-              id="browse-vendor"
-              label={t("browse.groupVendor")}
-              items={optionSets.vendorOptions}
-              value={vendor}
-              onChange={(value) => update("vendor", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-provider"
-              label={t("browse.groupProvider")}
-              items={optionSets.providerOptions}
-              value={provider}
-              onChange={(value) => update("provider", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-in"
-              label={t("browse.inputModality")}
-              items={optionSets.modalityOptions}
-              value={inputModality}
-              onChange={(value) => update("in", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-out"
-              label={t("browse.outputModality")}
-              items={optionSets.modalityOptions}
-              value={outputModality}
-              onChange={(value) => update("out", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-cap"
-              label={t("browse.capabilityLabel")}
-              items={capabilityOptions}
-              value={capability}
-              onChange={(value) => update("cap", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-price"
-              label={t("browse.priceLabel")}
-              items={priceOptions}
-              value={maxPrice}
-              onChange={(value) => update("maxPrice", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-context"
-              label={t("browse.contextFilterLabel")}
-              items={contextOptions}
-              value={minContext}
-              onChange={(value) => update("minContext", value || ALL)}
-            />
-            <FilterSelect
-              id="browse-group"
-              label={t("browse.groupLabel")}
-              items={groupOptions}
-              value={groupMode}
-              onChange={(value) => update("group", value || "vendor")}
-            />
-            <FilterSelect
-              id="browse-sort"
-              label={t("browse.sortLabel")}
-              items={sortOptions}
-              value={sort}
-              onChange={(value) => update("sort", value || DEFAULT_SORT)}
-            />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
+              {filtered.length === 0
+                ? t("browse.noMatch")
+                : t("browse.showing", {
+                    first: formatCount(1, locale),
+                    last: formatCount(filtered.length, locale),
+                    total: formatCount(filtered.length, locale),
+                  })}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {t("browse.groupCount", { count: formatCount(groups.length, locale) })}
+            </p>
           </div>
-        </CardContent>
-      </Card>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-          {filtered.length === 0
-            ? t("browse.noMatch")
-            : t("browse.showing", {
-                first: formatCount(1, locale),
-                last: formatCount(filtered.length, locale),
-                total: formatCount(filtered.length, locale),
+          {groups.length > 0 ? (
+            <div
+              ref={navRef}
+              className="glass-panel sticky top-[4.5rem] z-30 -mx-1 flex items-center gap-1.5 overflow-x-auto rounded-xl px-2 py-1.5 md:top-[5rem]"
+              role="navigation"
+              aria-label={t("browse.jumpTo")}
+            >
+              {groups.map((group) => {
+                const active = group.id === activeGroup;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    data-group={group.id}
+                    onClick={() => jumpTo(group.id)}
+                    aria-current={active ? "true" : undefined}
+                    className={
+                      "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors " +
+                      (active
+                        ? "bg-brand-muted text-foreground ring-1 ring-brand/40"
+                        : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")
+                    }
+                  >
+                    <span className="max-w-40 truncate">{group.label}</span>
+                    <span className="font-mono text-[0.65rem] opacity-70">{formatCount(group.rows.length, locale)}</span>
+                  </button>
+                );
               })}
-        </p>
-        <p className="text-xs text-muted-foreground">
-          {t("browse.groupCount", { count: formatCount(groups.length, locale) })}
-        </p>
+            </div>
+          ) : null}
+
+          {groups.length > 0 ? (
+            <div className="space-y-8">
+              {groups.map((group) => (
+                <section key={group.id} id={group.id} aria-labelledby={group.id + "-title"} className="scroll-mt-36 space-y-3">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
+                    <h2 id={group.id + "-title"} className="flex min-w-0 items-center gap-2 text-lg font-semibold tracking-tight">
+                      <span className="truncate">{group.label}</span>
+                      <Badge variant="secondary" className="font-mono text-[0.65rem]">
+                        {formatCount(group.rows.length, locale)}
+                      </Badge>
+                    </h2>
+                  </div>
+                  <div className="space-y-3">
+                    {group.rows.map((model) => (
+                      <ModelCard key={model.provider + "/" + model.id} model={model} layout="row" />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <EmptyPanel
+              title={t("browse.emptyTitle")}
+              action={<Button variant="outline" onClick={clear}>{t("browse.clearFilters")}</Button>}
+            >
+              {q ? t("browse.nothingMatched", { query: q }) : t("browse.tryKind")}
+            </EmptyPanel>
+          )}
+        </div>
       </div>
-
-      {groups.length > 0 ? (
-        <div
-          ref={navRef}
-          className="glass-panel sticky top-[4.5rem] z-30 -mx-1 flex items-center gap-1.5 overflow-x-auto rounded-xl px-2 py-1.5 sm:top-[4.75rem] md:top-[5rem]"
-          role="navigation"
-          aria-label={t("browse.jumpTo")}
-        >
-          {groups.map((group) => {
-            const active = group.id === activeGroup;
-            return (
-              <button
-                key={group.id}
-                type="button"
-                data-group={group.id}
-                onClick={() => jumpTo(group.id)}
-                aria-current={active ? "true" : undefined}
-                className={
-                  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors " +
-                  (active
-                    ? "bg-brand-muted text-foreground ring-1 ring-brand/40"
-                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")
-                }
-              >
-                <span className="max-w-40 truncate">{group.label}</span>
-                <span className="font-mono text-[0.65rem] opacity-70">{formatCount(group.rows.length, locale)}</span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
-
-      {groups.length > 0 ? (
-        <div className="space-y-10">
-          {groups.map((group) => (
-            <section key={group.id} id={group.id} aria-labelledby={group.id + "-title"} className="scroll-mt-36 space-y-3">
-              <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
-                <h2 id={group.id + "-title"} className="flex min-w-0 items-center gap-2 text-lg font-semibold tracking-tight">
-                  <span className="truncate">{group.label}</span>
-                  <Badge variant="secondary" className="font-mono text-[0.65rem]">
-                    {formatCount(group.rows.length, locale)}
-                  </Badge>
-                </h2>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {group.rows.map((model) => (
-                  <ModelCard key={model.provider + "/" + model.id} model={model} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-      ) : (
-        <EmptyPanel
-          title={t("browse.emptyTitle")}
-          action={<Button variant="outline" onClick={clear}>{t("browse.clearFilters")}</Button>}
-        >
-          {q ? t("browse.nothingMatched", { query: q }) : t("browse.tryKind")}
-        </EmptyPanel>
-      )}
     </div>
   );
 }

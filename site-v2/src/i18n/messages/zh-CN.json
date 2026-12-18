@@ -131,10 +131,8 @@
   "icons.metaDescription": "浏览创作者标识，查看静态 SVG/PNG/WebP/AVIF 矩阵，并在浏览器中复制、下载或打包图标。",
   "icons.label": "图标服务",
   "icons.title": "品牌图标服务",
-  "icons.description": "来自创作者目录的创作者标识，由一份内置矢量渲染为静态 SVG / PNG / WebP / AVIF 矩阵。浏览、选择行列或单元格，并在浏览器中打包 ZIP。",
   "icons.noticeTitle": "署名与商标声明",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "图标",
   "icons.count": "共 {total} 个创作者标识，显示 {shown} 个。",
   "icons.filterLabel": "筛选图标",
   "icons.filterPlaceholder": "搜索 iconName 或厂商…",
@@ -409,5 +407,8 @@
   "browse.sortContextAsc": "上下文（最小）",
   "browse.groupModality": "输出模态",
   "browse.groupPrice": "价格区间",
-  "browse.groupContext": "上下文长度"
+  "browse.groupContext": "上下文长度",
+  "browse.filters": "筛选",
+  "calc.inputs": "输入假设",
+  "calc.results": "结果"
 }

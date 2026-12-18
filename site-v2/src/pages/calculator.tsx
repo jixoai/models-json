@@ -9,6 +9,7 @@ import {
   SearchIcon,
   Trash2Icon,
   UploadIcon,
+  XIcon,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -846,20 +847,50 @@ export function CalculatorPage() {
     }
   }
 
+  const [mobileTab, setMobileTab] = useState<"inputs" | "results">("results");
+  const [modelPanelOpen, setModelPanelOpen] = useState(false);
+
   const modeOptions = modeOptionsFor(activeModel, t);
   const timeTierOptions = timeTierOptionsFor(activeModel, t);
 
   return (
-    <div className="space-y-6">
-      <header className="max-w-3xl">
-        <p className="section-label">{t("calc.calculator")}</p>
-        <h1 className="mt-1 flex items-center gap-2 text-3xl font-semibold tracking-tight md:text-4xl">
-          <CalculatorIcon className="size-7 text-muted-foreground" aria-hidden="true" />
-          {t("calc.title")}
-        </h1>
-        <p className="mt-2 text-muted-foreground">{t("calc.description")}</p>
-      </header>
+    <div className="app-shell">
+      <div className="flex shrink-0 items-center gap-3 border-b border-border/60 px-3 py-2.5 lg:px-4">
+        <div className="min-w-0 flex-1">
+          <p className="section-label">{t("calc.calculator")}</p>
+          <h1 className="mt-0.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:text-xl">
+            <CalculatorIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            {t("calc.title")}
+          </h1>
+        </div>
+        <p className="hidden max-w-md truncate text-xs text-muted-foreground xl:block">{t("calc.description")}</p>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="max-w-44 shrink-0 lg:hidden"
+          onClick={() => setModelPanelOpen(true)}
+        >
+          <SearchIcon aria-hidden="true" />
+          <span className="truncate">{activeModel ? activeModel.displayName : t("calc.model")}</span>
+        </Button>
+      </div>
 
+      <div className="relative flex min-h-0 flex-1">
+        <aside
+          className={
+            "min-h-0 shrink-0 flex-col border-e border-border/60 bg-background lg:flex lg:w-[17rem] " +
+            (modelPanelOpen ? "absolute inset-0 z-30 flex w-full" : "hidden")
+          }
+        >
+          <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-3 py-2 lg:hidden">
+            <span className="text-sm font-medium">{t("calc.model")}</span>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setModelPanelOpen(false)}>
+              <XIcon aria-hidden="true" />
+              {t("calc.dismiss")}
+            </Button>
+          </div>
+          <div className="app-shell-pane flex-1 space-y-3 p-3">
       {storageNotice ? (
         <Alert variant="destructive">
           <AlertTriangleIcon aria-hidden="true" />
@@ -1124,35 +1155,162 @@ export function CalculatorPage() {
         </CardContent>
       </Card>
 
-      {modelState.status === "loading" && !isCustomKey ? (
-        <LoadingPanel label={t("calc.loadingModel")} rows={2} />
-      ) : null}
-      {modelState.status === "error" && !isCustomKey ? (
-        <ErrorPanel title={t("calc.modelLoadError")} error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />
-      ) : null}
+          </div>
+        </aside>
 
-      {modelState.status === "success" && !isCustomKey && modelKey && !modelState.data ? (
-        <EmptyPanel title={t("model.notFound")} action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>}>
-          {t("calc.noCatalogEntry", { key: modelKey })}
-        </EmptyPanel>
-      ) : null}
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {activeModel && result ? (
+            <>
+              <div className="shrink-0 border-b border-border/60 bg-card/45 px-3 py-2.5 lg:px-4">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-muted-foreground">{t("calc.totalPerTurn")}</p>
+                    <p className="price-figure text-2xl font-semibold leading-tight">
+                      {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                      <span className="font-mono">{activeModel.provider}/{activeModel.id}</span>
+                      {" · "}
+                      {t("calc.pricesSuffix", { currency: activeModel.currency })}
+                      {" · "}
+                      {appliedTierLabel(result, t)}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                    <div>
+                      <p className="text-[0.6875rem] text-muted-foreground">{t("calc.inputCost")}</p>
+                      <p className="price-figure text-sm font-medium">
+                        {formatCurrency(result.metrics.inputCost, result.displayCurrency)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[0.6875rem] text-muted-foreground">{t("calc.outputCost")}</p>
+                      <p className="price-figure text-sm font-medium">
+                        {formatCurrency(result.metrics.outputCost, result.displayCurrency)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[0.6875rem] text-muted-foreground">{t("calc.mixedInput")}</p>
+                      <p className="price-figure text-sm font-medium">
+                        {formatCurrency(result.metrics.mixedInputPricePer1M, result.displayCurrency)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-      {isCustomKey && !activeCustom ? (
-        <EmptyPanel
-          title={t("calc.customNotFound")}
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <Button type="button" onClick={createCustom}>{t("calc.newCustom")}</Button>
-              <Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>
-            </div>
-          }
-        >
-          {t("calc.customNotFoundBody", { id: customId || t("calc.thisLink") })}
-        </EmptyPanel>
-      ) : null}
+              <div className="flex shrink-0 items-center gap-1 border-b border-border/60 px-3 py-1.5 lg:hidden" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileTab === "results"}
+                  onClick={() => setMobileTab("results")}
+                  className={
+                    "h-8 flex-1 rounded-lg px-3 text-xs font-medium transition-colors " +
+                    (mobileTab === "results" ? "bg-brand-muted text-foreground" : "text-muted-foreground")
+                  }
+                >
+                  {t("calc.results")}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mobileTab === "inputs"}
+                  onClick={() => setMobileTab("inputs")}
+                  className={
+                    "h-8 flex-1 rounded-lg px-3 text-xs font-medium transition-colors " +
+                    (mobileTab === "inputs" ? "bg-brand-muted text-foreground" : "text-muted-foreground")
+                  }
+                >
+                  {t("calc.inputs")}
+                </button>
+              </div>
 
-      {activeModel && result ? (
-        <>
+              <div className="grid min-h-0 flex-1 lg:grid-cols-[19rem_minmax(0,1fr)]">
+                <div
+                  className={
+                    "min-h-0 space-y-3 p-3 lg:block lg:overflow-y-auto lg:border-e lg:border-border/60 " +
+                    (mobileTab === "inputs" ? "app-shell-pane flex-1 overflow-y-auto" : "hidden")
+                  }
+                >
+                  {warnings.length > 0 ? (
+                    <Alert>
+                      <AlertTriangleIcon aria-hidden="true" />
+                      <AlertTitle>{t("calc.statusNoticeTitle")}</AlertTitle>
+                      <AlertDescription>
+                        <ul className="list-inside list-disc space-y-1">
+                          {warnings.map((warning) => <li key={warning}>{warning}</li>)}
+                        </ul>
+                      </AlertDescription>
+                    </Alert>
+                  ) : null}
+          <Card>
+            <CardHeader>
+              <CardTitle>{activeModel.displayName}</CardTitle>
+              <CardDescription className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs">{activeModel.provider}/{activeModel.id}</span>
+                <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{activeModel.kind}</Badge>
+                <span>{activeModel.currency} prices · {appliedTierLabel(result, t)}</span>
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid grid-cols-2 gap-3">
+              <Field label={t("calc.contextK")} htmlFor="context-k">
+                <Input id="context-k" type="number" min="0" step="1" value={contextK} onChange={(event) => setContextK(event.target.value)} />
+              </Field>
+              <Field label={t("calc.hitRate")} htmlFor="hit-rate">
+                <Input id="hit-rate" type="number" min="0" max="100" step="1" value={hitRatePct} onChange={(event) => setHitRatePct(event.target.value)} />
+              </Field>
+              <Field label={t("calc.outPerTurn")} htmlFor="out-per-turn">
+                <Input id="out-per-turn" type="number" min="0" step="1" value={outPerTurnK} onChange={(event) => setOutPerTurnK(event.target.value)} />
+              </Field>
+              <Field label={t("calc.displayCurrency")} htmlFor="currency">
+                <Select items={currencyOptions} value={displayCurrency} onValueChange={(value) => setDisplayCurrency(value || "USD")}>
+                  <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {currencyOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field label={t("model.fxRate")} htmlFor="fx-rate">
+                <Input id="fx-rate" type="number" min="0.0001" step="0.01" value={fxRate} onChange={(event) => setFxRate(event.target.value)} disabled={displayCurrency !== "CNY"} />
+              </Field>
+              <Field label={t("calc.pricingMode")} htmlFor="pricing-mode">
+                <Select items={modeOptions} value={mode} onValueChange={(value) => setMode((value || "auto") as PricingMode)}>
+                  <SelectTrigger id="pricing-mode" aria-label={t("calc.pricingMode")} className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {modeOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              {timeTierOptions.length > 0 ? (
+                <Field label={t("calc.timeOfDay")} htmlFor="time-tier">
+                  <Select
+                    items={timeTierOptions}
+                    value={timeTierId}
+                    onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
+                  >
+                    <SelectTrigger id="time-tier" aria-label={t("calc.timeOfDay")} className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {timeTierOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Field>
+              ) : null}
+            </CardContent>
+          </Card>
+
           {isCustomKey ? (
             <Card>
               <CardHeader>
@@ -1477,106 +1635,14 @@ export function CalculatorPage() {
             </Card>
           )}
 
-          <div className="sm:hidden">
-            <Card>
-              <CardContent className="flex items-center justify-between gap-3 py-4">
-                <div>
-                  <p className="text-xs text-muted-foreground">{t("calc.totalPerTurn")}</p>
-                  <p className="price-figure text-2xl font-semibold">
-                    {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
-                  </p>
                 </div>
-                <Badge variant="outline">{appliedTierLabel(result, t)}</Badge>
-              </CardContent>
-            </Card>
-          </div>
-          <Card>
-            <CardHeader>
-              <CardTitle>{activeModel.displayName}</CardTitle>
-              <CardDescription className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs">{activeModel.provider}/{activeModel.id}</span>
-                <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{activeModel.kind}</Badge>
-                <span>{activeModel.currency} prices · {appliedTierLabel(result, t)}</span>
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Field label={t("calc.contextK")} htmlFor="context-k">
-                <Input id="context-k" type="number" min="0" step="1" value={contextK} onChange={(event) => setContextK(event.target.value)} />
-              </Field>
-              <Field label={t("calc.hitRate")} htmlFor="hit-rate">
-                <Input id="hit-rate" type="number" min="0" max="100" step="1" value={hitRatePct} onChange={(event) => setHitRatePct(event.target.value)} />
-              </Field>
-              <Field label={t("calc.outPerTurn")} htmlFor="out-per-turn">
-                <Input id="out-per-turn" type="number" min="0" step="1" value={outPerTurnK} onChange={(event) => setOutPerTurnK(event.target.value)} />
-              </Field>
-              <Field label={t("calc.displayCurrency")} htmlFor="currency">
-                <Select items={currencyOptions} value={displayCurrency} onValueChange={(value) => setDisplayCurrency(value || "USD")}>
-                  <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {currencyOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-              <Field label={t("model.fxRate")} htmlFor="fx-rate">
-                <Input id="fx-rate" type="number" min="0.0001" step="0.01" value={fxRate} onChange={(event) => setFxRate(event.target.value)} disabled={displayCurrency !== "CNY"} />
-              </Field>
-              <Field label={t("calc.pricingMode")} htmlFor="pricing-mode">
-                <Select items={modeOptions} value={mode} onValueChange={(value) => setMode((value || "auto") as PricingMode)}>
-                  <SelectTrigger id="pricing-mode" aria-label={t("calc.pricingMode")} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {modeOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-              {timeTierOptions.length > 0 ? (
-                <Field label={t("calc.timeOfDay")} htmlFor="time-tier">
-                  <Select
-                    items={timeTierOptions}
-                    value={timeTierId}
-                    onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
-                  >
-                    <SelectTrigger id="time-tier" aria-label={t("calc.timeOfDay")} className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {timeTierOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-              ) : null}
-            </CardContent>
-          </Card>
-
-          {warnings.length > 0 ? (
-            <Alert>
-              <AlertTriangleIcon aria-hidden="true" />
-              <AlertTitle>Notes on this calculation</AlertTitle>
-              <AlertDescription>
-                <ul className="list-inside list-disc">
-                  {warnings.map((warning) => <li key={warning}>{warning}</li>)}
-                </ul>
-              </AlertDescription>
-            </Alert>
-          ) : null}
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <ResultStat className="hidden sm:block" label={t("calc.totalPerTurn")} value={formatCurrency(result.metrics.totalCost, result.displayCurrency)} emphasis />
-            <ResultStat label={t("calc.inputCost")} value={formatCurrency(result.metrics.inputCost, result.displayCurrency)} />
-            <ResultStat label={t("calc.outputCost")} value={formatCurrency(result.metrics.outputCost, result.displayCurrency)} />
-            <ResultStat label={t("calc.mixedInput")} value={formatCurrency(result.metrics.mixedInputPricePer1M, result.displayCurrency)} />
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+                <div
+                  className={
+                    "min-h-0 space-y-3 p-3 lg:block lg:overflow-y-auto " +
+                    (mobileTab === "results" ? "app-shell-pane flex-1 overflow-y-auto" : "hidden")
+                  }
+                >
+          <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
             <Card>
               <CardHeader>
                 <CardTitle>{t("calc.costCurve")}</CardTitle>
@@ -1641,8 +1707,42 @@ export function CalculatorPage() {
               </Table>
             </CardContent>
           </Card>
-        </>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="app-shell-pane flex-1 space-y-4 p-4">
+      {modelState.status === "loading" && !isCustomKey ? (
+        <LoadingPanel label={t("calc.loadingModel")} rows={2} />
       ) : null}
+      {modelState.status === "error" && !isCustomKey ? (
+        <ErrorPanel title={t("calc.modelLoadError")} error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />
+      ) : null}
+
+      {modelState.status === "success" && !isCustomKey && modelKey && !modelState.data ? (
+        <EmptyPanel title={t("model.notFound")} action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>}>
+          {t("calc.noCatalogEntry", { key: modelKey })}
+        </EmptyPanel>
+      ) : null}
+
+      {isCustomKey && !activeCustom ? (
+        <EmptyPanel
+          title={t("calc.customNotFound")}
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button type="button" onClick={createCustom}>{t("calc.newCustom")}</Button>
+              <Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>
+            </div>
+          }
+        >
+          {t("calc.customNotFoundBody", { id: customId || t("calc.thisLink") })}
+        </EmptyPanel>
+      ) : null}
+
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
@@ -1715,27 +1815,6 @@ function DraftNumberInput({
         onCommit(event.target.value);
       }}
     />
-  );
-}
-
-function ResultStat({
-  label,
-  value,
-  emphasis = false,
-  className,
-}: {
-  label: string;
-  value: string;
-  emphasis?: boolean;
-  className?: string;
-}) {
-  return (
-    <Card className={className}>
-      <CardContent className="pt-4">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className={"price-figure mt-1 " + (emphasis ? "text-2xl font-semibold" : "text-xl font-medium")}>{value}</p>
-      </CardContent>
-    </Card>
   );
 }
 

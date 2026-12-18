@@ -131,10 +131,8 @@
   "icons.metaDescription": "Ersteller-Marken durchsuchen, die statische SVG/PNG/WebP/AVIF-Matrix prüfen und im Browser kopieren, herunterladen oder zippen.",
   "icons.label": "Icon-Dienst",
   "icons.title": "Marken-Icon-Dienst",
-  "icons.description": "Ersteller-Marken aus dem Nur-Ersteller-Katalog werden aus einem eingebundenen Vektor in eine statische SVG-/PNG-/WebP-/AVIF-Matrix gerendert. Durchsuchen, Zeilen/Spalten/Zellen wählen und im Browser ZIP bauen.",
   "icons.noticeTitle": "Namensnennung und Markenhinweis",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "Symbole",
   "icons.count": "{shown} von {total} Ersteller-Marken.",
   "icons.filterLabel": "Symbole filtern",
   "icons.filterPlaceholder": "iconName oder Anbieter suchen…",
@@ -411,5 +409,8 @@
   "browse.sortContextAsc": "Kontext (kleinster)",
   "browse.groupModality": "Ausgabemodalität",
   "browse.groupPrice": "Preisklasse",
-  "browse.groupContext": "Kontextlänge"
+  "browse.groupContext": "Kontextlänge",
+  "browse.filters": "Filter",
+  "calc.inputs": "Annahmen",
+  "calc.results": "Ergebnisse"
 }
