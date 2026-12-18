@@ -100,7 +100,39 @@
           "description": "Sorted provider ids from config/mainstream-providers.json that were active for this build.",
           "items": { "type": "string", "minLength": 1 }
         }
-      }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "policy": { "const": "mainstream-or-recent" },
+                "windowMonths": { "type": "integer", "minimum": 1 },
+                "cutoffDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+              },
+              "required": ["policy", "windowMonths", "cutoffDate"]
+            },
+            {
+              "properties": {
+                "policy": { "const": "top-per-provider" },
+                "windowMonths": { "const": null },
+                "cutoffDate": { "const": null },
+                "topPerProvider": { "type": "integer", "minimum": 1 },
+                "ranking": { "type": "string", "minLength": 1 },
+                "counts": { "type": "object" }
+              },
+              "required": [
+                "policy",
+                "windowMonths",
+                "cutoffDate",
+                "topPerProvider",
+                "ranking",
+                "counts"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "source": {
       "type": "object",

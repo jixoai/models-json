@@ -11,7 +11,7 @@ export function SiteFooter() {
             models-json
           </p>
           <p className="max-w-sm text-sm text-muted-foreground">
-            A daily-built public catalog of AI models: parameters, context tiers and prices.
+            A public snapshot of AI models: parameters, context tiers and prices.
             Code, schemas and docs are MIT-licensed; upstream data keeps its own provenance.
           </p>
         </div>

@@ -34,6 +34,27 @@ export function formatDate(value: string | null | undefined): string {
   return String(value);
 }
 
+export function formatTimeTierWindow(
+  window:
+    | {
+        timezone?: string | null;
+        days?: string[];
+        ranges?: Array<{ start: string; end: string }>;
+        excludes?: string | null;
+      }
+    | null
+    | undefined,
+): string {
+  if (!window) return "—";
+  const days = window.days && window.days.length > 0 ? window.days.join(", ") : "—";
+  const ranges =
+    window.ranges && window.ranges.length > 0
+      ? window.ranges.map((range) => range.start + "–" + range.end).join(", ")
+      : "—";
+  const excludes = window.excludes ? "; excludes " + window.excludes : "";
+  return (window.timezone || "UTC") + " " + days + " " + ranges + excludes;
+}
+
 export function formatContext(tokens: number | null | undefined): string {
   if (typeof tokens !== "number" || !Number.isFinite(tokens) || tokens <= 0) return "Unknown";
   return formatTokens(tokens) + " tokens";

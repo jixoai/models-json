@@ -38,6 +38,11 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
               <Badge variant="outline" className="shrink-0 text-[0.625rem] uppercase tracking-wide">
                 {model.kind}
               </Badge>
+              {model.pricing?.peak ? (
+                <Badge variant="secondary" className="shrink-0 text-[0.625rem]">
+                  Peak ×{model.pricing.peakMultiplier ?? 2}
+                </Badge>
+              ) : null}
               <ArrowUpRightIcon
                 className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
                 aria-hidden="true"
@@ -55,17 +60,33 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
             <p className="price-figure">{tierLabel(model.pricing?.tierCount)}</p>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Input / 1M</p>
+            <p className="text-xs text-muted-foreground">
+              {model.pricing?.peak ? "Off-peak input / 1M" : "Input / 1M"}
+            </p>
             <p className="price-figure">
               {priced ? formatCurrency(model.pricing?.input ?? null, "USD") : "—"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Output / 1M</p>
+            <p className="text-xs text-muted-foreground">
+              {model.pricing?.peak ? "Off-peak output / 1M" : "Output / 1M"}
+            </p>
             <p className="price-figure">
               {priced ? formatCurrency(model.pricing?.output ?? null, "USD") : "—"}
             </p>
           </div>
+          {model.pricing?.peak ? (
+            <>
+              <div>
+                <p className="text-xs text-muted-foreground">Peak input / 1M</p>
+                <p className="price-figure">{formatCurrency(model.pricing.peak.input ?? null, "USD")}</p>
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Peak output / 1M</p>
+                <p className="price-figure">{formatCurrency(model.pricing.peak.output ?? null, "USD")}</p>
+              </div>
+            </>
+          ) : null}
         </CardContent>
       </Card>
     </Link>

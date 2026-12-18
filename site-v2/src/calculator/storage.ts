@@ -21,6 +21,7 @@ import {
   normalizeImport,
   normalizeModelConfig,
   type NormalizedModel,
+  type NormalizedTimeTier,
   type PricingMode,
 } from "@/pricing/pricing";
 
@@ -64,6 +65,7 @@ export interface CustomModelExport {
   cacheRead: number | null;
   cacheWrite: number | null;
   tiers: CustomTierExport[];
+  timeTiers?: NormalizedTimeTier[];
   multiplier: {
     enabled: boolean;
     thresholdTokens: number;
@@ -110,6 +112,7 @@ export interface ShareUrlState {
   displayCurrency: string;
   fxRate: number;
   mode: PricingMode;
+  timeTierId?: string | null;
 }
 
 export interface ShareUrlResult {
@@ -157,6 +160,9 @@ export function customModelToExport(model: NormalizedModel): CustomModelExport {
       cacheRead: tier.cacheRead,
       cacheWrite: tier.cacheWrite,
     })),
+    ...(model.timeTiers && model.timeTiers.length > 0
+      ? { timeTiers: model.timeTiers.map((tier) => ({ ...tier })) }
+      : {}),
     multiplier: {
       enabled: Boolean(model.multiplier?.enabled),
       thresholdTokens: model.multiplier?.thresholdTokens ?? 272_000,
@@ -586,6 +592,7 @@ export function calculatorSearchParams(state: ShareUrlState): URLSearchParams {
   params.set("cur", state.displayCurrency);
   params.set("fx", String(state.fxRate));
   params.set("mode", state.mode);
+  if (state.timeTierId) params.set("tt", state.timeTierId);
   return params;
 }
 

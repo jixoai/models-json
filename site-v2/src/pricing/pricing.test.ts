@@ -85,6 +85,67 @@ describe("pricing port matches the current site kernel", () => {
     }
   });
 
+  it("applies official time-of-day tiers and never silently uses the off-peak line", () => {
+    const raw = {
+      id: "deepseek-time-tier-test",
+      provider: "deepseek",
+      displayName: "DeepSeek time tier test",
+      pricing: {
+        currency: "USD",
+        baseline: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+        timeTiers: [
+          {
+            id: "off-peak",
+            default: true,
+            multiplier: 1,
+            prices: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+          },
+          {
+            id: "peak",
+            default: false,
+            multiplier: 2,
+            prices: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+            window: {
+              timezone: "UTC",
+              days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              ranges: [
+                { start: "01:00", end: "04:00" },
+                { start: "06:00", end: "10:00" },
+              ],
+              excludes: "Chinese public holidays",
+            },
+          },
+        ],
+        source: "deepseek-official",
+        status: "official-time-tiers",
+      },
+    };
+    const model = normalizeModelConfig(raw).model as NormalizedModel;
+    expect(model.timeTiers).toHaveLength(2);
+    expect(model.timeTiers?.map((tier) => tier.id)).toEqual(["off-peak", "peak"]);
+
+    const options = { contextK: 200, hitRatePct: 98, outPerTurnK: 4, displayCurrency: "USD" };
+    const offPeak = calcModelCost(model, options);
+    expect(offPeak.prices.appliedTimeTier?.id).toBe("off-peak");
+    close(offPeak.money.miss, 0.15);
+    close(offPeak.money.out, 0.6);
+    close(offPeak.money.hit, 0.003);
+
+    const peak = calcModelCost(model, { ...options, timeTierId: "peak" });
+    expect(peak.prices.appliedTimeTier?.id).toBe("peak");
+    expect(peak.prices.appliedTimeTier?.window?.timezone).toBe("UTC");
+    expect(peak.prices.appliedTimeTier?.window?.excludes).toBe("Chinese public holidays");
+    close(peak.money.miss, 0.3);
+    close(peak.money.out, 1.2);
+    close(peak.money.hit, 0.006);
+    close(peak.metrics.totalCost, offPeak.metrics.totalCost * 2);
+
+    const explicitOffPeak = effectivePrices(model, 200, "auto", "off-peak");
+    expect(explicitOffPeak.appliedTimeTier?.id).toBe("off-peak");
+    const unknownTier = effectivePrices(model, 200, "auto", "not-a-tier");
+    expect(unknownTier.appliedTimeTier?.id).toBe("off-peak");
+  });
+
   it("matches the oracle on randomized models and options", () => {
     let seed = 0x5eed;
     const random = () => {

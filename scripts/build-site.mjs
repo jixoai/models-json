@@ -87,12 +87,29 @@ export function kindCounts(models) {
 export function baselineSummary(pricing) {
   if (!pricing || pricing.baseline === null || typeof pricing.baseline !== 'object') return null;
   const baseline = pricing.baseline;
+  const timeTiers = Array.isArray(pricing.timeTiers) ? pricing.timeTiers : [];
+  const peak = timeTiers.find((tier) => tier && tier.id === 'peak') || null;
   return {
     input: baseline.input ?? null,
     output: baseline.output ?? null,
     cacheRead: baseline.cacheRead ?? null,
     cacheWrite: baseline.cacheWrite ?? null,
     tierCount: Array.isArray(pricing.tiers) ? pricing.tiers.length : 0,
+    ...(timeTiers.length > 0
+      ? {
+          timeTierCount: timeTiers.length,
+          peak: peak && peak.prices
+            ? {
+                input: peak.prices.input ?? null,
+                output: peak.prices.output ?? null,
+                cacheRead: peak.prices.cacheRead ?? null,
+                cacheWrite: peak.prices.cacheWrite ?? null,
+              }
+            : null,
+          peakMultiplier: peak && typeof peak.multiplier === 'number' ? peak.multiplier : null,
+          pricingStatus: pricing.status ?? null,
+        }
+      : {}),
   };
 }
 
@@ -132,7 +149,12 @@ export function buildDetailModel(model) {
           unit: model.pricing.unit,
           baseline: model.pricing.baseline,
           tiers: model.pricing.tiers,
+          ...(Array.isArray(model.pricing.timeTiers) && model.pricing.timeTiers.length > 0
+            ? { timeTiers: model.pricing.timeTiers }
+            : {}),
           source: model.pricing.source,
+          ...(model.pricing.sourceUrl ? { sourceUrl: model.pricing.sourceUrl } : {}),
+          ...(model.pricing.status ? { status: model.pricing.status } : {}),
         }
       : model.pricing,
     sources: model.sources,

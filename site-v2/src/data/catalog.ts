@@ -1,6 +1,7 @@
-// Same-origin static data loading. Every payload is generated at build time;
-// there is no runtime network beyond this origin. Later slices extend this
-// module with vendor and icon overlays without changing these entry points.
+// Same-origin static data loading. Every payload is generated at build time
+// from the creator-only catalog; there is no runtime network beyond this
+// origin. The entry points below are shared by the v1-compatible site-data
+// shape and the creator-only rows (provider, vendor and iconName).
 
 import type { CatalogMeta, CatalogModelDetail, DetailShard, SearchIndex, SearchNameIndex } from "./types";
 

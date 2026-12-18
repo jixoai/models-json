@@ -55,7 +55,10 @@ export function buildCreatorSiteCatalog(creatorCatalog) {
         unit: model.pricing.unit,
         baseline: model.pricing.baseline,
         tiers: model.pricing.tiers,
+        timeTiers: model.pricing.timeTiers,
         source: model.pricing.source,
+        sourceUrl: model.pricing.sourceUrl,
+        status: model.pricing.status,
       },
       sources: model.sources,
       vendor: model.vendor,
@@ -90,7 +93,7 @@ function creatorSelection(creatorCatalog, models, providers) {
     creatorsWithActiveModels: creatorCatalog.audit.creatorsWithActiveModels,
     creatorModels: models.length,
     creatorProviders: providers.length,
-    thirdPartyProviders: 0,
+    thirdPartyProviders: creatorCatalog.audit.thirdPartyProviders,
     provenance: CREATOR_SOURCE,
   };
 }

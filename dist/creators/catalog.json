@@ -1877,15 +1877,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 127,
         "activeRows": 96,
-        "models": 24,
-        "aliasesFolded": 0,
+        "modelCount": 24,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 58,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 15
+          "otherCreatorNamespaceRows": 58,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 15
         },
-        "canonicalIds": 39
+        "canonicalGroupCount": 39
       },
       "gap": null
     },
@@ -3002,15 +3002,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 16,
         "activeRows": 14,
-        "models": 14,
-        "aliasesFolded": 0,
+        "modelCount": 14,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 2
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 2
         },
-        "canonicalIds": 16
+        "canonicalGroupCount": 16
       },
       "gap": null
     },
@@ -3941,15 +3941,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 36,
         "activeRows": 35,
-        "models": 11,
-        "aliasesFolded": 5,
+        "modelCount": 11,
+        "aliasCount": 5,
         "dropped": {
-          "otherCreatorNamespace": 20,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 0
+          "otherCreatorNamespaceRows": 20,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 0
         },
-        "canonicalIds": 11
+        "canonicalGroupCount": 11
       },
       "gap": null
     },
@@ -5182,15 +5182,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 19,
         "activeRows": 19,
-        "models": 17,
-        "aliasesFolded": 2,
+        "modelCount": 17,
+        "aliasCount": 2,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 0
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 0
         },
-        "canonicalIds": 17
+        "canonicalGroupCount": 17
       },
       "gap": null
     },
@@ -5463,15 +5463,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 4,
         "activeRows": 2,
-        "models": 2,
-        "aliasesFolded": 2,
+        "modelCount": 2,
+        "aliasCount": 2,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 0
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 0
         },
-        "canonicalIds": 2
+        "canonicalGroupCount": 2
       },
       "gap": null
     },
@@ -7295,15 +7295,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 36,
         "activeRows": 24,
-        "models": 23,
-        "aliasesFolded": 1,
+        "modelCount": 23,
+        "aliasCount": 1,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 12
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 12
         },
-        "canonicalIds": 35
+        "canonicalGroupCount": 35
       },
       "gap": null
     },
@@ -7809,15 +7809,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 6,
         "activeRows": 6,
-        "models": 6,
-        "aliasesFolded": 0,
+        "modelCount": 6,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 0
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 0
         },
-        "canonicalIds": 6
+        "canonicalGroupCount": 6
       },
       "gap": null
     },
@@ -8161,15 +8161,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 22,
         "activeRows": 10,
-        "models": 4,
-        "aliasesFolded": 0,
+        "modelCount": 4,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 2,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 6
+          "otherCreatorNamespaceRows": 2,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 6
         },
-        "canonicalIds": 10
+        "canonicalGroupCount": 10
       },
       "gap": null
     },
@@ -9030,15 +9030,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 27,
         "activeRows": 19,
-        "models": 11,
-        "aliasesFolded": 4,
+        "modelCount": 11,
+        "aliasCount": 4,
         "dropped": {
-          "otherCreatorNamespace": 4,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 8
+          "otherCreatorNamespaceRows": 4,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 8
         },
-        "canonicalIds": 19
+        "canonicalGroupCount": 19
       },
       "gap": null
     },
@@ -9299,15 +9299,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 12,
         "activeRows": 6,
-        "models": 3,
-        "aliasesFolded": 0,
+        "modelCount": 3,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 3
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 3
         },
-        "canonicalIds": 6
+        "canonicalGroupCount": 6
       },
       "gap": null
     },
@@ -11696,15 +11696,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 41,
         "activeRows": 29,
-        "models": 28,
-        "aliasesFolded": 2,
+        "modelCount": 28,
+        "aliasCount": 2,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 11
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 11
         },
-        "canonicalIds": 39
+        "canonicalGroupCount": 39
       },
       "gap": null
     },
@@ -11731,15 +11731,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 4,
         "activeRows": 0,
-        "models": 0,
-        "aliasesFolded": 0,
+        "modelCount": 0,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 4
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 4
         },
-        "canonicalIds": 4
+        "canonicalGroupCount": 4
       },
       "gap": "no-active-official-models"
     },
@@ -12427,15 +12427,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 19,
         "activeRows": 18,
-        "models": 9,
-        "aliasesFolded": 0,
+        "modelCount": 9,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 1
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 1
         },
-        "canonicalIds": 10
+        "canonicalGroupCount": 10
       },
       "gap": null
     },
@@ -12826,15 +12826,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 34,
         "activeRows": 29,
-        "models": 5,
-        "aliasesFolded": 0,
+        "modelCount": 5,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 28,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 1
+          "otherCreatorNamespaceRows": 28,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 1
         },
-        "canonicalIds": 6
+        "canonicalGroupCount": 6
       },
       "gap": null
     },
@@ -13745,15 +13745,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 11,
         "activeRows": 11,
-        "models": 11,
-        "aliasesFolded": 0,
+        "modelCount": 11,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 0
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 0
         },
-        "canonicalIds": 11
+        "canonicalGroupCount": 11
       },
       "gap": null
     },
@@ -15293,15 +15293,15 @@
         "missingOfficialProviders": [],
         "scannedRows": 19,
         "activeRows": 19,
-        "models": 19,
-        "aliasesFolded": 0,
+        "modelCount": 19,
+        "aliasCount": 0,
         "dropped": {
-          "otherCreatorNamespace": 0,
-          "missingCanonicalId": 0,
-          "malformedCanonicalId": 0,
-          "deprecatedOnly": 0
+          "otherCreatorNamespaceRows": 0,
+          "missingCanonicalIdRows": 0,
+          "malformedCanonicalIdRows": 0,
+          "deprecatedOnlyGroups": 0
         },
-        "canonicalIds": 19
+        "canonicalGroupCount": 19
       },
       "gap": null
     }
@@ -15619,12 +15619,12 @@
     "providers": 17,
     "officialRowsScanned": 433,
     "activeRows": 337,
-    "aliasesFolded": 16,
+    "aliasCount": 16,
     "dropped": {
-      "otherCreatorNamespace": 112,
-      "missingCanonicalId": 0,
-      "malformedCanonicalId": 0,
-      "deprecatedOnly": 63
+      "otherCreatorNamespaceRows": 112,
+      "missingCanonicalIdRows": 0,
+      "malformedCanonicalIdRows": 0,
+      "deprecatedOnlyGroups": 63
     },
     "thirdPartyProviders": 0,
     "catalogSnapshot": {

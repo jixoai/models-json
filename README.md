@@ -370,17 +370,23 @@ Current snapshot result (`asOf 2026-12-18`):
 | DeepSeek rows | 4 official / 921 including deployers | 2 active + 2 aliases |
 | Perplexity | 4 deprecated rows | 0, explicit `no-active-official-models` gap |
 
-The aggregate audit records `officialRowsScanned`, `activeRows`,
-`aliasesFolded`, per-creator `coverage.dropped` (`otherCreatorNamespace`,
-`missingCanonicalId`, `malformedCanonicalId`, `deprecatedOnly`) and the
-catalog scan. Missing prices are not invented: a row with no published token
+The aggregate audit records `officialRowsScanned`, `activeRows`, `aliasCount`,
+per-creator `coverage` (`scannedRows`, `activeRows`, `modelCount`, `aliasCount`,
+`canonicalGroupCount`) and `coverage.dropped`
+(`otherCreatorNamespaceRows`, `missingCanonicalIdRows`,
+`malformedCanonicalIdRows`, `deprecatedOnlyGroups`), plus the catalog scan.
+Missing prices are not invented: a row with no published token
 price carries `pricing.baseline: null` and `pricing.status:
 "missing-token-price"`.
 
 The fixture is a **2026-12-18** models.dev snapshot and contains 433 official
 rows; `audit.catalogSnapshot` is the committed **2026-12-17** catalog scan and
-contains 432 official rows. The one-row difference is upstream drift between
-the two snapshots, recorded explicitly rather than reconciled silently.
+contains 432 official rows. The diff is +3/-2, not a one-row drift: the fixture
+adds `alibaba-cn/deepseek-v4.1-flash-1214` and Mistral's `mistral-5-nano` /
+`mistral-5-flash` beta rows, and removes the two deprecated Meta rows
+`muse-spark-1.2-contributor` / `muse-spark-1.3-contributor`. The net +1 is
+upstream drift between snapshots, recorded explicitly rather than reconciled
+silently.
 
 Pricing provenance is deliberate and two-tiered:
 

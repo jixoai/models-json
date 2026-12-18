@@ -128,10 +128,10 @@
         "missingOfficialProviders",
         "scannedRows",
         "activeRows",
-        "models",
-        "aliasesFolded",
+        "modelCount",
+        "aliasCount",
         "dropped",
-        "canonicalIds"
+        "canonicalGroupCount"
       ],
       "properties": {
         "officialProviders": {
@@ -147,26 +147,26 @@
         },
         "scannedRows": { "type": "integer", "minimum": 0 },
         "activeRows": { "type": "integer", "minimum": 0 },
-        "models": { "type": "integer", "minimum": 0 },
-        "aliasesFolded": { "type": "integer", "minimum": 0 },
+        "modelCount": { "type": "integer", "minimum": 0 },
+        "aliasCount": { "type": "integer", "minimum": 0 },
         "dropped": { "$ref": "#/$defs/dropped" },
-        "canonicalIds": { "type": "integer", "minimum": 0 }
+        "canonicalGroupCount": { "type": "integer", "minimum": 0 }
       }
     },
     "dropped": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "otherCreatorNamespace",
-        "missingCanonicalId",
-        "malformedCanonicalId",
-        "deprecatedOnly"
+        "otherCreatorNamespaceRows",
+        "missingCanonicalIdRows",
+        "malformedCanonicalIdRows",
+        "deprecatedOnlyGroups"
       ],
       "properties": {
-        "otherCreatorNamespace": { "type": "integer", "minimum": 0 },
-        "missingCanonicalId": { "type": "integer", "minimum": 0 },
-        "malformedCanonicalId": { "type": "integer", "minimum": 0 },
-        "deprecatedOnly": { "type": "integer", "minimum": 0 }
+        "otherCreatorNamespaceRows": { "type": "integer", "minimum": 0 },
+        "missingCanonicalIdRows": { "type": "integer", "minimum": 0 },
+        "malformedCanonicalIdRows": { "type": "integer", "minimum": 0 },
+        "deprecatedOnlyGroups": { "type": "integer", "minimum": 0 }
       }
     },
     "provider": {
@@ -542,7 +542,7 @@
         "providers",
         "officialRowsScanned",
         "activeRows",
-        "aliasesFolded",
+        "aliasCount",
         "dropped",
         "thirdPartyProviders",
         "catalogSnapshot"
@@ -566,7 +566,7 @@
         "providers": { "type": "integer", "minimum": 1 },
         "officialRowsScanned": { "type": "integer", "minimum": 0 },
         "activeRows": { "type": "integer", "minimum": 0 },
-        "aliasesFolded": { "type": "integer", "minimum": 0 },
+        "aliasCount": { "type": "integer", "minimum": 0 },
         "dropped": { "$ref": "#/$defs/dropped" },
         "thirdPartyProviders": { "const": 0 },
         "catalogSnapshot": {

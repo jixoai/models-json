@@ -33,13 +33,13 @@ const LONG_H1_PATH = "/models/google/gemini-3.1-pro-preview-customtools/";
 const TABLE_CASES = [
   {
     key: "baseline",
-    label: "pricing baseline table",
+    label: "pricing baseline and time-tier tables",
     path: BASELINE_PATH,
     heading: "DeepSeek",
     cardTitle: "Pricing",
     lastHeader: "Cache write",
-    expectedTables: 1,
-    wheelIndex: 0,
+    expectedTables: 2,
+    wheelIndex: 1,
     screenshotPrefix: "pricing",
   },
   {

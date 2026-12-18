@@ -222,6 +222,22 @@ test('schema validator accepts the committed lite catalog and rejects lite drift
   broken.selection.policy = 'something-else';
   const errors = validate(SCHEMA, broken);
   assert.ok(errors.some((error) => error.path === '/selection/policy'));
+
+  const incompleteTop = structuredClone(LITE);
+  delete incompleteTop.selection.ranking;
+  assert.ok(
+    validate(SCHEMA, incompleteTop).some((error) => error.path === '/selection'),
+    'schema-only consumers must reject a top-per-provider selection without ranking',
+  );
+
+  const legacyWithNullWindow = structuredClone(LITE);
+  legacyWithNullWindow.selection.policy = 'mainstream-or-recent';
+  legacyWithNullWindow.selection.windowMonths = null;
+  legacyWithNullWindow.selection.cutoffDate = null;
+  assert.ok(
+    validate(SCHEMA, legacyWithNullWindow).some((error) => error.path === '/selection'),
+    'schema-only consumers must reject mainstream-or-recent with a null window',
+  );
 });
 
 test('patch schema accepts the example patch', async () => {
@@ -286,7 +302,21 @@ test('lite catalog is a strict subset of full and matches deterministic selectio
   assert.equal(LITE.selection.counts.excludedFuture, 0);
   assert.ok(LITE.selection.counts.excludedBeyondTop > 0);
   const ratio = LITE.models.length / FULL.models.length;
-  assert.ok(ratio >= 0.05 && ratio <= 0.15, 'lite should stay near one tenth of full, got ' + ratio.toFixed(3));
+  assert.ok(
+    LITE.models.length <= FULL.providers.length * CONFIG.policy.topPerProvider,
+    'lite cannot exceed topPerProvider per provider; got ' + LITE.models.length + '/' + FULL.providers.length,
+  );
+  assert.equal(LITE.models.length, LITE.selection.counts.included);
+  assert.equal(LITE.selection.counts.candidates, FULL.models.length);
+  assert.equal(
+    LITE.selection.counts.included +
+      LITE.selection.counts.excludedNoDate +
+      LITE.selection.counts.excludedFuture +
+      LITE.selection.counts.excludedBeyondTop,
+    LITE.selection.counts.candidates,
+    'selection counts must account for every candidate row',
+  );
+  assert.ok(ratio > 0, 'lite must not be empty');
 
   const fullModelIndex = new Map();
   for (const model of FULL.models) fullModelIndex.set(model.provider + '/' + model.id, model);
@@ -1505,7 +1535,7 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
   const perplexity = catalog.creators.find((creator) => creator.id === 'perplexity');
   assert.equal(perplexity.models.length, 0);
   assert.equal(perplexity.gap, 'no-active-official-models');
-  assert.ok(perplexity.coverage.dropped.deprecatedOnly > 0);
+  assert.ok(perplexity.coverage.dropped.deprecatedOnlyGroups > 0);
   assert.ok(perplexity.coverage.scannedRows > 0, 'Perplexity rows were scanned, not skipped');
 
   for (const forbidden of ['302ai', 'openrouter', 'amazon-bedrock', 'google-vertex']) {
@@ -1520,6 +1550,20 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
   const seen = new Set();
   for (const creator of catalog.creators) {
     assert.ok(creator.officialProviders.length > 0);
+    assert.equal(creator.coverage.modelCount, creator.models.length, creator.id + ' modelCount is in models');
+    assert.equal(
+      creator.coverage.aliasCount,
+      creator.models.reduce((sum, model) => sum + model.aliases.length, 0),
+      creator.id + ' aliasCount is in unique alias ids',
+    );
+    assert.ok(
+      creator.coverage.scannedRows >= creator.coverage.activeRows,
+      creator.id + ' scannedRows must cover activeRows',
+    );
+    assert.ok(
+      creator.coverage.canonicalGroupCount >= creator.coverage.modelCount,
+      creator.id + ' canonicalGroupCount is in canonical groups',
+    );
     for (const model of creator.models) {
       const key = model.provider + '/' + model.id;
       assert.ok(!seen.has(key), 'duplicate creator model ' + key);
@@ -1552,8 +1596,8 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
     catalog.creators.reduce((sum, creator) => sum + creator.coverage.scannedRows, 0),
   );
   assert.equal(
-    catalog.audit.dropped.otherCreatorNamespace,
-    catalog.creators.reduce((sum, creator) => sum + creator.coverage.dropped.otherCreatorNamespace, 0),
+    catalog.audit.dropped.otherCreatorNamespaceRows,
+    catalog.creators.reduce((sum, creator) => sum + creator.coverage.dropped.otherCreatorNamespaceRows, 0),
   );
 
   const committed = await readFile(path.join(DIST, 'creators', 'catalog.json'), 'utf8');
@@ -1572,7 +1616,7 @@ test('creator catalog keeps only each creator identity and folds aliases', async
     assert.ok(!model.canonicalId.startsWith('zhipuai/'), 'tencent hosted GLM leaked');
     assert.ok(!model.canonicalId.startsWith('moonshotai/'), 'tencent hosted Kimi leaked');
   }
-  assert.ok(tencent.coverage.dropped.otherCreatorNamespace > 0);
+  assert.ok(tencent.coverage.dropped.otherCreatorNamespaceRows > 0);
 
   const alibaba = creatorById.get('alibaba');
   assert.ok(alibaba.models.length > 0);
@@ -1582,7 +1626,7 @@ test('creator catalog keeps only each creator identity and folds aliases', async
     assert.equal(model.vendor, 'alibaba');
     assert.equal(model.iconName, 'alibaba');
   }
-  assert.ok(alibaba.coverage.dropped.otherCreatorNamespace > 0);
+  assert.ok(alibaba.coverage.dropped.otherCreatorNamespaceRows > 0);
 
   const bytedance = creatorById.get('bytedance');
   assert.ok(bytedance.models.length > 0);
@@ -1590,7 +1634,7 @@ test('creator catalog keeps only each creator identity and folds aliases', async
     assert.ok(['byteplus', 'volcengine'].includes(model.provider));
     assert.ok(model.canonicalId.startsWith('bytedance-seed/'), 'bytedance must not claim a hosted model');
   }
-  assert.ok(bytedance.coverage.dropped.otherCreatorNamespace > 0);
+  assert.ok(bytedance.coverage.dropped.otherCreatorNamespaceRows > 0);
 
   const deepseek = creatorById.get('deepseek');
   assert.deepEqual(deepseek.models.map((model) => model.id), ['deepseek-flash', 'deepseek-v4-pro']);
@@ -1640,6 +1684,29 @@ test('creator site data carries vendor/iconName independently and never deployer
   assert.equal(data.meta.selection.thirdPartyProviders, 0);
   assert.equal(data.meta.selection.creatorModels, artifact.audit.models);
 
+  const tampered = structuredClone(artifact);
+  tampered.audit.thirdPartyProviders = 3;
+  const tamperedData = buildCreatorSiteData(tampered);
+  assert.equal(
+    tamperedData.meta.selection.thirdPartyProviders,
+    3,
+    'site metadata must derive thirdPartyProviders from the catalog audit, not hardcode 0',
+  );
+
+  const deepseekSearch = data.searchIndex.models.find(
+    (model) => model.provider === 'deepseek' && model.id === 'deepseek-flash',
+  );
+  assert.ok(deepseekSearch, 'DeepSeek search row is present');
+  assert.equal(deepseekSearch.pricing.timeTierCount, 2);
+  assert.deepEqual(deepseekSearch.pricing.peak, {
+    input: 0.3,
+    output: 1.2,
+    cacheRead: 0.006,
+    cacheWrite: null,
+  });
+  assert.equal(deepseekSearch.pricing.peakMultiplier, 2);
+  assert.equal(deepseekSearch.pricing.pricingStatus, 'official-time-tiers');
+
   const names = buildSearchNames(data.searchIndex);
   assert.equal(names.source, 'dist/creators/catalog.json');
   assert.equal(names.count, artifact.audit.models);
@@ -1655,6 +1722,7 @@ test('creator site data carries vendor/iconName independently and never deployer
   assert.ok(!JSON.stringify(names).includes('"302ai"'), '302ai must not appear in the name index');
 
   let shardModels = 0;
+  let deepseekDetail = null;
   for (const chunk of data.chunks) {
     for (const model of chunk.models) {
       shardModels += 1;
@@ -1662,9 +1730,26 @@ test('creator site data carries vendor/iconName independently and never deployer
       assert.ok(model.iconName, 'detail model iconName present for ' + model.provider + '/' + model.id);
       assert.ok(!Object.prototype.hasOwnProperty.call(model.pricing, 'raw'));
       assert.ok(!['302ai', 'openrouter', 'amazon-bedrock'].includes(model.provider));
+      if (model.provider === 'deepseek' && model.id === 'deepseek-flash') deepseekDetail = model;
     }
   }
   assert.equal(shardModels, artifact.audit.models);
+  assert.ok(deepseekDetail, 'DeepSeek detail shard must include deepseek-flash');
+  assert.equal(deepseekDetail.pricing.status, 'official-time-tiers');
+  assert.equal(deepseekDetail.pricing.sourceUrl, 'https://api-docs.deepseek.com/quick_start/pricing');
+  assert.equal(deepseekDetail.pricing.timeTiers.length, 2);
+  assert.deepEqual(
+    deepseekDetail.pricing.timeTiers.map((tier) => tier.id),
+    ['off-peak', 'peak'],
+  );
+  assert.deepEqual(deepseekDetail.pricing.timeTiers[1].prices, {
+    input: 0.3,
+    output: 1.2,
+    cacheRead: 0.006,
+    cacheWrite: null,
+  });
+  assert.equal(deepseekDetail.pricing.timeTiers[1].multiplier, 2);
+  assert.equal(deepseekDetail.pricing.timeTiers[1].window.timezone, 'UTC');
 });
 
 test('workflows are structured for PR check-only and main release/Pages deploys', async () => {

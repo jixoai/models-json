@@ -21,6 +21,28 @@ export interface NormalizedTier extends PriceLine {
   minContextTokens: number;
 }
 
+export interface TimeTierWindow {
+  timezone: string;
+  days: string[];
+  ranges: Array<{ start: string; end: string }>;
+  excludes: string;
+}
+
+export interface NormalizedTimeTier extends PriceLine {
+  id: string;
+  default: boolean;
+  multiplier: number;
+  window?: TimeTierWindow;
+}
+
+export interface AppliedTimeTier {
+  id: string;
+  default: boolean;
+  multiplier: number;
+  line: PriceLine;
+  window?: TimeTierWindow;
+}
+
 export interface ModelMultiplier {
   enabled: boolean;
   thresholdTokens: number;
@@ -41,6 +63,7 @@ export interface NormalizedModel {
   cacheRead: number | null;
   cacheWrite: number | null;
   tiers: NormalizedTier[];
+  timeTiers?: NormalizedTimeTier[];
   multiplier: ModelMultiplier;
   contextWindow: number | null;
   maxContextTokens: number | null;
@@ -91,6 +114,7 @@ export interface EffectivePrices {
   };
   line: PriceLine;
   appliedTier: AppliedTier | null;
+  appliedTimeTier?: AppliedTimeTier;
   mode: PricingMode;
   warnings: string[];
 }
@@ -120,6 +144,7 @@ export interface CostOptions {
   displayCurrency?: string;
   fxRate?: number;
   mode?: PricingMode;
+  timeTierId?: string;
 }
 
 export interface ModelCost {
@@ -132,6 +157,7 @@ export interface ModelCost {
   sourceCurrency: string;
   mode: PricingMode;
   prices: EffectivePrices;
+  timeTier?: AppliedTimeTier;
   money: {
     hit: number;
     miss: number;
@@ -182,6 +208,10 @@ function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
 export function clampHitRate(value: unknown): number {
@@ -256,9 +286,13 @@ export function resolveTierLines(model: Pick<NormalizedModel, "input" | "output"
 }
 
 export function effectivePriceLine(
-  model: Pick<NormalizedModel, "input" | "output" | "cacheRead" | "cacheWrite" | "tiers" | "multiplier">,
+  model: Pick<
+    NormalizedModel,
+    "input" | "output" | "cacheRead" | "cacheWrite" | "tiers" | "multiplier" | "timeTiers"
+  >,
   contextK: number,
   mode: PricingMode = "auto",
+  timeTierId?: string,
 ) {
   const context = Number.isFinite(Number(contextK)) ? Math.max(0, Number(contextK)) : 0;
   const contextTokens = context * 1000;
@@ -308,15 +342,50 @@ export function effectivePriceLine(
     }
   }
 
-  return { line, appliedTier, mode: usedMode };
+  let appliedTimeTier: AppliedTimeTier | null = null;
+  if (Array.isArray(model.timeTiers) && model.timeTiers.length > 0) {
+    const tier =
+      model.timeTiers.find((entry) => entry.id === timeTierId) ??
+      model.timeTiers.find((entry) => entry.default) ??
+      model.timeTiers[0];
+    if (tier) {
+      const next: PriceLine = { ...line };
+      for (const key of PRICE_KEYS) {
+        const explicit = tier[key];
+        if (explicit !== null && explicit !== undefined) next[key] = explicit;
+        else if (tier.multiplier !== 1 && next[key] !== null) {
+          next[key] = (next[key] as number) * tier.multiplier;
+        }
+      }
+      line = next;
+      appliedTimeTier = {
+        id: tier.id,
+        default: tier.default,
+        multiplier: tier.multiplier,
+        line: { ...next },
+        ...(tier.window ? { window: tier.window } : {}),
+      };
+    }
+  }
+
+  return {
+    line,
+    appliedTier,
+    mode: usedMode,
+    ...(appliedTimeTier ? { appliedTimeTier } : {}),
+  };
 }
 
 export function effectivePrices(
-  model: Pick<NormalizedModel, "input" | "output" | "cacheRead" | "cacheWrite" | "tiers" | "multiplier">,
+  model: Pick<
+    NormalizedModel,
+    "input" | "output" | "cacheRead" | "cacheWrite" | "tiers" | "multiplier" | "timeTiers"
+  >,
   contextK: number,
   mode: PricingMode = "auto",
+  timeTierId?: string,
 ): EffectivePrices {
-  const resolved = effectivePriceLine(model, contextK, mode);
+  const resolved = effectivePriceLine(model, contextK, mode, timeTierId);
   const input = finiteNonNegative(resolved.line.input);
   const output = finiteNonNegative(resolved.line.output);
   const cacheRead = finiteNonNegative(resolved.line.cacheRead);
@@ -337,6 +406,7 @@ export function effectivePrices(
     },
     line: resolved.line,
     appliedTier: resolved.appliedTier,
+    ...(resolved.appliedTimeTier ? { appliedTimeTier: resolved.appliedTimeTier } : {}),
     mode: resolved.mode,
     warnings,
   };
@@ -378,7 +448,7 @@ export function calcModelCost(model: NormalizedModel, options: CostOptions = {})
   const mode = options.mode || "auto";
   const fromCurrency = model.currency || "USD";
 
-  const prices = effectivePrices(model, contextK, mode);
+  const prices = effectivePrices(model, contextK, mode, options.timeTierId);
   const money = {
     hit: toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate),
     miss: toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate),
@@ -401,6 +471,7 @@ export function calcModelCost(model: NormalizedModel, options: CostOptions = {})
     sourceCurrency: fromCurrency,
     mode: prices.mode,
     prices,
+    ...(prices.appliedTimeTier ? { timeTier: prices.appliedTimeTier } : {}),
     money,
     metrics,
     warnings: prices.warnings,
@@ -546,6 +617,52 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
   }
   tiers.sort((a, b) => a.minContextTokens - b.minContextTokens);
 
+  const timeTiersSource = Array.isArray(pricing.timeTiers)
+    ? pricing.timeTiers
+    : Array.isArray(record.timeTiers)
+      ? record.timeTiers
+      : [];
+  const timeTiers: NormalizedTimeTier[] = [];
+  for (let index = 0; index < timeTiersSource.length; index += 1) {
+    const entry = timeTiersSource[index];
+    if (!isRecord(entry)) {
+      errors.push("Time tier " + (index + 1) + " is not an object and was skipped.");
+      continue;
+    }
+    const id = String(entry.id ?? "time-tier-" + (index + 1)).trim() || "time-tier-" + (index + 1);
+    const priceSource = isRecord(entry.prices)
+      ? entry.prices
+      : isRecord(entry.baseline)
+        ? entry.baseline
+        : entry;
+    const windowRecord = isRecord(entry.window) ? entry.window : null;
+    const ranges = windowRecord && Array.isArray(windowRecord.ranges)
+      ? windowRecord.ranges
+          .filter(isRecord)
+          .map((range) => ({ start: String(range.start ?? ""), end: String(range.end ?? "") }))
+      : [];
+    const window: TimeTierWindow | undefined = windowRecord
+      ? {
+          timezone: String(windowRecord.timezone ?? ""),
+          days: Array.isArray(windowRecord.days)
+            ? windowRecord.days.filter((day): day is string => typeof day === "string")
+            : [],
+          ranges,
+          excludes: String(windowRecord.excludes ?? ""),
+        }
+      : undefined;
+    timeTiers.push({
+      id,
+      default: entry.default === true,
+      multiplier: finiteNonNegative(entry.multiplier) ?? 1,
+      input: finiteNonNegative(priceSource.input),
+      output: finiteNonNegative(priceSource.output),
+      cacheRead: finiteNonNegative(priceSource.cacheRead ?? priceSource.cache_read),
+      cacheWrite: finiteNonNegative(priceSource.cacheWrite ?? priceSource.cache_write),
+      ...(window ? { window } : {}),
+    });
+  }
+
   const multiplierSource = asRecord(record.multiplier);
   const attachmentThresholdK = firstPrice(record.longThreshold, record.longThresholdK);
   const thresholdTokens =
@@ -611,6 +728,7 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     cacheRead,
     cacheWrite,
     tiers,
+    ...(timeTiers.length > 0 ? { timeTiers } : {}),
     multiplier,
     contextWindow,
     maxContextTokens,

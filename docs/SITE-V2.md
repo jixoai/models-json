@@ -296,9 +296,9 @@ Additional targets: LCP at most 2.0 s on a simulated 4G mobile profile, CLS belo
 requests to another origin.
 
 Slice 2 lowers the data column by switching site-v2 to the creator-only catalog:
-187 models, 17 official providers, search index 53,278 bytes raw / 5,265 bytes
-gzip (level 9), largest detail shard 11,848 bytes raw / 1,571 bytes gzip, meta
-7,286 bytes raw / 2,649 bytes gzip and name index 14,038 bytes raw / 2,378
+187 models, 17 official providers, search index 53,570 bytes raw / 5,348 bytes
+gzip (level 9), largest detail shard 12,722 bytes raw / 1,604 bytes gzip, meta
+7,431 bytes raw / 2,699 bytes gzip and name index 14,038 bytes raw / 2,378
 bytes gzip at the 2026-12-18 creator snapshot. The budgets above are unchanged
 ceilings, not targets to fill; they leave room for the 12-locale and icon
 slices.
@@ -762,37 +762,37 @@ deployer-free.
 
 ### 4.6 Worked model to vendor to iconName examples
 
-These are rows from the current snapshot, chosen to show provider, vendor, and
-iconName as three independent axes.
+These are rows from the creator-only catalog (`dist/creators/catalog.json`,
+2026-12-18), chosen to show provider, vendor, and iconName as three independent
+axes. `iconName` is the creator mark in this slice; generation marks are later
+work.
 
 | Model row | Provider | Vendor | iconName | Why |
 | --- | --- | --- | --- | --- |
-| `deepseek/deepseek-v4-pro` | `deepseek` | `deepseek` | `deepseek` | First-party DeepSeek. |
-| `alibaba/qwen-max` | `alibaba` | `alibaba` | `qwen` | Alibaba's own Qwen family. |
-| `moonshotai/kimi-k3` | `moonshotai` | `moonshot` | `kimi` | First-party Moonshot; Kimi is the generation mark. |
-| `zhipuai/glm-4.5` | `zhipuai` | `zhipu` | `zhipu` | Zhipu text GLM; the LobeHub set has `zhipu-color`, not a plain `glm`. |
-| `alibaba/ZHIPU/GLM-5.2` | `alibaba` | `zhipu` | `zhipu` | Provider is a reseller; family `glm` wins over provider. |
-| `minimax/MiniMax-M2.7` | `minimax` | `minimax` | `minimax` | First-party MiniMax. |
-| `byteplus/seed-2-0-pro-260328` | `byteplus` | `bytedance` | `doubao` | ByteDance Seed family; the available mark is Doubao, not a separate Seed mark. |
-| `volcengine/doubao-seed-2-0-pro-260215` | `volcengine` | `bytedance` | `doubao` | Same vendor and generation, different endpoint. |
-| `tencent-token-plan/hy4` | `tencent-token-plan` | `tencent` | `hunyuan` | Tencent Hunyuan/Hy family. |
-| `siliconflow/tencent/Hunyuan-A13B-Instruct` | `siliconflow` | `tencent` | `hunyuan` | A reseller entry for a Tencent model. |
-| `meta/muse-spark-1.2` | `meta` | `meta` | `muse` | Meta's Muse generation has its own mark in the pinned set. |
-| `aimlapi/meta-llama/Llama-3.3-70B-Instruct-Turbo` | `aimlapi` | `meta` | `meta` | Llama is a Meta family; no licensed Llama mark is in the base set, so the vendor mark is used until a custom `llama` mark is licensed. |
-| `mistral/mistral-large-2512` | `mistral` | `mistral` | `mistral` | First-party Mistral. |
-| `mistral/codestral-2508` | `mistral` | `mistral` | `mistral` | No Codestral mark in the base set; the vendor mark is the safe fallback. |
-| `xai/grok-4.3` | `xai` | `xai` | `grok` | xAI's Grok generation mark. |
-| `openai/gpt-5.2` | `openai` | `openai` | `openai` | OpenAI corporate mark for GPT. |
-| `anthropic/claude-opus-4-6` | `anthropic` | `anthropic` | `claude` | Claude generation mark. |
-| `google-vertex/claude-fable-5-1@default` | `google-vertex` | `anthropic` | `claude` | Google hosts Claude; vendor and icon follow the model, not the host. |
-| `google/gemini-2.5-pro` | `google` | `google` | `gemini` | Gemini family. |
-| `aimlapi/google/gemma-3-27b-it` | `aimlapi` | `google` | `gemma` | Gemma generation mark, resolved from the family; the provider is a reseller. |
+| `deepseek/deepseek-flash` | `deepseek` | `deepseek` | `deepseek` | First-party DeepSeek. |
+| `alibaba/qwen3.8-max` | `alibaba` | `alibaba` | `alibaba` | Alibaba's own Qwen family; the creator mark is Alibaba. |
+| `alibaba-cn/qwen-doc-turbo` | `alibaba-cn` | `alibaba` | `alibaba` | Regional official endpoint: provider differs from the creator. |
+| `minimax/MiniMax-M3` | `minimax` | `minimax` | `minimax` | First-party MiniMax. |
+| `byteplus/seed-2-0-pro-260328` | `byteplus` | `bytedance` | `bytedance` | ByteDance Seed; BytePlus is the official endpoint. |
+| `volcengine/doubao-seed-2-2-turbo-261215` | `volcengine` | `bytedance` | `bytedance` | Same creator and generation, different official endpoint. |
+| `tencent-tokenhub/hy4` | `tencent-tokenhub` | `tencent` | `tencent` | Tencent Hy family on Tencent's official gateway. |
+| `zhipuai/glm-4.6` | `zhipuai` | `zhipu` | `zhipu` | Zhipu's own GLM family. |
+| `moonshotai/kimi-k3` | `moonshotai` | `moonshot` | `moonshot` | Moonshot's own Kimi family. |
+| `meta/muse-spark-1.2` | `meta` | `meta` | `meta` | Meta's own Muse family. |
+| `anthropic/claude-opus-4-6` | `anthropic` | `anthropic` | `anthropic` | Anthropic's own Claude family. |
+| `google/gemini-3.1-pro-preview` | `google` | `google` | `google` | Google's own Gemini family. |
+| `openai/gpt-5.2` | `openai` | `openai` | `openai` | OpenAI's own GPT family. |
 
-The examples also expose a source limitation: the LobeHub set has no `seed`,
-`llama`, or `codestral` mark. The design does not invent one. It either uses the
-vendor mark (`doubao`, `meta`, `mistral`) or adds a custom mark only when its
-source and trademark position are explicit. This is recorded in the icon
-registry, not hidden in component code.
+The creator catalog deliberately drops rows whose canonical id belongs to
+another creator even when they appear under an official provider: for example
+`tencent-tokenhub/deepseek-v4-pro`, `alibaba/ZHIPU/GLM-5.2`, and
+`byteplus/deepseek-v4-pro` are hosted third-party offers, not creator
+declarations. They do not get a vendor or an iconName in the creator artifact.
+
+Generation-specific marks (a `qwen` or `kimi` mark distinct from the creator
+mark) and the full icon registry remain later slices. The current contract is
+strictly: `iconName` is the creator mark, it is orthogonal to `provider`, and a
+missing icon is rendered as a neutral placeholder rather than a provider logo.
 
 ### 4.7 Coverage and quality gates
 
@@ -800,7 +800,8 @@ registry, not hidden in component code.
   `unknown` capped and reviewed.
 - Every non-null iconName exists in the icon registry and has at least an SVG
   plus one raster format.
-- The 20 worked examples above are fixtures in a resolver test.
+- The creator-catalog tests cover the provider/vendor/iconName rows above and
+  assert that hosted third-party rows are dropped, not assigned to the host.
 - A test asserts that a reseller provider never forces its own vendor when the
   family clearly belongs to another vendor.
 - A test asserts that an unknown vendor gets the neutral placeholder, not a
@@ -1669,7 +1670,7 @@ Internationalization:
   10,399 to 187 until the creator set grows.
 - Current site build: `node scripts/build-site.mjs --out /tmp/models-json-site-current`
   produced 55 files and 9.5 MB.
-- Current tests: `node --test scripts/test.mjs`, 36 passed.
+- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 82 passed (including the calculator custom-model and time-tier tests).
 - Name-only index: 10,387 rows of `[displayName, provider, id, kind]` serialize
   to 0.62 MB raw and 93.0 KB gzip. Adding vendor and iconName fields (measured
   with family values as a proxy) gives 0.85 MB raw and 112 KB gzip; this is the

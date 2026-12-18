@@ -63,7 +63,7 @@ import {
 } from "@/calculator/storage";
 import { loadMeta, loadModel, loadSearchIndex } from "@/data/catalog";
 import type { SearchIndexRow } from "@/data/types";
-import { formatCurrency, formatTokens } from "@/lib/format";
+import { formatCurrency, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -108,19 +108,40 @@ function modeOptionsFor(model: NormalizedModel | null): Array<{ value: PricingMo
   return options;
 }
 
+function timeTierOptionsFor(model: NormalizedModel | null): Array<{ value: string; label: string }> {
+  return (model?.timeTiers ?? []).map((tier) => ({
+    value: tier.id,
+    label:
+      (tier.id === "off-peak" ? "Off-peak" : tier.id === "peak" ? "Peak" : tier.id) +
+      (tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
+      (tier.default ? " (default)" : ""),
+  }));
+}
+
+function defaultTimeTierId(model: NormalizedModel | null): string {
+  const tiers = model?.timeTiers ?? [];
+  return tiers.find((tier) => tier.default)?.id ?? tiers[0]?.id ?? "";
+}
+
 function appliedTierLabel(result: ReturnType<typeof calcModelCost>): string {
   const tier = result.prices.appliedTier;
-  if (!tier) return "Baseline";
-  if (tier.kind === "catalog-tier") return "≥ " + formatTokens(tier.minContextTokens) + " tokens tier";
-  return (
-    "> " +
-    formatTokens(tier.minContextTokens) +
-    " tokens · ×" +
-    (tier.inputMultiplier ?? 1) +
-    " input / ×" +
-    (tier.outputMultiplier ?? 1) +
-    " output"
-  );
+  const timeTier = result.prices.appliedTimeTier;
+  const timeLabel = timeTier
+    ? (timeTier.id === "off-peak" ? "Off-peak" : timeTier.id === "peak" ? "Peak" : timeTier.id) +
+      (timeTier.multiplier && timeTier.multiplier !== 1 ? " ×" + timeTier.multiplier : "")
+    : "";
+  if (!tier) return timeLabel || "Baseline";
+  const baseLabel =
+    tier.kind === "catalog-tier"
+      ? "≥ " + formatTokens(tier.minContextTokens) + " tokens tier"
+      : "> " +
+        formatTokens(tier.minContextTokens) +
+        " tokens · ×" +
+        (tier.inputMultiplier ?? 1) +
+        " input / ×" +
+        (tier.outputMultiplier ?? 1) +
+        " output";
+  return timeLabel ? timeLabel + " · " + baseLabel : baseLabel;
 }
 
 function maxContextK(model: NormalizedModel | null): number | null {
@@ -227,6 +248,9 @@ export function CalculatorPage() {
   });
   const initialUrlMode = parsePricingMode(params.get("mode"));
   const [mode, setMode] = useState<PricingMode>(() => initialUrlMode ?? "auto");
+  const initialTimeTier = params.get("tt") || "";
+  const [timeTierId, setTimeTierId] = useState(initialTimeTier);
+  const requestedTimeTierRef = useRef(initialTimeTier);
   const contextFromUrlRef = useRef(initialContext !== null);
   const modeFromUrlRef = useRef(initialUrlMode !== null);
 
@@ -324,6 +348,14 @@ export function CalculatorPage() {
     modeFromUrlRef.current = false;
     const allowed = modeOptionsFor(activeModel).map((option) => option.value);
     setMode(requestedMode && allowed.includes(requestedMode) ? requestedMode : "auto");
+    const allowedTimeTiers = (activeModel.timeTiers ?? []).map((tier) => tier.id);
+    const requestedTimeTier = requestedTimeTierRef.current;
+    requestedTimeTierRef.current = "";
+    setTimeTierId(
+      allowedTimeTiers.includes(requestedTimeTier)
+        ? requestedTimeTier
+        : defaultTimeTierId(activeModel),
+    );
     // The selection key is the model identity; price edits must not reset
     // the inputs. The refs make the URL-provided values apply only once.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -343,8 +375,9 @@ export function CalculatorPage() {
       displayCurrency,
       fxRate: numberValue(fxRate, DEFAULT_FX_RATE),
       mode,
+      timeTierId: timeTierId || undefined,
     }),
-    [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode],
+    [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
   );
   const result = activeModel ? calcModelCost(activeModel, options) : null;
   const rows = activeModel && result ? tierBoundaryRows(activeModel, options) : [];
@@ -383,9 +416,10 @@ export function CalculatorPage() {
             model: isCustomKey && activeCustom ? "custom:" + activeCustom.id : modelKey,
             cfg: isCustomKey && activeCustom ? encodeShareConfig(activeCustom) : null,
             ...options,
+            timeTierId: timeTierId || null,
           }
         : null,
-    [activeModel, activeCustom, isCustomKey, modelKey, options],
+    [activeModel, activeCustom, isCustomKey, modelKey, options, timeTierId],
   );
   const share = useMemo(
     () =>
@@ -429,6 +463,29 @@ export function CalculatorPage() {
   }
   if (contextExceedsMax) {
     warnings.push("Context exceeds this model's published maximum; the result is an extrapolation.");
+  }
+  const timeTiers = activeModel?.timeTiers ?? [];
+  if (timeTiers.length > 0) {
+    const selectedTimeTier =
+      timeTiers.find((tier) => tier.id === timeTierId) ??
+      timeTiers.find((tier) => tier.default) ??
+      timeTiers[0];
+    const peak = timeTiers.find((tier) => tier.id === "peak") ?? timeTiers.find((tier) => !tier.default) ?? null;
+    const selectedLabel =
+      selectedTimeTier.id === "off-peak"
+        ? "Off-peak"
+        : selectedTimeTier.id === "peak"
+          ? "Peak"
+          : selectedTimeTier.id;
+    warnings.push(
+      "Official time-of-day pricing is published: this result uses the " +
+        selectedLabel +
+        " tier. " +
+        (peak && peak.window
+          ? "Peak applies during " + formatTimeTierWindow(peak.window) + ". "
+          : "") +
+        "Use the Time-of-day pricing selector to compare off-peak and peak; the calculator never silently applies the off-peak line.",
+    );
   }
 
   function commitCustomModels(next: NormalizedModel[]): void {
@@ -603,6 +660,9 @@ export function CalculatorPage() {
         cacheRead: activeModel.cacheRead,
         cacheWrite: activeModel.cacheWrite,
         tiers: activeModel.tiers.map((tier) => ({ ...tier })),
+        ...(activeModel.timeTiers && activeModel.timeTiers.length > 0
+          ? { timeTiers: activeModel.timeTiers.map((tier) => ({ ...tier })) }
+          : {}),
         multiplier: {
           enabled: activeModel.tiers.length ? false : activeModel.multiplier?.enabled || false,
           thresholdTokens: activeModel.multiplier?.thresholdTokens || 272_000,
@@ -729,6 +789,7 @@ export function CalculatorPage() {
   }
 
   const modeOptions = modeOptionsFor(activeModel);
+  const timeTierOptions = timeTierOptionsFor(activeModel);
 
   return (
     <div className="space-y-6">
@@ -1303,13 +1364,47 @@ export function CalculatorPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <ReadOnlyFact label="Input / 1M" value={formatCurrency(activeModel.input, activeModel.currency)} />
-                  <ReadOnlyFact label="Output / 1M" value={formatCurrency(activeModel.output, activeModel.currency)} />
+                  <ReadOnlyFact
+                    label={timeTiers.length > 0 ? "Off-peak input / 1M" : "Input / 1M"}
+                    value={formatCurrency(activeModel.input, activeModel.currency)}
+                  />
+                  <ReadOnlyFact
+                    label={timeTiers.length > 0 ? "Off-peak output / 1M" : "Output / 1M"}
+                    value={formatCurrency(activeModel.output, activeModel.currency)}
+                  />
                   <ReadOnlyFact label="Cache read / 1M" value={formatCurrency(activeModel.cacheRead, activeModel.currency)} />
                   <ReadOnlyFact label="Cache write / 1M" value={formatCurrency(activeModel.cacheWrite, activeModel.currency)} />
                   <ReadOnlyFact label="Currency" value={activeModel.currency} />
                   <ReadOnlyFact label="Max context" value={maxK ? formatTokens(maxK * 1000) + " tokens" : "—"} />
+                  {timeTiers.map((tier) => (
+                    <ReadOnlyFact
+                      key={tier.id}
+                      label={
+                        (tier.id === "off-peak" ? "Off-peak" : tier.id === "peak" ? "Peak" : tier.id) +
+                        (tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
+                        " input / output"
+                      }
+                      value={
+                        formatCurrency(tier.input, activeModel.currency) +
+                        " / " +
+                        formatCurrency(tier.output, activeModel.currency)
+                      }
+                    />
+                  ))}
                 </div>
+                {timeTiers.length > 0 ? (
+                  <div className="space-y-1 text-sm text-muted-foreground">
+                    {timeTiers.map((tier) => (
+                      <p key={tier.id}>
+                        {tier.id === "off-peak" ? "Off-peak" : tier.id === "peak" ? "Peak" : tier.id}
+                        {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
+                          " window: " +
+                          formatTimeTierWindow(tier.window)}
+                      </p>
+                    ))}
+                    <p>The full model page links to the official pricing source.</p>
+                  </div>
+                ) : null}
                 <div className="flex flex-wrap gap-2">
                   <Button type="button" onClick={cloneActive}>
                     <PlusIcon aria-hidden="true" />
@@ -1385,6 +1480,24 @@ export function CalculatorPage() {
                   </SelectContent>
                 </Select>
               </Field>
+              {timeTierOptions.length > 0 ? (
+                <Field label="Time-of-day pricing" htmlFor="time-tier">
+                  <Select
+                    items={timeTierOptions}
+                    value={timeTierId}
+                    onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
+                  >
+                    <SelectTrigger id="time-tier" aria-label="Time-of-day pricing" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {timeTierOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Field>
+              ) : null}
             </CardContent>
           </Card>
 

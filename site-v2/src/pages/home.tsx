@@ -14,7 +14,7 @@ import { usePageMeta } from "@/lib/use-page-meta";
 export function HomePage() {
   usePageMeta(
     "models-json — public AI model catalog snapshot",
-    "A daily-built public catalog of AI models: context windows, capabilities and prices, with a browser and a token price calculator.",
+    "A public snapshot of AI models: context windows, capabilities and prices, with a browser and a token price calculator.",
   );
   const state = useAsyncData(loadMeta, []);
 

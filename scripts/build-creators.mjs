@@ -735,11 +735,11 @@ function creatorAttribution(creator, model) {
   const canonical = model.canonical_model_id;
   if (canonical !== undefined && canonical !== null) {
     if (typeof canonical !== 'string' || canonical.trim() === '' || !canonical.includes('/')) {
-      return { drop: 'malformedCanonicalId' };
+      return { drop: 'malformedCanonicalIdRows' };
     }
     const namespace = canonical.split('/')[0];
     if (!creator.canonicalNamespaces.includes(namespace)) {
-      return { drop: 'otherCreatorNamespace' };
+      return { drop: 'otherCreatorNamespaceRows' };
     }
     return { canonicalId: canonical, source: 'models.dev' };
   }
@@ -751,7 +751,7 @@ function creatorAttribution(creator, model) {
   if (creator.officialIdPrefixes.some((prefix) => lowerId.startsWith(prefix.toLowerCase()))) {
     return { canonicalId: syntheticId, source: 'official-provider-id' };
   }
-  return { drop: 'missingCanonicalId' };
+  return { drop: 'missingCanonicalIdRows' };
 }
 
 function tiersFromModelsDevCost(cost) {
@@ -1014,10 +1014,10 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
   for (const creator of config.creators) {
     const groups = new Map();
     const drops = {
-      otherCreatorNamespace: 0,
-      missingCanonicalId: 0,
-      malformedCanonicalId: 0,
-      deprecatedOnly: 0,
+      otherCreatorNamespaceRows: 0,
+      missingCanonicalIdRows: 0,
+      malformedCanonicalIdRows: 0,
+      deprecatedOnlyGroups: 0,
     };
     const missingOfficialProviders = [];
     let scannedRows = 0;
@@ -1056,7 +1056,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
     for (const group of groups.values()) {
       const active = group.rows.filter((row) => row.model.status !== 'deprecated');
       if (active.length === 0) {
-        drops.deprecatedOnly += 1;
+        drops.deprecatedOnlyGroups += 1;
         continue;
       }
       active.sort((a, b) => {
@@ -1117,10 +1117,10 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
         missingOfficialProviders,
         scannedRows,
         activeRows,
-        models: models.length,
-        aliasesFolded,
+        modelCount: models.length,
+        aliasCount: aliasesFolded,
         dropped: drops,
-        canonicalIds: groups.size,
+        canonicalGroupCount: groups.size,
       },
       gap,
     });
@@ -1151,10 +1151,10 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
 
   const models = creators.flatMap((creator) => creator.models);
   const sumDrops = {
-    otherCreatorNamespace: 0,
-    missingCanonicalId: 0,
-    malformedCanonicalId: 0,
-    deprecatedOnly: 0,
+    otherCreatorNamespaceRows: 0,
+    missingCanonicalIdRows: 0,
+    malformedCanonicalIdRows: 0,
+    deprecatedOnlyGroups: 0,
   };
   for (const creator of creators) {
     for (const key of Object.keys(sumDrops)) sumDrops[key] += creator.coverage.dropped[key] || 0;
@@ -1189,7 +1189,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       providers: providers.length,
       officialRowsScanned: creators.reduce((sum, creator) => sum + creator.coverage.scannedRows, 0),
       activeRows: creators.reduce((sum, creator) => sum + creator.coverage.activeRows, 0),
-      aliasesFolded: creators.reduce((sum, creator) => sum + creator.coverage.aliasesFolded, 0),
+      aliasCount: creators.reduce((sum, creator) => sum + creator.coverage.aliasCount, 0),
       dropped: sumDrops,
       thirdPartyProviders: 0,
       catalogSnapshot: {
@@ -1479,9 +1479,9 @@ async function main() {
       ' models, ' +
       catalog.audit.providers +
       ' official providers, ' +
-      catalog.audit.dropped.otherCreatorNamespace +
+      catalog.audit.dropped.otherCreatorNamespaceRows +
       ' other-creator rows dropped, ' +
-      catalog.audit.dropped.deprecatedOnly +
+      catalog.audit.dropped.deprecatedOnlyGroups +
       ' deprecated-only groups dropped)',
   );
 }

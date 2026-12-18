@@ -114,6 +114,42 @@ async function main() {
   if (!Array.isArray(search.models) || search.count !== search.models.length || search.count !== models) {
     throw new Error("search index count " + search.count + " != catalog " + models);
   }
+  const deepseekSearch = search.models.find(
+    (model) => model.provider === "deepseek" && model.id === "deepseek-flash",
+  );
+  if (!deepseekSearch || deepseekSearch.pricing?.timeTierCount !== 2) {
+    throw new Error("search index is missing the DeepSeek off-peak/peak time tiers");
+  }
+  if (deepseekSearch.pricing?.peak?.input !== 0.3 || deepseekSearch.pricing?.peak?.output !== 1.2) {
+    throw new Error("search index is missing the DeepSeek peak prices");
+  }
+
+  const shardDir = path.join(dir, "site-data", "models");
+  let deepseekDetail = null;
+  for (const name of await readdir(shardDir)) {
+    if (!name.endsWith(".json")) continue;
+    const chunk = JSON.parse(await readFile(path.join(shardDir, name), "utf8"));
+    const found = (chunk.models || []).find(
+      (model) => model.provider === "deepseek" && model.id === "deepseek-flash",
+    );
+    if (found) {
+      deepseekDetail = found;
+      break;
+    }
+  }
+  const peakTier = deepseekDetail?.pricing?.timeTiers?.find((tier) => tier.id === "peak");
+  if (
+    !peakTier ||
+    peakTier.prices?.input !== 0.3 ||
+    peakTier.prices?.output !== 1.2 ||
+    peakTier.multiplier !== 2 ||
+    peakTier.window?.timezone !== "UTC"
+  ) {
+    throw new Error("DeepSeek detail shard is missing the official peak time tier");
+  }
+  if (deepseekDetail.pricing?.status !== "official-time-tiers") {
+    throw new Error("DeepSeek detail shard is missing the official time-tier status");
+  }
 
   const htmlCount = await countHtml(dir);
   // models/ also holds the browse shell (models/index.html); the rest are detail shells.
