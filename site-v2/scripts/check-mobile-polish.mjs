@@ -300,12 +300,12 @@ async function main() {
 
       consoleErrors.length = 0;
       await page.goto(BASE_URL + LONG_H1_PATH, { waitUntil: "networkidle" });
-      await waitForHeading(page, "PaddleOCR");
+      await waitForHeading(page, "Gemini 3.1 Pro Preview Custom Tools");
       const heading = await readHeading(page);
       const headingScreenshot = "heading-" + width + ".png";
       await page
         .locator('[data-slot="card"]')
-        .filter({ hasText: "PaddlePaddle/PaddleOCR-VL-1.5" })
+        .filter({ hasText: "google/gemini-3.1-pro-preview-customtools" })
         .first()
         .screenshot({ path: path.join(OUT, headingScreenshot) });
 
