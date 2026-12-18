@@ -1,0 +1,190 @@
+{
+  "codeHead": "a5087a91bba5f5a49327524c78c9e73bf1f724a0",
+  "baseUrl": "http://127.0.0.1:13681",
+  "artifactHash": "9ef33b701dae32c61434227ecac62cc658577bbd23a93fbdd9ec3200857fec8d",
+  "deviceScaleFactor": 2,
+  "generatedAt": "2026-12-18T09:25:27.609Z",
+  "matrix": {
+    "routes": [
+      "icons-color",
+      "icons-mono",
+      "model",
+      "home"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1280,
+      390
+    ],
+    "expected": 16,
+    "covered": 16,
+    "uncovered": 0
+  },
+  "screenshots": [
+    {
+      "route": "icons-color",
+      "path": "/icons/?icon=deepseek",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "icons-color-light-1280.png",
+      "bytes": 759776,
+      "sha256": "a12645a124c68ae62ad518534ec5ff2dbce42fd60d88e862e5e56153f88bb632"
+    },
+    {
+      "route": "icons-mono",
+      "path": "/icons/?icon=openai",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "icons-mono-light-1280.png",
+      "bytes": 764652,
+      "sha256": "c5712facf88e54c33afffdc65c27c388794776d2f7861e88186e4b55b994bb07"
+    },
+    {
+      "route": "model",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "model-light-1280.png",
+      "bytes": 694160,
+      "sha256": "be41c5fdaa02fd402d3712be0f7f445144ff0232f210786089fe66447a1fa78a"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "home-light-1280.png",
+      "bytes": 1083212,
+      "sha256": "5b3673572bcaf62af6d42eafda7bd0358d35f0fa8b5726a5f5cfa819af6354e1"
+    },
+    {
+      "route": "icons-color",
+      "path": "/icons/?icon=deepseek",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "icons-color-dark-1280.png",
+      "bytes": 560274,
+      "sha256": "55eb1ac41357d25c6def906832a2a6f79d0472549fcbef293deaf0ec6a3ef1f0"
+    },
+    {
+      "route": "icons-mono",
+      "path": "/icons/?icon=openai",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "icons-mono-dark-1280.png",
+      "bytes": 565523,
+      "sha256": "946f0aa783e445d71393a1d22fd511466e0e7f7cf661249de7c21273b1864324"
+    },
+    {
+      "route": "model",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "model-dark-1280.png",
+      "bytes": 529633,
+      "sha256": "099221fe1a1a1df9ff537114860468c0b6503a044bdb077d2183781bf5d509d5"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "home-dark-1280.png",
+      "bytes": 796354,
+      "sha256": "607fe8d962170ff1853c2b60e31501bc948e9bfd2dc0e8e52c1e1fa87e6cf421"
+    },
+    {
+      "route": "icons-color",
+      "path": "/icons/?icon=deepseek",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "icons-color-light-390.png",
+      "bytes": 369563,
+      "sha256": "b692c4d9a6bcc118130843fc2d40900d0937f2b43c6530ac5cf18fc053cc85fa"
+    },
+    {
+      "route": "icons-mono",
+      "path": "/icons/?icon=openai",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "icons-mono-light-390.png",
+      "bytes": 369563,
+      "sha256": "b692c4d9a6bcc118130843fc2d40900d0937f2b43c6530ac5cf18fc053cc85fa"
+    },
+    {
+      "route": "model",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "model-light-390.png",
+      "bytes": 577127,
+      "sha256": "b161298beeb0f1e240357aea4c2a493888a1717fc224a8270b85619aa5b8da7e"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "home-light-390.png",
+      "bytes": 930892,
+      "sha256": "7ce5ef9c6570b43d06071b7e0fde9a097811e58fa696d0103105abcce9205143"
+    },
+    {
+      "route": "icons-color",
+      "path": "/icons/?icon=deepseek",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "icons-color-dark-390.png",
+      "bytes": 277827,
+      "sha256": "7dd0ebd759bbf246f5702324922913aff332271b8f0522e44e174d60758f0aca"
+    },
+    {
+      "route": "icons-mono",
+      "path": "/icons/?icon=openai",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "icons-mono-dark-390.png",
+      "bytes": 277827,
+      "sha256": "7dd0ebd759bbf246f5702324922913aff332271b8f0522e44e174d60758f0aca"
+    },
+    {
+      "route": "model",
+      "path": "/models/deepseek/deepseek-flash/",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "model-dark-390.png",
+      "bytes": 444555,
+      "sha256": "85dd7650e262f3af4935e04f453dcdfbff9eb360ab5741509e9c5652612804db"
+    },
+    {
+      "route": "home",
+      "path": "/",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "home-dark-390.png",
+      "bytes": 691284,
+      "sha256": "2c402b90058771c15e181f02b9412ca2699b2e29956f7ddeb451ded26e268106"
+    }
+  ],
+  "consoleErrors": [],
+  "overflows": []
+}
