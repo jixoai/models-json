@@ -950,7 +950,7 @@ export function CalculatorPage() {
               </Button>
             </div>
           ) : null}
-          {matches.length > 0 ? (
+          {(pickerRequested || pickerQuery.trim()) && matches.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {matches.map((entry) => {
                 const key = keyOf(entry);

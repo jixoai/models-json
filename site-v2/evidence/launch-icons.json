@@ -1,0 +1,35 @@
+{
+  "codeHead": "02602ef905da23462239a96701377c50abe94e31",
+  "baseUrl": "http://127.0.0.1:13681",
+  "generatedAt": "2026-12-18T10:25:44.984Z",
+  "zip": {
+    "suggestedFilename": "deepseek-icons.zip",
+    "entries": 7,
+    "listing": [
+      "deepseek-vector.svg",
+      "deepseek-32.webp",
+      "deepseek-64.webp",
+      "deepseek-128.webp",
+      "LICENSE-lobe-icons",
+      "NOTICE",
+      "manifest.json"
+    ],
+    "missing": []
+  },
+  "customRenders": [
+    {
+      "format": "png",
+      "suggestedFilename": "deepseek-custom-96.png",
+      "bytes": 2314,
+      "magicOk": true
+    },
+    {
+      "format": "webp",
+      "suggestedFilename": "deepseek-custom-96.webp",
+      "bytes": 2058,
+      "magicOk": true
+    }
+  ],
+  "consoleErrors": [],
+  "failures": []
+}

@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-18T07:04:05.588Z",
+  "generatedAt": "2026-12-18T10:25:45.325Z",
   "checks": [
     {
       "width": 320,
@@ -583,9 +583,9 @@
               },
               {
                 "clientWidth": 256,
-                "scrollWidth": 448,
+                "scrollWidth": 446,
                 "scrollLeft": 0,
-                "lastHeaderRight": 480.296875,
+                "lastHeaderRight": 477.84375,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -606,9 +606,9 @@
               },
               {
                 "clientWidth": 256,
-                "scrollWidth": 448,
-                "scrollLeft": 192,
-                "lastHeaderRight": 288.296875,
+                "scrollWidth": 446,
+                "scrollLeft": 190,
+                "lastHeaderRight": 287.84375,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -629,9 +629,9 @@
               },
               {
                 "clientWidth": 256,
-                "scrollWidth": 448,
-                "scrollLeft": 192,
-                "lastHeaderRight": 288.296875,
+                "scrollWidth": 446,
+                "scrollLeft": 190,
+                "lastHeaderRight": 287.84375,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -661,7 +661,7 @@
                 "clientWidth": 256,
                 "scrollWidth": 422,
                 "scrollLeft": 0,
-                "lastHeaderRight": 454.390625,
+                "lastHeaderRight": 454.375,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -684,7 +684,7 @@
                 "clientWidth": 256,
                 "scrollWidth": 422,
                 "scrollLeft": 166,
-                "lastHeaderRight": 288.390625,
+                "lastHeaderRight": 288.375,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -707,7 +707,7 @@
                 "clientWidth": 256,
                 "scrollWidth": 422,
                 "scrollLeft": 166,
-                "lastHeaderRight": 288.390625,
+                "lastHeaderRight": 288.375,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -806,9 +806,9 @@
               },
               {
                 "clientWidth": 296,
-                "scrollWidth": 448,
+                "scrollWidth": 446,
                 "scrollLeft": 0,
-                "lastHeaderRight": 480.296875,
+                "lastHeaderRight": 477.84375,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -829,9 +829,9 @@
               },
               {
                 "clientWidth": 296,
-                "scrollWidth": 448,
-                "scrollLeft": 152,
-                "lastHeaderRight": 328.296875,
+                "scrollWidth": 446,
+                "scrollLeft": 150,
+                "lastHeaderRight": 327.84375,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -852,9 +852,9 @@
               },
               {
                 "clientWidth": 296,
-                "scrollWidth": 448,
-                "scrollLeft": 152,
-                "lastHeaderRight": 328.296875,
+                "scrollWidth": 446,
+                "scrollLeft": 150,
+                "lastHeaderRight": 327.84375,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -884,7 +884,7 @@
                 "clientWidth": 296,
                 "scrollWidth": 422,
                 "scrollLeft": 0,
-                "lastHeaderRight": 454.390625,
+                "lastHeaderRight": 454.375,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -907,7 +907,7 @@
                 "clientWidth": 296,
                 "scrollWidth": 422,
                 "scrollLeft": 126,
-                "lastHeaderRight": 328.390625,
+                "lastHeaderRight": 328.375,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -930,7 +930,7 @@
                 "clientWidth": 296,
                 "scrollWidth": 422,
                 "scrollLeft": 126,
-                "lastHeaderRight": 328.390625,
+                "lastHeaderRight": 328.375,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -1029,9 +1029,9 @@
               },
               {
                 "clientWidth": 326,
-                "scrollWidth": 448,
+                "scrollWidth": 446,
                 "scrollLeft": 0,
-                "lastHeaderRight": 480.296875,
+                "lastHeaderRight": 477.84375,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1052,9 +1052,9 @@
               },
               {
                 "clientWidth": 326,
-                "scrollWidth": 448,
-                "scrollLeft": 122,
-                "lastHeaderRight": 358.296875,
+                "scrollWidth": 446,
+                "scrollLeft": 120,
+                "lastHeaderRight": 357.84375,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1075,9 +1075,9 @@
               },
               {
                 "clientWidth": 326,
-                "scrollWidth": 448,
-                "scrollLeft": 122,
-                "lastHeaderRight": 358.296875,
+                "scrollWidth": 446,
+                "scrollLeft": 120,
+                "lastHeaderRight": 357.84375,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1107,7 +1107,7 @@
                 "clientWidth": 326,
                 "scrollWidth": 422,
                 "scrollLeft": 0,
-                "lastHeaderRight": 454.390625,
+                "lastHeaderRight": 454.375,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1130,7 +1130,7 @@
                 "clientWidth": 326,
                 "scrollWidth": 422,
                 "scrollLeft": 96,
-                "lastHeaderRight": 358.390625,
+                "lastHeaderRight": 358.375,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1153,7 +1153,7 @@
                 "clientWidth": 326,
                 "scrollWidth": 422,
                 "scrollLeft": 96,
-                "lastHeaderRight": 358.390625,
+                "lastHeaderRight": 358.375,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
