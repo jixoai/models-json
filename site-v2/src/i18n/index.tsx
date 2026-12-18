@@ -157,7 +157,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const query = params.toString();
     navigate(
       { pathname: location.pathname, search: query ? "?" + query : "", hash: location.hash },
-      { replace: true },
+      { replace: true, preventScrollReset: true },
     );
   }, [locale, location.pathname, location.search, location.hash, navigate]);
 

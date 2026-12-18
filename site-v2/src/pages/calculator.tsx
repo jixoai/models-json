@@ -506,7 +506,7 @@ export function CalculatorPage() {
           model: nextParams.get("model") || "",
           cfg: nextParams.get("cfg") || "",
         };
-        setParams(new URLSearchParams(next), { replace: true });
+        setParams(new URLSearchParams(next), { replace: true, preventScrollReset: true });
       }
     }, 200);
     return () => clearTimeout(timer);

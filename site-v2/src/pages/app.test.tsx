@@ -134,6 +134,17 @@ describe("site routes", () => {
     expect((await screen.findAllByText("MiniMax-M3")).length).toBeGreaterThan(0);
   });
 
+  it("keeps the scroll position when filter URL state syncs", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/models/");
+    await screen.findByText("Showing 1–34 of 34 models");
+    const scrollTo = vi.mocked(window.scrollTo);
+    scrollTo.mockClear();
+    await user.type(screen.getByLabelText("Filter models"), "deepseek");
+    await waitFor(() => expect(router.state.location.search).toContain("q=deepseek"));
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
   it("lists all models without pagination and groups with sortable sticky navigation", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/models/");
