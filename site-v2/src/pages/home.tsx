@@ -7,22 +7,21 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { loadMeta } from "@/data/catalog";
+import { useI18n } from "@/i18n";
 import { formatCount } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 export function HomePage() {
-  usePageMeta(
-    "models-json — public AI model catalog snapshot",
-    "A public snapshot of AI models: context windows, capabilities and prices, with a browser and a token price calculator.",
-  );
+  const { t, locale } = useI18n();
+  usePageMeta(t("home.metaTitle"), t("home.metaDescription"));
   const state = useAsyncData(loadMeta, []);
 
   if (state.status === "loading") {
-    return <LoadingPanel label="Loading the catalog snapshot" rows={3} />;
+    return <LoadingPanel label={t("state.loadingCatalog")} rows={3} />;
   }
   if (state.status === "error") {
-    return <ErrorPanel title="Could not load the catalog snapshot" error={state.error ?? new Error("Unknown error")} onRetry={state.retry} />;
+    return <ErrorPanel title={t("state.loadCatalogError")} error={state.error ?? new Error("Unknown error")} onRetry={state.retry} />;
   }
   const meta = state.data;
   if (!meta) return null;
@@ -33,46 +32,42 @@ export function HomePage() {
         <div className="max-w-2xl">
           <Badge variant="secondary" className="mb-5 gap-1.5">
             <span className="size-1.5 rounded-full bg-status-running" aria-hidden="true" />
-            Public snapshot · {meta.asOf}
+            {t("home.badge", { asOf: meta.asOf })}
           </Badge>
-          <h1 className="hero-title">
-            Every model,
-            <br />
-            its price,
-            <br />
-            <span className="text-muted-foreground">in one place.</span>
-          </h1>
+          <h1 className="hero-title">{t("home.hero")}</h1>
           <p className="mt-6 max-w-xl text-base text-muted-foreground md:text-lg">
-            Browse {formatCount(meta.counts.models)} models across {formatCount(meta.counts.providers)} providers.
-            Inspect context tiers, capabilities and published prices, then calculate the cost of a turn.
+            {t("home.lead", {
+              models: formatCount(meta.counts.models, locale),
+              providers: formatCount(meta.counts.providers, locale),
+            })}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <div className="w-full sm:max-w-xs"><SearchTrigger variant="hero" /></div>
             <Link to="/models/" className={buttonVariants({ size: "lg", variant: "secondary", className: "h-11" })}>
-              Browse models
+              {t("common.browseModels")}
               <ArrowRightIcon aria-hidden="true" />
             </Link>
           </div>
           <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
             <SearchIcon className="size-3.5" aria-hidden="true" />
-            Name search opens anywhere with the keyboard shortcut.
+            {t("home.shortcut")}
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Snapshot</CardTitle>
+            <CardTitle className="text-lg">{t("home.snapshot")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-4">
-              <Stat label="Models" value={formatCount(meta.counts.models)} />
-              <Stat label="Providers" value={formatCount(meta.counts.providers)} />
-              <Stat label="With baseline price" value={formatCount(meta.counts.withBaseline)} />
-              <Stat label="With price tiers" value={formatCount(meta.counts.withTiers)} />
+              <Stat label={t("home.models")} value={formatCount(meta.counts.models, locale)} />
+              <Stat label={t("home.providers")} value={formatCount(meta.counts.providers, locale)} />
+              <Stat label={t("home.withBaseline")} value={formatCount(meta.counts.withBaseline, locale)} />
+              <Stat label={t("home.withTiers")} value={formatCount(meta.counts.withTiers, locale)} />
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
-              <span>Creator-only catalog: {formatCount(meta.counts.liteModels)} models</span>
-              <span>Catalog schema v{meta.catalogSchemaVersion}</span>
+              <span>{t("home.creatorCatalog", { models: formatCount(meta.counts.liteModels, locale) })}</span>
+              <span>{t("home.schema", { schema: meta.catalogSchemaVersion })}</span>
             </div>
           </CardContent>
         </Card>
@@ -81,13 +76,13 @@ export function HomePage() {
       <section aria-labelledby="featured-heading" className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="section-label">Featured</p>
+            <p className="section-label">{t("home.featured")}</p>
             <h2 id="featured-heading" className="mt-1 text-2xl font-semibold tracking-tight">
-              Commonly compared models
+              {t("home.featuredHeading")}
             </h2>
           </div>
           <Link to="/models/" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            All models
+            {t("common.allModels")}
             <ArrowRightIcon aria-hidden="true" />
           </Link>
         </div>
@@ -102,14 +97,12 @@ export function HomePage() {
         <Card>
           <CardHeader>
             <LayersIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-            <CardTitle className="mt-2">Browse the catalog</CardTitle>
-            <CardDescription>
-              Filter by name or model kind, compare context windows and baseline prices.
-            </CardDescription>
+            <CardTitle className="mt-2">{t("home.browseTitle")}</CardTitle>
+            <CardDescription>{t("home.browseDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <Link to="/models/" className={buttonVariants({ variant: "outline" })}>
-              Open browse
+              {t("common.openBrowse")}
               <ArrowRightIcon aria-hidden="true" />
             </Link>
           </CardContent>
@@ -117,14 +110,12 @@ export function HomePage() {
         <Card>
           <CardHeader>
             <LineChartIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-            <CardTitle className="mt-2">Calculate a token bill</CardTitle>
-            <CardDescription>
-              Use the published price chart formula with context size, cache hit rate and output volume.
-            </CardDescription>
+            <CardTitle className="mt-2">{t("home.calcTitle")}</CardTitle>
+            <CardDescription>{t("home.calcDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <Link to="/calculator/" className={buttonVariants({ variant: "outline" })}>
-              Open calculator
+              {t("common.openCalculator")}
               <ArrowRightIcon aria-hidden="true" />
             </Link>
           </CardContent>
@@ -132,17 +123,14 @@ export function HomePage() {
       </section>
 
       <section className="glass-panel rounded-2xl p-6 md:p-8">
-        <p className="section-label">Open data</p>
+        <p className="section-label">{t("home.openData")}</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Download the snapshot</h2>
-            <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-              The full catalog is published as JSON and CSV. The site reads the same generated data from
-              this origin; it never calls a third-party API at runtime.
-            </p>
+            <h2 className="text-xl font-semibold tracking-tight">{t("home.downloadTitle")}</h2>
+            <p className="mt-1 max-w-xl text-sm text-muted-foreground">{t("home.downloadDesc")}</p>
           </div>
           <a className={buttonVariants({ variant: "secondary" })} href="https://github.com/jixoai/models-json/releases/latest">
-            Latest release
+            {t("common.latestRelease")}
             <ArrowRightIcon aria-hidden="true" />
           </a>
         </div>

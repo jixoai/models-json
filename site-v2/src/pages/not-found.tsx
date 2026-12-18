@@ -2,23 +2,25 @@ import { Link } from "react-router";
 import { SearchTrigger } from "@/components/search/search-provider";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyPanel } from "@/components/state-panel";
+import { useI18n } from "@/i18n";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 export function NotFoundPage() {
-  usePageMeta("Page not found — models-json", "The requested page is not part of the models-json site.");
+  const { t } = useI18n();
+  usePageMeta(t("notFound.metaTitle"), t("notFound.metaDescription"));
   return (
     <EmptyPanel
-      title="Page not found"
+      title={t("notFound.title")}
       action={
         <div className="flex flex-wrap justify-center gap-2">
           <SearchTrigger className="w-56" />
           <Link to="/models/" className={buttonVariants({ variant: "outline" })}>
-            Browse models
+            {t("common.browseModels")}
           </Link>
         </div>
       }
     >
-      The path is not a canonical route. Search for a model or open the browse list.
+      {t("notFound.body")}
     </EmptyPanel>
   );
 }

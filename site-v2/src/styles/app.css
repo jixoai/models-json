@@ -230,6 +230,16 @@
     font-size: 0.625rem;
   }
 
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] .price-figure,
+  [dir="rtl"] .font-mono {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
   .kbd {
     display: inline-flex;
     height: 1.25rem;

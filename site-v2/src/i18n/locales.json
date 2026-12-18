@@ -1,0 +1,98 @@
+[
+  {
+    "code": "en",
+    "nativeName": "English",
+    "englishName": "English",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "source"
+  },
+  {
+    "code": "zh-CN",
+    "nativeName": "简体中文",
+    "englishName": "Chinese (Simplified)",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "zh-TW",
+    "nativeName": "繁體中文",
+    "englishName": "Chinese (Traditional)",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "ja",
+    "nativeName": "日本語",
+    "englishName": "Japanese",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "ko",
+    "nativeName": "한국어",
+    "englishName": "Korean",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "fr",
+    "nativeName": "Français",
+    "englishName": "French",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "de",
+    "nativeName": "Deutsch",
+    "englishName": "German",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "ru",
+    "nativeName": "Русский",
+    "englishName": "Russian",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "es",
+    "nativeName": "Español",
+    "englishName": "Spanish",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "ar",
+    "nativeName": "العربية",
+    "englishName": "Arabic",
+    "dir": "rtl",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "pt-BR",
+    "nativeName": "Português (Brasil)",
+    "englishName": "Portuguese (Brazil)",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  },
+  {
+    "code": "it",
+    "nativeName": "Italiano",
+    "englishName": "Italian",
+    "dir": "ltr",
+    "status": "active",
+    "reviewStatus": "ai-assisted"
+  }
+]

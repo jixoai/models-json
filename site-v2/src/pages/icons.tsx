@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useI18n } from "@/i18n";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { ICON_FORMATS, ICON_SIZES } from "@/lib/icons";
@@ -104,10 +105,8 @@ function webSelection(): Set<string> {
 const MATRIX_FORMATS = ["svg", "png", "webp", "avif", "avif-q60"] as const;
 
 export function IconsPage() {
-  usePageMeta(
-    "Brand icon service — models-json",
-    "Browse creator and vendor marks, inspect the static SVG/PNG/WebP/AVIF matrix, copy or download single icons, and build a ZIP for the current selection.",
-  );
+  const { t } = useI18n();
+  usePageMeta(t("icons.metaTitle"), t("icons.metaDescription"));
   const [params, setParams] = useSearchParams();
   const manifestState = useAsyncData(() => fetchSameOriginJson<IconManifestIndex>("/icons/manifest.json"), []);
   const manifest = manifestState.data;
@@ -492,12 +491,12 @@ export function IconsPage() {
   }
 
   if (manifestState.status === "loading") {
-    return <LoadingPanel label="Loading the icon manifest" rows={4} />;
+    return <LoadingPanel label={t("icons.title")} rows={4} />;
   }
   if (manifestState.status === "error" || !manifest) {
     return (
       <ErrorPanel
-        title="Could not load the icon manifest"
+        title={t("icons.loadError")}
         error={manifestState.error ?? new Error("Icon manifest is missing")}
         onRetry={manifestState.retry}
       />
@@ -516,17 +515,14 @@ export function IconsPage() {
   return (
     <div className="space-y-6">
       <header className="max-w-3xl">
-        <p className="section-label">Icon service</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Brand icon service</h1>
-        <p className="mt-2 text-muted-foreground">
-          Creator and vendor marks from the creator-only catalog, rendered from one vendored vector into a static
-          SVG / PNG / WebP / AVIF matrix. Browse, select rows, columns or cells, and build a ZIP entirely in your browser.
-        </p>
+        <p className="section-label">{t("icons.label")}</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">{t("icons.title")}</h1>
+        <p className="mt-2 text-muted-foreground">{t("icons.description")}</p>
       </header>
 
       <Alert>
         <AlertTriangleIcon aria-hidden="true" />
-        <AlertTitle>Attribution and trademark notice</AlertTitle>
+        <AlertTitle>{t("icons.noticeTitle")}</AlertTitle>
         <AlertDescription>
           {manifest.trademarkNotice}{" "}
           <a className="underline" href={manifest.license}>
@@ -538,7 +534,7 @@ export function IconsPage() {
           </a>{" "}
           · Source:{" "}
           <a className="underline" href={manifest.sourceUrl} rel="noreferrer" target="_blank">
-            LobeHub Icons
+            {t("icons.source")}
             <ExternalLinkIcon className="inline size-3" aria-hidden="true" />
           </a>
         </AlertDescription>
@@ -556,23 +552,23 @@ export function IconsPage() {
       <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle className="text-base">Icons</CardTitle>
-            <CardDescription>{filteredIcons.length} of {manifest.icons.length} creator marks.</CardDescription>
+            <CardTitle className="text-base">{t("icons.icons")}</CardTitle>
+            <CardDescription>{t("icons.count", { shown: filteredIcons.length, total: manifest.icons.length })}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="relative">
               <SearchIcon className="pointer-events-none absolute inset-y-2.5 start-2.5 size-4 text-muted-foreground" aria-hidden="true" />
               <Input
                 type="search"
-                aria-label="Filter icons"
-                placeholder="Search iconName or vendor…"
+                aria-label={t("icons.filterLabel")}
+                placeholder={t("icons.filterPlaceholder")}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 className="ps-8"
               />
             </div>
             {filteredIcons.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No icon matches “{query.trim()}”.</p>
+              <p className="text-sm text-muted-foreground">{t("icons.noMatches", { query: query.trim() })}</p>
             ) : (
               <ul className="max-h-[28rem] space-y-1 overflow-y-auto pe-1">
                 {filteredIcons.map((icon) => (
@@ -608,7 +604,7 @@ export function IconsPage() {
             <LoadingPanel label="Loading the selected icon" rows={2} />
           ) : detailState.status === "error" ? (
             <ErrorPanel
-              title="Could not load this icon"
+              title={t("icons.iconLoadError")}
               error={detailState.error ?? new Error("Unknown icon error")}
               onRetry={detailState.retry}
             />
@@ -687,7 +683,7 @@ export function IconsPage() {
                             variant="outline"
                             onClick={() => setPreviewInk(previewInk === "light" ? "dark" : "light")}
                           >
-                            Preview ink: {previewInk}
+                            {t("icons.previewInk", { ink: previewInk })}
                           </Button>
                         ) : null}
                         <a
@@ -696,7 +692,7 @@ export function IconsPage() {
                           download={detail.iconName + "-vector.svg"}
                         >
                           <DownloadIcon className="size-3.5" aria-hidden="true" />
-                          Download SVG
+                          {t("icons.downloadSvg")}
                         </a>
                         {png128 ? (
                           <a
@@ -705,16 +701,16 @@ export function IconsPage() {
                             download={detail.iconName + "-" + png128.size + ".png"}
                           >
                             <DownloadIcon className="size-3.5" aria-hidden="true" />
-                            Download {png128.size}px PNG
+                            {t("icons.downloadPng", { size: png128.size ?? 512 })}
                           </a>
                         ) : null}
                         <Button type="button" size="sm" variant="outline" onClick={() => void copySvg()}>
                           <ClipboardIcon aria-hidden="true" />
-                          Copy SVG
+                          {t("icons.copySvg")}
                         </Button>
                         <Button type="button" size="sm" variant="outline" onClick={() => void copyPng()}>
                           <ClipboardIcon aria-hidden="true" />
-                          Copy PNG
+                          {t("icons.copyPng")}
                         </Button>
                       </div>
                     </div>
@@ -734,36 +730,34 @@ export function IconsPage() {
                   ) : null}
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <CheckIcon className="size-3.5" aria-hidden="true" />
-                    Static matrix files: {detail.variants.length} variants across {manifest.sizes.join(", ")} px and{" "}
-                    {manifest.formats.join(", ")}. The stable paths /icons/{detail.iconName}/… are download aliases;
-                    content-hashed paths are used by components.
+                    {t("icons.staticFiles", {
+                      variants: detail.variants.length,
+                      sizes: manifest.sizes.join(", "),
+                      formats: manifest.formats.join(", "),
+                    })}
                   </div>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Matrix and selection</CardTitle>
-                  <CardDescription>
-                    Click a cell to toggle, a row/format or column/size header to toggle all, Shift-click or drag for a
-                    rectangular range. SVG is one vector file shared by all sizes.
-                  </CardDescription>
+                  <CardTitle className="text-base">{t("icons.matrixTitle")}</CardTitle>
+                  <CardDescription>{t("icons.matrixDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent className="min-w-0 space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("web")}>Web UI set</Button>
-                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("favicon")}>Favicon set</Button>
-                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("full")}>Full lossless set</Button>
-                    <Button type="button" size="sm" variant="ghost" onClick={() => applyPreset("clear")}>Clear</Button>
+                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("web")}>{t("icons.webSet")}</Button>
+                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("favicon")}>{t("icons.faviconSet")}</Button>
+                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("full")}>{t("icons.fullSet")}</Button>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => applyPreset("clear")}>{t("icons.clear")}</Button>
                     <p className="ms-auto text-sm text-muted-foreground" role="status" aria-live="polite">
-                      {selectedVariants.length} file{selectedVariants.length === 1 ? "" : "s"} · {totalBytes} bytes selected
+                      {t("icons.selected", { count: selectedVariants.length, bytes: totalBytes })}
                     </p>
                   </div>
                   <div className="overflow-x-auto rounded-lg border border-border">
                     <Table className="icon-matrix-table">
                       <TableCaption>
-                        Static icon matrix for {detail.displayName}. Rows are formats, columns are pixel sizes. Selection
-                        state is shown with a checkmark; it is not color-only.
+                        {t("icons.matrixCaption", { name: detail.displayName })}
                       </TableCaption>
                       <TableHeader>
                         <TableRow>
@@ -845,39 +839,33 @@ export function IconsPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Button type="button" onClick={() => void downloadSelectionZip()} disabled={selectedVariants.length === 0}>
                       <DownloadIcon aria-hidden="true" />
-                      Download ZIP ({selectedVariants.length} files)
+                      {t("icons.downloadZip", { files: selectedVariants.length })}
                     </Button>
-                    <p className="text-xs text-muted-foreground">
-                      ZIP includes the selected variants, manifest.json, LICENSE-lobe-icons and NOTICE; built in this
-                      browser with client-zip (lazy-loaded), no upload or server packaging.
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t("icons.zipNote")}</p>
                   </div>
                 </CardContent>
               </Card>
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Browser re-render (custom size)</CardTitle>
-                  <CardDescription>
-                    Canvas preview and download for custom sizes 16–1024 px in WebP/PNG; AVIF is attempted only when the
-                    browser supports encoding. Custom renders are labeled as re-rendered and never replace the static matrix.
-                  </CardDescription>
+                  <CardTitle className="text-base">{t("icons.customTitle")}</CardTitle>
+                  <CardDescription>{t("icons.customDesc")}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid gap-3 sm:grid-cols-[8rem_9rem_10rem_auto] sm:items-end">
                     <label className="space-y-1 text-sm">
-                      <span className="text-xs text-muted-foreground">Size (px)</span>
+                      <span className="text-xs text-muted-foreground">{t("icons.customSize")}</span>
                       <Input
                         type="number"
                         min={16}
                         max={1024}
-                        aria-label="Custom icon size"
+                        aria-label={t("icons.customSize")}
                         value={customSize}
                         onChange={(event) => setCustomSize(Math.max(16, Math.min(1024, Math.round(Number(event.target.value) || 64))))}
                       />
                     </label>
                     <div className="space-y-1 text-sm">
-                      <span className="text-xs text-muted-foreground">Format</span>
+                      <span className="text-xs text-muted-foreground">{t("icons.customFormat")}</span>
                       <Select
                         items={[
                           { value: "png", label: "PNG" },
@@ -887,7 +875,7 @@ export function IconsPage() {
                         value={customFormat}
                         onValueChange={(value) => setCustomFormat(value || "png")}
                       >
-                        <SelectTrigger aria-label="Custom render format" className="w-full">
+                        <SelectTrigger aria-label={t("icons.customFormat")} className="w-full">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -898,20 +886,20 @@ export function IconsPage() {
                       </Select>
                     </div>
                     <label className="space-y-1 text-sm">
-                      <span className="text-xs text-muted-foreground">Quality (WebP/AVIF)</span>
+                      <span className="text-xs text-muted-foreground">{t("icons.customQuality")}</span>
                       <Input
                         type="number"
                         min={0.1}
                         max={1}
                         step={0.05}
-                        aria-label="Custom render quality"
+                        aria-label={t("icons.customQuality")}
                         value={customQuality}
                         onChange={(event) => setCustomQuality(String(Math.max(0.1, Math.min(1, Number(event.target.value) || 0.85))))}
                       />
                     </label>
                     <Button type="button" onClick={downloadCustomRender}>
                       <DownloadIcon aria-hidden="true" />
-                      Download re-render
+                      {t("icons.downloadRerender")}
                     </Button>
                   </div>
                   <div className="flex items-center gap-4">
@@ -922,17 +910,13 @@ export function IconsPage() {
                       aria-label={"Custom " + customSize + " px render preview"}
                       className="max-h-64 max-w-64 rounded-lg border border-border bg-muted/20"
                     />
-                    <p className="max-w-md text-xs text-muted-foreground">
-                      Canvas re-renders use the SVG vector with imageSmoothingQuality high. The browser's actual encoded
-                      blob.type is checked before download; if an encoder is unavailable (for example AVIF) the file is
-                      named with its real type and a message explains the fallback.
-                    </p>
+                    <p className="max-w-md text-xs text-muted-foreground">{t("icons.customNote")}</p>
                   </div>
                 </CardContent>
               </Card>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">Select an icon to inspect its variants.</p>
+            <p className="text-sm text-muted-foreground">{t("icons.selectPrompt")}</p>
           )}
         </div>
       </div>

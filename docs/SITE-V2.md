@@ -1409,6 +1409,44 @@ There is no translation API call, no locale detection service, and no runtime
 message compilation. The catalogs are static JSON bundled or fetched from the
 same origin. A locale switch is a static data swap plus a URL update.
 
+### 7.8 Implementation status (2026-12-18)
+
+The i18n slice is implemented in `site-v2/src/i18n/`:
+
+- `locales.json` lists the twelve launch locales (`en`, `zh-CN`, `zh-TW`, `ja`,
+  `ko`, `fr`, `de`, `ru`, `es`, `ar`, `pt-BR`, `it`); `ar` is the only RTL
+  locale. All twelve are enabled in the header language switcher. Translation
+  provenance is recorded honestly as `reviewStatus: "source"` for English and
+  `"ai-assisted"` for the other eleven, pending native review (a review can
+  flip the status without code changes).
+- `messages/<locale>.json` holds 247 flat keys (including plural objects for
+  `search.foundCount` and `icons.selected`) and the runtime selects plural
+  categories with `Intl.PluralRules(locale)`; numbers use `Intl.NumberFormat`.
+  Catalogs are bundled static JSON from this origin; there is no runtime
+  translation service. All twelve catalogs add about 87 KB gzip to the main
+  bundle (largest JS chunk 641.64 KB raw / 202.57 KB gzip, still under the
+  250 KB gzip ceiling); lazy per-locale catalog loading is a follow-up if the
+  initial budget tightens.
+- `LocaleProvider` reads `?lang=`, persists the choice in `localStorage`,
+  rewrites `?lang=en` to the unprefixed URL, preserves `lang` across internal
+  navigation (including queries and hashes), updates `<html lang dir>`, and
+  never auto-redirects. Locale switches change only `lang` and keep path,
+  filters and hash. The switcher exposes native names; `<html dir="rtl">`
+  drives logical layout, mirrored directional chevrons and LTR isolation for
+  price figures and model ids.
+- Static shells emit reciprocal `hreflang` links for the twelve locales plus
+  `x-default` on top-level pages, `x-default` only on the 187 model shells,
+  and `sitemap.xml` lists top-level and model URLs with top-level alternates.
+  The client canonicalizes localized top-level URLs to themselves; model
+  shells keep their canonical model URL with `x-default`.
+- `scripts/i18n-check.mjs` runs in both CI workflows: metadata, key parity,
+  placeholder parity, plural categories, empty strings, HTML tags and every
+  `t("key")` reference (currently 247 keys, 0 unused warnings).
+- Scope note: primary UI and page chrome across home, browse, model detail,
+  calculator controls, search overlay, icon service and 404 are localized.
+  Calculator transient status/error messages and some advanced custom-model
+  field captions remain English in this slice and are tracked as a follow-up.
+
 ## 8. ZCode design workflow
 
 ### 8.1 Environment
@@ -1740,7 +1778,7 @@ Internationalization:
   10,399 to 187 until the creator set grows.
 - Current site build: `node scripts/build-site.mjs --out /tmp/models-json-site-current`
   produced 55 files and 9.5 MB.
-- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 98 passed (including calculator custom-model/time-tier/follow-up and icon tests); `node scripts/build-icons.mjs --check` passes.
+- Current tests: `node --test scripts/test.mjs`, 44 passed; `pnpm --prefix site-v2 test`, 107 passed (including calculator, icon, i18n catalog/plural and locale behaviour tests); `node scripts/build-icons.mjs --check` and `node scripts/i18n-check.mjs` pass.
 - Name-only index: 10,387 rows of `[displayName, provider, id, kind]` serialize
   to 0.62 MB raw and 93.0 KB gzip. Adding vendor and iconName fields (measured
   with family values as a proxy) gives 0.85 MB raw and 112 KB gzip; this is the

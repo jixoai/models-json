@@ -10,12 +10,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { loadMeta, loadModel } from "@/data/catalog";
 import { normalizeModelConfig, resolveTierLines } from "@/pricing/pricing";
+import { useI18n } from "@/i18n";
 import { formatContext, formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { calculatorPath, parseRoute } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 export function ModelPage() {
+  const { t } = useI18n();
   const params = useParams();
   const route = parseRoute("/models/" + (params["*"] || ""));
   const provider = route.name === "detail" ? route.provider : "";
@@ -26,11 +28,8 @@ export function ModelPage() {
     [provider, id],
   );
   const titleName =
-    modelState.data?.displayName ?? (route.name === "detail" ? provider + "/" + id : "Model not found");
-  usePageMeta(
-    titleName + " — models-json",
-    "Parameters, context window, capabilities and published prices for this model.",
-  );
+    modelState.data?.displayName ?? (route.name === "detail" ? provider + "/" + id : t("model.notFound"));
+  usePageMeta(titleName + " — models-json", t("model.metaDescription"));
   const metaState = useAsyncData(loadMeta, []);
   const sourceUrls = useMemo(() => {
     const map = new Map<string, string>();
@@ -42,22 +41,22 @@ export function ModelPage() {
 
   if (route.name !== "detail") {
     return (
-      <EmptyPanel title="Model not found" action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">Browse models</Link>}>
-        The URL does not contain a provider and model id.
+      <EmptyPanel title={t("model.notFound")} action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>}>
+        {t("model.notFoundRoute")}
       </EmptyPanel>
     );
   }
   if (modelState.status === "loading") {
-    return <LoadingPanel label="Loading model details" rows={4} />;
+    return <LoadingPanel label={t("model.loading")} rows={4} />;
   }
   if (modelState.status === "error") {
-    return <ErrorPanel title="Could not load this model" error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />;
+    return <ErrorPanel title={t("model.loadError")} error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />;
   }
   const model = modelState.data;
   if (!model) {
     return (
-      <EmptyPanel title="Model not found" action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">Browse models</Link>}>
-        No catalog entry matches {provider}/{id}. The id may have changed, or the model may not be in this snapshot.
+      <EmptyPanel title={t("model.notFound")} action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>}>
+        {t("model.notFoundBody", { provider, id })}
       </EmptyPanel>
     );
   }
@@ -77,7 +76,7 @@ export function ModelPage() {
     <article className="space-y-6">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-1.5">
-          <li><Link className="hover:text-foreground" to="/models/">Models</Link></li>
+          <li><Link className="hover:text-foreground" to="/models/">{t("nav.models")}</Link></li>
           <li aria-hidden="true">/</li>
           <li className="truncate font-mono text-xs">{model.provider}</li>
           <li aria-hidden="true">/</li>
@@ -102,10 +101,10 @@ export function ModelPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{model.kind}</Badge>
                   {model.family ? <Badge variant="secondary">{model.family}</Badge> : null}
-                  {!priced ? <Badge variant="destructive">Unpriced</Badge> : null}
+                  {!priced ? <Badge variant="destructive">{t("model.unpriced")}</Badge> : null}
                 </div>
                 <h1 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">{model.displayName}</h1>
-                <p className="mt-1 truncate font-mono text-sm text-muted-foreground">{model.provider}/{model.id}</p>
+                <p className="mt-1 truncate font-mono text-sm text-muted-foreground" dir="ltr">{model.provider}/{model.id}</p>
               </div>
             </div>
             <div className="flex shrink-0">
@@ -114,41 +113,41 @@ export function ModelPage() {
                 className={buttonVariants({ variant: "secondary", className: "h-11 w-full sm:w-auto" })}
               >
                 <CalculatorIcon aria-hidden="true" />
-                Calculate cost
+                {t("model.calcCost")}
               </Link>
             </div>
           </div>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Fact label="Context window" value={formatContext(caps.contextWindow)} />
-          <Fact label="Max output" value={caps.maxOutput ? formatTokens(caps.maxOutput) + " tokens" : "—"} />
-          <Fact label="Released" value={formatDate(caps.releaseDate)} />
-          <Fact label="Knowledge cutoff" value={formatDate(caps.knowledgeCutoff)} />
+          <Fact label={t("model.contextWindow")} value={formatContext(caps.contextWindow)} />
+          <Fact label={t("model.maxOutput")} value={caps.maxOutput ? formatTokens(caps.maxOutput) + " tokens" : "—"} />
+          <Fact label={t("model.released")} value={formatDate(caps.releaseDate)} />
+          <Fact label={t("model.knowledgeCutoff")} value={formatDate(caps.knowledgeCutoff)} />
         </CardContent>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <Card>
           <CardHeader>
-            <CardTitle>Capabilities</CardTitle>
-            <CardDescription>Published capabilities from the catalog snapshot.</CardDescription>
+            <CardTitle>{t("model.capabilities")}</CardTitle>
+            <CardDescription>{t("model.capabilitiesDesc")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Fact label="Input modalities" value={(caps.modalities?.input || []).join(", ") || "—"} />
-              <Fact label="Output modalities" value={(caps.modalities?.output || []).join(", ") || "—"} />
+              <Fact label={t("model.inputModalities")} value={(caps.modalities?.input || []).join(", ") || "—"} />
+              <Fact label={t("model.outputModalities")} value={(caps.modalities?.output || []).join(", ") || "—"} />
             </div>
             <div className="flex flex-wrap gap-2">
-              {caps.reasoning ? <Badge variant="secondary">Reasoning</Badge> : null}
-              {caps.toolCall ? <Badge variant="secondary">Tool calling</Badge> : null}
-              {caps.structuredOutput ? <Badge variant="secondary">Structured output</Badge> : null}
-              {caps.attachment ? <Badge variant="secondary">Attachments</Badge> : null}
-              {caps.temperature ? <Badge variant="secondary">Temperature</Badge> : null}
-              {caps.openWeights ? <Badge variant="secondary">Open weights</Badge> : null}
+              {caps.reasoning ? <Badge variant="secondary">{t("model.reasoning")}</Badge> : null}
+              {caps.toolCall ? <Badge variant="secondary">{t("model.toolCall")}</Badge> : null}
+              {caps.structuredOutput ? <Badge variant="secondary">{t("model.structuredOutput")}</Badge> : null}
+              {caps.attachment ? <Badge variant="secondary">{t("model.attachment")}</Badge> : null}
+              {caps.temperature ? <Badge variant="secondary">{t("model.temperature")}</Badge> : null}
+              {caps.openWeights ? <Badge variant="secondary">{t("model.openWeights")}</Badge> : null}
             </div>
             {model.subcategories?.length ? (
               <div>
-                <p className="text-xs text-muted-foreground">Subcategories</p>
+                <p className="text-xs text-muted-foreground">{t("model.subcategories")}</p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {model.subcategories.map((subcategory) => (
                     <Badge key={subcategory} variant="outline">{subcategory}</Badge>
@@ -161,11 +160,11 @@ export function ModelPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Provenance</CardTitle>
-            <CardDescription>Sources attached to this catalog entry.</CardDescription>
+            <CardTitle>{t("model.provenance")}</CardTitle>
+            <CardDescription>{t("model.provenanceDesc")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
-            {(model.sources || []).length === 0 ? <p className="text-muted-foreground">No sources recorded.</p> : null}
+            {(model.sources || []).length === 0 ? <p className="text-muted-foreground">{t("model.noSources")}</p> : null}
             {(model.sources || []).map((source) => {
               const url = sourceUrls.get(source);
               return url ? (
@@ -178,7 +177,7 @@ export function ModelPage() {
               );
             })}
             {model.pricing?.source ? (
-              <p className="pt-2 text-xs text-muted-foreground">Pricing source: {model.pricing.source}</p>
+              <p className="pt-2 text-xs text-muted-foreground">{t("model.pricingSource", { source: model.pricing.source })}</p>
             ) : null}
           </CardContent>
         </Card>
@@ -186,41 +185,37 @@ export function ModelPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Pricing</CardTitle>
-          <CardDescription>
-            Prices per 1,000,000 tokens in {currency}. Context tiers apply when the context size is at or above the threshold.
-          </CardDescription>
+          <CardTitle>{t("model.pricing")}</CardTitle>
+          <CardDescription>{t("model.pricingDesc", { currency })}</CardDescription>
         </CardHeader>
         <CardContent className="min-w-0 space-y-5">
           {!priced ? (
             <Alert>
               <AlertTriangleIcon aria-hidden="true" />
-              <AlertTitle>No baseline price in this snapshot</AlertTitle>
-              <AlertDescription>
-                This model is browsable, but the snapshot has no published input or output price.
-              </AlertDescription>
+              <AlertTitle>{t("model.noBaseline")}</AlertTitle>
+              <AlertDescription>{t("model.noBaselineDesc")}</AlertDescription>
             </Alert>
           ) : null}
 
           <Table>
             <TableCaption>
               {baselineIsOffPeak
-                ? "Off-peak baseline price line for " + model.displayName + "."
-                : "Baseline price line for " + model.displayName + "."}
+                ? t("model.offPeakCaption", { model: model.displayName })
+                : t("model.baselineCaption", { model: model.displayName })}
             </TableCaption>
             <TableHeader>
               <TableRow>
-                <TableHead>Line</TableHead>
-                <TableHead className="text-end">Input</TableHead>
-                <TableHead className="text-end">Output</TableHead>
-                <TableHead className="text-end">Cache read</TableHead>
-                <TableHead className="text-end">Cache write</TableHead>
+                <TableHead>{t("model.line")}</TableHead>
+                <TableHead className="text-end">{t("model.input")}</TableHead>
+                <TableHead className="text-end">{t("model.output")}</TableHead>
+                <TableHead className="text-end">{t("model.cacheRead")}</TableHead>
+                <TableHead className="text-end">{t("model.cacheWrite")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               <TableRow>
                 <TableCell className="font-medium">
-                  {baselineIsOffPeak ? "Off-peak baseline" : "Baseline"}
+                  {baselineIsOffPeak ? t("model.offPeakBaseline") : t("model.baseline")}
                 </TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.input ?? null, currency)}</TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.output ?? null, currency)}</TableCell>
@@ -233,22 +228,21 @@ export function ModelPage() {
           {timeTiers.length > 0 ? (
             <>
               <p className="text-sm text-muted-foreground">
-                Official time-of-day pricing is published. The baseline above is the default
-                {baselineIsOffPeak ? " off-peak" : ""} line; the peak line applies during the
-                published window.
+                {t("model.timeTierNote", {
+                  offPeak: baselineIsOffPeak ? " " + t("model.offPeak") : "",
+                })}
               </p>
               <Table>
                 <TableCaption>
-                  Official time-of-day tiers for {model.displayName}. Prices are per 1,000,000
-                  tokens.
+                  {t("model.timeTierCaption", { model: model.displayName })}
                 </TableCaption>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Tier</TableHead>
-                    <TableHead className="text-end">Input</TableHead>
-                    <TableHead className="text-end">Output</TableHead>
-                    <TableHead className="text-end">Cache read</TableHead>
-                    <TableHead className="text-end">Cache write</TableHead>
+                    <TableHead>{t("model.tier")}</TableHead>
+                    <TableHead className="text-end">{t("model.input")}</TableHead>
+                    <TableHead className="text-end">{t("model.output")}</TableHead>
+                    <TableHead className="text-end">{t("model.cacheRead")}</TableHead>
+                    <TableHead className="text-end">{t("model.cacheWrite")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -256,12 +250,12 @@ export function ModelPage() {
                     <TableRow key={tier.id}>
                       <TableCell className="font-medium">
                         {tier.id === "off-peak"
-                          ? "Off-peak"
+                          ? t("model.offPeak")
                           : tier.id === "peak"
-                            ? "Peak"
+                            ? t("model.peak")
                             : tier.id}
                         {tier.multiplier && tier.multiplier !== 1 ? " · ×" + tier.multiplier : ""}
-                        {tier.default ? " (default)" : ""}
+                        {tier.default ? " " + t("model.defaultSuffix") : ""}
                       </TableCell>
                       <TableCell className="price-figure text-end">{formatCurrency(tier.prices.input ?? null, currency)}</TableCell>
                       <TableCell className="price-figure text-end">{formatCurrency(tier.prices.output ?? null, currency)}</TableCell>
@@ -274,9 +268,11 @@ export function ModelPage() {
               <ul className="space-y-1 text-sm text-muted-foreground">
                 {timeTiers.map((tier) => (
                   <li key={tier.id}>
-                    {tier.id === "off-peak" ? "Off-peak" : tier.id === "peak" ? "Peak" : tier.id}
+                    {tier.id === "off-peak" ? t("model.offPeak") : tier.id === "peak" ? t("model.peak") : tier.id}
                     {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
-                      " window: " +
+                      " · " +
+                      t("model.window") +
+                      ": " +
                       formatTimeTierWindow(tier.window)}
                   </li>
                 ))}
@@ -286,7 +282,7 @@ export function ModelPage() {
                   className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
                   href={pricing.sourceUrl}
                 >
-                  Official pricing source
+                  {t("model.officialSource")}
                   <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
                 </a>
               ) : null}
@@ -295,22 +291,20 @@ export function ModelPage() {
 
           {tierLines.length > 0 ? (
             <Table>
-              <TableCaption>
-                Effective price line at each context threshold. A blank tier field inherits the baseline.
-              </TableCaption>
+              <TableCaption>{t("model.contextTierCaption")}</TableCaption>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Context tier</TableHead>
-                  <TableHead className="text-end">Input</TableHead>
-                  <TableHead className="text-end">Output</TableHead>
-                  <TableHead className="text-end">Cache read</TableHead>
-                  <TableHead className="text-end">Cache write</TableHead>
+                  <TableHead>{t("model.contextTier")}</TableHead>
+                  <TableHead className="text-end">{t("model.input")}</TableHead>
+                  <TableHead className="text-end">{t("model.output")}</TableHead>
+                  <TableHead className="text-end">{t("model.cacheRead")}</TableHead>
+                  <TableHead className="text-end">{t("model.cacheWrite")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {tierLines.map((tier) => (
                   <TableRow key={tier.minContextTokens}>
-                    <TableCell>≥ {formatTokens(tier.minContextTokens)} tokens</TableCell>
+                    <TableCell>{t("model.atLeastTokens", { tokens: formatTokens(tier.minContextTokens) })}</TableCell>
                     <TableCell className="price-figure text-end">{formatCurrency(tier.line.input, currency)}</TableCell>
                     <TableCell className="price-figure text-end">{formatCurrency(tier.line.output, currency)}</TableCell>
                     <TableCell className="price-figure text-end">{formatCurrency(tier.line.cacheRead, currency)}</TableCell>
@@ -320,11 +314,9 @@ export function ModelPage() {
               </TableBody>
             </Table>
           ) : timeTiers.length > 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No context-size tiers; official time-of-day tiers are listed above.
-            </p>
+            <p className="text-sm text-muted-foreground">{t("model.noContextTiers")}</p>
           ) : (
-            <p className="text-sm text-muted-foreground">No catalog price tiers are published for this model.</p>
+            <p className="text-sm text-muted-foreground">{t("model.noTiers")}</p>
           )}
         </CardContent>
       </Card>

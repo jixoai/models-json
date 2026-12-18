@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 const SearchModel = lazy(() =>
@@ -96,6 +97,7 @@ export function SearchTrigger({
   className?: string;
   variant?: "header" | "hero";
 }) {
+  const { t } = useI18n();
   const { openSearch, registerTrigger } = useSearch();
   const ref = useRef<HTMLButtonElement>(null);
   const isApple = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -117,11 +119,11 @@ export function SearchTrigger({
         hero ? "w-full px-3" : "w-11 justify-center px-0 sm:w-56 sm:justify-start",
         className,
       )}
-      aria-label="Search models"
+      aria-label={t("nav.search")}
     >
       <SearchIcon aria-hidden="true" />
       <span className={cn("flex-1 text-start font-normal", hero ? "block" : "hidden sm:block")}>
-        Search models
+        {t("nav.search")}
       </span>
       <span className="kbd hidden sm:inline-flex" aria-hidden="true">{isApple ? "⌘K" : "Ctrl K"}</span>
     </Button>

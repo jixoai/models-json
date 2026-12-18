@@ -20,6 +20,7 @@ import {
 } from "@ui-sdk/react/dialog";
 import { loadSearchNames } from "@/data/catalog";
 import type { NameRow } from "@/data/types";
+import { useI18n } from "@/i18n";
 import { modelPath } from "@/lib/routes";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { searchNamesWithTotal } from "@/search/name-search";
@@ -47,6 +48,7 @@ export function SearchModel({
   finalFocus?: () => HTMLElement | null;
 }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebouncedValue(query, 100);
   const controller = useMemo(() => createCommandController(), []);
@@ -141,10 +143,8 @@ export function SearchModel({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <DialogTitle>Search models</DialogTitle>
-            <DialogDescription>
-              Name search across the public catalog. Select a result to open its model page.
-            </DialogDescription>
+            <DialogTitle>{t("search.title")}</DialogTitle>
+            <DialogDescription>{t("search.description")}</DialogDescription>
           </div>
           <Button
             type="button"
@@ -152,7 +152,7 @@ export function SearchModel({
             size="icon"
             className="size-11 shrink-0"
             onClick={() => onOpenChange(false)}
-            aria-label="Close search"
+            aria-label={t("search.close")}
           >
             <XIcon aria-hidden="true" />
           </Button>
@@ -173,42 +173,43 @@ export function SearchModel({
           <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-card px-3">
             <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <CommandInput
-              aria-label="Search models by name"
-              placeholder="Type a model name…"
+              aria-label={t("search.inputLabel")}
+              placeholder={t("search.placeholder")}
               autoFocus
             />
           </div>
           {state.status === "loading" || state.status === "idle" ? (
             <p role="status" className="px-4 py-6 text-sm text-muted-foreground">
-              Loading the name index…
+              {t("search.loading")}
             </p>
           ) : null}
           {state.status === "error" ? (
             <div role="alert" className="flex flex-col items-start gap-3 px-4 py-6 text-sm">
-              <p>Could not load the name index. {state.error.message}</p>
+              <p>{t("search.loadError", { message: state.error.message })}</p>
               <Button variant="outline" size="sm" onClick={load}>
-                Retry
+                {t("search.retry")}
               </Button>
             </div>
           ) : null}
           {state.status === "success" && !hasQuery ? (
-            <p className="px-1 py-8 text-sm text-muted-foreground">Type to search model names.</p>
+            <p className="px-1 py-8 text-sm text-muted-foreground">{t("search.typeToSearch")}</p>
           ) : null}
           {state.status === "success" && hasQuery ? (
             <>
               <CommandEmpty>
-                {"No model name matches “" + debouncedQuery.trim() + "”."}
+                {t("search.noMatch", { query: debouncedQuery.trim() })}
               </CommandEmpty>
               <CommandList className="max-sm:min-h-0 max-sm:flex-1">
                 <CommandGroup>
                   <CommandGroupLabel>
-                    {results.length < total
-                      ? "Showing " + results.length + " of " + total + " matches"
-                      : total + (total === 1 ? " match" : " matches")}
-                    {" for “" + debouncedQuery.trim() + "”"}
+                    {t("search.showingMatches", {
+                      shown: results.length,
+                      total,
+                      query: debouncedQuery.trim(),
+                    })}
                   </CommandGroupLabel>
                   <p role="status" aria-live="polite" className="sr-only">
-                    {total} {total === 1 ? "model" : "models"} found
+                    {t("search.foundCount", { count: total })}
                   </p>
                   {results.map(({ model }) => {
                     const key = model.provider + "/" + model.id;

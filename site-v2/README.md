@@ -73,7 +73,8 @@ switches the data source to the creator-only catalog: 16 creators, official
 provider rows only, `vendor`/`iconName` filled from the creator registry, zero
 third-party providers. The brand icon service and its creator marks are now
 implemented (16 marks from the catalog's creators, including the empty
-Perplexity gap); i18n remains a later slice.
+Perplexity gap), and the twelve-locale i18n slice is implemented with `?lang=`,
+Arabic RTL, hreflang and a static catalog check.
 
 The calculator ports `../site/assets/lib/pricing.mjs` without changing the
 formula. `src/pricing/pricing.test.ts` compares the port with the original module
@@ -82,6 +83,31 @@ FX, clamps) and non-numeric boundaries. The calculator loads the full browse
 index only when its picker is focused or typed into; the overlay uses the
 compact name index. Data budgets are enforced by
 `../scripts/build-site-v2.mjs` and are recorded in `../docs/SITE-V2.md`.
+
+### Internationalization
+
+- `src/i18n/locales.json` lists the twelve launch locales (`en`, `zh-CN`,
+  `zh-TW`, `ja`, `ko`, `fr`, `de`, `ru`, `es`, `ar`, `pt-BR`, `it`; `ar` is
+  RTL). `src/i18n/messages/<locale>.json` holds 247 flat keys; plural messages
+  are objects resolved with `Intl.PluralRules(locale)`, placeholders use
+  `{name}`. All catalogs are same-origin static JSON bundled at build time
+  (no runtime translation service). `reviewStatus` records `ai-assisted`
+  provenance for non-English catalogs pending native review.
+- `LocaleProvider` (wrapped by `AppLayout`) reads `?lang=`, persists the choice
+  in `localStorage`, canonicalizes `?lang=en` to the bare URL, preserves
+  `lang` on every internal navigation, sets `<html lang dir>`, and never
+  auto-redirects. `LocaleSwitcher` in the header changes only `lang`, keeping
+  path, query filters and hash. RTL uses logical layout plus mirrored
+  chevrons (`.rtl-flip`) and LTR isolation for price figures/model ids.
+- `scripts/i18n-check.mjs` validates metadata, key parity, placeholders,
+  plural categories, empty strings, HTML tags and every `t("key")` usage; CI
+  runs it in both workflows. `pnpm evidence:i18n` captures Japanese home,
+  German browse, Russian calculator and Arabic RTL icon-service screenshots
+  to `evidence/i18n/`.
+- Static shells carry reciprocal `hreflang` alternates and `x-default` on
+  top-level pages, only `x-default` on model shells, plus `sitemap.xml` for
+  top-level and model URLs. Calculator transient status/error messages and a
+  few advanced custom-model field captions remain English in this slice.
 
 ### Brand icons and the `/icons/` service
 

@@ -205,6 +205,27 @@ async function main() {
     }
   }
 
+  const sitemap = await readFile(path.join(dir, "sitemap.xml"), "utf8");
+  if (!sitemap.includes("<loc>https://models.jixoai.com/models/</loc>")) {
+    throw new Error("sitemap.xml is missing the models route");
+  }
+  if (!sitemap.includes('hreflang="ar"')) {
+    throw new Error("sitemap.xml is missing locale alternates");
+  }
+  const modelsHtml = await readFile(path.join(dir, "models/index.html"), "utf8");
+  for (const code of ["en", "zh-CN", "zh-TW", "ja", "ko", "fr", "de", "ru", "es", "ar", "pt-BR", "it", "x-default"]) {
+    if (!modelsHtml.includes('hreflang="' + code + '"')) {
+      throw new Error("models/index.html is missing hreflang=" + code);
+    }
+  }
+  const detailHtml = await readFile(path.join(dir, DEEP_LINKS[0].url, "index.html"), "utf8");
+  if (!detailHtml.includes('hreflang="x-default"')) {
+    throw new Error("detail shell is missing x-default");
+  }
+  if ((detailHtml.match(/rel="alternate"/g) || []).length > 1) {
+    throw new Error("detail shell must declare only x-default (no 12 alternates)");
+  }
+
   await checkDataBudgets(dir, meta);
 
   const releaseBase = "https://github.com/jixoai/models-json/releases/latest/download";

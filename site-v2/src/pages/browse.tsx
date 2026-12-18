@@ -9,19 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { loadSearchIndex } from "@/data/catalog";
 import type { SearchIndexRow } from "@/data/types";
+import { useI18n } from "@/i18n";
 import { formatCount } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 const PAGE_SIZE = 24;
 const ALL = "all";
-
-const sortOptions = [
-  { value: "name", label: "Name" },
-  { value: "provider", label: "Provider" },
-  { value: "context", label: "Context (largest)" },
-  { value: "input", label: "Input price (lowest)" },
-];
 
 function compareNullable(a: number | null | undefined, b: number | null | undefined): number {
   const left = typeof a === "number" && Number.isFinite(a) ? a : null;
@@ -68,18 +62,24 @@ function sortRows(rows: SearchIndexRow[], sort: string): SearchIndexRow[] {
 }
 
 function BrowseHeader() {
+  const { t } = useI18n();
   return (
     <header className="max-w-3xl">
-      <p className="section-label">Browse</p>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Models</h1>
-      <p className="mt-2 text-muted-foreground">
-        The single browse surface for the catalog. Search by name, provider or id, then filter by kind.
-      </p>
+      <p className="section-label">{t("browse.label")}</p>
+      <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">{t("browse.title")}</h1>
+      <p className="mt-2 text-muted-foreground">{t("browse.description")}</p>
     </header>
   );
 }
 
 export function BrowsePage() {
+  const { t, locale } = useI18n();
+  const sortOptions = [
+    { value: "name", label: t("browse.sortName") },
+    { value: "provider", label: t("browse.sortProvider") },
+    { value: "context", label: t("browse.sortContext") },
+    { value: "input", label: t("browse.sortInput") },
+  ];
   const [params, setParams] = useSearchParams();
   const q = params.get("q") || "";
   const kind = params.get("kind") || ALL;
@@ -105,21 +105,21 @@ export function BrowsePage() {
   }, [queryInput, q, params, setParams]);
 
   usePageMeta(
-    (q ? "Search “" + q + "”" : "Models") + " — models-json",
-    "Browse the public models-json catalog by name, provider and model kind. Compare context windows and baseline prices.",
+    q ? t("browse.searchTitle", { query: q }) : t("browse.metaTitle"),
+    t("browse.metaDescription"),
   );
 
   const kinds = useMemo(() => {
-    if (!state.data) return [{ value: ALL, label: "All kinds" }];
+    if (!state.data) return [{ value: ALL, label: t("browse.allKinds") }];
     const counts = new Map<string, number>();
     for (const row of state.data.models) counts.set(row.kind, (counts.get(row.kind) || 0) + 1);
     return [
-      { value: ALL, label: "All kinds" },
+      { value: ALL, label: t("browse.allKinds") },
       ...[...counts.entries()]
         .sort((a, b) => b[1] - a[1])
         .map(([value, count]) => ({ value, label: value + " (" + formatCount(count) + ")" })),
     ];
-  }, [state.data]);
+  }, [state.data, t]);
 
   const filtered = useMemo(() => {
     if (!state.data) return [];
@@ -149,7 +149,7 @@ export function BrowsePage() {
     return (
       <div className="space-y-6">
         <BrowseHeader />
-        <BrowseLoadingPanel label="Loading the model index" />
+        <BrowseLoadingPanel label={t("browse.loading")} />
       </div>
     );
   }
@@ -157,7 +157,7 @@ export function BrowsePage() {
     return (
       <div className="space-y-6">
         <BrowseHeader />
-        <ErrorPanel title="Could not load the model index" error={state.error ?? new Error("Unknown error")} onRetry={state.retry} />
+        <ErrorPanel title={t("browse.errorTitle")} error={state.error ?? new Error("Unknown error")} onRetry={state.retry} />
       </div>
     );
   }
@@ -172,15 +172,15 @@ export function BrowsePage() {
             <SearchIcon className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" aria-hidden="true" />
             <Input
               type="search"
-              aria-label="Filter models"
-              placeholder="Filter by name, provider or id…"
+              aria-label={t("browse.filterLabel")}
+              placeholder={t("browse.filterPlaceholder")}
               value={queryInput}
               onChange={(event) => setQueryInput(event.target.value)}
               className="ps-8"
             />
           </div>
           <Select items={kinds} value={kind} onValueChange={(value) => update("kind", value || ALL)}>
-            <SelectTrigger aria-label="Filter by model kind" className="w-full">
+            <SelectTrigger aria-label={t("browse.kindLabel")} className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -192,7 +192,7 @@ export function BrowsePage() {
             </SelectContent>
           </Select>
           <Select items={sortOptions} value={sort} onValueChange={(value) => update("sort", value || "name")}>
-            <SelectTrigger aria-label="Sort models" className="w-full">
+            <SelectTrigger aria-label={t("browse.sortLabel")} className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -205,7 +205,7 @@ export function BrowsePage() {
           </Select>
           <Button variant="ghost" onClick={clear} disabled={!q && kind === ALL && sort === "name"}>
             <XIcon aria-hidden="true" />
-            Clear
+            {t("browse.clear")}
           </Button>
         </CardContent>
       </Card>
@@ -213,10 +213,14 @@ export function BrowsePage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
           {filtered.length === 0
-            ? "No models match these filters."
-            : "Showing " + formatCount(first) + "–" + formatCount(last) + " of " + formatCount(filtered.length) + " models"}
+            ? t("browse.noMatch")
+            : t("browse.showing", {
+                first: formatCount(first, locale),
+                last: formatCount(last, locale),
+                total: formatCount(filtered.length, locale),
+              })}
         </p>
-        <p className="text-xs text-muted-foreground">Page {page} of {totalPages}</p>
+        <p className="text-xs text-muted-foreground">{t("browse.page", { page, totalPages })}</p>
       </div>
 
       {rows.length > 0 ? (
@@ -227,23 +231,23 @@ export function BrowsePage() {
         </div>
       ) : (
         <EmptyPanel
-          title="No models match"
-          action={<Button variant="outline" onClick={clear}>Clear filters</Button>}
+          title={t("browse.emptyTitle")}
+          action={<Button variant="outline" onClick={clear}>{t("browse.clearFilters")}</Button>}
         >
-          {q ? "Nothing matched “" + q + "”." : "Try a different model kind."}
+          {q ? t("browse.nothingMatched", { query: q }) : t("browse.tryKind")}
         </EmptyPanel>
       )}
 
       {totalPages > 1 ? (
-        <nav className="flex items-center justify-center gap-2" aria-label="Pagination">
+        <nav className="flex items-center justify-center gap-2" aria-label={t("browse.pagination")}>
           <Button
             variant="outline"
             size="sm"
             disabled={page <= 1}
             onClick={() => update("page", String(page - 1))}
           >
-            <ChevronLeftIcon aria-hidden="true" />
-            Previous
+            <ChevronLeftIcon className="rtl-flip" aria-hidden="true" />
+            {t("browse.previous")}
           </Button>
           <span className="px-2 text-sm text-muted-foreground">{page} / {totalPages}</span>
           <Button
@@ -252,8 +256,8 @@ export function BrowsePage() {
             disabled={page >= totalPages}
             onClick={() => update("page", String(page + 1))}
           >
-            Next
-            <ChevronRightIcon aria-hidden="true" />
+            {t("browse.next")}
+            <ChevronRightIcon className="rtl-flip" aria-hidden="true" />
           </Button>
         </nav>
       ) : null}
