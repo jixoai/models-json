@@ -47,6 +47,37 @@
     margin-inline: auto;
   }
 
+  .app-shell-main {
+    width: 100%;
+    height: calc(100svh - 6.8125rem);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .app-shell-main {
+      height: calc(100svh - 4.0625rem);
+    }
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(70rem 34rem at 10% -8%, color-mix(in oklch, var(--brand) 8%, transparent), transparent 65%),
+      transparent;
+  }
+
+  .app-shell-pane {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
   .site-header {
     position: sticky;
     top: 0;

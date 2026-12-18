@@ -559,12 +559,12 @@ describe("redesigned surfaces", () => {
     await screen.findByRole("heading", { level: 1, name: "Brand icon service" });
     const list = screen.getByRole("button", { name: /deepseek/i }).closest("ul");
     expect(list?.className).not.toMatch(/overflow-y-auto|max-h-/);
-    expect(document.querySelector(".overflow-y-auto")).toBeNull();
+    expect(document.querySelector(".app-shell")).not.toBeNull();
     first.unmount();
 
     renderApp("/calculator/?model=deepseek/deepseek-flash");
     await screen.findAllByText("Total per turn");
-    expect(document.querySelector(".overflow-y-auto")).toBeNull();
+    expect(document.querySelector(".app-shell")).not.toBeNull();
     expect(
       [...document.querySelectorAll<HTMLElement>("*")].some((node) =>
         node.className.includes?.("max-h-[28rem]"),

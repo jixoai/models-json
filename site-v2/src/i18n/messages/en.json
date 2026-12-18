@@ -131,10 +131,8 @@
   "icons.metaDescription": "Browse creator marks, inspect the static SVG/PNG/WebP/AVIF matrix, and copy, download or ZIP icons in the browser.",
   "icons.label": "Icon service",
   "icons.title": "Brand icon service",
-  "icons.description": "Creator marks from the creator-only catalog, rendered from one vendored vector into a static SVG / PNG / WebP / AVIF matrix. Browse, select rows, columns or cells, and build a ZIP in your browser.",
   "icons.noticeTitle": "Attribution and trademark notice",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "Icons",
   "icons.count": "{shown} of {total} creator marks.",
   "icons.filterLabel": "Filter icons",
   "icons.filterPlaceholder": "Search iconName or vendor…",
@@ -411,5 +409,8 @@
   "browse.sortContextAsc": "Context (smallest)",
   "browse.groupModality": "Output modality",
   "browse.groupPrice": "Price band",
-  "browse.groupContext": "Context length"
+  "browse.groupContext": "Context length",
+  "browse.filters": "Filters",
+  "calc.inputs": "Inputs",
+  "calc.results": "Results"
 }

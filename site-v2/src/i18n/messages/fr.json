@@ -131,10 +131,8 @@
   "icons.metaDescription": "Parcourez les marques de créateurs, inspectez la matrice statique SVG/PNG/WebP/AVIF et copiez, téléchargez ou zippez dans le navigateur.",
   "icons.label": "Service d'icônes",
   "icons.title": "Service d'icônes de marque",
-  "icons.description": "Les marques du catalogue créateurs sont rendues depuis un vecteur intégré en matrice statique SVG / PNG / WebP / AVIF. Parcourez, sélectionnez lignes, colonnes ou cellules et créez un ZIP dans le navigateur.",
   "icons.noticeTitle": "Mention d'attribution et de marque",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "Icônes",
   "icons.count": "{shown} sur {total} marques de créateurs.",
   "icons.filterLabel": "Filtrer les icônes",
   "icons.filterPlaceholder": "Rechercher iconName ou fournisseur…",
@@ -413,5 +411,8 @@
   "browse.sortContextAsc": "Contexte (plus petit)",
   "browse.groupModality": "Modalité de sortie",
   "browse.groupPrice": "Gamme de prix",
-  "browse.groupContext": "Longueur du contexte"
+  "browse.groupContext": "Longueur du contexte",
+  "browse.filters": "Filtres",
+  "calc.inputs": "Hypothèses",
+  "calc.results": "Résultats"
 }

@@ -131,10 +131,8 @@
   "icons.metaDescription": "تصفّح شعارات المنشئين واطّلع على مصفوفة SVG/PNG/WebP/AVIF وانسخ أو نزّل أو اجمع الأيقونات في ZIP.",
   "icons.label": "خدمة الأيقونات",
   "icons.title": "خدمة أيقونات العلامات",
-  "icons.description": "تُعرض شعارات المنشئين من الكتالوج كمتجه مضمّن إلى مصفوفة ثابتة SVG / PNG / WebP / AVIF. تصفّح واختر الصفوف أو الأعمدة أو الخلايا وأنشئ ZIP في المتصفح.",
   "icons.noticeTitle": "إشعار الإسناد والعلامات التجارية",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "الأيقونات",
   "icons.count": "{shown} من {total} شعار منشئين.",
   "icons.filterLabel": "تصفية الأيقونات",
   "icons.filterPlaceholder": "ابحث عن iconName أو المزوّد…",
@@ -419,5 +417,8 @@
   "browse.sortContextAsc": "السياق (الأصغر)",
   "browse.groupModality": "نوع الإخراج",
   "browse.groupPrice": "فئة السعر",
-  "browse.groupContext": "طول السياق"
+  "browse.groupContext": "طول السياق",
+  "browse.filters": "عوامل التصفية",
+  "calc.inputs": "المدخلات",
+  "calc.results": "النتائج"
 }

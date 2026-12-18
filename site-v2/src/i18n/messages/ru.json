@@ -131,10 +131,8 @@
   "icons.metaDescription": "Просматривайте знаки авторов, статическую матрицу SVG/PNG/WebP/AVIF и копируйте, скачивайте или упаковывайте в ZIP.",
   "icons.label": "Сервис иконок",
   "icons.title": "Сервис брендовых иконок",
-  "icons.description": "Знаки авторов из каталога отрисованы из одного встроенного вектора в статическую матрицу SVG / PNG / WebP / AVIF. Просматривайте, выбирайте строки/столбцы/ячейки и собирайте ZIP в браузере.",
   "icons.noticeTitle": "Указание авторства и товарных знаков",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "Иконки",
   "icons.count": "Показано {shown} из {total} знаков авторов.",
   "icons.filterLabel": "Фильтр иконок",
   "icons.filterPlaceholder": "Поиск по iconName или вендору…",
@@ -415,5 +413,8 @@
   "browse.sortContextAsc": "Контекст (наименьший)",
   "browse.groupModality": "Выходная модальность",
   "browse.groupPrice": "Ценовой диапазон",
-  "browse.groupContext": "Длина контекста"
+  "browse.groupContext": "Длина контекста",
+  "browse.filters": "Фильтры",
+  "calc.inputs": "Параметры",
+  "calc.results": "Результаты"
 }

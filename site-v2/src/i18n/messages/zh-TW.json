@@ -131,10 +131,8 @@
   "icons.metaDescription": "瀏覽創作者標誌，檢視靜態 SVG/PNG/WebP/AVIF 矩陣，並在瀏覽器中複製、下載或打包圖示。",
   "icons.label": "圖示服務",
   "icons.title": "品牌圖示服務",
-  "icons.description": "來自創作者目錄的創作者標誌，由一份內建向量渲染為靜態 SVG / PNG / WebP / AVIF 矩陣。瀏覽、選擇行列或儲存格，並在瀏覽器中打包 ZIP。",
   "icons.noticeTitle": "署名與商標聲明",
   "icons.source": "LobeHub Icons",
-  "icons.icons": "圖示",
   "icons.count": "共 {total} 個創作者標誌，顯示 {shown} 個。",
   "icons.filterLabel": "篩選圖示",
   "icons.filterPlaceholder": "搜尋 iconName 或廠商…",
@@ -409,5 +407,8 @@
   "browse.sortContextAsc": "上下文（最小）",
   "browse.groupModality": "輸出模態",
   "browse.groupPrice": "價格區間",
-  "browse.groupContext": "上下文長度"
+  "browse.groupContext": "上下文長度",
+  "browse.filters": "篩選",
+  "calc.inputs": "輸入假設",
+  "calc.results": "結果"
 }

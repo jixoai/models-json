@@ -1,5 +1,4 @@
 import {
-  AlertTriangleIcon,
   CheckIcon,
   ClipboardIcon,
   DownloadIcon,
@@ -503,49 +502,49 @@ export function IconsPage() {
     detail?.variants.find((variant) => variant.format === "png" && variant.size === 512);
 
   return (
-    <div className="space-y-6">
-      <header className="max-w-3xl">
-        <p className="section-label">{t("icons.label")}</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">{t("icons.title")}</h1>
-        <p className="mt-2 text-muted-foreground">{t("icons.description")}</p>
-      </header>
-
-      <Alert>
-        <AlertTriangleIcon aria-hidden="true" />
-        <AlertTitle>{t("icons.noticeTitle")}</AlertTitle>
-        <AlertDescription>
-          {manifest.trademarkNotice}{" "}
-          <a className="underline" href={manifest.license}>
-            {manifest.license}
-          </a>{" "}
-          ·{" "}
-          <a className="underline" href={manifest.notice}>
-            {manifest.notice}
-          </a>{" "}
-          · {t("icons.sourceLabel")}{" "}
-          <a className="underline" href={manifest.sourceUrl} rel="noreferrer" target="_blank">
-            {t("icons.source")}
-            <ExternalLinkIcon className="inline size-3" aria-hidden="true" />
-          </a>
-        </AlertDescription>
-      </Alert>
+    <div className="app-shell">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/60 px-4 py-3">
+        <div className="min-w-0">
+          <p className="section-label">{t("icons.label")}</p>
+          <h1 className="mt-0.5 text-xl font-semibold tracking-tight md:text-2xl">{t("icons.title")}</h1>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {t("icons.count", { shown: filteredIcons.length, total: manifest.icons.length })}
+        </p>
+        <details className="ms-auto w-full max-w-xl text-xs text-muted-foreground sm:w-auto">
+          <summary className="cursor-pointer select-none font-medium text-foreground">{t("icons.noticeTitle")}</summary>
+          <div className="mt-2 rounded-lg border border-border/70 bg-card/70 p-2.5 leading-relaxed">
+            {manifest.trademarkNotice}{" "}
+            <a className="underline" href={manifest.license}>
+              {manifest.license}
+            </a>{" "}
+            ·{" "}
+            <a className="underline" href={manifest.notice}>
+              {manifest.notice}
+            </a>{" "}
+            · {t("icons.sourceLabel")}{" "}
+            <a className="underline" href={manifest.sourceUrl} rel="noreferrer" target="_blank">
+              {t("icons.source")}
+              <ExternalLinkIcon className="inline size-3" aria-hidden="true" />
+            </a>
+          </div>
+        </details>
+      </div>
 
       {status ? (
-        <Alert variant={status.kind === "error" ? "destructive" : "default"}>
-          <AlertTitle>{status.kind === "error" ? t("icons.statusError") : t("icons.label")}</AlertTitle>
-          <AlertDescription>
-            <p role="status" aria-live="polite">{status.text}</p>
-          </AlertDescription>
-        </Alert>
+        <div className="shrink-0 border-b border-border/60 px-4 py-2">
+          <Alert variant={status.kind === "error" ? "destructive" : "default"}>
+            <AlertTitle>{status.kind === "error" ? t("icons.statusError") : t("icons.label")}</AlertTitle>
+            <AlertDescription>
+              <p role="status" aria-live="polite">{status.text}</p>
+            </AlertDescription>
+          </Alert>
+        </div>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
-        <Card className="min-w-0">
-          <CardHeader>
-            <CardTitle className="text-base">{t("icons.icons")}</CardTitle>
-            <CardDescription>{t("icons.count", { shown: filteredIcons.length, total: manifest.icons.length })}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <aside className="flex max-h-48 shrink-0 flex-col border-b border-border/60 lg:max-h-none lg:w-60 lg:border-b-0 lg:border-e">
+          <div className="shrink-0 p-2.5">
             <div className="relative">
               <SearchIcon className="pointer-events-none absolute inset-y-2.5 start-2.5 size-4 text-muted-foreground" aria-hidden="true" />
               <Input
@@ -554,9 +553,11 @@ export function IconsPage() {
                 placeholder={t("icons.filterPlaceholder")}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="ps-8"
+                className="h-10 ps-8"
               />
             </div>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2.5">
             {filteredIcons.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("icons.noMatches", { query: query.trim() })}</p>
             ) : (
@@ -572,7 +573,7 @@ export function IconsPage() {
                       }}
                       aria-current={icon.iconName === selectedName ? "true" : undefined}
                       className={
-                        "flex min-h-11 w-full items-center gap-2 rounded-lg border px-2.5 py-1.5 text-start text-sm transition-colors " +
+                        "flex min-h-10 w-full items-center gap-2 rounded-lg border px-2.5 py-1.5 text-start text-sm transition-colors " +
                         (icon.iconName === selectedName
                           ? "border-brand bg-muted/60 text-foreground"
                           : "border-transparent text-muted-foreground hover:bg-muted/40 hover:text-foreground")
@@ -586,10 +587,12 @@ export function IconsPage() {
                 ))}
               </ul>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </aside>
 
-        <div className="min-w-0 space-y-6">
+        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-3 lg:p-4">
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:items-start">
+
           {detailState.status === "loading" && !detail ? (
             <LoadingPanel label={t("icons.loadingDetail")} rows={2} />
           ) : detailState.status === "error" ? (
@@ -600,7 +603,7 @@ export function IconsPage() {
             />
           ) : detail ? (
             <>
-              <Card>
+              <Card className="xl:sticky xl:top-0 xl:row-span-2">
                 <CardHeader>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -908,6 +911,7 @@ export function IconsPage() {
           ) : (
             <p className="text-sm text-muted-foreground">{t("icons.selectPrompt")}</p>
           )}
+          </div>
         </div>
       </div>
     </div>
