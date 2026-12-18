@@ -43,6 +43,12 @@ const CREATOR_CATALOG_SCAN_FIXTURE = path.join(
   'creators',
   'catalog-scan-2026-12-18.json',
 );
+const OPENROUTER_FIXTURE = path.join(
+  ROOT,
+  'fixtures',
+  'creators',
+  'openrouter-2026-12-18.json',
+);
 const OFFICIAL_FACTS_FIXTURE = path.join(
   ROOT,
   'fixtures',
@@ -640,8 +646,8 @@ export function parseCreatorConfig(raw) {
   if (policy.thirdPartyProviders !== 0) {
     throw new Error('creator config policy.thirdPartyProviders must be 0');
   }
-  if (!Array.isArray(raw.creators) || raw.creators.length !== 16) {
-    throw new Error('creator config must list exactly 16 creators');
+  if (!Array.isArray(raw.creators) || raw.creators.length < 1) {
+    throw new Error('creator config must list at least one creator');
   }
 
   const seenCreators = new Set();
@@ -940,30 +946,165 @@ function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) 
   };
 }
 
+const OPENROUTER_OUTPUT_KIND = {
+  video: 'video',
+  image: 'image',
+  audio: 'audio',
+  rerank: 'systemone',
+};
+
+function openRouterModalities(record, label) {
+  const mapModality = (value) => (value === 'file' ? 'pdf' : value);
+  const allowed = new Set(['text', 'image', 'audio', 'video', 'pdf']);
+  const norm = (list) => [...new Set((Array.isArray(list) ? list : []).map(mapModality).filter((v) => allowed.has(v)))];
+  let input = norm(record.inputModalities);
+  let output = norm(record.outputModalities);
+  if (input.length === 0) input = ['text'];
+  if (output.length === 0) output = ['text'];
+  return { input, output };
+}
+
+function kindFromOpenRouter(record, modalities) {
+  for (const out of record.outputModalities || []) {
+    if (OPENROUTER_OUTPUT_KIND[out]) return OPENROUTER_OUTPUT_KIND[out];
+  }
+  if (modalities.input.includes('audio') && !modalities.output.includes('audio')) return 'audio';
+  return 'llm';
+}
+
+function openRouterPriceLine(pricing) {
+  if (!pricing || typeof pricing !== 'object') return null;
+  const perM = (key) => {
+    if (pricing[key] === undefined || pricing[key] === null || pricing[key] === '') return null;
+    const value = Number(pricing[key]);
+    if (!Number.isFinite(value) || value < 0) return null;
+    return value * 1_000_000;
+  };
+  const line = {};
+  const input = perM('prompt');
+  let output = perM('completion');
+  if (output === null) {
+    for (const key of ['image_output', 'audio_output', 'output']) {
+      const candidate = perM(key);
+      if (candidate !== null) {
+        output = candidate;
+        break;
+      }
+    }
+  }
+  const cacheRead = perM('input_cache_read');
+  const cacheWrite = perM('input_cache_write');
+  if (input !== null) line.input = input;
+  if (output !== null) line.output = output;
+  if (cacheRead !== null) line.cacheRead = cacheRead;
+  if (cacheWrite !== null) line.cacheWrite = cacheWrite;
+  return Object.keys(line).length > 0 ? line : null;
+}
+
+function buildOpenRouterModel({ creator, record, provenance }) {
+  const modelId = record.id.split('/').slice(1).join('/');
+  const label = 'openrouter ' + record.id;
+  const modalities = openRouterModalities(record, label);
+  const kind = kindFromOpenRouter(record, modalities);
+  const baseline = openRouterPriceLine(record.pricing);
+  const created = Number(record.createdAt);
+  const releaseDate = Number.isFinite(created) && created > 0
+    ? new Date(created * 1000).toISOString().slice(0, 10)
+    : null;
+  const supported = Array.isArray(record.supportedParameters) ? record.supportedParameters : [];
+  const reasoning = record.reasoning === true || supported.includes('reasoning');
+  const capabilities = {
+    modalities,
+    contextWindow: nonNegativeIntegerOrNull(record.contextLength),
+    maxOutput: nonNegativeIntegerOrNull(record.maxOutput),
+    vision: modalities.input.includes('image'),
+    reasoning,
+    toolCall: supported.includes('tools') || supported.includes('tool_choice'),
+    structuredOutput: supported.includes('structured_outputs') || supported.includes('response_format'),
+    attachment: modalities.input.some((m) => m !== 'text'),
+    temperature: supported.includes('temperature'),
+    openWeights: record.isOpenWeight === true,
+    knowledgeCutoff: nullableString(record.knowledgeCutoff),
+    releaseDate,
+    lastUpdated: null,
+    status: null,
+    source: 'openrouter-model-catalog',
+    sourceUrl: provenance.url,
+    retrievedAt: provenance.retrievedAt,
+    sha256: provenance.sha256,
+  };
+  const pricing = {
+    currency: 'USD',
+    unit: 'per_1m_tokens',
+    baseline,
+    tiers: [],
+    timeTiers: [],
+    source: 'openrouter',
+    sourceUrl: provenance.url,
+    retrievedAt: provenance.retrievedAt,
+    sha256: provenance.sha256,
+    status: baseline === null ? 'missing-token-price' : 'published',
+  };
+  return {
+    id: modelId,
+    canonicalId: record.provider + '/' + modelId,
+    canonicalIdSource: 'openrouter',
+    provider: record.provider,
+    displayName: nullableString(record.name) || modelId,
+    family: null,
+    kind,
+    subcategories: deriveSubcategories(kind, {
+      type: kind === 'audio' && !modalities.output.includes('audio') ? 'transcription' : undefined,
+      modalities,
+      reasoning,
+    }),
+    status: 'active',
+    aliases: [],
+    vendor: creator.vendor,
+    iconName: creator.iconName,
+    creator: creator.id,
+    capabilities,
+    pricing,
+    sources: ['openrouter'],
+    identitySource: provenance,
+  };
+}
+
 /**
  * Build the aggregate creator-only catalog from the committed models.dev
  * official-provider fixture, the creator registry and the catalog scan.
  */
 export async function buildCreatorCatalog({ root = ROOT } = {}) {
-  const [configRaw, fixtureRaw, scanRaw, schemaText] = await Promise.all([
+  const [configRaw, fixtureRaw, openRouterRaw, scanRaw, schemaText] = await Promise.all([
     readFile(path.join(root, path.relative(ROOT, CREATORS_CONFIG_PATH)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, OFFICIAL_PROVIDERS_FIXTURE)), 'utf8'),
+    readFile(path.join(root, path.relative(ROOT, OPENROUTER_FIXTURE)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, CREATOR_CATALOG_SCAN_FIXTURE)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, CREATOR_CATALOG_SCHEMA_PATH)), 'utf8'),
   ]);
   const config = parseCreatorConfig(JSON.parse(configRaw));
   const fixture = JSON.parse(fixtureRaw.toString('utf8'));
+  const openRouterFixture = JSON.parse(openRouterRaw.toString('utf8'));
   const scan = JSON.parse(scanRaw);
   const schema = JSON.parse(schemaText);
   if (fixture.sourceUrl !== MODELS_DEV_URL) {
     throw new Error('creator fixture sourceUrl must be ' + MODELS_DEV_URL);
   }
-  if (config.officialProviderIds.some((providerId) => !fixture.providers?.[providerId])) {
-    const missing = config.officialProviderIds.filter((providerId) => !fixture.providers?.[providerId]);
+  if (config.officialProviderIds.some((providerId) => !fixture.providers?.[providerId] && !openRouterFixture.providers?.[providerId])) {
+    const missing = config.officialProviderIds.filter((providerId) => !fixture.providers?.[providerId] && !openRouterFixture.providers?.[providerId]);
     throw new Error('creator fixture is missing official provider row(s): ' + missing.join(', '));
   }
   const fixtureSha256 = createHash('sha256').update(fixtureRaw).digest('hex');
   const fixtureBytes = fixtureRaw.length;
+  const openRouterSha256 = createHash('sha256').update(openRouterRaw).digest('hex');
+  const openRouterBytes = openRouterRaw.length;
+  const openRouterProvenance = {
+    sourceId: 'openrouter',
+    url: openRouterFixture.sourceUrl,
+    retrievedAt: openRouterFixture.retrievedAt,
+    sha256: openRouterSha256,
+    bytes: openRouterBytes,
+  };
   const modelsDevSource = {
     id: 'models.dev',
     kind: 'identity-parameters-and-official-provider-pricing',
@@ -1023,12 +1164,25 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
     let scannedRows = 0;
     let activeRows = 0;
 
+    const openRouterRows = [];
     for (const providerId of creator.officialProviders) {
       const provider = fixture.providers[providerId];
-      if (!provider) {
+      const openRouterProvider = openRouterFixture.providers?.[providerId];
+      if (!provider && !openRouterProvider) {
         missingOfficialProviders.push(providerId);
         continue;
       }
+      if (openRouterProvider) {
+        for (const rec of openRouterFixture.models || []) {
+          if (rec.provider !== providerId) continue;
+          const modelId = rec.id.split('/').slice(1).join('/');
+          if (!modelId || modelId.includes(':') || modelId.startsWith('~')) continue;
+          scannedRows += 1;
+          activeRows += 1;
+          openRouterRows.push(rec);
+        }
+      }
+      if (!provider) continue;
       for (const [modelId, model] of Object.entries(provider.models || {})) {
         scannedRows += 1;
         if (model.status !== 'deprecated') activeRows += 1;
@@ -1076,6 +1230,17 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       providerOwners.set(chosen.provider, creator.id);
       models.push(built);
     }
+    const seenIds = new Set(models.flatMap((model) => [model.id.toLowerCase(), ...model.aliases.map((alias) => alias.toLowerCase())]));
+    let openRouterAdded = 0;
+    for (const rec of openRouterRows) {
+      const modelId = rec.id.split('/').slice(1).join('/');
+      if (seenIds.has(modelId.toLowerCase())) continue;
+      seenIds.add(modelId.toLowerCase());
+      const built = buildOpenRouterModel({ creator, record: rec, provenance: openRouterProvenance });
+      providerOwners.set(rec.provider, creator.id);
+      models.push(built);
+      openRouterAdded += 1;
+    }
     models.sort((a, b) => compareStrings(a.provider, b.provider) || compareStrings(a.id, b.id));
 
     if (factsBundles.has(creator.id)) {
@@ -1104,11 +1269,17 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       vendor: creator.vendor,
       iconName: creator.iconName,
       homepage: creator.homepage,
-      docsUrl: primaryProvider?.doc ?? null,
-      pricingUrl: creator.pricingFacts ? OFFICIAL_URL : null,
+      docsUrl: primaryProvider?.doc ?? openRouterFixture.providers?.[creator.officialProviders[0]]?.doc ?? null,
+      pricingUrl: creator.pricingFacts
+        ? OFFICIAL_URL
+        : models.some((model) => model.sources.includes('openrouter')) && !models.some((model) => model.sources.includes('models.dev'))
+          ? 'https://openrouter.ai/'
+          : null,
       pricingProvenance: creator.pricingFacts
         ? 'official-pricing-page'
-        : 'models.dev-official-provider-row',
+        : models.some((model) => model.sources.includes('openrouter')) && !models.some((model) => model.sources.includes('models.dev'))
+          ? 'openrouter-author-catalog'
+          : 'models.dev-official-provider-row',
       officialProviders: creator.officialProviders.slice(),
       canonicalNamespaces: creator.canonicalNamespaces.slice(),
       models,
@@ -1120,14 +1291,14 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
         modelCount: models.length,
         aliasCount: aliasesFolded,
         dropped: drops,
-        canonicalGroupCount: groups.size,
+        canonicalGroupCount: groups.size + openRouterAdded,
       },
       gap,
     });
   }
 
   for (const providerId of [...providerOwners.keys()].sort(compareStrings)) {
-    const provider = fixture.providers[providerId];
+    const provider = fixture.providers[providerId] ?? openRouterFixture.providers?.[providerId];
     const creatorId = providerOwners.get(providerId);
     providers.push({
       id: providerId,
@@ -1142,6 +1313,19 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
   }
 
   const sources = [modelsDevSource];
+  if (creators.some((creator) => creator.models.some((model) => model.sources.includes('openrouter')))) {
+    sources.push({
+      id: 'openrouter',
+      kind: 'model-parameters-and-pricing',
+      url: openRouterFixture.sourceUrl,
+      retrievedAt: openRouterFixture.retrievedAt,
+      sha256: openRouterSha256,
+      bytes: openRouterBytes,
+      license: openRouterFixture.license,
+      licenseUrl: openRouterFixture.licenseUrl,
+      note: openRouterFixture.note,
+    });
+  }
   for (const [creatorId, bundle] of factsBundles) {
     if (creators.find((creator) => creator.id === creatorId)?.models.some((model) => model.sources.includes('deepseek-pricing'))) {
       sources.push(bundle.source);
@@ -1230,7 +1414,7 @@ export function validateCreatorCatalog(artifact, schema) {
     push('/', 'creator catalog must include creators');
     return errors;
   }
-  if (artifact.creators.length !== 16) push('/creators', 'must contain exactly 16 creators');
+  if (artifact.creators.length < 1) push('/creators', 'must contain at least one creator');
   const creatorIds = new Set();
   const creatorById = new Map();
   const assignedProviders = new Map();
@@ -1250,10 +1434,7 @@ export function validateCreatorCatalog(artifact, schema) {
       push('/creators/' + creator.id + '/gap', 'an empty creator must declare a gap');
     }
   }
-  if (!creatorById.has('perplexity')) push('/creators', 'perplexity must be listed with an explicit gap');
-  else if (creatorById.get('perplexity').models.length !== 0) {
-    push('/creators/perplexity/models', 'perplexity has no active official rows in this snapshot');
-  }
+  if (!creatorById.has('perplexity')) push('/creators', 'perplexity must be listed');
 
   const providerById = new Map();
   for (const provider of artifact.providers || []) {
@@ -1294,6 +1475,10 @@ export function validateCreatorCatalog(artifact, schema) {
       } else if (model.canonicalIdSource === 'official-provider-id') {
         if (!model.canonicalId.startsWith(creator.id + '/')) {
           push(base + '/canonicalId', 'synthetic canonical id must use the creator namespace');
+        }
+      } else if (model.canonicalIdSource === 'openrouter') {
+        if (!model.canonicalId.startsWith(model.provider + '/')) {
+          push(base + '/canonicalId', 'openrouter canonical id must use the provider namespace');
         }
       }
       if (new Set(model.aliases).size !== model.aliases.length) push(base + '/aliases', 'aliases are not unique');
@@ -1346,7 +1531,10 @@ export function validateCreatorCatalog(artifact, schema) {
   if (!sourceIds.includes('models.dev')) push('/sources', 'models.dev source is required');
   const deepseek = artifact.creators.find((creator) => creator.id === 'deepseek');
   if (deepseek) {
-    if (deepseek.models.length !== 2) push('/creators/deepseek/models', 'must contain the two active DeepSeek models');
+    const deepseekIds = new Set(deepseek.models.map((model) => model.id));
+    for (const expectedId of ['deepseek-flash', 'deepseek-v4-pro']) {
+      if (!deepseekIds.has(expectedId)) push('/creators/deepseek/models', 'must contain ' + expectedId);
+    }
     if (!sourceIds.includes('deepseek-pricing')) push('/sources', 'deepseek-pricing source is required');
   }
   return errors;

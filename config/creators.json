@@ -5,7 +5,7 @@
     "identity": "models.dev canonical_model_id",
     "officialProviderOnly": true,
     "thirdPartyProviders": 0,
-    "description": "A model belongs to the team or company that created it, not to the API gateway or reseller that deploys it. Rows are grouped by models.dev canonical_model_id; only rows served by the creator's official provider ids are read. A canonical id whose namespace is another creator's is dropped even when it appears under an official provider. A deprecated-only canonical group is not emitted. A missing canonical id is accepted only for a creator-owned official provider, or for an explicit official id prefix on a provider that also hosts third-party models; accepted rows carry canonicalIdSource=official-provider-id. The output is additive to schema v1 and never replaces dist/models.json or dist/models.lite.json.",
+    "description": "A model belongs to the team or company that created it, not to the API gateway or reseller that deploys it. Rows are grouped by models.dev canonical_model_id; only rows served by the creator's official provider ids are read. A canonical id whose namespace is another creator's is dropped even when it appears under an official provider. A deprecated-only canonical group is not emitted. A missing canonical id is accepted only for a creator-owned official provider, or for an explicit official id prefix on a provider that also hosts third-party models; accepted rows carry canonicalIdSource=official-provider-id. The output is additive to schema v1 and never replaces dist/models.json or dist/models.lite.json. Creator catalog also ingests first-party OpenRouter author entries (image/video/audio/chat models) under the creator namespace; reseller/deployer rows are still excluded.",
     "iconNamePolicy": "iconName identifies the creator mark only. It is orthogonal to provider and vendor: the same creator keeps one iconName across its official endpoints, and no provider logo is substituted. Icon assets and /icons/ are later slices."
   },
   "creators": [
@@ -14,31 +14,87 @@
       "name": "Alibaba",
       "vendor": "alibaba",
       "iconName": "alibaba",
-      "officialProviders": ["alibaba", "alibaba-cn"],
-      "canonicalNamespaces": ["alibaba"],
+      "officialProviders": [
+        "alibaba",
+        "alibaba-cn",
+        "qwen"
+      ],
+      "canonicalNamespaces": [
+        "alibaba",
+        "qwen"
+      ],
       "allowMissingCanonical": false,
-      "officialIdPrefixes": ["qwen", "tongyi"],
+      "officialIdPrefixes": [
+        "qwen",
+        "tongyi"
+      ],
       "homepage": "https://www.alibabacloud.com/"
+    },
+    {
+      "id": "ant",
+      "name": "Ant Group (Ling / InclusionAI)",
+      "vendor": "ant",
+      "iconName": "ant",
+      "officialProviders": [
+        "bailing",
+        "inclusionai"
+      ],
+      "canonicalNamespaces": [
+        "inclusionai"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://developer.ant-ling.com/zh-CN/doc"
     },
     {
       "id": "anthropic",
       "name": "Anthropic",
       "vendor": "anthropic",
       "iconName": "anthropic",
-      "officialProviders": ["anthropic"],
-      "canonicalNamespaces": ["anthropic"],
+      "officialProviders": [
+        "anthropic"
+      ],
+      "canonicalNamespaces": [
+        "anthropic"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://www.anthropic.com/"
+    },
+    {
+      "id": "black-forest-labs",
+      "name": "Black Forest Labs",
+      "vendor": "black-forest-labs",
+      "iconName": "black-forest-labs",
+      "officialProviders": [
+        "black-forest-labs"
+      ],
+      "canonicalNamespaces": [
+        "black-forest-labs"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://bfl.ai/"
     },
     {
       "id": "bytedance",
       "name": "ByteDance",
       "vendor": "bytedance",
       "iconName": "bytedance",
-      "officialProviders": ["byteplus", "volcengine"],
-      "canonicalNamespaces": ["bytedance-seed"],
+      "officialProviders": [
+        "byteplus",
+        "volcengine",
+        "bytedance",
+        "bytedance-seed"
+      ],
+      "canonicalNamespaces": [
+        "bytedance-seed",
+        "bytedance"
+      ],
       "allowMissingCanonical": false,
-      "officialIdPrefixes": ["doubao-", "seed-"],
+      "officialIdPrefixes": [
+        "doubao-",
+        "seed-"
+      ],
       "homepage": "https://www.byteplus.com/"
     },
     {
@@ -46,8 +102,12 @@
       "name": "Cohere",
       "vendor": "cohere",
       "iconName": "cohere",
-      "officialProviders": ["cohere"],
-      "canonicalNamespaces": ["cohere"],
+      "officialProviders": [
+        "cohere"
+      ],
+      "canonicalNamespaces": [
+        "cohere"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://cohere.com/"
     },
@@ -56,39 +116,146 @@
       "name": "DeepSeek",
       "vendor": "deepseek",
       "iconName": "deepseek",
-      "officialProviders": ["deepseek"],
-      "canonicalNamespaces": ["deepseek"],
+      "officialProviders": [
+        "deepseek"
+      ],
+      "canonicalNamespaces": [
+        "deepseek"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://www.deepseek.com/",
       "pricingFacts": "fixtures/creators/deepseek/deepseek-pricing-facts-2026-12-17.json"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "vendor": "elevenlabs",
+      "iconName": "elevenlabs",
+      "officialProviders": [
+        "elevenlabs"
+      ],
+      "canonicalNamespaces": [
+        "elevenlabs"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://elevenlabs.io/"
+    },
+    {
+      "id": "fish-audio",
+      "name": "Fish Audio",
+      "vendor": "fish-audio",
+      "iconName": "fish-audio",
+      "officialProviders": [
+        "fish-audio"
+      ],
+      "canonicalNamespaces": [
+        "fish-audio"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://fish.audio/"
     },
     {
       "id": "google",
       "name": "Google",
       "vendor": "google",
       "iconName": "google",
-      "officialProviders": ["google"],
-      "canonicalNamespaces": ["google"],
+      "officialProviders": [
+        "google"
+      ],
+      "canonicalNamespaces": [
+        "google"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://ai.google.dev/"
+    },
+    {
+      "id": "heygen",
+      "name": "HeyGen",
+      "vendor": "heygen",
+      "iconName": "heygen",
+      "officialProviders": [
+        "heygen"
+      ],
+      "canonicalNamespaces": [
+        "heygen"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://www.heygen.com/"
+    },
+    {
+      "id": "krea",
+      "name": "Krea",
+      "vendor": "krea",
+      "iconName": "krea",
+      "officialProviders": [
+        "krea"
+      ],
+      "canonicalNamespaces": [
+        "krea"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://www.krea.ai/"
+    },
+    {
+      "id": "kwaivgi",
+      "name": "Kuaishou Kling (Kwaivgi)",
+      "vendor": "kwaivgi",
+      "iconName": "kwaivgi",
+      "officialProviders": [
+        "kwaivgi"
+      ],
+      "canonicalNamespaces": [
+        "kwaivgi"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://klingai.com/"
     },
     {
       "id": "meta",
       "name": "Meta",
       "vendor": "meta",
       "iconName": "meta",
-      "officialProviders": ["meta"],
-      "canonicalNamespaces": ["meta"],
+      "officialProviders": [
+        "meta"
+      ],
+      "canonicalNamespaces": [
+        "meta"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://ai.meta.com/"
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft AI",
+      "vendor": "microsoft",
+      "iconName": "microsoft",
+      "officialProviders": [
+        "microsoft"
+      ],
+      "canonicalNamespaces": [
+        "microsoft"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://microsoft.ai/"
     },
     {
       "id": "minimax",
       "name": "MiniMax",
       "vendor": "minimax",
       "iconName": "minimax",
-      "officialProviders": ["minimax", "minimax-cn"],
-      "canonicalNamespaces": ["minimax"],
+      "officialProviders": [
+        "minimax",
+        "minimax-cn"
+      ],
+      "canonicalNamespaces": [
+        "minimax"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://www.minimax.io/"
     },
@@ -97,8 +264,14 @@
       "name": "Mistral AI",
       "vendor": "mistral",
       "iconName": "mistral",
-      "officialProviders": ["mistral"],
-      "canonicalNamespaces": ["mistral"],
+      "officialProviders": [
+        "mistral",
+        "mistralai"
+      ],
+      "canonicalNamespaces": [
+        "mistral",
+        "mistralai"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://mistral.ai/"
     },
@@ -107,8 +280,13 @@
       "name": "Moonshot AI",
       "vendor": "moonshot",
       "iconName": "moonshot",
-      "officialProviders": ["moonshotai", "moonshotai-cn"],
-      "canonicalNamespaces": ["moonshotai"],
+      "officialProviders": [
+        "moonshotai",
+        "moonshotai-cn"
+      ],
+      "canonicalNamespaces": [
+        "moonshotai"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://www.moonshot.ai/"
     },
@@ -117,8 +295,12 @@
       "name": "OpenAI",
       "vendor": "openai",
       "iconName": "openai",
-      "officialProviders": ["openai"],
-      "canonicalNamespaces": ["openai"],
+      "officialProviders": [
+        "openai"
+      ],
+      "canonicalNamespaces": [
+        "openai"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://openai.com/"
     },
@@ -127,18 +309,72 @@
       "name": "Perplexity",
       "vendor": "perplexity",
       "iconName": "perplexity",
-      "officialProviders": ["perplexity"],
-      "canonicalNamespaces": ["perplexity"],
+      "officialProviders": [
+        "perplexity"
+      ],
+      "canonicalNamespaces": [
+        "perplexity"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://www.perplexity.ai/"
+    },
+    {
+      "id": "recraft",
+      "name": "Recraft",
+      "vendor": "recraft",
+      "iconName": "recraft",
+      "officialProviders": [
+        "recraft"
+      ],
+      "canonicalNamespaces": [
+        "recraft"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://www.recraft.ai/"
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "vendor": "runway",
+      "iconName": "runway",
+      "officialProviders": [
+        "runway"
+      ],
+      "canonicalNamespaces": [
+        "runway"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://runwayml.com/"
+    },
+    {
+      "id": "sourceful",
+      "name": "Sourceful",
+      "vendor": "sourceful",
+      "iconName": "sourceful",
+      "officialProviders": [
+        "sourceful"
+      ],
+      "canonicalNamespaces": [
+        "sourceful"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://www.sourceful.com/"
     },
     {
       "id": "stepfun",
       "name": "StepFun",
       "vendor": "stepfun",
       "iconName": "stepfun",
-      "officialProviders": ["stepfun", "stepfun-ai"],
-      "canonicalNamespaces": ["stepfun"],
+      "officialProviders": [
+        "stepfun",
+        "stepfun-ai"
+      ],
+      "canonicalNamespaces": [
+        "stepfun"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://www.stepfun.com/"
     },
@@ -147,10 +383,18 @@
       "name": "Tencent",
       "vendor": "tencent",
       "iconName": "tencent",
-      "officialProviders": ["tencent-tokenhub"],
-      "canonicalNamespaces": ["tencent"],
+      "officialProviders": [
+        "tencent-tokenhub"
+      ],
+      "canonicalNamespaces": [
+        "tencent"
+      ],
       "allowMissingCanonical": false,
-      "officialIdPrefixes": ["hy", "hunyuan", "tencent"],
+      "officialIdPrefixes": [
+        "hy",
+        "hunyuan",
+        "tencent"
+      ],
       "homepage": "https://cloud.tencent.com/"
     },
     {
@@ -158,8 +402,14 @@
       "name": "xAI",
       "vendor": "xai",
       "iconName": "xai",
-      "officialProviders": ["xai"],
-      "canonicalNamespaces": ["xai"],
+      "officialProviders": [
+        "xai",
+        "x-ai"
+      ],
+      "canonicalNamespaces": [
+        "xai",
+        "x-ai"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://x.ai/"
     },
@@ -168,8 +418,14 @@
       "name": "Zhipu AI",
       "vendor": "zhipu",
       "iconName": "zhipu",
-      "officialProviders": ["zhipuai"],
-      "canonicalNamespaces": ["zhipuai"],
+      "officialProviders": [
+        "zhipuai",
+        "z-ai"
+      ],
+      "canonicalNamespaces": [
+        "zhipuai",
+        "z-ai"
+      ],
       "allowMissingCanonical": true,
       "homepage": "https://z.ai/"
     }

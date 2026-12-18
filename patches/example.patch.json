@@ -28,8 +28,8 @@
       }
     },
     {
-      "provider": "openrouter",
-      "id": "anthropic/claude-haiku-5.5",
+      "provider": "anthropic",
+      "id": "claude-haiku-5.5",
       "comment": "An explicitly replaced context-tier list: arrays replace, they are not element-merged.",
       "set": {
         "pricing": {

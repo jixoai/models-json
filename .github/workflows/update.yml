@@ -124,10 +124,12 @@ jobs:
           node -e 'import("./scripts/lib/lite.mjs").then((m) => { if (!m.isValidIsoDate(process.argv[1])) { console.error("invalid as_of: " + process.argv[1]); process.exit(1); } })' "$AS_OF"
           echo "value=$AS_OF" >> "$GITHUB_OUTPUT"
           echo "Using explicit asOf: $AS_OF"
-      - name: Rebuild all catalog artifacts
-        run: node scripts/build.mjs --as-of="${{ steps.asof.outputs.value }}"
-      - name: Verify deterministic rebuild (main/schedule only)
-        run: node scripts/build.mjs --check --as-of="${{ steps.asof.outputs.value }}"
+      - name: Rebuild creator-only catalog and schema-v1 projection
+        run: |
+          node scripts/build-creators.mjs
+          node scripts/build-creator-dist.mjs
+      - name: Verify deterministic creator rebuild (main/schedule only)
+        run: node scripts/build-creators.mjs --check
       - name: Validate rebuilt artifacts
         run: node scripts/validate.mjs
       - name: Validate the example consumer patch

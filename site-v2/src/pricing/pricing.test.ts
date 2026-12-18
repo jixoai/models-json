@@ -47,7 +47,7 @@ function close(a: number, b: number, digits = 10) {
 
 function pickModels(): Array<Record<string, unknown>> {
   const wanted = [
-    catalog.models.find((model) => model.provider === "alibaba" && model.id === "qwen3-coder-flash"),
+    catalog.models.find((model) => model.provider === "alibaba" && model.id === "qwen3.7-flash"),
     catalog.models.find((model) => model.provider === "302ai" && model.id === "claude-sonnet-4-5-20250929"),
     catalog.models.find((model) => model.provider === "302ai" && model.id === "MiniMax-M1"),
     catalog.models.find((model) => model.pricing && (model.pricing as { baseline?: unknown }).baseline === null),
@@ -296,12 +296,12 @@ describe("pricing port matches the current site kernel", () => {
     close(above.money.out, 0.75);
     close(above.metrics.totalCost, 0.272001 * 0.0236 + 0.003);
 
-    const tierRaw = catalog.models.find((model) => model.provider === "alibaba" && model.id === "qwen3-coder-flash");
+    const tierRaw = catalog.models.find((model) => model.provider === "alibaba" && model.id === "qwen3.7-flash");
     const tierModel = normalizeModelConfig(tierRaw, { custom: false }).model as NormalizedModel;
-    expect(effectivePrices(tierModel, 31.999, "tiers").miss).toBe(0.3);
-    expect(effectivePrices(tierModel, 32, "tiers").miss).toBe(0.5);
-    expect(effectivePrices(tierModel, 128, "tiers").miss).toBe(0.8);
-    expect(effectivePrices(tierModel, 256, "tiers").miss).toBe(1.6);
+    expect(effectivePrices(tierModel, 31.999, "tiers").miss).toBe(0.03);
+    expect(effectivePrices(tierModel, 32, "tiers").miss).toBe(0.1);
+    expect(effectivePrices(tierModel, 128, "tiers").miss).toBe(0.1);
+    expect(effectivePrices(tierModel, 256, "tiers").miss).toBe(0.2);
   });
 
   it("degrades missing prices with explicit warnings", () => {

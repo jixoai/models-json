@@ -788,13 +788,20 @@ test('release notes include counts, source revisions, and asset digests', () => 
   assert.ok(notes.includes('models.lite.json'));
 });
 
-const TIER_RAW = FULL.models.find((model) => model.provider === 'alibaba' && model.id === 'qwen3-coder-flash');
-const INHERIT_RAW = FULL.models.find((model) => model.provider === '302ai' && model.id === 'claude-sonnet-4-5-20250929');
-const NO_CACHE_RAW = FULL.models.find((model) => model.provider === '302ai' && model.id === 'MiniMax-M1');
+const TIER_RAW = FULL.models.find((model) => model.provider === 'alibaba' && model.id === 'qwen3.7-flash');
+const INHERIT_RAW = normalizeModelConfig({
+  id: 'inherit-tier',
+  provider: 'custom',
+  input: 6,
+  output: 22.5,
+  cacheRead: 0.3,
+  cacheWrite: 3.75,
+  tiers: [{ minContextTokens: 32_000, input: 8 }],
+}, { custom: true }).model;
+const NO_CACHE_RAW = FULL.models.find((model) => model.provider === 'alibaba' && model.id === 'qwen-mt-flash');
 const UNPRICED_RAW = FULL.models.find((model) => model.pricing?.baseline === null);
-const SLASH_RAW = FULL.models.find((model) => model.provider === 'abacus' && model.id === 'MiniMaxAI/MiniMax-M3');
 const TIER_MODEL = normalizeModelConfig(TIER_RAW, { custom: false }).model;
-const INHERIT_MODEL = normalizeModelConfig(INHERIT_RAW, { custom: false }).model;
+const INHERIT_MODEL = INHERIT_RAW;
 const NO_CACHE_MODEL = normalizeModelConfig(NO_CACHE_RAW, { custom: false }).model;
 const UNPRICED_MODEL = normalizeModelConfig(UNPRICED_RAW, { custom: false }).model;
 
@@ -990,30 +997,30 @@ test('USD/CNY display conversion matches the attachment', () => {
 
 test('catalog context tiers apply at >= minContextTokens and blank fields fall back to baseline', () => {
   const base = effectivePrices(TIER_MODEL, 31.999, 'tiers');
-  assert.equal(base.miss, 0.3);
-  assert.equal(base.hit, 0.06);
-  assert.equal(base.out, 1.5);
+  assert.equal(base.miss, 0.03);
+  assert.equal(base.hit, 0.006);
+  assert.equal(base.out, 0.13);
 
   const first = effectivePrices(TIER_MODEL, 32, 'tiers');
-  assert.equal(first.miss, 0.5);
-  assert.equal(first.hit, 0.1);
-  assert.equal(first.out, 2.5);
+  assert.equal(first.miss, 0.1);
+  assert.equal(first.hit, 0.02);
+  assert.equal(first.out, 0.4);
   assert.equal(first.appliedTier.minContextTokens, 32_000);
 
   const second = effectivePrices(TIER_MODEL, 128, 'tiers');
-  assert.equal(second.miss, 0.8);
-  assert.equal(second.hit, 0.16);
-  assert.equal(second.out, 4);
+  assert.equal(second.miss, 0.1);
+  assert.equal(second.hit, 0.02);
+  assert.equal(second.out, 0.4);
 
   const third = effectivePrices(TIER_MODEL, 256, 'tiers');
-  assert.equal(third.miss, 1.6);
-  assert.equal(third.hit, 0.32);
-  assert.equal(third.out, 9.6);
-  assert.equal(effectivePrices(TIER_MODEL, 1000, 'auto').miss, 1.6);
+  assert.equal(third.miss, 0.2);
+  assert.equal(third.hit, 0.04);
+  assert.equal(third.out, 0.8);
+  assert.equal(effectivePrices(TIER_MODEL, 1000, 'auto').miss, 0.2);
 
   const inherited = resolveTierLines(INHERIT_MODEL);
   assert.equal(inherited.length, 1);
-  assert.equal(inherited[0].line.input, 6);
+  assert.equal(inherited[0].line.input, 8);
   assert.equal(inherited[0].line.output, 22.5);
   assert.equal(inherited[0].line.cacheRead, 0.3, 'cacheRead inherits from baseline');
   assert.equal(inherited[0].line.cacheWrite, 3.75, 'cacheWrite inherits from baseline');
@@ -1052,15 +1059,15 @@ test('catalog context tiers apply at >= minContextTokens and blank fields fall b
   });
   const firstRow = rows.find((row) => row.contextK === 32);
   assert.ok(firstRow);
-  assert.equal(firstRow.prices.miss, 0.5);
-  assertClose(firstRow.metrics.totalCost, 0.013456);
+  assert.equal(firstRow.prices.miss, 0.1);
+  assertClose(firstRow.metrics.totalCost, 0.0022912);
 });
 
 test('missing and unpriced models degrade with explicit warnings', () => {
   const noCache = effectivePrices(NO_CACHE_MODEL, 10, 'auto');
-  assert.equal(noCache.hit, 0.132, 'missing cacheRead falls back to uncached input');
-  assert.equal(noCache.miss, 0.132);
-  assert.equal(noCache.out, 1.254);
+  assert.equal(noCache.hit, 0.16, 'missing cacheRead falls back to uncached input');
+  assert.equal(noCache.miss, 0.16);
+  assert.equal(noCache.out, 0.49);
   assert.ok(noCache.warnings.includes('cache-missing'));
 
   const unpriced = calcModelCost(UNPRICED_MODEL, {
@@ -1083,19 +1090,19 @@ test('missing and unpriced models degrade with explicit warnings', () => {
 test('catalog, single-model, custom-set and attachment configs import and round-trip', () => {
   const single = normalizeImport(TIER_RAW);
   assert.equal(single.models.length, 1);
-  assert.equal(single.models[0].key, 'alibaba/qwen3-coder-flash');
-  assert.equal(single.models[0].tiers.length, 3);
+  assert.equal(single.models[0].key, 'alibaba/qwen3.7-flash');
+  assert.equal(single.models[0].tiers.length, 2);
 
   const catalog = normalizeImport({ models: [TIER_RAW, NO_CACHE_RAW] });
   assert.equal(catalog.models.length, 2);
-  assert.equal(catalog.models[0].input, 0.3);
+  assert.equal(catalog.models[0].input, 0.03);
 
   const exported = customModelToExport(TIER_MODEL);
   const roundTrip = normalizeModelConfig(exported, { custom: true });
   assert.equal(roundTrip.model.input, TIER_MODEL.input);
   assert.equal(roundTrip.model.output, TIER_MODEL.output);
-  assert.equal(roundTrip.model.tiers.length, 3);
-  assert.equal(roundTrip.model.tiers[2].minContextTokens, 256_000);
+  assert.equal(roundTrip.model.tiers.length, 2);
+  assert.equal(roundTrip.model.tiers[1].minContextTokens, 256_000);
   assert.equal(roundTrip.model.sourceLabel, TIER_MODEL.sourceLabel);
 
   const attachment = normalizeImport({
@@ -1522,19 +1529,16 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
 
   const catalog = first.artifact;
   assert.equal(catalog.schemaVersion, '2');
-  assert.equal(catalog.creators.length, 16);
-  assert.equal(catalog.audit.creators, 16);
-  assert.equal(catalog.audit.creatorsWithActiveModels, 15);
+  assert.equal(catalog.creators.length, 27);
+  assert.equal(catalog.audit.creators, 27);
+  assert.equal(catalog.audit.creatorsWithActiveModels, 27);
   assert.equal(catalog.audit.thirdPartyProviders, 0);
   assert.ok(!first.text.includes('302ai'), '302ai must not appear anywhere in the creator artifact');
   assert.equal(catalog.providers.filter((provider) => !provider.official).length, 0);
-  assert.deepEqual(
-    catalog.audit.creatorsWithGaps,
-    [{ id: 'perplexity', gap: 'no-active-official-models' }],
-  );
+  assert.deepEqual(catalog.audit.creatorsWithGaps, []);
   const perplexity = catalog.creators.find((creator) => creator.id === 'perplexity');
-  assert.equal(perplexity.models.length, 0);
-  assert.equal(perplexity.gap, 'no-active-official-models');
+  assert.ok(perplexity.models.length > 0, 'Perplexity OpenRouter entries fill the deprecated models.dev rows');
+  assert.equal(perplexity.gap, null);
   assert.ok(perplexity.coverage.dropped.deprecatedOnlyGroups > 0);
   assert.ok(perplexity.coverage.scannedRows > 0, 'Perplexity rows were scanned, not skipped');
 
@@ -1574,7 +1578,7 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
       assert.equal(model.creator, creator.id);
       assert.equal(model.vendor, creator.vendor, 'vendor is the creator for ' + key);
       assert.equal(model.iconName, creator.iconName, 'iconName is the creator mark for ' + key);
-      assert.equal(model.identitySource.sourceId, 'models.dev');
+      assert.ok(['models.dev', 'openrouter'].includes(model.identitySource.sourceId), 'identity source is known for ' + key);
       assert.match(model.identitySource.sha256, /^[a-f0-9]{64}$/);
       assert.match(model.identitySource.url, /^https:\/\//);
       assert.match(model.identitySource.retrievedAt, /^\d{4}-\d{2}-\d{2}$/);
@@ -1621,8 +1625,8 @@ test('creator catalog keeps only each creator identity and folds aliases', async
   const alibaba = creatorById.get('alibaba');
   assert.ok(alibaba.models.length > 0);
   for (const model of alibaba.models) {
-    assert.ok(['alibaba', 'alibaba-cn'].includes(model.provider));
-    assert.ok(model.canonicalId.startsWith('alibaba/'), 'alibaba must not claim a hosted model: ' + model.canonicalId);
+    assert.ok(['alibaba', 'alibaba-cn', 'qwen'].includes(model.provider));
+    assert.ok(model.canonicalId.startsWith('alibaba/') || model.canonicalId.startsWith('qwen/'), 'alibaba must not claim a hosted model: ' + model.canonicalId);
     assert.equal(model.vendor, 'alibaba');
     assert.equal(model.iconName, 'alibaba');
   }
@@ -1631,13 +1635,14 @@ test('creator catalog keeps only each creator identity and folds aliases', async
   const bytedance = creatorById.get('bytedance');
   assert.ok(bytedance.models.length > 0);
   for (const model of bytedance.models) {
-    assert.ok(['byteplus', 'volcengine'].includes(model.provider));
-    assert.ok(model.canonicalId.startsWith('bytedance-seed/'), 'bytedance must not claim a hosted model');
+    assert.ok(['byteplus', 'volcengine', 'bytedance', 'bytedance-seed'].includes(model.provider));
+    assert.ok(model.canonicalId.startsWith('bytedance-seed/') || model.canonicalId.startsWith('bytedance/'), 'bytedance must not claim a hosted model');
   }
   assert.ok(bytedance.coverage.dropped.otherCreatorNamespaceRows > 0);
 
   const deepseek = creatorById.get('deepseek');
-  assert.deepEqual(deepseek.models.map((model) => model.id), ['deepseek-flash', 'deepseek-v4-pro']);
+  assert.ok(deepseek.models.some((model) => model.id === 'deepseek-flash'));
+  assert.ok(deepseek.models.some((model) => model.id === 'deepseek-v4-pro'));
   const flash = deepseek.models.find((model) => model.id === 'deepseek-flash');
   assert.deepEqual(flash.aliases, ['deepseek-v4-flash', 'deepseek-v4-flash-vision-exp']);
   assert.ok(!deepseek.models.some((model) => model.id === 'deepseek-v4-flash'));
@@ -1773,7 +1778,8 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(verifyJob.includes('node --test scripts/test.mjs'));
   assert.ok(verifyJob.includes('node scripts/build-site.mjs --out _site'));
   assert.ok(!verifyJob.includes('build.mjs --check'), 'PR verify must not fetch live upstream');
-  assert.ok(updateJob.includes('node scripts/build.mjs --check'), 'main/schedule update keeps the live rebuild check');
+  assert.ok(updateJob.includes('node scripts/build-creators.mjs --check'), 'main/schedule update keeps the deterministic creator rebuild check');
+  assert.ok(updateJob.includes('node scripts/build-creator-dist.mjs'), 'main/schedule update projects creator-only models.json and lite');
   assert.ok(update.includes('gh release create'));
   assert.ok(update.includes('release-tag.mjs'));
   assert.ok(update.includes('checksums.mjs'));

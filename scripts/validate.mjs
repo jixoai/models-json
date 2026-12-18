@@ -46,7 +46,7 @@ const SUBCATEGORIES_BY_KIND = {
   systemone: ['moderation', 'guardrail', 'classification', 'rerank', 'scoring'],
   video: ['t2v', 'i2v'],
 };
-const SOURCE_IDS = ['models.dev', 'openrouter-models-json'];
+const SOURCE_IDS = ['models.dev', 'openrouter-models-json', 'openrouter', 'deepseek-pricing'];
 
 function parseArgs(argv) {
   const args = { ...DEFAULTS, help: false };
