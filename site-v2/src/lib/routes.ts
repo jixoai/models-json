@@ -12,6 +12,7 @@ export type RouteMatch =
   | { name: "browse" }
   | { name: "detail"; provider: string; id: string }
   | { name: "calculator" }
+  | { name: "icons" }
   | { name: "not-found" };
 
 const SAFE_SEGMENT_CHAR = /^[A-Za-z0-9._-]$/;
@@ -72,6 +73,7 @@ export function parseRoute(pathname: string): RouteMatch {
   if (clean === "" || clean === "/") return { name: "home" };
   if (clean === "/models") return { name: "browse" };
   if (clean === "/calculator") return { name: "calculator" };
+  if (clean === "/icons") return { name: "icons" };
   if (clean === "/search") return { name: "browse" };
   if (clean.startsWith("/models/")) {
     const parts = clean.slice("/models/".length).split("/").filter(Boolean);
@@ -125,6 +127,7 @@ export function canonicalFor(pathname: string, search = ""): string {
   if (clean === "/") return "https://models.jixoai.com/";
   if (clean === "/models" || clean === "/search") return "https://models.jixoai.com/models/" + query;
   if (clean === "/calculator") return "https://models.jixoai.com/calculator/";
+  if (clean === "/icons") return "https://models.jixoai.com/icons/";
   if (clean.startsWith("/models/")) return "https://models.jixoai.com" + clean + "/";
   if (clean.endsWith(".html")) return "https://models.jixoai.com" + clean;
   return "https://models.jixoai.com" + clean + "/";

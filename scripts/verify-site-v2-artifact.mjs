@@ -24,6 +24,7 @@ const ROUTES = [
   { page: "index.html", canonical: SITE_ORIGIN + "/" },
   { page: "models/index.html", canonical: SITE_ORIGIN + "/models/" },
   { page: "calculator/index.html", canonical: SITE_ORIGIN + "/calculator/" },
+  { page: "icons/index.html", canonical: SITE_ORIGIN + "/icons/" },
   { page: "search/index.html", canonical: SITE_ORIGIN + "/models/" },
   { page: "404.html", canonical: SITE_ORIGIN + "/404.html" },
 ];
@@ -149,6 +150,26 @@ async function main() {
   }
   if (deepseekDetail.pricing?.status !== "official-time-tiers") {
     throw new Error("DeepSeek detail shard is missing the official time-tier status");
+  }
+
+  const iconManifest = JSON.parse(await readFile(path.join(dir, "icons", "manifest.json"), "utf8"));
+  if (!Array.isArray(iconManifest.icons) || iconManifest.icons.length < 16) {
+    throw new Error("icon manifest has fewer than 16 creator marks");
+  }
+  for (const name of ["LICENSE-lobe-icons", "NOTICE"]) {
+    if (!(await pathExists(path.join(dir, "icons", name)))) {
+      throw new Error("missing icon attribution file icons/" + name);
+    }
+  }
+  for (const icon of iconManifest.icons) {
+    if (!icon.manifest || !(await pathExists(path.join(dir, icon.manifest.replace(/^\//, ""))))) {
+      throw new Error("missing per-icon manifest for " + icon.iconName);
+    }
+    for (const suffix of ["vector.svg", "32.webp", "128.webp", "128.png", "512.avif", "512-q60.avif"]) {
+      if (!(await pathExists(path.join(dir, "icons", icon.iconName, suffix)))) {
+        throw new Error("missing icon asset /icons/" + icon.iconName + "/" + suffix);
+      }
+    }
   }
 
   const htmlCount = await countHtml(dir);

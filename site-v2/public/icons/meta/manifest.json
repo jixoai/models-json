@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "meta",
+  "displayName": "Meta",
+  "vendorIds": [
+    "meta"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "df44c87a",
+  "sourceSha256": "df44c87aff6f05a1e89cdeb2248954391c654fae3710b13c354e51c5e4b36803",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/meta-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Meta is a trademark of Meta Platforms; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/meta/df44c87a/vector.svg",
+      "stablePath": "/icons/meta/vector.svg",
+      "bytes": 5947,
+      "sha256": "df44c87aff6f05a1e89cdeb2248954391c654fae3710b13c354e51c5e4b36803"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/meta/df44c87a/32.png",
+      "stablePath": "/icons/meta/32.png",
+      "bytes": 1313,
+      "sha256": "68d228d53c38c54ada9e92fad62af712e44bb7afe5f59a4a9f4ca719aed036b0"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/meta/df44c87a/48.png",
+      "stablePath": "/icons/meta/48.png",
+      "bytes": 2012,
+      "sha256": "f7d9e343355b8aeee9b39a8817f0d57fd109b9549a75eb13af17c58dbb23ab76"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/meta/df44c87a/64.png",
+      "stablePath": "/icons/meta/64.png",
+      "bytes": 2822,
+      "sha256": "99a12431c92785e202991c7a286942715d4f5aaa0915ea80e522e680f5451ff5"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/meta/df44c87a/96.png",
+      "stablePath": "/icons/meta/96.png",
+      "bytes": 4381,
+      "sha256": "535c372abded242d81c564e5fce01fdb0451f718b8fdd4c2b0f6b36c79f47879"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/meta/df44c87a/128.png",
+      "stablePath": "/icons/meta/128.png",
+      "bytes": 5929,
+      "sha256": "f39e58d2abd4f77a134bae61b58466e8fc49b94cf5a83f50f4fc5c5e184bb1df"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/meta/df44c87a/192.png",
+      "stablePath": "/icons/meta/192.png",
+      "bytes": 9084,
+      "sha256": "eea921cc09a46c6ca1149fd30f1bd5f8a7ac0f8522453cbcaf9e5c9433461e20"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/meta/df44c87a/256.png",
+      "stablePath": "/icons/meta/256.png",
+      "bytes": 12429,
+      "sha256": "d75e894915ec97ae180828f48157865ed200f4fb2ccea8036100a3cc0178bd4a"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/meta/df44c87a/512.png",
+      "stablePath": "/icons/meta/512.png",
+      "bytes": 25935,
+      "sha256": "94e737db41e7053b5772887aadbe3d3eadfab42ae7f72ff692b12dd43e9b4177"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/meta/df44c87a/32.webp",
+      "stablePath": "/icons/meta/32.webp",
+      "bytes": 984,
+      "sha256": "f75069dbe50008bf90a054e5b0ddf156dce55951db1c76135c74b909defb9c0f"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/meta/df44c87a/48.webp",
+      "stablePath": "/icons/meta/48.webp",
+      "bytes": 1540,
+      "sha256": "eaf48eb39833cad45f328805a0d7f6c04048ada8878942672e94b2e0134d75c6"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/meta/df44c87a/64.webp",
+      "stablePath": "/icons/meta/64.webp",
+      "bytes": 2104,
+      "sha256": "d93192489cebff5f440d9ad2f7498247d63a3d15dc77e89e011e34e85445f64f"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/meta/df44c87a/96.webp",
+      "stablePath": "/icons/meta/96.webp",
+      "bytes": 3146,
+      "sha256": "b8150a266de62fa54f5f1f81822002ba2aa3a9cc8c54db33390f7d60a3f0d168"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/meta/df44c87a/128.webp",
+      "stablePath": "/icons/meta/128.webp",
+      "bytes": 4088,
+      "sha256": "4fb3cb160b911d426ecc1dec19a9ffd149a55307e6dbe79cc7692c431126aaf9"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/meta/df44c87a/192.webp",
+      "stablePath": "/icons/meta/192.webp",
+      "bytes": 5956,
+      "sha256": "e041278010f45e77633e1ddb34b0d60fedaa49191a9a709eaa8f66289276659b"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/meta/df44c87a/256.webp",
+      "stablePath": "/icons/meta/256.webp",
+      "bytes": 8598,
+      "sha256": "ea12d2e557db1bac6fe1d54f104598ce1e5e30f3bf219aef735b5f4d6803149a"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/meta/df44c87a/512.webp",
+      "stablePath": "/icons/meta/512.webp",
+      "bytes": 16588,
+      "sha256": "dc1ec41456b7b0b6cb0ef8e19b7efe716b1278ff4a14eb512c88dca0b88275df"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/meta/df44c87a/32.avif",
+      "stablePath": "/icons/meta/32.avif",
+      "bytes": 2762,
+      "sha256": "3af1b7c827fac17528c36b0d31cbe810cd1fbcce88128d94ca293c7894091d30"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/meta/df44c87a/48.avif",
+      "stablePath": "/icons/meta/48.avif",
+      "bytes": 2682,
+      "sha256": "801136c8c64a07010eff06feaa3e4bf7119db77e430ab808054e379a962e72ad"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/meta/df44c87a/64.avif",
+      "stablePath": "/icons/meta/64.avif",
+      "bytes": 3850,
+      "sha256": "5b0272a47dc4b2494ef44566edcf60a6d5cdd0d4cea3047f9ffbf02340fdcad9"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/meta/df44c87a/96.avif",
+      "stablePath": "/icons/meta/96.avif",
+      "bytes": 5648,
+      "sha256": "a3858cfe77bfddeddb04a9b80b76c51911014c13c0b756a3721f901fef665903"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/meta/df44c87a/128.avif",
+      "stablePath": "/icons/meta/128.avif",
+      "bytes": 7507,
+      "sha256": "f1fe0ce71e200e225abda12cec0ebd9990b6175604d356c12972d0d3a307f5d6"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/meta/df44c87a/192.avif",
+      "stablePath": "/icons/meta/192.avif",
+      "bytes": 11113,
+      "sha256": "acf4c0ef58b03917241551a98a2cd6c1776abe45a8a8df252bc4454707710eb2"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/meta/df44c87a/256.avif",
+      "stablePath": "/icons/meta/256.avif",
+      "bytes": 14883,
+      "sha256": "fea2c5070932dfaf414c1e8c4d05cca6a52c28debc6c05e1d3dbb33ce03b6fb1"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/meta/df44c87a/512.avif",
+      "stablePath": "/icons/meta/512.avif",
+      "bytes": 28377,
+      "sha256": "7d36963dd3c0996144a31215882d79c45a9a66e23d9d350170130b81fb9348d5"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/meta/df44c87a/32-q60.avif",
+      "stablePath": "/icons/meta/32-q60.avif",
+      "bytes": 1077,
+      "sha256": "ed620d77f25a047538517be83f4c615c5454bb0d95de294479b3647a209e75af"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/meta/df44c87a/48-q60.avif",
+      "stablePath": "/icons/meta/48-q60.avif",
+      "bytes": 1174,
+      "sha256": "657ecbd1f92e99667b5b605d52b5a3c4a9310af24f50edf2d9a3307e7c838b42"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/meta/df44c87a/64-q60.avif",
+      "stablePath": "/icons/meta/64-q60.avif",
+      "bytes": 1505,
+      "sha256": "2e4f87ac5ebe81cb464e4c0f0aee4779fa0b627f74b35cd816b777bdf99d6e70"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/meta/df44c87a/96-q60.avif",
+      "stablePath": "/icons/meta/96-q60.avif",
+      "bytes": 1995,
+      "sha256": "b702e28f56d431a7eecbfc9e5b663b6184e961b05f15ecf05a4c38ce2cbaeb67"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/meta/df44c87a/128-q60.avif",
+      "stablePath": "/icons/meta/128-q60.avif",
+      "bytes": 2548,
+      "sha256": "e64406bcb1ba94d09fda58a8d39f1ea901796263e247a5c8bd043d6aa0384df7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/meta/df44c87a/192-q60.avif",
+      "stablePath": "/icons/meta/192-q60.avif",
+      "bytes": 3601,
+      "sha256": "1c7e79b2588acdff1fcf7da1758da3786c3d7399ae9071361d5426a77d705654"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/meta/df44c87a/256-q60.avif",
+      "stablePath": "/icons/meta/256-q60.avif",
+      "bytes": 4778,
+      "sha256": "d5a6a6705b277eadfb8adacddeccaed5e4a607bdd9ba8ef4b7d4401997289c9b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/meta/df44c87a/512-q60.avif",
+      "stablePath": "/icons/meta/512-q60.avif",
+      "bytes": 8724,
+      "sha256": "3c7a7b2515a77699ce32135adab6004715d4bed8b2749dace065b63f19aa1276"
+    }
+  ]
+}

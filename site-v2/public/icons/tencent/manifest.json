@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "tencent",
+  "displayName": "Tencent",
+  "vendorIds": [
+    "tencent"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "9b8c6acc",
+  "sourceSha256": "9b8c6accc564ff5edd8acfca853bb4f58682e32b016c7a3391d9c992f2da547d",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/tencent-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Tencent and Hunyuan are trademarks of Tencent; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/tencent/9b8c6acc/vector.svg",
+      "stablePath": "/icons/tencent/vector.svg",
+      "bytes": 199,
+      "sha256": "9b8c6accc564ff5edd8acfca853bb4f58682e32b016c7a3391d9c992f2da547d"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/tencent/9b8c6acc/32.png",
+      "stablePath": "/icons/tencent/32.png",
+      "bytes": 590,
+      "sha256": "1593c836fb740619a5a4f9f83d49e638f83b194a5871bd8affccfa1663818607"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/tencent/9b8c6acc/48.png",
+      "stablePath": "/icons/tencent/48.png",
+      "bytes": 768,
+      "sha256": "816855460d9378c6f046ca51407f7d60d55b1994392706c0232e7293510cc1d2"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/tencent/9b8c6acc/64.png",
+      "stablePath": "/icons/tencent/64.png",
+      "bytes": 1016,
+      "sha256": "5cb5e9b1c26f4d0de22f575902fed043c3f3465381739c62c0b073561bb2b22c"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/tencent/9b8c6acc/96.png",
+      "stablePath": "/icons/tencent/96.png",
+      "bytes": 1508,
+      "sha256": "2abd9e02f1b97b94477901184c598db86967457487b089e05e23fab296982fed"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/tencent/9b8c6acc/128.png",
+      "stablePath": "/icons/tencent/128.png",
+      "bytes": 1937,
+      "sha256": "252dfe13102e03cfd786c57332a8e47044b0c7838063ed0a22f51d82376cfef2"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/tencent/9b8c6acc/192.png",
+      "stablePath": "/icons/tencent/192.png",
+      "bytes": 3047,
+      "sha256": "5d8f9bcacbf5490c10e439c9ef6e875f60f7ffcaac55bf123d9f4e319097ef4b"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/tencent/9b8c6acc/256.png",
+      "stablePath": "/icons/tencent/256.png",
+      "bytes": 4248,
+      "sha256": "b26262c8e66df6a46fe207c84df3e92ee8374c25311f12b3d1a5a86aa5f76b1e"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/tencent/9b8c6acc/512.png",
+      "stablePath": "/icons/tencent/512.png",
+      "bytes": 9346,
+      "sha256": "58e06d2ce59b9d31858c10690e6f3ccc7b4e3558318d7a89ecbc841f45c23db6"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/tencent/9b8c6acc/32.webp",
+      "stablePath": "/icons/tencent/32.webp",
+      "bytes": 326,
+      "sha256": "37a6773ec247e8c8ea12177d243faafe12a5763d93666799212a2e76f0e9e2bd"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/tencent/9b8c6acc/48.webp",
+      "stablePath": "/icons/tencent/48.webp",
+      "bytes": 430,
+      "sha256": "c819d2b81ccf2707eb4fbb88bdc04649ea88a9e2d54e936c4c050cfa3feff1bf"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/tencent/9b8c6acc/64.webp",
+      "stablePath": "/icons/tencent/64.webp",
+      "bytes": 570,
+      "sha256": "a501bac97783849acdf89667764dd1dad76fd845272a59384a58e04f54328b6b"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/tencent/9b8c6acc/96.webp",
+      "stablePath": "/icons/tencent/96.webp",
+      "bytes": 778,
+      "sha256": "ee3dada1f87052a2d52b2515353749f021435d48d682492055723032792c3d8a"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/tencent/9b8c6acc/128.webp",
+      "stablePath": "/icons/tencent/128.webp",
+      "bytes": 976,
+      "sha256": "94b1e1e3a64aa11bfa879040944f80a59503fb53bc92695a8e9af306f3cb4531"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/tencent/9b8c6acc/192.webp",
+      "stablePath": "/icons/tencent/192.webp",
+      "bytes": 1360,
+      "sha256": "aa41d1d8e881ffc12ce9348e10b7fdabf23d8d135ad2d6f9e6349bcccb01d843"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/tencent/9b8c6acc/256.webp",
+      "stablePath": "/icons/tencent/256.webp",
+      "bytes": 1690,
+      "sha256": "e30434a96f6b60e9b49e1b3d4eb9af83b4a044bfff44595b1c50c94a64f291fc"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/tencent/9b8c6acc/512.webp",
+      "stablePath": "/icons/tencent/512.webp",
+      "bytes": 3088,
+      "sha256": "5a885212c1d9d867ebe0754c2ed077fc9c80a032d164f0a9d6760f9eecf47438"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/tencent/9b8c6acc/32.avif",
+      "stablePath": "/icons/tencent/32.avif",
+      "bytes": 1075,
+      "sha256": "fe2a9fa68a1eea1b416c36a27bffdb7e150fb382e4f6270180c2ce11f10b01d8"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/tencent/9b8c6acc/48.avif",
+      "stablePath": "/icons/tencent/48.avif",
+      "bytes": 1284,
+      "sha256": "f295368b93cc507f23b5cb6217c7423a7f20dfcdac16dd6a8fec468f8222ca3b"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/tencent/9b8c6acc/64.avif",
+      "stablePath": "/icons/tencent/64.avif",
+      "bytes": 1606,
+      "sha256": "d298082a7d4f2507cadd2c7313be0314cfd8f16ab58155af7abac0941e3e4f68"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/tencent/9b8c6acc/96.avif",
+      "stablePath": "/icons/tencent/96.avif",
+      "bytes": 2101,
+      "sha256": "992b263a2d74edf78d50289aaaed231bcc1f64e62c2f1f56fa5c086e51488cc9"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/tencent/9b8c6acc/128.avif",
+      "stablePath": "/icons/tencent/128.avif",
+      "bytes": 2505,
+      "sha256": "0b28a62a9b27e71f2a374e5a8e6119315a051139afdf0e9a410e126f53313422"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/tencent/9b8c6acc/192.avif",
+      "stablePath": "/icons/tencent/192.avif",
+      "bytes": 3621,
+      "sha256": "c7e3c8c5c888e4c9389842814f31debba8525ad4fefb5d39c0230ecbbdfa519d"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/tencent/9b8c6acc/256.avif",
+      "stablePath": "/icons/tencent/256.avif",
+      "bytes": 4639,
+      "sha256": "4cd95d45117e708fefff9a7b86d7fef368f222c441eb9897b0be0655fbebdf18"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/tencent/9b8c6acc/512.avif",
+      "stablePath": "/icons/tencent/512.avif",
+      "bytes": 8499,
+      "sha256": "9d8e74a5bf57135357332051b66b34600ddfc20137c4f515edcb971093f4071d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/tencent/9b8c6acc/32-q60.avif",
+      "stablePath": "/icons/tencent/32-q60.avif",
+      "bytes": 664,
+      "sha256": "21ccf455c88682b9c6772414182a2babfedfa4dd3ba4fab4f6608a64a3553d1b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/tencent/9b8c6acc/48-q60.avif",
+      "stablePath": "/icons/tencent/48-q60.avif",
+      "bytes": 759,
+      "sha256": "a223171010916c2503e5b2a2901321cf117a4ca2b116ff6714b8c2cd286a2bc7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/tencent/9b8c6acc/64-q60.avif",
+      "stablePath": "/icons/tencent/64-q60.avif",
+      "bytes": 866,
+      "sha256": "182e8382db4f4b6f0c8888f3aed19a8f0aa7c0adae77f88fcd689c0bc1ef4b51"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/tencent/9b8c6acc/96-q60.avif",
+      "stablePath": "/icons/tencent/96-q60.avif",
+      "bytes": 1079,
+      "sha256": "a24cc8cbd1824523d392820e919a0c555c3f28358d82ef3c51480050f0872c5b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/tencent/9b8c6acc/128-q60.avif",
+      "stablePath": "/icons/tencent/128-q60.avif",
+      "bytes": 1196,
+      "sha256": "28833e94aba19e8f27e8827ea1a6d7d7a9f8fc06e23dd9af5fd999c94cee35d6"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/tencent/9b8c6acc/192-q60.avif",
+      "stablePath": "/icons/tencent/192-q60.avif",
+      "bytes": 1627,
+      "sha256": "63adba1e01f87fbf852ce55c8a2e85b14dedf22e003a4c66f624df4ddf5c4a2a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/tencent/9b8c6acc/256-q60.avif",
+      "stablePath": "/icons/tencent/256-q60.avif",
+      "bytes": 1975,
+      "sha256": "72a94851c85b5dd2a8f3a9ab67a24c1aa337ceefdcf82b11c8380486e05caca3"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/tencent/9b8c6acc/512-q60.avif",
+      "stablePath": "/icons/tencent/512-q60.avif",
+      "bytes": 3357,
+      "sha256": "dee71f1a70a35b4b867be1fa3441944b565e7385f525c1210c0195ab4f792e64"
+    }
+  ]
+}

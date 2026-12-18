@@ -1,16 +1,11 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { Link } from "react-router";
+import { ModelIcon } from "@/components/model-icon";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { SearchIndexRow } from "@/data/types";
 import { formatContext, formatCurrency } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
-
-function monogram(name: string): string {
-  const parts = name.trim().split(/[\s._-]+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return name.slice(0, 2).toUpperCase();
-}
 
 function tierLabel(pricing: SearchIndexRow["pricing"]): string {
   const parts: string[] = [];
@@ -32,7 +27,14 @@ export function ModelCard({ model }: { model: SearchIndexRow }) {
       <Card className="model-card h-full transition-shadow group-hover:ring-foreground/20">
         <CardHeader>
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
-            <span className="monogram" aria-hidden="true">{monogram(model.displayName)}</span>
+            <ModelIcon
+              iconName={model.iconName}
+              vendorId={model.vendor}
+              name={model.vendor ?? model.provider}
+              size={32}
+              decorative
+              className="shrink-0"
+            />
             <div className="min-w-0">
               <CardTitle className="line-clamp-2 text-sm leading-snug">{model.displayName}</CardTitle>
               <p className="mt-0.5 truncate font-mono text-[0.6875rem] text-muted-foreground">

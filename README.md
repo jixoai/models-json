@@ -74,6 +74,8 @@ pnpm --prefix site-v2 install --frozen-lockfile
 pnpm --prefix site-v2 build
 node scripts/build-site-v2.mjs --skip-build
 node scripts/verify-site-v2-artifact.mjs --dir _site-v2
+node scripts/build-icons.mjs --check       # verify committed icon matrix/manifests
+node scripts/build-icons.mjs               # regenerate icons explicitly when sources change
 ```
 
 The built site fetches JSON modules, so preview it through an HTTP origin rather
@@ -352,8 +354,9 @@ Policy (`config/creators.json`):
 - `vendor` and `iconName` are orthogonal to `provider`. `vendor` is the
   creator id; `iconName` is the creator mark from the registry. A creator keeps
   one iconName across all official endpoints; `iconName` is never inferred from
-  the provider and there is no provider-logo fallback. Icon assets and
-  `/icons/` are later slices; AVIF is experimental.
+  the provider and there is no provider-logo fallback. The brand icon service
+  (`/icons/`) is implemented from LobeHub Icons (MIT) with committed
+  SVG/PNG/WebP/AVIF matrices; AVIF remains optional/experimental.
 - Reseller/deployer providers (`302ai`, `openrouter`, `amazon-bedrock`,
   `google-vertex`, etc.) are absent from the artifact and from site data.
 

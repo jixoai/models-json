@@ -17,6 +17,7 @@
     "site:build": "node ../scripts/build-site-v2.mjs",
     "evidence": "node scripts/evidence.mjs",
     "evidence:taste": "node scripts/evidence-taste.mjs",
+    "evidence:icons": "node scripts/evidence-icons.mjs",
     "check:mobile": "node scripts/check-mobile-polish.mjs"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "@ui-sdk/core": "0.1.0-beta.9",
     "@ui-sdk/react": "0.1.0-beta.9",
     "class-variance-authority": "0.7.1",
+    "client-zip": "2.6.0",
     "cn": "0.5.2",
     "lucide-react": "1.92.0",
     "react": "19.2.9",
@@ -42,6 +44,7 @@
     "jsdom": "31.3.0",
     "playwright-core": "1.65.0",
     "shadcn": "4.24.1",
+    "sharp": "0.35.6",
     "tailwindcss": "4.1.18",
     "tw-animate-css": "1.5.0",
     "typescript": "5.9.3",

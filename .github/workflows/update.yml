@@ -62,6 +62,8 @@ jobs:
           cache-dependency-path: site-v2/pnpm-lock.yaml
       - name: Install site-v2 dependencies
         run: pnpm --prefix site-v2 install --frozen-lockfile
+      - name: Check the committed icon matrix
+        run: node scripts/build-icons.mjs --check
       - name: Typecheck site-v2
         run: pnpm --prefix site-v2 typecheck
       - name: Run site-v2 unit tests

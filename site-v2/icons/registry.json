@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "sourcePackage": "@lobehub/icons-static-svg",
+  "sourceVersion": "1.107.0",
+  "sourceUrl": "https://github.com/lobehub/lobe-icons",
+  "copyright": "Copyright (c) 2023 LobeHub",
+  "license": "MIT",
+  "notice": "/icons/LICENSE-lobe-icons",
+  "generatedAt": "2026-12-18",
+  "sizes": [
+    32,
+    48,
+    64,
+    96,
+    128,
+    192,
+    256,
+    512
+  ],
+  "formats": [
+    "svg",
+    "png",
+    "webp",
+    "avif",
+    "avif-q60"
+  ],
+  "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes.",
+  "icons": [
+    {
+      "iconName": "alibaba",
+      "displayName": "Alibaba",
+      "vendorIds": [
+        "alibaba"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/alibaba-color.svg",
+      "sourceFile": "alibaba-color.svg",
+      "trademark": "Alibaba and Qwen are trademarks of Alibaba Group; used nominatively.",
+      "sourceBytes": 1407
+    },
+    {
+      "iconName": "anthropic",
+      "displayName": "Anthropic (Claude)",
+      "vendorIds": [
+        "anthropic"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg",
+      "sourceFile": "claude-color.svg",
+      "trademark": "Anthropic and Claude are trademarks of Anthropic PBC; used nominatively.",
+      "sourceBytes": 1696
+    },
+    {
+      "iconName": "bytedance",
+      "displayName": "ByteDance",
+      "vendorIds": [
+        "bytedance"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/bytedance-color.svg",
+      "sourceFile": "bytedance-color.svg",
+      "trademark": "ByteDance and Doubao are trademarks of ByteDance; used nominatively.",
+      "sourceBytes": 953
+    },
+    {
+      "iconName": "cohere",
+      "displayName": "Cohere",
+      "vendorIds": [
+        "cohere"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/cohere-color.svg",
+      "sourceFile": "cohere-color.svg",
+      "trademark": "Cohere is a trademark of Cohere Inc.; used nominatively.",
+      "sourceBytes": 769
+    },
+    {
+      "iconName": "deepseek",
+      "displayName": "DeepSeek",
+      "vendorIds": [
+        "deepseek"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/deepseek-color.svg",
+      "sourceFile": "deepseek-color.svg",
+      "trademark": "DeepSeek is a trademark of DeepSeek; used nominatively.",
+      "sourceBytes": 2164
+    },
+    {
+      "iconName": "google",
+      "displayName": "Google",
+      "vendorIds": [
+        "google"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/google-color.svg",
+      "sourceFile": "google-color.svg",
+      "trademark": "Google and Gemini are trademarks of Google LLC; used nominatively.",
+      "sourceBytes": 920
+    },
+    {
+      "iconName": "meta",
+      "displayName": "Meta",
+      "vendorIds": [
+        "meta"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/meta-color.svg",
+      "sourceFile": "meta-color.svg",
+      "trademark": "Meta is a trademark of Meta Platforms; used nominatively.",
+      "sourceBytes": 6022
+    },
+    {
+      "iconName": "minimax",
+      "displayName": "MiniMax",
+      "vendorIds": [
+        "minimax"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/minimax-color.svg",
+      "sourceFile": "minimax-color.svg",
+      "trademark": "MiniMax is a trademark of MiniMax; used nominatively.",
+      "sourceBytes": 1570
+    },
+    {
+      "iconName": "mistral",
+      "displayName": "Mistral",
+      "vendorIds": [
+        "mistral"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/mistral-color.svg",
+      "sourceFile": "mistral-color.svg",
+      "trademark": "Mistral is a trademark of Mistral AI; used nominatively.",
+      "sourceBytes": 655
+    },
+    {
+      "iconName": "moonshot",
+      "displayName": "Moonshot (Kimi)",
+      "vendorIds": [
+        "moonshot"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/kimi-color.svg",
+      "sourceFile": "kimi-color.svg",
+      "trademark": "Moonshot and Kimi are trademarks of Moonshot AI; used nominatively.",
+      "sourceBytes": 781
+    },
+    {
+      "iconName": "openai",
+      "displayName": "OpenAI",
+      "vendorIds": [
+        "openai"
+      ],
+      "kind": "brand",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/openai.svg",
+      "sourceFile": "openai.svg",
+      "trademark": "OpenAI is a trademark of OpenAI; used nominatively.",
+      "sourceBytes": 1687
+    },
+    {
+      "iconName": "perplexity",
+      "displayName": "Perplexity",
+      "vendorIds": [
+        "perplexity"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/perplexity-color.svg",
+      "sourceFile": "perplexity-color.svg",
+      "trademark": "Perplexity is a trademark of Perplexity AI; used nominatively.",
+      "sourceBytes": 603
+    },
+    {
+      "iconName": "stepfun",
+      "displayName": "StepFun",
+      "vendorIds": [
+        "stepfun"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/stepfun-color.svg",
+      "sourceFile": "stepfun-color.svg",
+      "trademark": "StepFun is a trademark of StepFun; used nominatively.",
+      "sourceBytes": 676
+    },
+    {
+      "iconName": "tencent",
+      "displayName": "Tencent",
+      "vendorIds": [
+        "tencent"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/tencent-color.svg",
+      "sourceFile": "tencent-color.svg",
+      "trademark": "Tencent and Hunyuan are trademarks of Tencent; used nominatively.",
+      "sourceBytes": 277
+    },
+    {
+      "iconName": "xai",
+      "displayName": "xAI (Grok)",
+      "vendorIds": [
+        "xai"
+      ],
+      "kind": "brand",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/xai.svg",
+      "sourceFile": "xai.svg",
+      "trademark": "xAI and Grok are trademarks of xAI; used nominatively.",
+      "sourceBytes": 372
+    },
+    {
+      "iconName": "zhipu",
+      "displayName": "Zhipu",
+      "vendorIds": [
+        "zhipu"
+      ],
+      "kind": "brand",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/zhipu-color.svg",
+      "sourceFile": "zhipu-color.svg",
+      "trademark": "Zhipu and GLM are trademarks of Zhipu AI; used nominatively.",
+      "sourceBytes": 3597
+    }
+  ]
+}

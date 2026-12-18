@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "zhipu",
+  "displayName": "Zhipu",
+  "vendorIds": [
+    "zhipu"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "de31cc34",
+  "sourceSha256": "de31cc34b149b4012109115ff7f523e5438c496909b50e7276f12218aed99f7f",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/zhipu-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Zhipu and GLM are trademarks of Zhipu AI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/zhipu/de31cc34/vector.svg",
+      "stablePath": "/icons/zhipu/vector.svg",
+      "bytes": 3521,
+      "sha256": "de31cc34b149b4012109115ff7f523e5438c496909b50e7276f12218aed99f7f"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/zhipu/de31cc34/32.png",
+      "stablePath": "/icons/zhipu/32.png",
+      "bytes": 1125,
+      "sha256": "68f17713de0a0a15c6fc4112b912560bdbe3986b77e0c1e25d23e4d1e67cae16"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/zhipu/de31cc34/48.png",
+      "stablePath": "/icons/zhipu/48.png",
+      "bytes": 1784,
+      "sha256": "12f5f4fc0268a2ba6a2bd9a211e5b1f1575c2342bfe6c21c7110edd85e575802"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/zhipu/de31cc34/64.png",
+      "stablePath": "/icons/zhipu/64.png",
+      "bytes": 2401,
+      "sha256": "abd7ac2f87647ccf96eb9ed486cd1568df1d9280143d8555e857a1dea48ef8cc"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/zhipu/de31cc34/96.png",
+      "stablePath": "/icons/zhipu/96.png",
+      "bytes": 3535,
+      "sha256": "f0fd1d0ac439bed8fb055331babe0150c3abd150cd6f5095c162507ffe7c6682"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/zhipu/de31cc34/128.png",
+      "stablePath": "/icons/zhipu/128.png",
+      "bytes": 4912,
+      "sha256": "f2e64f0b5f33f62431a72b8f06df9875784deb9807867f0c1b0369659271e63c"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/zhipu/de31cc34/192.png",
+      "stablePath": "/icons/zhipu/192.png",
+      "bytes": 7483,
+      "sha256": "e56d13931689764ea4fcc627ad35ff1cba99bb53473430b22c018a80f2545ad5"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/zhipu/de31cc34/256.png",
+      "stablePath": "/icons/zhipu/256.png",
+      "bytes": 10534,
+      "sha256": "1b865998799b108d4e4c2044cb5835285e192558a0256c46ecce8900c7a16c1e"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/zhipu/de31cc34/512.png",
+      "stablePath": "/icons/zhipu/512.png",
+      "bytes": 22369,
+      "sha256": "55591ab1296eb6f5d390f8466505e03bc657c88aa236c3f65748d9c234f15801"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/zhipu/de31cc34/32.webp",
+      "stablePath": "/icons/zhipu/32.webp",
+      "bytes": 602,
+      "sha256": "7d6d317704e64b68c7a99c2dc6d121a5025387ebfa71dc51904c8d01f40c95eb"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/zhipu/de31cc34/48.webp",
+      "stablePath": "/icons/zhipu/48.webp",
+      "bytes": 888,
+      "sha256": "036944db3361eba31ce49fcbcd9bdb4c372d107ffa537ebefbb1b02322253e5a"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/zhipu/de31cc34/64.webp",
+      "stablePath": "/icons/zhipu/64.webp",
+      "bytes": 1152,
+      "sha256": "44e6cf4ebb4fb604a255251387c7b9f85f42ee38f6f48e014a3c56381eeeb102"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/zhipu/de31cc34/96.webp",
+      "stablePath": "/icons/zhipu/96.webp",
+      "bytes": 1612,
+      "sha256": "b5dd6a7277d6fc8971b0c24825b4b061af5749e17144623ea9daa92255d5d103"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/zhipu/de31cc34/128.webp",
+      "stablePath": "/icons/zhipu/128.webp",
+      "bytes": 2104,
+      "sha256": "cf7e6754592cb52afa150b213bba4128edc3e27c674f597ae508be9ca1ad0d30"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/zhipu/de31cc34/192.webp",
+      "stablePath": "/icons/zhipu/192.webp",
+      "bytes": 3024,
+      "sha256": "fa7d03f88c3f141e41e06c5e01bb12c4afc5a89636cde9cda1cfd63d0370b765"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/zhipu/de31cc34/256.webp",
+      "stablePath": "/icons/zhipu/256.webp",
+      "bytes": 4062,
+      "sha256": "bb72ae628403b3c6611f1fe25f152f5b396bfcfe655d7cbfecff9512a406e013"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/zhipu/de31cc34/512.webp",
+      "stablePath": "/icons/zhipu/512.webp",
+      "bytes": 7966,
+      "sha256": "be94d854820269e880d1b749178e2531e81a4900713473e971107f13633897b0"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/zhipu/de31cc34/32.avif",
+      "stablePath": "/icons/zhipu/32.avif",
+      "bytes": 2103,
+      "sha256": "2245e06296b0f9c6423733d7ef5dc873a1861b661ed1d3a1e4c07317a8453e43"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/zhipu/de31cc34/48.avif",
+      "stablePath": "/icons/zhipu/48.avif",
+      "bytes": 2392,
+      "sha256": "a71073f2a37d829caa7abf8818e4daf02ce5ba5af4cff496b323a44142c5c4bd"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/zhipu/de31cc34/64.avif",
+      "stablePath": "/icons/zhipu/64.avif",
+      "bytes": 3380,
+      "sha256": "25f4400cdd239d96504de079236d9051d2add5bfd9e2508f5259d37455f67014"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/zhipu/de31cc34/96.avif",
+      "stablePath": "/icons/zhipu/96.avif",
+      "bytes": 4888,
+      "sha256": "dc4962bd7e39eb53c7f1052ee41f463bd7e2b7e29d639a7d6c2eb60ffeeae1b4"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/zhipu/de31cc34/128.avif",
+      "stablePath": "/icons/zhipu/128.avif",
+      "bytes": 6409,
+      "sha256": "acf7e85690f5dff899a7f0d9e7c1fd886a543a0f5f309ba771ea799b7920d87b"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/zhipu/de31cc34/192.avif",
+      "stablePath": "/icons/zhipu/192.avif",
+      "bytes": 9553,
+      "sha256": "2b0fd44161a2ce18da96080e0e350a3866dde5fa8f81bb914541981fbe6ece19"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/zhipu/de31cc34/256.avif",
+      "stablePath": "/icons/zhipu/256.avif",
+      "bytes": 12850,
+      "sha256": "eeab3552febb46b4e461b2b55d01605e42da297d2a5269ceeb43bcae71ff2880"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/zhipu/de31cc34/512.avif",
+      "stablePath": "/icons/zhipu/512.avif",
+      "bytes": 24613,
+      "sha256": "9bff16cfad2197786fdacffba8d68d62aecf858223e637cc46f81e0a3df90527"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/zhipu/de31cc34/32-q60.avif",
+      "stablePath": "/icons/zhipu/32-q60.avif",
+      "bytes": 1015,
+      "sha256": "e0f312c7335ad76887fad29284855eb3688ef3c3481ddcc19e92777ff17c9f16"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/zhipu/de31cc34/48-q60.avif",
+      "stablePath": "/icons/zhipu/48-q60.avif",
+      "bytes": 1184,
+      "sha256": "4d260f9a6a89d8b4c784d96341df63c096d4aed9ca48f53c511ac63e6d53cb66"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/zhipu/de31cc34/64-q60.avif",
+      "stablePath": "/icons/zhipu/64-q60.avif",
+      "bytes": 1508,
+      "sha256": "a2b12846f7e8d11f678df33db9264e537764b29af5cb7daba1d8ff5c7ca14591"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/zhipu/de31cc34/96-q60.avif",
+      "stablePath": "/icons/zhipu/96-q60.avif",
+      "bytes": 2035,
+      "sha256": "d11b256d05a0cb5ebb88be6d2b2903f3fd67642b5c7b8969b08695a83b0e6a9f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/zhipu/de31cc34/128-q60.avif",
+      "stablePath": "/icons/zhipu/128-q60.avif",
+      "bytes": 2748,
+      "sha256": "993db2c4471aff2dab5aab75d4aab00cd7b612af1ff5e81474653b8aa08b41e7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/zhipu/de31cc34/192-q60.avif",
+      "stablePath": "/icons/zhipu/192-q60.avif",
+      "bytes": 4040,
+      "sha256": "af6a1f38d24ff7fb0c8bfc435e142e19838afec1165b428f3e7126fa2d73a477"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/zhipu/de31cc34/256-q60.avif",
+      "stablePath": "/icons/zhipu/256-q60.avif",
+      "bytes": 5279,
+      "sha256": "58c36a2f7d4867307ba6d01d65f1bdb1b8ce591fb4935c7cad917e5eff4b1cdb"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/zhipu/de31cc34/512-q60.avif",
+      "stablePath": "/icons/zhipu/512-q60.avif",
+      "bytes": 9634,
+      "sha256": "47e743fef48b707d360bdf1d321b1d392a0913f2d3c374f2cf4ebd7443047116"
+    }
+  ]
+}

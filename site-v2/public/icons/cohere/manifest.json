@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "cohere",
+  "displayName": "Cohere",
+  "vendorIds": [
+    "cohere"
+  ],
+  "kind": "brand",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "b9bc7e93",
+  "sourceSha256": "b9bc7e93adcfd062a74abd3b76f8396ccc35e183d566953d8c24775a5f7cc65b",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/cohere-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Cohere is a trademark of Cohere Inc.; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/cohere/b9bc7e93/vector.svg",
+      "stablePath": "/icons/cohere/vector.svg",
+      "bytes": 692,
+      "sha256": "b9bc7e93adcfd062a74abd3b76f8396ccc35e183d566953d8c24775a5f7cc65b"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/cohere/b9bc7e93/32.png",
+      "stablePath": "/icons/cohere/32.png",
+      "bytes": 977,
+      "sha256": "048f25c3c6cc2454ff93d143d32adf8d2db118a75b840688e48c8c273dc3c22f"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/cohere/b9bc7e93/48.png",
+      "stablePath": "/icons/cohere/48.png",
+      "bytes": 1400,
+      "sha256": "b5bdcf5552923204df908f3332758ec1f4a850659af294d0c9e0e2efa44b4aa1"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/cohere/b9bc7e93/64.png",
+      "stablePath": "/icons/cohere/64.png",
+      "bytes": 1912,
+      "sha256": "8b1e741585d3b110d4d838994fdd540082ce5920fc90adbc237de14e1b9554ee"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/cohere/b9bc7e93/96.png",
+      "stablePath": "/icons/cohere/96.png",
+      "bytes": 2745,
+      "sha256": "a1e044bfcbd71cf158e00ecb3271c457b6359f583e48b03945d4f43bb2cb0782"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/cohere/b9bc7e93/128.png",
+      "stablePath": "/icons/cohere/128.png",
+      "bytes": 3701,
+      "sha256": "1ab8b0f1c059276944203c1928f9b314cdfc9138e2abd355c6f8a2f1cc07cd87"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/cohere/b9bc7e93/192.png",
+      "stablePath": "/icons/cohere/192.png",
+      "bytes": 5678,
+      "sha256": "bcc293da0d91a75052615ea1695c0ada98c0806044870799832f31a5f5a32aae"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/cohere/b9bc7e93/256.png",
+      "stablePath": "/icons/cohere/256.png",
+      "bytes": 7822,
+      "sha256": "c140818da22b6e7decb61994821c391ad05162aac13bfe17080d27aa67dbab94"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/cohere/b9bc7e93/512.png",
+      "stablePath": "/icons/cohere/512.png",
+      "bytes": 16346,
+      "sha256": "1cc37be9c494682720a9d034ff35a56352bb145c72a83a5cd6e66c68e87e6abb"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/cohere/b9bc7e93/32.webp",
+      "stablePath": "/icons/cohere/32.webp",
+      "bytes": 634,
+      "sha256": "622d39d0d6a8b2f4ec3bf84d5448b0a4b016d40d123e2f3b0ec983cb0b225d12"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/cohere/b9bc7e93/48.webp",
+      "stablePath": "/icons/cohere/48.webp",
+      "bytes": 884,
+      "sha256": "a6b331a50d4fc9232aa01b20dff493357642bf33bbc863191a09a10e48e59526"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/cohere/b9bc7e93/64.webp",
+      "stablePath": "/icons/cohere/64.webp",
+      "bytes": 1190,
+      "sha256": "2d6196e389a0ab9a35adec1c8c9ab19f47a68b7c9c4885c8b4a3391181352ba1"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/cohere/b9bc7e93/96.webp",
+      "stablePath": "/icons/cohere/96.webp",
+      "bytes": 1566,
+      "sha256": "7b581ee0dadc51069375d91538ab621541b7a299007a4ce102dd7b1c54df3249"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/cohere/b9bc7e93/128.webp",
+      "stablePath": "/icons/cohere/128.webp",
+      "bytes": 2122,
+      "sha256": "ad86881e3ef2acff8133a3edda02e18f421bee2d0c401c9433ba953a2ccdb892"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/cohere/b9bc7e93/192.webp",
+      "stablePath": "/icons/cohere/192.webp",
+      "bytes": 3056,
+      "sha256": "d5a3bdd7f51950836c040c62ea465906385cb9307c438fdd3e233540b5de187e"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/cohere/b9bc7e93/256.webp",
+      "stablePath": "/icons/cohere/256.webp",
+      "bytes": 3832,
+      "sha256": "43bc9a943ff90a67c580b93589aecf97eca99098489a986f572e59f23b3adbd8"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/cohere/b9bc7e93/512.webp",
+      "stablePath": "/icons/cohere/512.webp",
+      "bytes": 7112,
+      "sha256": "1186330281aa90af272ca0a4347261fa3a7c667303063b0f94abf36c20f739c8"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/cohere/b9bc7e93/32.avif",
+      "stablePath": "/icons/cohere/32.avif",
+      "bytes": 1590,
+      "sha256": "d6c1f8e10ec7a4e9f32d5d7c96f3a226a8fcd244d4f2241d41c808d57044a484"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/cohere/b9bc7e93/48.avif",
+      "stablePath": "/icons/cohere/48.avif",
+      "bytes": 2160,
+      "sha256": "1449b848368c6d941e65d9b3b70a6c6c0425447451865273284b45f207770faf"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/cohere/b9bc7e93/64.avif",
+      "stablePath": "/icons/cohere/64.avif",
+      "bytes": 2909,
+      "sha256": "1699bdef7b62e5d42f13772f355ddf956750089c9156d018c7211b1054de80e0"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/cohere/b9bc7e93/96.avif",
+      "stablePath": "/icons/cohere/96.avif",
+      "bytes": 3762,
+      "sha256": "dbf332d2c7e03cb16b5d233429fd904e6cad59094d432e142275707e84f6570e"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/cohere/b9bc7e93/128.avif",
+      "stablePath": "/icons/cohere/128.avif",
+      "bytes": 5068,
+      "sha256": "d42fb4ef8c8efd9967c42b12b001fc4c73c834d32670ce64112f4c8342d556f7"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/cohere/b9bc7e93/192.avif",
+      "stablePath": "/icons/cohere/192.avif",
+      "bytes": 7304,
+      "sha256": "d7427c198ad9116170eda9344c1232a063d84ffef552898eebc297051605146f"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/cohere/b9bc7e93/256.avif",
+      "stablePath": "/icons/cohere/256.avif",
+      "bytes": 9688,
+      "sha256": "82d362ef9586c908f97e029db8cb032075e289308a6044c2f72e57665ead86b4"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/cohere/b9bc7e93/512.avif",
+      "stablePath": "/icons/cohere/512.avif",
+      "bytes": 18418,
+      "sha256": "11a04715987703e9ea0a362140bf2ca944d5805ef2ed753e2b43edcde737434b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/cohere/b9bc7e93/32-q60.avif",
+      "stablePath": "/icons/cohere/32-q60.avif",
+      "bytes": 812,
+      "sha256": "6acc01135b4b20b022d345edcf353d4e2ddf454a91cb7a3e7ae757270435d611"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/cohere/b9bc7e93/48-q60.avif",
+      "stablePath": "/icons/cohere/48-q60.avif",
+      "bytes": 984,
+      "sha256": "35ac13ebe9f1044dde444af301e9612293cdc42625cacb448f3dd0a52d019587"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/cohere/b9bc7e93/64-q60.avif",
+      "stablePath": "/icons/cohere/64-q60.avif",
+      "bytes": 1139,
+      "sha256": "986c27c68317d1fde8daa06387320deb74e3b9d1556032a2f0faca2386df325a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/cohere/b9bc7e93/96-q60.avif",
+      "stablePath": "/icons/cohere/96-q60.avif",
+      "bytes": 1572,
+      "sha256": "73c6710691e9554d2d2b44176464de3b5f908dffb2b342a49322c3ce6351b52f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/cohere/b9bc7e93/128-q60.avif",
+      "stablePath": "/icons/cohere/128-q60.avif",
+      "bytes": 1939,
+      "sha256": "3e4c7110ce4a74990373e4b231984a5b5b04b63a5eb48725b781bd325e2f9aeb"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/cohere/b9bc7e93/192-q60.avif",
+      "stablePath": "/icons/cohere/192-q60.avif",
+      "bytes": 2607,
+      "sha256": "4b4a10382df61e29fa607e0c09631d3430848df963d78d5bc6ba7dbe4d641261"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/cohere/b9bc7e93/256-q60.avif",
+      "stablePath": "/icons/cohere/256-q60.avif",
+      "bytes": 3331,
+      "sha256": "4a83a1191e7cbde9a5a9eca80a609deeb138ed31af3cbf8029bec1cf47e99609"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/cohere/b9bc7e93/512-q60.avif",
+      "stablePath": "/icons/cohere/512-q60.avif",
+      "bytes": 5935,
+      "sha256": "6c2b4bd15cc0ed335dc00eadfd30af2174f575515d5c2edd551e30efa3165b75"
+    }
+  ]
+}
