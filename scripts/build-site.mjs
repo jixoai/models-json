@@ -96,7 +96,7 @@ export function baselineSummary(pricing) {
   };
 }
 
-export function buildSearchIndex(catalog) {
+export function buildSearchIndex(catalog, source = 'dist/models.json') {
   const models = catalog.models.map((model) => ({
     provider: model.provider,
     id: model.id,
@@ -106,10 +106,12 @@ export function buildSearchIndex(catalog) {
     contextWindow: model.capabilities?.contextWindow ?? null,
     releaseDate: model.capabilities?.releaseDate ?? null,
     pricing: baselineSummary(model.pricing),
+    ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
+    ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
   }));
   return {
     schemaVersion: 1,
-    source: 'dist/models.json',
+    source,
     count: models.length,
     models,
   };
@@ -134,6 +136,8 @@ export function buildDetailModel(model) {
         }
       : model.pricing,
     sources: model.sources,
+    ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
+    ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
   };
 }
 
@@ -201,7 +205,7 @@ export function buildCatalogMeta(catalog, lite, options = {}) {
   return {
     schemaVersion: 1,
     catalogSchemaVersion: catalog.schemaVersion,
-    generatedFrom: 'dist/models.json',
+    generatedFrom: options.generatedFrom ?? 'dist/models.json',
     asOf: lite.asOf,
     counts: {
       models: catalog.models.length,

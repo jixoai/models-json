@@ -47,9 +47,9 @@ const VIEWPORTS = [
 const THEMES = ["light", "dark"];
 
 const LONG_ID_DETAIL = {
-  path: "/models/amazon-bedrock/global.anthropic.claude-haiku-4-5-20251001-v1~3A0/",
+  path: "/models/google/gemini-3.1-pro-preview-customtools/",
   ready: () =>
-    Boolean(document.querySelector("main h1")?.textContent?.includes("Claude Haiku 4.5 (Global)")),
+    Boolean(document.querySelector("main h1")?.textContent?.includes("Gemini 3.1 Pro Preview Custom Tools")),
 };
 
 const LONG_ID_WIDTHS = [390, 360, 320];

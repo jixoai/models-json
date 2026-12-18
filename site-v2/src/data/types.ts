@@ -116,10 +116,16 @@ export interface CatalogMeta {
   };
   selection: {
     policy: string;
-    windowMonths: number;
-    cutoffDate: string;
+    windowMonths: number | null;
+    cutoffDate: string | null;
     mainstreamConfig: string;
     mainstreamProviders: string[];
+    creators?: number;
+    creatorsWithActiveModels?: number;
+    creatorModels?: number;
+    creatorProviders?: number;
+    thirdPartyProviders?: number;
+    provenance?: string;
   };
   taxonomy: {
     kinds: Array<{ kind: string; subcategories: string[] }>;

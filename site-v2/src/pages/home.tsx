@@ -71,7 +71,7 @@ export function HomePage() {
               <Stat label="With price tiers" value={formatCount(meta.counts.withTiers)} />
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
-              <span>Lite catalog: {formatCount(meta.counts.liteModels)} models</span>
+              <span>Creator-only catalog: {formatCount(meta.counts.liteModels)} models</span>
               <span>Catalog schema v{meta.catalogSchemaVersion}</span>
             </div>
           </CardContent>

@@ -59,11 +59,22 @@ export function buildReleaseNotes({ catalog, lite, tag, assets = [] }) {
   lines.push('');
   lines.push('- Full kinds: ' + JSON.stringify(fullKinds));
   lines.push('- Lite kinds: ' + JSON.stringify(liteKinds));
-  lines.push(
-    '- Lite selection: policy `' + lite.selection.policy + '`, asOf `' + lite.asOf + '`, cutoff `' +
-    lite.selection.cutoffDate + '`, window ' + lite.selection.windowMonths + ' months, ' +
-    lite.selection.mainstreamProviders.length + ' mainstream providers',
-  );
+  if (lite.selection.policy === 'top-per-provider') {
+    lines.push(
+      '- Lite selection: policy `' + lite.selection.policy + '`, asOf `' + lite.asOf +
+      '`, top ' + lite.selection.topPerProvider + ' per provider (' +
+      lite.selection.counts.excludedNoDate + ' undated rows excluded, ' +
+      lite.selection.counts.excludedFuture + ' future-dated rows excluded, ' +
+      lite.selection.counts.excludedBeyondTop + ' beyond top excluded), ' +
+      lite.selection.mainstreamProviders.length + ' curated registry providers',
+    );
+  } else {
+    lines.push(
+      '- Lite selection: policy `' + lite.selection.policy + '`, asOf `' + lite.asOf + '`, cutoff `' +
+      lite.selection.cutoffDate + '`, window ' + lite.selection.windowMonths + ' months, ' +
+      lite.selection.mainstreamProviders.length + ' mainstream providers',
+    );
+  }
   lines.push('- CSV: `models.csv` ' + catalog.models.length + ' rows, `models.lite.csv` ' + lite.models.length + ' rows');
   lines.push('');
   lines.push('## Source revisions');

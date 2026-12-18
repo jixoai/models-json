@@ -1,17 +1,17 @@
 {
   "configVersion": "1",
   "policy": {
-    "name": "mainstream-or-recent",
-    "windowMonths": 12,
+    "name": "top-per-provider",
+    "topPerProvider": 3,
+    "ranking": "effectiveDate desc, model id asc",
     "dateFields": [
       "capabilities.releaseDate",
       "capabilities.lastUpdated"
     ],
     "dateFormat": "YYYY-MM-DD",
-    "windowBoundary": "inclusive",
-    "description": "A model is included in the lite catalog when its provider id is listed below OR when its effective date (capabilities.releaseDate, falling back to capabilities.lastUpdated when releaseDate is missing or not a complete YYYY-MM-DD date) falls within the inclusive 12-month window ending on the build asOf date. Models without a valid date are included only through the mainstream list. Future dates beyond asOf are not in the window."
+    "description": "The lite catalog keeps at most the three newest models per provider. The effective date is capabilities.releaseDate when it is a complete real YYYY-MM-DD date, otherwise capabilities.lastUpdated. Models without a usable date and dates after asOf are excluded and counted explicitly; models are ranked within each provider by effective date descending and then model id ascending, and the full catalog order is preserved in the output. This keeps lite at roughly one tenth of the full catalog while still representing every provider. The curated mainstream provider list below is the first-party registry used for audit and product context; it is not the lite inclusion rule under this policy."
   },
-  "rationale": "This is a curated list of model vendors and their first-party API catalogs that ordinary consumers recognize as mainstream. It is a list of actual provider ids in the models.dev snapshot, not product names: regional endpoint variants of the same vendor are included when the upstream publishes separate catalog entries (for example alibaba/alibaba-cn, moonshotai/moonshotai-cn, minimax/minimax-cn, stepfun/stepfun-ai) so both global and China catalogs are represented. google-vertex is Google's Vertex AI endpoint and is explicitly in scope. Multi-vendor routers and reseller clouds (openrouter, amazon-bedrock, azure, togetherai, fireworks-ai, groq, siliconflow, etc.) and subscription/coding-plan clones (alibaba-coding-plan*, alibaba-token-plan*, kimi-code-plan-*, minimax*-coding-plan, zhipuai-coding-plan, stepfun-*-step-plan, tencent-coding-plan, tencent-token-plan*, volcengine-coding-plan) are intentionally excluded: they resell or clone catalogs rather than representing a vendor's primary catalog, and their recent models are still picked up by the 12-month window when applicable.",
+  "rationale": "This is a curated list of model vendors and their first-party API catalogs that ordinary consumers recognize as mainstream. It is a list of actual provider ids in the models.dev snapshot, not product names: regional endpoint variants of the same vendor are included when the upstream publishes separate catalog entries (for example alibaba/alibaba-cn, moonshotai/moonshotai-cn, minimax/minimax-cn, stepfun/stepfun-ai) so both global and China catalogs are represented. google-vertex is Google's Vertex AI endpoint and is explicitly in scope. Multi-vendor routers and reseller clouds (openrouter, amazon-bedrock, azure, togetherai, fireworks-ai, groq, siliconflow, etc.) and subscription/coding-plan clones (alibaba-coding-plan*, alibaba-token-plan*, kimi-code-plan-*, minimax*-coding-plan, zhipuai-coding-plan, stepfun-*-step-plan, tencent-coding-plan, tencent-token-plan*, volcengine-coding-plan) are intentionally excluded from the curated registry: they resell or clone catalogs rather than representing a vendor's primary catalog. Under the top-per-provider lite policy they still receive the same top-three recency ranking as every other provider id, but their rows are deployment offers, not creator declarations; the creator-only catalog (config/creators.json) is the source for creator attribution.",
   "ownerRequestMapping": {
     "alibaba/qwen": ["alibaba", "alibaba-cn"],
     "bytedance": ["byteplus", "volcengine"],

@@ -80,7 +80,7 @@ test("unsafe model segments are refused instead of being slugified", () => {
   assert.throws(() => modelShellPath("acme corp", "ok"), /unsafe model path segment/);
 });
 
-test("the name index is a compact tuple list with reserved vendor fields", () => {
+test("the name index is a compact tuple list with creator vendor fields", () => {
   const index = buildSearchNames({
     models: [
       { provider: "p", id: "a", displayName: "A", kind: "llm" },

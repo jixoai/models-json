@@ -3,8 +3,9 @@
 //
 // Steps: run the site-v2 Vite build, copy it to _site-v2, add the GitHub Pages
 // hosting files (CNAME and .nojekyll), write the same generated site-data
-// payloads the live site uses, add static route shells and model detail shells,
-// then validate the artifact. The v1 site/ pipeline stays buildable.
+// payloads the live site uses (creator-only catalog), add static route shells
+// and model detail shells, then validate the artifact. The v1 site/ pipeline
+// stays buildable.
 
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -12,8 +13,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
-import { buildSiteData, SITE_ORIGIN, shardName } from "./build-site.mjs";
-import { searchNamesText } from "./build-site-v2-data.mjs";
+import { buildCreatorSiteData, searchNamesText } from "./build-site-v2-data.mjs";
+import { SITE_ORIGIN, shardName } from "./build-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUT = path.join(ROOT, "_site-v2");
@@ -188,8 +189,8 @@ export async function writeHostingFiles(outDir) {
   return { cname, hostingFiles: ["CNAME", ".nojekyll"] };
 }
 
-async function writeSiteData(outDir, catalog, lite) {
-  const data = buildSiteData(catalog, lite);
+async function writeSiteData(outDir, creatorCatalog) {
+  const data = buildCreatorSiteData(creatorCatalog);
   const dataDir = path.join(outDir, "site-data");
   await mkdir(path.join(dataDir, "models"), { recursive: true });
   await writeFile(path.join(dataDir, "search-index.json"), data.searchText, "utf8");
@@ -392,8 +393,7 @@ export async function buildSiteV2({
   outDir = DEFAULT_OUT,
   skipBuild = false,
   detailShells = true,
-  catalogPath = path.join(ROOT, "dist", "models.json"),
-  litePath = path.join(ROOT, "dist", "models.lite.json"),
+  creatorCatalogPath = path.join(ROOT, "dist", "creators", "catalog.json"),
 } = {}) {
   const resolvedOut = path.resolve(outDir);
   if (resolvedOut === path.parse(resolvedOut).root) {
@@ -404,15 +404,14 @@ export async function buildSiteV2({
   if (!skipBuild) await runSiteBuild();
   const clientDir = path.join(SITE_V2_DIR, "dist");
   const template = await readFile(path.join(clientDir, "index.html"), "utf8");
-  const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
-  const lite = JSON.parse(await readFile(litePath, "utf8"));
+  const creatorCatalog = JSON.parse(await readFile(creatorCatalogPath, "utf8"));
 
   await rm(resolvedOut, { recursive: true, force: true });
   await mkdir(resolvedOut, { recursive: true });
   await copyBuilt(clientDir, resolvedOut);
   const hosting = await writeHostingFiles(resolvedOut);
 
-  const { data, meta } = await writeSiteData(resolvedOut, catalog, lite);
+  const { data, meta } = await writeSiteData(resolvedOut, creatorCatalog);
   const searchIndex = data.searchIndex;
   const detailShellCount = await writeShells(resolvedOut, template, searchIndex.models, { detailShells });
 

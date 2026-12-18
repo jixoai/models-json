@@ -23,15 +23,20 @@ This repository is a **producer of data**, not a runtime service:
 | Path | Purpose |
 | --- | --- |
 | `dist/models.json` | Generated full catalog snapshot (schema v1, unchanged shape). Commit it; pin a commit or release as needed. |
-| `dist/models.lite.json` | Generated lite snapshot: mainstream providers + models inside the trailing 12-month window ending at its explicit `asOf` date. |
+| `dist/models.lite.json` | Generated lite snapshot: at most 3 newest dated models per provider (top-per-provider), with explicit selection counts. |
 | `dist/models.csv` | RFC 4180 CSV projection of `dist/models.json` (one row per model). |
 | `dist/models.lite.csv` | RFC 4180 CSV projection of `dist/models.lite.json`. |
 | `dist/models.csv.columns.json` | Machine-readable column contract for both CSV files. |
-| `dist/creators/deepseek.json` | Additive creator-only DeepSeek artifact: 2 active official models, 1 official provider, peak/off-peak official prices and provenance. |
-| `schema/creator/v1/deepseek.schema.json` | Versioned JSON Schema for the creator-only artifact. |
-| `scripts/build-creators.mjs` | Deterministic fixture-only builder for `dist/creators/deepseek.json`. |
-| `fixtures/creators/deepseek/` | Committed official pricing facts JSON, models.dev DeepSeek subset, and issue #23 catalog-scan snapshots used by the creator build. |
-| `config/mainstream-providers.json` | Curated, auditable mainstream provider list + selection policy/rationale used for lite. |
+| `dist/creators/deepseek.json` | Additive creator-only DeepSeek artifact (schema v1): 2 active official models, 1 official provider, peak/off-peak official prices and provenance. |
+| `dist/creators/catalog.json` | Aggregate creator-only catalog (schema v2): 16 creators, 187 official models, 17 official providers, vendor/iconName per creator, no deployer/reseller rows. |
+| `schema/creator/v1/deepseek.schema.json` | Versioned JSON Schema for the DeepSeek creator artifact. |
+| `schema/creator/v2/catalog.schema.json` | Versioned JSON Schema for the aggregate creator-only catalog. |
+| `scripts/build-creators.mjs` | Deterministic fixture-only builder for both creator artifacts. |
+| `fixtures/creators/deepseek/` | Committed official pricing facts JSON, models.dev DeepSeek subset, and issue #23 catalog-scan snapshots used by the DeepSeek creator artifact. |
+| `fixtures/creators/models-dev-official-2026-12-18.json` | Committed official-provider subset of the models.dev API used for the 16-creator catalog; source URL, SHA-256 and bytes are recorded. |
+| `fixtures/creators/catalog-scan-2026-12-18.json` | Pre-cutover catalog scan (10,399 models / 332 providers) used for audit and before/after stats. |
+| `config/mainstream-providers.json` | Curated, auditable first-party provider registry plus the lite selection policy/rationale. |
+| `config/creators.json` | Creator registry: 16 creators, official provider ids, canonical namespaces, iconName and the narrow missing-canonical rules. |
 | `schema/v1/models-catalog.schema.json` | Versioned JSON Schema (draft 2020-12) for full and lite snapshots. |
 | `schema/v1/patch.schema.json` | Versioned JSON Schema for consumer patch files. |
 | `patches/example.patch.json` | Example local override file; validated in CI but never applied to `dist`. |
@@ -53,11 +58,22 @@ This repository is a **producer of data**, not a runtime service:
 ```bash
 node --version            # v22 or newer
 node scripts/build.mjs --as-of=2026-12-16   # all artifacts; asOf defaults to UTC today
+node scripts/build-creators.mjs             # dist/creators/deepseek.json + catalog.json
 node scripts/validate.mjs
 node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
 node --test scripts/test.mjs
+node scripts/build-creators.mjs --check     # creator artifacts match committed fixtures
 node scripts/build.mjs --check   # main/schedule gate: live rebuild vs committed dist/
 node scripts/build-site.mjs --out _site
+```
+
+The site-v2 data source is the creator-only catalog:
+
+```bash
+pnpm --prefix site-v2 install --frozen-lockfile
+pnpm --prefix site-v2 build
+node scripts/build-site-v2.mjs --skip-build
+node scripts/verify-site-v2-artifact.mjs --dir _site-v2
 ```
 
 The built site fetches JSON modules, so preview it through an HTTP origin rather
@@ -108,13 +124,22 @@ fields (both required in the lite file, absent from the full file):
 ```json
 {
   "schemaVersion": "1",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "selection": {
-    "policy": "mainstream-or-recent",
-    "windowMonths": 12,
-    "cutoffDate": "2025-12-16",
+    "policy": "top-per-provider",
+    "windowMonths": null,
+    "cutoffDate": null,
+    "topPerProvider": 3,
+    "ranking": "effectiveDate desc, model id asc",
     "mainstreamConfig": "config/mainstream-providers.json",
-    "mainstreamProviders": ["alibaba", "alibaba-cn", "..."]
+    "mainstreamProviders": ["alibaba", "alibaba-cn", "..."],
+    "counts": {
+      "candidates": 10399,
+      "included": 924,
+      "excludedNoDate": 41,
+      "excludedFuture": 0,
+      "excludedBeyondTop": 9434
+    }
   },
   "sources": [],
   "taxonomy": {},
@@ -123,35 +148,50 @@ fields (both required in the lite file, absent from the full file):
 }
 ```
 
-Selection rule (deterministic for a fixed `asOf`):
+Selection rule (deterministic for a fixed `asOf`; current snapshot
+`2026-12-17`: 924 lite models / 10,399 full = **8.9%**, 331 of 332 providers):
 
-1. **Mainstream provider**: the model's `provider` id is listed in
-   `config/mainstream-providers.json`.
-2. **Recent model**: otherwise, the model is included when its effective date
-   is inside the inclusive window `[cutoffDate, asOf]`, where `cutoffDate` =
-   `asOf` minus 12 calendar months (day clamped to the target month's last day,
-   e.g. `2024-02-29` minus 12 months is `2023-02-28`). The effective date is
-   `capabilities.releaseDate` when it is a complete real `YYYY-MM-DD` date,
-   otherwise `capabilities.lastUpdated` when that is a complete real date.
-   Partial values such as `2026-07`, malformed values, and missing values do
-   not count as dates. Dates in the future relative to `asOf` are outside the
-   window.
-3. Models with no usable date are included only through rule 1.
-4. `providers` in the lite snapshot is the subset of full providers referenced
+1. **Per-provider top**: group full-catalog rows by `provider` id and keep at
+   most `topPerProvider` (3) rows per provider. Every provider with at least one
+   dated row is represented; a provider with no dated rows is absent and
+   reported through `counts.excludedNoDate`.
+2. **Effective date**: `capabilities.releaseDate` when it is a complete real
+   `YYYY-MM-DD` date, otherwise `capabilities.lastUpdated` when that is a
+   complete real date. Partial values such as `2026-07`, malformed values, and
+   missing values are not dates; those rows are excluded explicitly
+   (`counts.excludedNoDate`). Dates after `asOf` are excluded explicitly
+   (`counts.excludedFuture`).
+3. **Ranking**: effective date descending, then model id ascending. The output
+   preserves full-catalog order; only membership is ranked.
+4. **Counts**: `counts.included + counts.excludedNoDate +
+   counts.excludedFuture + counts.excludedBeyondTop = counts.candidates`. There
+   is no silent drop.
+5. `providers` in the lite snapshot is the subset of full providers referenced
    by at least one included model (same order and objects as full);
    `sources` and `taxonomy` are copied verbatim from full. Every lite model is
    byte-equivalent (deep-equal) to its full catalog entry; lite is a strict
    subset of full in the current snapshot.
-5. `asOf` is the explicit UTC build date (CLI `--as-of`, default UTC today) and
-   is recorded in the file along with the derived cutoff and resolved
-   mainstream ids, making the selection auditable and reproducible.
+6. `asOf` is the explicit UTC build date (CLI `--as-of`, default UTC today).
+   `windowMonths` and `cutoffDate` are `null` under `top-per-provider`; the
+   legacy `mainstream-or-recent` policy is still accepted by the parser and
+   schema for old files, but the current config selects `top-per-provider`.
+7. The curated mainstream list is retained as an auditable first-party
+   registry and for product context. It is **not** the lite inclusion rule
+   under `top-per-provider`; the provider id is ranked exactly like every other
+   provider id.
 
 #### Curated mainstream providers
 
-`config/mainstream-providers.json` is the single source of truth. The list is
-auditable and every id must exist in the full snapshot's `providers[]`; a typo
-or a future upstream rename fails `scripts/build.mjs`, `scripts/validate.mjs`,
-and `scripts/test.mjs` loudly (never silently shrinks lite).
+`config/mainstream-providers.json` is the curated first-party registry. The
+list is auditable and every id must exist in the full snapshot's
+`providers[]`; a typo or a future upstream rename fails `scripts/build.mjs`,
+`scripts/validate.mjs`, and `scripts/test.mjs` loudly (never silently shrinks
+the registry). Under `top-per-provider` the registry does not decide lite
+membership; it records the first-party provider ids used for product context
+and the creator-only catalog. The list is therefore not the same thing as the
+16-creator creator catalog: `google-vertex` is a Google deployment endpoint,
+not a separate creator, and Perplexity has no active official row in this
+snapshot.
 
 | Provider id | Vendor | Group | Note |
 | --- | --- | --- | --- |
@@ -268,45 +308,134 @@ Validation checks (in `scripts/validate.mjs` and tests):
 
 - `models.lite.json` is schema-valid, has `asOf` + `selection`, is a strict
   deterministic projection of full (same providers/models objects, same
-  order, no extra/missing models), and every mainstream config id exists in
-  the full snapshot.
+  order, no extra/missing models), the selection counts add up, and every
+  mainstream registry id exists in the full snapshot.
 - Both CSV files parse with the strict RFC 4180 parser, header equals the
   documented column order, row count equals model count, every cell equals the
   flattened JSON value, JSON cells are compact canonical text, cells decode
   back to the source values, and re-encoding yields byte-identical text.
 - `dist/models.csv.columns.json` equals the generated column contract.
+- `dist/creators/deepseek.json` and `dist/creators/catalog.json` match their
+  schemas and committed fixture builds; the creator catalog has zero
+  third-party providers and every model's provider, vendor, iconName and
+  canonical namespace agree with the creator registry.
 
-### Creator-only artifact (`dist/creators/deepseek.json`)
+### Creator-only catalog (`dist/creators/catalog.json`)
 
-Additive, creator-scoped view generated by `scripts/build-creators.mjs` from
-the committed fixtures under `fixtures/creators/deepseek/`:
+Additive, creator-scoped catalog generated by `scripts/build-creators.mjs` from
+`config/creators.json`, the committed official-provider fixture
+`fixtures/creators/models-dev-official-2026-12-18.json`, and the pre-cutover
+scan `fixtures/creators/catalog-scan-2026-12-18.json`. It is a separate
+schema (`schema/creator/v2/catalog.schema.json`, `schemaVersion: "2"`) and
+never replaces `dist/models.json` or `dist/models.lite.json`.
+
+Policy (`config/creators.json`):
+
+- A model belongs to the team or company that created it, not to the API
+  gateway or reseller that deploys it.
+- Rows are grouped by `canonical_model_id`. A row is accepted only from the
+  creator's official provider ids, and only when the canonical namespace is the
+  creator's. A canonical id whose namespace is another creator is dropped even
+  when it appears under an official provider (for example Tencent TokenHub
+  hosts DeepSeek, GLM, Kimi and MiniMax rows; Alibaba hosts Zhipu and Kimi
+  rows; BytePlus/Volcengine host DeepSeek rows).
+- A deprecated-only canonical group is not emitted. Its ids fold into the
+  active model's `aliases` where the group has an active row.
+- A missing `canonical_model_id` is accepted only when the official provider is
+  creator-owned (`allowMissingCanonical: true`) or when an explicit
+  `officialIdPrefixes` entry matches on a provider that also hosts third-party
+  models (Alibaba: `qwen`, `tongyi`; Tencent: `hy`, `hunyuan`, `tencent`;
+  ByteDance: `doubao-`, `seed-`). Those rows carry
+  `canonicalIdSource: "official-provider-id"`; the synthetic id is
+  `<creator>/<provider model id>`. Rows that cannot be attributed are dropped
+  and counted, never name-guessed.
+- `vendor` and `iconName` are orthogonal to `provider`. `vendor` is the
+  creator id; `iconName` is the creator mark from the registry. A creator keeps
+  one iconName across all official endpoints; `iconName` is never inferred from
+  the provider and there is no provider-logo fallback. Icon assets and
+  `/icons/` are later slices; AVIF is experimental.
+- Reseller/deployer providers (`302ai`, `openrouter`, `amazon-bedrock`,
+  `google-vertex`, etc.) are absent from the artifact and from site data.
+
+Current snapshot result (`asOf 2026-12-18`):
+
+| Metric | Before (full catalog) | Creator-only |
+| --- | ---: | ---: |
+| Creators | n/a (332 providers, only 22 first-party ids) | 16 |
+| Creators with active models | n/a | 15 |
+| Models | 10,399 | 187 |
+| Providers | 332 | 17 official endpoints |
+| Third-party providers | 311 | 0 |
+| `302ai` rows | 127 | 0 |
+| DeepSeek rows | 4 official / 921 including deployers | 2 active + 2 aliases |
+| Perplexity | 4 deprecated rows | 0, explicit `no-active-official-models` gap |
+
+The aggregate audit records `officialRowsScanned`, `activeRows`,
+`aliasesFolded`, per-creator `coverage.dropped` (`otherCreatorNamespace`,
+`missingCanonicalId`, `malformedCanonicalId`, `deprecatedOnly`) and the
+catalog scan. Missing prices are not invented: a row with no published token
+price carries `pricing.baseline: null` and `pricing.status:
+"missing-token-price"`.
+
+The fixture is a **2026-12-18** models.dev snapshot and contains 433 official
+rows; `audit.catalogSnapshot` is the committed **2026-12-17** catalog scan and
+contains 432 official rows. The one-row difference is upstream drift between
+the two snapshots, recorded explicitly rather than reconciled silently.
+
+Pricing provenance is deliberate and two-tiered:
+
+- **DeepSeek**: prices come only from the official pricing page
+  (`https://api-docs.deepseek.com/quick_start/pricing`), off-peak is the
+  `baseline`, and peak is a 2x `timeTiers` entry with the UTC weekday windows
+  (01:00-04:00, 06:00-10:00, Monday-Friday) and the Chinese-holiday exclusion.
+  The official fixture is a **facts-only JSON**; the page markup/full text is
+  not committed or redistributed.
+- **Other creators**: the price is the models.dev official-provider row cost,
+  recorded as `source: "models.dev-official-provider"`. It is the creator's
+  list price as mirrored by models.dev, not a reseller quote. `sourceUrl`,
+  `retrievedAt` and the committed fixture `sha256` are on every pricing block;
+  the raw models.dev response digest/bytes are in `sources[]`.
+
+The frozen schema-v1 DeepSeek artifact (`dist/creators/deepseek.json`) is still
+generated from its own fixtures under `fixtures/creators/deepseek/` and remains
+byte-for-byte reproducible:
 
 - 2 active DeepSeek models (`deepseek-flash`, `deepseek-v4-pro`) under the
   single official `deepseek` provider; there are no third-party providers.
 - Retired API names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are
   folded into `deepseek-flash.aliases`, not emitted as separate rows.
-- Prices come only from the official pricing page
-  (`https://api-docs.deepseek.com/quick_start/pricing`). Off-peak is the
-  `baseline`; peak is a 2x `timeTiers` entry with the UTC weekday windows
-  (01:00-04:00, 06:00-10:00, Monday-Friday) and the Chinese-holiday exclusion.
-  models.dev supplies identity, `canonical_model_id` and parameters; its
-  `cost` fields are absent from the fixture and are never read.
-- The official fixture is a **facts-only JSON** (limits, vision, prices and the
-  peak window) carrying the source URL and the fetched page's
-  `officialPageSha256`/`officialPageBytes`. The official page markup/full text
-  is not committed or redistributed.
 - Every `capabilities` and `pricing` block carries `sourceUrl`, `retrievedAt`
-  and `sha256`. The top-level `sources[]` records the official page digest, the
-  models.dev subset fixture digest, and the raw models.dev response
-  digest/bytes. `iconName` is `deepseek` with no provider-logo fallback; icons
+  and `sha256`. `iconName` is `deepseek` with no provider-logo fallback; icons
   are not wired into the site UI yet and AVIF is experimental, not a P0.
-- `pnpm build:creators` regenerates the artifact and `pnpm check:creators`
-  verifies the committed bytes. `scripts/validate.mjs` and
-  `scripts/test.mjs` validate the schema, alias folding, official
-  prices/parameters and the zero-third-party-provider rule.
+- The aggregate DeepSeek entry is checked against this frozen artifact in
+  `scripts/test.mjs`.
 
-The artifact is additive: `dist/models.json`, `dist/models.lite.json`, the CSV
-files, the catalog schema, and site-v2 are unchanged.
+`pnpm build:creators` regenerates both artifacts and `pnpm check:creators`
+verifies the committed bytes. `scripts/validate.mjs` and `scripts/test.mjs`
+validate both schemas, alias folding, official prices/parameters, the
+zero-third-party-provider rule, the creator/provider/iconName separation and
+the committed fixture build. The creator artifacts are pinned to their
+committed fixtures; the daily catalog update does not silently rewrite them.
+
+## Site v2 data
+
+`site-v2` no longer reads the full deployer catalog. `scripts/build-site-v2.mjs`
+reads `dist/creators/catalog.json` and writes the same payload names the app
+already uses:
+
+- `site-data/search-index.json` and `search-names.json` carry
+  `[provider, id, displayName, kind, vendor, iconName]`; provider is the
+  creator's official endpoint, vendor is the creator, iconName is the creator
+  mark.
+- `site-data/models/NN.json` detail shards carry `vendor` and `iconName` on
+  every model.
+- `site-data/catalog-meta.json` records
+  `generatedFrom: "dist/creators/catalog.json"`, the creator policy, counts and
+  `thirdPartyProviders: 0`.
+
+The v1 site (`site/` + `scripts/build-site.mjs`) and the v1 catalog artifacts
+remain buildable and schema-valid; the switch is isolated to the site-v2 data
+source.
 
 ## Upstreams and field provenance
 
@@ -774,13 +903,23 @@ Pages configuration and DNS:
   them. This change adds optional top-level `asOf` and `selection` for
   `dist/models.lite.json` only; `dist/models.json` omits them and keeps the
   exact full-catalog shape (required fields, types, enums, model field order
-  unchanged). Removing or changing required fields, types, enum values, or the
-  meaning of existing fields is a breaking change and bumps the version to
-  `"2"` under a new `/schema/v2/` path.
+  unchanged). The lite `selection.policy` enum gains `top-per-provider`, and
+  `windowMonths`/`cutoffDate` accept `null` under that policy; old
+  `mainstream-or-recent` lite files remain valid. Removing or changing
+  required fields, types, enum values, or the meaning of existing fields is a
+  breaking change and bumps the version to `"2"` under a new `/schema/v2/`
+  path.
+- The creator-only artifacts are separately versioned:
+  `schema/creator/v1/deepseek.schema.json` stays byte-compatible for the frozen
+  DeepSeek artifact, and the aggregate 16-creator catalog uses
+  `schema/creator/v2/catalog.schema.json` with `schemaVersion: "2"`. The two
+  schemas are additive to each other and do not alter catalog schema v1.
 - `schemaVersion` is not a data version and is independent of release tags.
   Data freshness is the git commit that last changed `dist/models.json`;
   input freshness is the per-source `sha256`/`bytes` in `sources[]`; lite
-  freshness is its explicit `asOf`/`cutoffDate`.
+  freshness is its explicit `asOf` and selection metadata. Creator artifacts
+  are pinned to their committed fixtures and record their own `asOf` and
+  source digests.
 - The CSV column contract is separately versioned in
   `dist/models.csv.columns.json` (`sidecarVersion: "1"`). Columns are
   append-only for consumers following the documented sidecar; any breaking
@@ -855,7 +994,7 @@ providers and models, fixed field order, exact decimal conversion, explicit
 ## Known gaps
 
 - Some models publish no token price upstream; their `baseline` is `null`
-  (447 of 10,387 models in the 2026-12-16 snapshot). Image/video/speech catalogs
+  (447 of 10,399 models in the 2026-12-17 snapshot). Image/video/speech catalogs
   often price per image/second/request instead; look in `pricing.raw` or apply
   a patch. No price is invented to fill the gap.
 - OpenRouter-only entries have no `family`, no normalized knowledge cutoff, and
@@ -867,15 +1006,23 @@ providers and models, fixed field order, exact decimal conversion, explicit
 - Taxonomy subcategories are derived only from explicit upstream signals.
   Anything the upstream does not state (for example `code`, or a specific
   `systemone` subcategory for `decision` models) is left empty.
-- Lite window dates accept only complete `YYYY-MM-DD` dates; partial upstream
-  values such as `YYYY-MM` are treated as no date for non-mainstream providers
-  (they remain in full and remain in lite only when their provider is
-  mainstream). The epoch sentinel `1970-01-01` is a valid date but far outside
-  the window, so it behaves the same way.
-- Lite is defined solely by "mainstream provider OR within 12 months"; because
-  most upstream entries are recent, lite can be a large fraction of full (not
-  a hand-picked short list). Use the mainstream list alone or a consumer patch
-  if a smaller list is needed.
+- Lite ranking accepts only complete `YYYY-MM-DD` dates; partial upstream
+  values such as `YYYY-MM` are treated as no date and their rows are excluded
+  from the per-provider ranking. They remain in the full catalog and are
+  counted in `selection.counts.excludedNoDate`.
+- Lite is the top 3 dated rows per provider; providers with many old rows keep
+  only their newest three, and providers with no dated row are absent. It is
+  currently 924/10,399 = 8.9%, near the Owner's one-tenth target, but the exact
+  count follows the catalog and is not a hard constant.
+- The creator-only catalog currently has 187 models: 15 creators with active
+  official rows and Perplexity with an explicit `no-active-official-models`
+  gap (its four snapshot rows are deprecated). Alibaba rows without a
+  `canonical_model_id` are accepted only under the explicit `qwen`/`tongyi`
+  prefixes; other unattributable rows are counted and dropped, not guessed.
+- Creator `pricing.source` is the official pricing page for DeepSeek and the
+  models.dev official-provider row for the other 14 creators with models. It is
+  not a reseller quote, but it is also not a per-creator official-page adapter;
+  adding those adapters is later work.
 - `baidu` is absent from the upstream provider list, so the curated mainstream
   config has no Baidu id; do not add a placeholder id.
 - If an upstream changes shape in a way this builder cannot interpret, the

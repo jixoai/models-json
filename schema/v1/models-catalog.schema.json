@@ -53,18 +53,40 @@
       "required": ["policy", "windowMonths", "cutoffDate", "mainstreamConfig", "mainstreamProviders"],
       "properties": {
         "policy": {
-          "const": "mainstream-or-recent",
-          "description": "Selection policy: model provider is mainstream, or effective date is inside the trailing window."
+          "enum": ["mainstream-or-recent", "top-per-provider"],
+          "description": "Selection policy. mainstream-or-recent keeps a curated provider or a model inside the trailing window; top-per-provider keeps the newest N rows per provider and uses windowMonths/cutoffDate only as audit context (null under that policy)."
         },
         "windowMonths": {
-          "type": "integer",
+          "type": ["integer", "null"],
           "minimum": 1,
-          "description": "Size of the trailing recency window in calendar months (12 in the published config)."
+          "description": "Trailing recency window in calendar months for mainstream-or-recent; null for top-per-provider."
         },
         "cutoffDate": {
-          "type": "string",
+          "type": ["string", "null"],
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "Inclusive lower bound of the recent window: asOf minus windowMonths."
+          "description": "Inclusive lower bound of the recent window for mainstream-or-recent; null for top-per-provider."
+        },
+        "topPerProvider": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of newest dated models per provider under top-per-provider."
+        },
+        "ranking": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deterministic ranking rule under top-per-provider."
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["candidates", "included", "excludedNoDate", "excludedFuture", "excludedBeyondTop"],
+          "properties": {
+            "candidates": { "type": "integer", "minimum": 0 },
+            "included": { "type": "integer", "minimum": 0 },
+            "excludedNoDate": { "type": "integer", "minimum": 0 },
+            "excludedFuture": { "type": "integer", "minimum": 0 },
+            "excludedBeyondTop": { "type": "integer", "minimum": 0 }
+          }
         },
         "mainstreamConfig": {
           "type": "string",
