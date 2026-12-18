@@ -953,6 +953,27 @@ const OPENROUTER_OUTPUT_KIND = {
   rerank: 'systemone',
 };
 
+function openRouterName(record) {
+  return String(record.name || '') + ' ' + String(record.id || '').toLowerCase();
+}
+
+function isOpenRouterAsr(record) {
+  return /asr|transcrib|scribe|whisper|filetrans|universal-|nova-3|\bstt\b|voice-transcribe/.test(openRouterName(record).toLowerCase());
+}
+
+function isOpenRouterRealtime(record) {
+  const text = openRouterName(record).toLowerCase();
+  if (isOpenRouterAsr(record)) return false;
+  if (/tts|speech-2/.test(text) && !/realtime/.test(text)) return false;
+  return /realtime|\blive\b|conversational|duplex|grok[- ]voice/.test(text);
+}
+
+function isOpenRouterTts(record) {
+  const text = openRouterName(record).toLowerCase();
+  if (isOpenRouterAsr(record) || isOpenRouterRealtime(record)) return false;
+  return /tts|speech|voice|audio|music|voicedesign/.test(text);
+}
+
 function openRouterModalities(record, label) {
   const mapModality = (value) => (value === 'file' ? 'pdf' : value);
   const allowed = new Set(['text', 'image', 'audio', 'video', 'pdf']);
@@ -965,9 +986,12 @@ function openRouterModalities(record, label) {
 }
 
 function kindFromOpenRouter(record, modalities) {
-  for (const out of record.outputModalities || []) {
-    if (OPENROUTER_OUTPUT_KIND[out]) return OPENROUTER_OUTPUT_KIND[out];
-  }
+  const outputs = record.outputModalities || [];
+  if (outputs.includes('video')) return 'video';
+  if (outputs.includes('image')) return 'image';
+  if (outputs.includes('rerank')) return 'systemone';
+  if (isOpenRouterRealtime(record)) return 'realtime';
+  if (outputs.includes('audio')) return 'audio';
   if (modalities.input.includes('audio') && !modalities.output.includes('audio')) return 'audio';
   return 'llm';
 }
@@ -1054,7 +1078,7 @@ function buildOpenRouterModel({ creator, record, provenance }) {
     family: null,
     kind,
     subcategories: deriveSubcategories(kind, {
-      type: kind === 'audio' && !modalities.output.includes('audio') ? 'transcription' : undefined,
+      type: kind === 'audio' ? (isOpenRouterAsr(record) ? 'transcription' : isOpenRouterTts(record) ? 'speech' : undefined) : undefined,
       modalities,
       reasoning,
     }),
