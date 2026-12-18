@@ -1,10 +1,10 @@
 {
-  "codeHead": "2afdcfad81647915c8ae7d79aeb7c0f3058351c6",
+  "codeHead": "f0c5ae43e9bdf518556c0a4d25fab2f1c30c833e",
   "baseUrl": "http://127.0.0.1:13681",
   "buildCommand": "pnpm --prefix site-v2 build",
-  "artifactHash": "a11f615fe3ad20b799f89ecb7bd084cfa3f5417598497183e4283ecb93b31f92",
+  "artifactHash": "c76ca4c96003f2da252ea7fd46265207814d3851b5724b0c975a72c5db632d7c",
   "deviceScaleFactor": 2,
-  "generatedAt": "2026-12-16T19:39:26.477Z",
+  "generatedAt": "2026-12-18T05:48:41.345Z",
   "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "matrix": {
     "routes": [
@@ -33,8 +33,8 @@
       "width": 1280,
       "height": 900,
       "file": "home-light-1280.png",
-      "bytes": 1150318,
-      "sha256": "464ddd76a3ae13bdb14bd5418f05d4de756503073cf23b003d79740629494e7d"
+      "bytes": 1065765,
+      "sha256": "0c221c105119552a0e4e648a32bf64ad341f17ba36d3560476954f65205e502b"
     },
     {
       "route": "browse",
@@ -43,8 +43,8 @@
       "width": 1280,
       "height": 900,
       "file": "browse-light-1280.png",
-      "bytes": 1099693,
-      "sha256": "001381ff3f8c60fa881e971049d0c999c9cdd77f5e4f387c8fa52fdae0488d43"
+      "bytes": 1074952,
+      "sha256": "c6eaa2c9c27cbe4195be7a25386350ac75c01914e593fa1052ca4a0339adaa78"
     },
     {
       "route": "detail",
@@ -53,8 +53,8 @@
       "width": 1280,
       "height": 900,
       "file": "detail-light-1280.png",
-      "bytes": 671493,
-      "sha256": "d1c84425e444532cae6f83ee9d256cbee1d4c040cbd8a5b2b12eecba87977c3c"
+      "bytes": 582705,
+      "sha256": "e4b47957db9a3c785730ff5eadefc10e28ad9d19f1e16916431faeb8e71a7700"
     },
     {
       "route": "calculator",
@@ -63,8 +63,8 @@
       "width": 1280,
       "height": 900,
       "file": "calculator-light-1280.png",
-      "bytes": 895765,
-      "sha256": "a704a186c855e16486b84be601ed59cb8d2dc0c80d9093b1bc37360cb795bbfc"
+      "bytes": 1089768,
+      "sha256": "8639cee73a6f06e60369aa387b23cfff0ff6b9baa8737604fe612167c8bb349c"
     },
     {
       "route": "home",
@@ -73,8 +73,8 @@
       "width": 1280,
       "height": 900,
       "file": "home-dark-1280.png",
-      "bytes": 842464,
-      "sha256": "25ad099b9aff2e9440cf5a670bb9a329a3083606df735e9f45851d4a05461f0c"
+      "bytes": 780438,
+      "sha256": "c2e1a6fa862d8c0b849650da9b57766019f236bee412b604be0b431b7850ad27"
     },
     {
       "route": "browse",
@@ -83,8 +83,8 @@
       "width": 1280,
       "height": 900,
       "file": "browse-dark-1280.png",
-      "bytes": 791505,
-      "sha256": "6d5f32026d7a31a5d54d12a37cb3fc4e308857d53c80eb605ab1d26062ae7d53"
+      "bytes": 728555,
+      "sha256": "b55181307672debdcd585d5d7fb63e9165743b356eaa890543c0cdf7cf9aed3a"
     },
     {
       "route": "detail",
@@ -93,8 +93,8 @@
       "width": 1280,
       "height": 900,
       "file": "detail-dark-1280.png",
-      "bytes": 475100,
-      "sha256": "500c64b15656d8d22f03b63e314f9a7fa0692b7766d5110b895ec10383b65bc9"
+      "bytes": 425775,
+      "sha256": "8b357cb77cdb6d5ff29c35b7b59aa7f76552f84dbb89f08eced64c32a08e8216"
     },
     {
       "route": "calculator",
@@ -103,8 +103,8 @@
       "width": 1280,
       "height": 900,
       "file": "calculator-dark-1280.png",
-      "bytes": 650308,
-      "sha256": "263674c782dbf74012b2229c0046c4b5f5d5ee2ecb505e711ecb01fe4d8ee809"
+      "bytes": 839772,
+      "sha256": "f7ddf5a55b2a5b925719b422f94e62e876a41606bbd8c9b82e72a0ec1419a9c5"
     },
     {
       "route": "home",
@@ -113,8 +113,8 @@
       "width": 390,
       "height": 844,
       "file": "home-light-390.png",
-      "bytes": 960138,
-      "sha256": "b7ea1b35fbb045e8608983abdf928773bfb50bddb7590c1ed711bcc632e966d0"
+      "bytes": 933747,
+      "sha256": "7cb2e9215bcae5052b0ddedbfa1dc66b6c75c347d9ba5245fec6b8fd85d25e33"
     },
     {
       "route": "browse",
@@ -123,8 +123,8 @@
       "width": 390,
       "height": 844,
       "file": "browse-light-390.png",
-      "bytes": 1360412,
-      "sha256": "dc79e8ca3cd2dd941a1a68939a0a0fa428ac839df88d0f3c64f936c0c30ac5f7"
+      "bytes": 1375269,
+      "sha256": "2d32e7ea8ae3b046d59a1542e027a928fc4d5e7aa1ce8324ef79b704e2965050"
     },
     {
       "route": "detail",
@@ -133,8 +133,8 @@
       "width": 390,
       "height": 844,
       "file": "detail-light-390.png",
-      "bytes": 500553,
-      "sha256": "8b1d52d5c79c0259e0de61f8271bb6451faeb65748962c6a1e7540aa389e0d46"
+      "bytes": 457525,
+      "sha256": "d0b00a332f485da2fa325c7207fe1b688117c736d0ba56a88b2fb6ea4d3227ef"
     },
     {
       "route": "calculator",
@@ -143,8 +143,8 @@
       "width": 390,
       "height": 844,
       "file": "calculator-light-390.png",
-      "bytes": 697908,
-      "sha256": "1e9bd73bdab763e989eb2dfeca1d67efffb6c92d475d469071ff43bb0bb62915"
+      "bytes": 966712,
+      "sha256": "4209060319e0d74a27965a5306c1c27da0bc43003f44c9348f581742e7d663d6"
     },
     {
       "route": "home",
@@ -153,8 +153,8 @@
       "width": 390,
       "height": 844,
       "file": "home-dark-390.png",
-      "bytes": 763065,
-      "sha256": "4c24b164693a3e8f11e8e08100709f17ed1c954a61563329f4fb77dd241aee2c"
+      "bytes": 692363,
+      "sha256": "8133dc67a2c70241b00c5ba8cc3e55703e4a6323b59e12356b3a382fd04577a3"
     },
     {
       "route": "browse",
@@ -163,8 +163,8 @@
       "width": 390,
       "height": 844,
       "file": "browse-dark-390.png",
-      "bytes": 1117228,
-      "sha256": "79806dd1fb19c694b09cff1183ee837eada31d4a7e89515e43d057b54fca5105"
+      "bytes": 1011640,
+      "sha256": "348f3995adb414d4b8c6240840ade53fde1ccb95e90a322f94a6b7f7bf828a1c"
     },
     {
       "route": "detail",
@@ -173,8 +173,8 @@
       "width": 390,
       "height": 844,
       "file": "detail-dark-390.png",
-      "bytes": 391525,
-      "sha256": "6ed72f443b8efc80d5018eb49defa1ca9ebb54f444bd61a70ec0c015e7746f0e"
+      "bytes": 346489,
+      "sha256": "fcc7e014e0711ab2579de095d875339c210d72bbdfa9bf5dbbc4b076c8088c4b"
     },
     {
       "route": "calculator",
@@ -183,8 +183,8 @@
       "width": 390,
       "height": 844,
       "file": "calculator-dark-390.png",
-      "bytes": 548828,
-      "sha256": "b7efff9648291c4350222cbb848915d0dafff7b1aba429625a24528486742c87"
+      "bytes": 730582,
+      "sha256": "a9baf965b4edbbbb6aeb2932077b5b2ef9e73f21edd402b9ff2b823fc94b0385"
     }
   ],
   "consoleErrors": [],
