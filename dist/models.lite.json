@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/v1/models-catalog.schema.json",
   "schemaVersion": "1",
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "selection": {
     "policy": "top-per-provider",
     "windowMonths": null,
@@ -34,11 +34,11 @@
       "zhipuai"
     ],
     "counts": {
-      "candidates": 10399,
+      "candidates": 10462,
       "included": 924,
       "excludedNoDate": 41,
       "excludedFuture": 0,
-      "excludedBeyondTop": 9434
+      "excludedBeyondTop": 9497
     }
   },
   "sources": [
@@ -46,8 +46,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "3c45095889a2f8a7d5b4672cdbbbc38287acf2e5994d7c80c8699f2ec8563180",
-      "bytes": 7096962,
+      "sha256": "736f86fc4f151affbc95817b03ed1075bc931b8fb00d87e02c96aafec95c329a",
+      "bytes": 7142071,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
     },
@@ -55,8 +55,8 @@
       "id": "openrouter-models-json",
       "url": "https://raw.githubusercontent.com/kj-9/openrouter-models-json/main/models.json",
       "status": "available",
-      "sha256": "0a0bf462f45e3ffc8667a9a68f42fac8663ec00ccd16ee5333980c258b77c7d6",
-      "bytes": 1398909,
+      "sha256": "644666dc9a01853304bb2250db2da013bfd834388204582d25b82bc4d1423e4f",
+      "bytes": 1402119,
       "license": null,
       "licenseUrl": null
     }
@@ -3601,9 +3601,9 @@
     },
     {
       "provider": "abacus",
-      "id": "gemini-3.7-flash",
-      "displayName": "Gemini 3.7 Flash",
-      "family": "gemini-flash",
+      "id": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "family": "gemini",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3615,8 +3615,8 @@
           "input": [
             "text",
             "image",
-            "audio",
-            "video"
+            "video",
+            "audio"
           ],
           "output": [
             "text"
@@ -3628,28 +3628,28 @@
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
-        "temperature": true,
+        "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": "2026-03",
-        "releaseDate": "2026-08-13",
-        "lastUpdated": "2026-08-13",
+        "releaseDate": "2026-11-18",
+        "lastUpdated": "2026-11-18",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.75,
-          "output": 3.75,
-          "cacheRead": 0.075
+          "input": 3,
+          "output": 15,
+          "cacheRead": 0.15
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.75,
-            "output": 3.75,
-            "cache_read": 0.075
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.15
           }
         }
       },
@@ -3659,9 +3659,9 @@
     },
     {
       "provider": "abacus",
-      "id": "grok-4.6",
-      "displayName": "Grok 4.6",
-      "family": "grok",
+      "id": "gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "family": "gpt-astra",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3678,34 +3678,34 @@
             "text"
           ]
         },
-        "contextWindow": 500000,
-        "maxOutput": 32768,
+        "contextWindow": 1000000,
+        "maxOutput": 128000,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
-        "temperature": true,
+        "temperature": false,
         "openWeights": false,
-        "knowledgeCutoff": "2026-02-01",
-        "releaseDate": "2026-08-12",
-        "lastUpdated": "2026-08-12",
+        "knowledgeCutoff": "2026-05-18",
+        "releaseDate": "2026-12-11",
+        "lastUpdated": "2026-12-11",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 2,
-          "output": 6,
-          "cacheRead": 0.5
+          "input": 8,
+          "output": 40,
+          "cacheRead": 0.4
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 2,
-            "output": 6,
-            "cache_read": 0.5
+            "input": 8,
+            "output": 40,
+            "cache_read": 0.4
           }
         }
       },
@@ -3715,22 +3715,18 @@
     },
     {
       "provider": "abacus",
-      "id": "muse-spark-1.2",
-      "displayName": "Muse Spark 1.2",
-      "family": "muse-spark",
+      "id": "us.amazon.ergo-1.0",
+      "displayName": "Ergo 1.0",
+      "family": "ergo",
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning",
-        "vision"
+        "reasoning"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text",
-            "image",
-            "audio",
-            "video"
+            "text"
           ],
           "output": [
             "text"
@@ -3741,29 +3737,29 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-08-05",
-        "lastUpdated": "2026-08-05",
+        "attachment": false,
+        "temperature": false,
+        "openWeights": true,
+        "knowledgeCutoff": "2026-05",
+        "releaseDate": "2026-12-01",
+        "lastUpdated": "2026-12-01",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 1.25,
-          "output": 4.25,
-          "cacheRead": 0.15
+          "input": 1.1,
+          "output": 3.3,
+          "cacheRead": 0.033
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 1.25,
-            "output": 4.25,
-            "cache_read": 0.15
+            "input": 1.1,
+            "output": 3.3,
+            "cache_read": 0.033
           }
         }
       },
@@ -6581,9 +6577,9 @@
     },
     {
       "provider": "alibaba-cn",
-      "id": "MiniMax/MiniMax-M4",
-      "displayName": "MiniMax-M4",
-      "family": "minimax-m",
+      "id": "deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -6594,41 +6590,40 @@
         "modalities": {
           "input": [
             "text",
-            "image",
-            "video"
+            "image"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 1048576,
-        "maxOutput": 262144,
+        "contextWindow": 1000000,
+        "maxOutput": 393216,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-03",
-        "lastUpdated": "2026-12-03",
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.748432,
-          "output": 2.99373,
-          "cacheRead": 0.044906
+          "input": 0.298429,
+          "output": 1.193717,
+          "cacheRead": 0.005969
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.748432,
-            "output": 2.99373,
-            "cache_read": 0.044906
+            "input": 0.298429,
+            "output": 1.193717,
+            "cache_read": 0.005969
           }
         }
       },
@@ -12219,60 +12214,6 @@
     },
     {
       "provider": "chutes",
-      "id": "Amazon-FMR/Ergo-TEE",
-      "displayName": "Ergo TEE",
-      "family": "ergo",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 131072,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": false,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": "2026-05",
-        "releaseDate": "2026-12-01",
-        "lastUpdated": "2026-12-01",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.85,
-          "output": 2.65,
-          "cacheRead": 0.028475
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.85,
-            "output": 2.65,
-            "cache_read": 0.028475
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "chutes",
       "id": "Qwen/Qwen4-35B-A3B-TEE",
       "displayName": "Qwen4 35B A3B TEE",
       "family": "qwen",
@@ -12309,17 +12250,73 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.029,
-          "output": 0.175,
-          "cacheRead": 0.00145
+          "input": 0.036,
+          "output": 0.22,
+          "cacheRead": 0.0018
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.029,
-            "output": 0.175,
-            "cache_read": 0.00145
+            "input": 0.036,
+            "output": 0.22,
+            "cache_read": 0.0018
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "chutes",
+      "id": "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+      "displayName": "DeepSeek V4.1 Flash 1214 UNCENSORED TEE",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.32,
+          "output": 1.28,
+          "cacheRead": 0.0448
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.32,
+            "output": 1.28,
+            "cache_read": 0.0448
           }
         }
       },
@@ -13740,55 +13737,6 @@
     },
     {
       "provider": "concentrate",
-      "id": "clef-2",
-      "displayName": "Clef 2",
-      "family": "clef",
-      "kind": "systemone",
-      "subcategories": [],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 65536,
-        "maxOutput": 0,
-        "reasoning": false,
-        "toolCall": false,
-        "structuredOutput": true,
-        "attachment": false,
-        "temperature": false,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-11",
-        "lastUpdated": "2026-12-11",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.24,
-          "output": 0
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.24,
-            "output": 0
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "concentrate",
       "id": "deepseek-v4-1-flash-1214",
       "displayName": "DeepSeek V4.1 Flash 1214",
       "family": "deepseek-flash",
@@ -13836,6 +13784,56 @@
             "input": 0.3,
             "output": 1.2,
             "cache_read": 0.007
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "concentrate",
+      "id": "jev-1.16.0",
+      "displayName": "Jev 1.16",
+      "family": "jev",
+      "kind": "systemone",
+      "subcategories": [],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 64000,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-16",
+        "lastUpdated": "2026-12-16",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.021,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.021,
+            "output": 0
           }
         }
       },
@@ -14163,16 +14161,16 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.204,
-          "output": 0.613,
+          "input": 0.213,
+          "output": 0.637,
           "cacheRead": 0.006
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.204,
-            "output": 0.613,
+            "input": 0.213,
+            "output": 0.637,
             "cache_read": 0.006
           }
         }
@@ -14279,7 +14277,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0.057,
-          "output": 0.345,
+          "output": 0.346,
           "cacheRead": 0.003
         },
         "tiers": [],
@@ -14287,7 +14285,7 @@
         "raw": {
           "modelsDev": {
             "input": 0.057,
-            "output": 0.345,
+            "output": 0.346,
             "cache_read": 0.003
           }
         }
@@ -14559,6 +14557,62 @@
     },
     {
       "provider": "crusoe",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 384000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.29,
+          "output": 1.2,
+          "cacheRead": 0.007
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.29,
+            "output": 1.2,
+            "cache_read": 0.007
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "crusoe",
       "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
       "displayName": "Nemotron 3.5 Super VL 120B A12B",
       "family": "nemotron-super",
@@ -14606,62 +14660,6 @@
             "input": 0.1,
             "output": 0.4,
             "cache_read": 0.08
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "crusoe",
-      "id": "zai-org/GLM-5.3-Flash",
-      "displayName": "GLM-5.3-Flash",
-      "family": "glm-flash",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 131072,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-08-26",
-        "lastUpdated": "2026-08-26",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.15,
-          "output": 0.5,
-          "cacheRead": 0.03
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.15,
-            "output": 0.5,
-            "cache_read": 0.03
           }
         }
       },
@@ -16614,94 +16612,6 @@
     },
     {
       "provider": "edenai",
-      "id": "gpt-6-luna-healthcare",
-      "displayName": "GPT-6 Luna Healthcare",
-      "family": "gpt-luna",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 922000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": "2026-05-18",
-        "releaseDate": "2026-12-11",
-        "lastUpdated": "2026-12-11",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.1,
-          "output": 0.5,
-          "cacheRead": 0.01,
-          "cacheWrite": 0.125
-        },
-        "tiers": [
-          {
-            "minContextTokens": 272000,
-            "baseline": {
-              "input": 0.2,
-              "output": 0.75,
-              "cacheRead": 0.02,
-              "cacheWrite": 0.25
-            },
-            "source": "models.dev"
-          }
-        ],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.1,
-            "output": 0.5,
-            "cache_read": 0.01,
-            "cache_write": 0.125,
-            "tiers": [
-              {
-                "input": 0.2,
-                "output": 0.75,
-                "cache_read": 0.02,
-                "cache_write": 0.25,
-                "tier": {
-                  "type": "context",
-                  "size": 272000
-                }
-              }
-            ],
-            "context_over_200k": {
-              "input": 0.2,
-              "output": 0.75,
-              "cache_read": 0.02,
-              "cache_write": 0.25
-            }
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "edenai",
       "id": "minimax-m4-highspeed",
       "displayName": "MiniMax-M4-Highspeed",
       "family": "minimax-m",
@@ -16756,9 +16666,9 @@
     },
     {
       "provider": "edenai",
-      "id": "~deepseek-flash-latest",
-      "displayName": "DeepSeek Flash Latest (DeepSeek V4.1 Flash 1214)",
-      "family": "deepseek-flash",
+      "id": "mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "family": "mistral-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -16776,33 +16686,89 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 384000,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-12-14",
-        "lastUpdated": "2026-12-14",
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.098,
-          "output": 0.294,
-          "cacheRead": 0.00294
+          "input": 0.084,
+          "output": 0.24,
+          "cacheRead": 0.01
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.098,
-            "output": 0.294,
-            "cache_read": 0.00294
+            "input": 0.084,
+            "output": 0.24,
+            "cache_read": 0.01
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "edenai",
+      "id": "mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "family": "mistral-nano",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.042,
+          "output": 0.12,
+          "cacheRead": 0.005
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.042,
+            "output": 0.12,
+            "cache_read": 0.005
           }
         }
       },
@@ -17478,9 +17444,9 @@
     },
     {
       "provider": "ezkielyna",
-      "id": "deepseek-v4.1-flash",
-      "displayName": "DeepSeek V4.1 Flash",
-      "family": "deepseek-flash",
+      "id": "gemini-4-carbon",
+      "displayName": "Gemini 4 Carbon",
+      "family": "gemini",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -17491,40 +17457,43 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "video",
+            "audio",
+            "pdf"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 1000000,
-        "maxOutput": 384000,
+        "contextWindow": 1048576,
+        "maxOutput": 32768,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-09-10",
-        "lastUpdated": "2026-09-10",
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": "2026-03",
+        "releaseDate": "2026-11-10",
+        "lastUpdated": "2026-11-10",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.04,
-          "output": 0.16,
-          "cacheRead": 0.0054
+          "input": 0.6,
+          "output": 3,
+          "cacheRead": 0.03
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.04,
-            "output": 0.16,
-            "cache_read": 0.0054
+            "input": 0.6,
+            "output": 3,
+            "cache_read": 0.03
           }
         }
       },
@@ -17534,9 +17503,68 @@
     },
     {
       "provider": "ezkielyna",
-      "id": "glm-5.3-flash",
-      "displayName": "GLM-5.3-Flash",
-      "family": "glm-flash",
+      "id": "gemini-4-hydrogen",
+      "displayName": "Gemini 4 Hydrogen",
+      "family": "gemini",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": "2026-03",
+        "releaseDate": "2026-11-12",
+        "lastUpdated": "2026-11-12",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.45,
+          "output": 2.25,
+          "cacheRead": 0.0225
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.45,
+            "output": 2.25,
+            "cache_read": 0.0225
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "ezkielyna",
+      "id": "qwen4-max",
+      "displayName": "Qwen4 Max",
+      "family": "qwen-max",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -17556,90 +17584,33 @@
           ]
         },
         "contextWindow": 1000000,
-        "maxOutput": 131072,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
         "temperature": true,
-        "openWeights": true,
+        "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-08-26",
-        "lastUpdated": "2026-08-26",
+        "releaseDate": "2026-11-16",
+        "lastUpdated": "2026-11-16",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.5,
-          "cacheRead": 0.03
+          "input": 3.62,
+          "output": 10.86,
+          "cacheRead": 0.181
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.5,
-            "cache_read": 0.03
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "ezkielyna",
-      "id": "step-5-preview",
-      "displayName": "Step 5 Preview",
-      "family": "step",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 65536,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-09-16",
-        "lastUpdated": "2026-09-20",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.4579,
-          "output": 1.236,
-          "cacheRead": 0.04579
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.4579,
-            "output": 1.236,
-            "cache_read": 0.04579
+            "input": 3.62,
+            "output": 10.86,
+            "cache_read": 0.181
           }
         }
       },
@@ -17965,8 +17936,8 @@
     },
     {
       "provider": "fireworks-ai",
-      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot",
-      "displayName": "DeepSeek V4.1 Flash 1214 Spot",
+      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
+      "displayName": "DeepSeek V4.1 Flash 1214 Flex",
       "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
@@ -18002,16 +17973,16 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0.075,
-          "output": 0.3,
-          "cacheRead": 0.0015
+          "output": 0.6,
+          "cacheRead": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
             "input": 0.075,
-            "output": 0.3,
-            "cache_read": 0.0015
+            "output": 0.6,
+            "cache_read": 0
           }
         }
       },
@@ -18021,8 +17992,8 @@
     },
     {
       "provider": "fireworks-ai",
-      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
-      "displayName": "DeepSeek V4.1 Flash 1214 Ultra-fast",
+      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot",
+      "displayName": "DeepSeek V4.1 Flash 1214 Flex Spot",
       "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
@@ -18051,23 +18022,23 @@
         "knowledgeCutoff": "2025-05",
         "releaseDate": "2026-12-14",
         "lastUpdated": "2026-12-14",
-        "status": "beta"
+        "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.375,
-          "output": 1.5,
-          "cacheRead": 0.0075
+          "input": 0.0375,
+          "output": 0.3,
+          "cacheRead": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.375,
-            "output": 1.5,
-            "cache_read": 0.0075
+            "input": 0.0375,
+            "output": 0.3,
+            "cache_read": 0
           }
         }
       },
@@ -20756,51 +20727,54 @@
     },
     {
       "provider": "hetzner",
-      "id": "zai-org/GLM-5.3",
-      "displayName": "GLM-5.3",
-      "family": "glm",
+      "id": "Qwen/Qwen4-35B-A3B",
+      "displayName": "Qwen4 35B-A3B",
+      "family": "qwen",
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image",
+            "video"
           ],
           "output": [
             "text"
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 131072,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
-        "attachment": false,
+        "attachment": true,
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-08-14",
-        "lastUpdated": "2026-08-14",
+        "releaseDate": "2026-12-04",
+        "lastUpdated": "2026-12-04",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.74,
-          "output": 2.97,
-          "cacheRead": 0.186
+          "input": 0.065,
+          "output": 0.389,
+          "cacheRead": 0.012
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.74,
-            "output": 2.97,
-            "cache_read": 0.186
+            "input": 0.065,
+            "output": 0.389,
+            "cache_read": 0.012
           }
         }
       },
@@ -21056,7 +21030,7 @@
             "text"
           ]
         },
-        "contextWindow": 1000000,
+        "contextWindow": 1048576,
         "maxOutput": 393216,
         "reasoning": true,
         "toolCall": true,
@@ -21690,17 +21664,17 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.67,
-          "output": 2.2,
-          "cacheRead": 0.02
+          "input": 0.78,
+          "output": 2.34,
+          "cacheRead": 0.02574
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.67,
-            "output": 2.2,
-            "cache_read": 0.02
+            "input": 0.78,
+            "output": 2.34,
+            "cache_read": 0.02574
           }
         }
       },
@@ -21746,17 +21720,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.045,
-          "output": 0.268,
-          "cacheRead": 0.0023
+          "input": 0.02,
+          "output": 0.15
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.045,
-            "output": 0.268,
-            "cache_read": 0.0023
+            "input": 0.02,
+            "output": 0.15
           }
         }
       },
@@ -22485,18 +22457,20 @@
     },
     {
       "provider": "inceptron",
-      "id": "zai-org/GLM-5.3",
-      "displayName": "GLM 5.3",
-      "family": "glm",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "output": [
             "text"
@@ -22507,30 +22481,30 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
-        "attachment": false,
+        "attachment": true,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-08-14",
-        "lastUpdated": "2026-08-14",
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.8,
-          "output": 2.665,
-          "cacheRead": 0.0974,
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.003,
           "cacheWrite": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.8,
-            "output": 2.665,
-            "cache_read": 0.0974,
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.003,
             "cache_write": 0
           }
         }
@@ -22575,7 +22549,7 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.13,
+          "input": 0.15,
           "output": 0.5,
           "cacheRead": 0.03,
           "cacheWrite": 0
@@ -22584,7 +22558,7 @@
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.13,
+            "input": 0.15,
             "output": 0.5,
             "cache_read": 0.03,
             "cache_write": 0
@@ -25725,9 +25699,9 @@
     },
     {
       "provider": "kilo",
-      "id": "quiverai/arrow-2.5",
-      "displayName": "Arrow 2.5",
-      "family": "arrow",
+      "id": "mistralai/mistral-5-flash",
+      "displayName": "Mistral: Mistral 5 Flash",
+      "family": "mistral-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -25744,38 +25718,34 @@
             "text"
           ]
         },
-        "contextWindow": 131072,
-        "maxOutput": 65536,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "attachment": true,
-        "temperature": true,
-        "openWeights": false,
+        "temperature": false,
+        "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-15",
-        "lastUpdated": "2026-12-15",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0,
-          "reasoning": 0
+          "input": 0.21,
+          "output": 0.6,
+          "cacheRead": 0.025
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0,
-            "output": 0,
-            "reasoning": 0,
-            "cache_read": 0,
-            "cache_write": 0
+            "input": 0.21,
+            "output": 0.6,
+            "cache_read": 0.025
           }
         }
       },
@@ -25785,9 +25755,9 @@
     },
     {
       "provider": "kilo",
-      "id": "quiverai/arrow-2.5-telos",
-      "displayName": "Arrow 2.5 Telos",
-      "family": "arrow",
+      "id": "mistralai/mistral-5-nano",
+      "displayName": "Mistral: Mistral 5 Nano",
+      "family": "mistral-nano",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -25804,38 +25774,34 @@
             "text"
           ]
         },
-        "contextWindow": 131072,
-        "maxOutput": 125000,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "attachment": true,
-        "temperature": true,
-        "openWeights": false,
+        "temperature": false,
+        "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-15",
-        "lastUpdated": "2026-12-15",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 6,
-          "output": 30,
-          "cacheRead": 0.6,
-          "cacheWrite": 7.5,
-          "reasoning": 0
+          "input": 0.105,
+          "output": 0.3,
+          "cacheRead": 0.0125
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 6,
-            "output": 30,
-            "reasoning": 0,
-            "cache_read": 0.6,
-            "cache_write": 7.5
+            "input": 0.105,
+            "output": 0.3,
+            "cache_read": 0.0125
           }
         }
       },
@@ -27716,125 +27682,9 @@
     },
     {
       "provider": "llmgateway",
-      "id": "deepseek-v4.1-flash-1214",
-      "displayName": "DeepSeek V4.1 Flash 1214",
-      "family": "deepseek-flash",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1050000,
-        "maxOutput": 384000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": false,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-12-14",
-        "lastUpdated": "2026-12-14",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.003
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.003
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "llmgateway",
-      "id": "gpt-6.3-astra",
-      "displayName": "GPT-6.3 Astra",
-      "family": "gpt-astra",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf",
-            "audio"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1050000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": "2026-05-18",
-        "releaseDate": "2026-12-11",
-        "lastUpdated": "2026-12-11",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 8,
-          "output": 40,
-          "cacheRead": 0.4,
-          "cacheWrite": 10
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 8,
-            "output": 40,
-            "cache_read": 0.4,
-            "cache_write": 10
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "llmgateway",
-      "id": "kimi-k3.1-pro-cyber",
-      "displayName": "Kimi K3.1 Pro Cyber",
-      "family": "kimi-pro",
+      "id": "deepseek-v4.1-flash-1214-abliterated",
+      "displayName": "DeepSeek V4.1 Flash 1214 Abliterated",
+      "family": "deepseek",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -27860,25 +27710,25 @@
         "temperature": true,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-08",
-        "lastUpdated": "2026-12-08",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.2
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.03
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 2,
-            "output": 10,
-            "cache_read": 0.2
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.03
           }
         }
       },
@@ -27887,10 +27737,10 @@
       ]
     },
     {
-      "provider": "llmgateway-providers",
-      "id": "alibaba/deepseek-v4.1-flash-1214",
-      "displayName": "DeepSeek V4.1 Flash 1214 (Alibaba Cloud)",
-      "family": "deepseek-flash",
+      "provider": "llmgateway",
+      "id": "mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "family": "mistral-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -27907,34 +27757,144 @@
             "text"
           ]
         },
-        "contextWindow": 1000000,
-        "maxOutput": 393216,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.21,
+          "output": 0.6,
+          "cacheRead": 0.025
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.21,
+            "output": 0.6,
+            "cache_read": 0.025
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "llmgateway",
+      "id": "mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "family": "mistral-nano",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.105,
+          "output": 0.3,
+          "cacheRead": 0.0125
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.105,
+            "output": 0.3,
+            "cache_read": 0.0125
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "llmgateway-providers",
+      "id": "mistral/mistral-5-flash",
+      "displayName": "Mistral 5 Flash (Mistral AI)",
+      "family": "mistral-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-12-14",
-        "lastUpdated": "2026-12-14",
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.3,
-          "output": 1.2,
-          "cacheRead": 0.006
+          "input": 0.21,
+          "output": 0.6,
+          "cacheRead": 0.025
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
+            "input": 0.21,
+            "output": 0.6,
+            "cache_read": 0.025
           }
         }
       },
@@ -27944,9 +27904,9 @@
     },
     {
       "provider": "llmgateway-providers",
-      "id": "canopywave/deepseek-v4.1-flash-1214",
-      "displayName": "DeepSeek V4.1 Flash 1214 (CanopyWave)",
-      "family": "deepseek-flash",
+      "id": "mistral/mistral-5-nano",
+      "displayName": "Mistral 5 Nano (Mistral AI)",
+      "family": "mistral-nano",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -27963,34 +27923,34 @@
             "text"
           ]
         },
-        "contextWindow": 1000000,
-        "maxOutput": 943718,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "attachment": true,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-12-14",
-        "lastUpdated": "2026-12-14",
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.3,
-          "output": 1.2,
-          "cacheRead": 0.006
+          "input": 0.105,
+          "output": 0.3,
+          "cacheRead": 0.0125
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.006
+            "input": 0.105,
+            "output": 0.3,
+            "cache_read": 0.0125
           }
         }
       },
@@ -28000,8 +27960,8 @@
     },
     {
       "provider": "llmgateway-providers",
-      "id": "canopywave/deepseek-v4.1-flash-latest",
-      "displayName": "DeepSeek V4.1 Flash Latest (CanopyWave)",
+      "id": "morph/deepseek-v4.1-flash-1214-abliterated",
+      "displayName": "DeepSeek V4.1 Flash 1214 Abliterated (morph)",
       "family": "deepseek",
       "kind": "llm",
       "subcategories": [
@@ -28019,17 +27979,17 @@
             "text"
           ]
         },
-        "contextWindow": 1000000,
-        "maxOutput": 943718,
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "attachment": true,
         "temperature": true,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-14",
-        "lastUpdated": "2026-12-14",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
@@ -28038,7 +27998,7 @@
         "baseline": {
           "input": 0.3,
           "output": 1.2,
-          "cacheRead": 0.006
+          "cacheRead": 0.03
         },
         "tiers": [],
         "source": "models.dev",
@@ -28046,7 +28006,7 @@
           "modelsDev": {
             "input": 0.3,
             "output": 1.2,
-            "cache_read": 0.006
+            "cache_read": 0.03
           }
         }
       },
@@ -30672,65 +30632,9 @@
     },
     {
       "provider": "mistral",
-      "id": "deepseek-v4-1-flash-1017",
-      "displayName": "DeepSeek V4.1 Flash 1017",
-      "family": "deepseek-flash",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-10-17",
-        "lastUpdated": "2026-10-17",
-        "status": "beta"
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.3,
-          "output": 1.2,
-          "cacheRead": 0.007
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.007
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "mistral",
-      "id": "mistral-large-4",
-      "displayName": "Mistral Large 4",
-      "family": "mistral-large",
+      "id": "mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "family": "mistral-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -30757,25 +30661,82 @@
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-10-05",
-        "lastUpdated": "2026-10-05",
-        "status": null
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": "beta"
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.7,
-          "output": 2.1,
-          "cacheRead": 0.07
+          "input": 0.21,
+          "output": 0.6,
+          "cacheRead": 0.025
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.7,
-            "output": 2.1,
-            "cache_read": 0.07
+            "input": 0.21,
+            "output": 0.6,
+            "cache_read": 0.025
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "id": "mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "family": "mistral-nano",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": "beta"
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.105,
+          "output": 0.3,
+          "cacheRead": 0.0125
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.105,
+            "output": 0.3,
+            "cache_read": 0.0125
           }
         }
       },
@@ -30823,7 +30784,7 @@
         "baseline": {
           "input": 1.4,
           "output": 4.4,
-          "cacheRead": 0.14
+          "cacheRead": 0.18
         },
         "tiers": [],
         "source": "models.dev",
@@ -30831,7 +30792,7 @@
           "modelsDev": {
             "input": 1.4,
             "output": 4.4,
-            "cache_read": 0.14
+            "cache_read": 0.18
           }
         }
       },
@@ -31619,33 +31580,37 @@
     },
     {
       "provider": "modelscope",
-      "id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
-      "displayName": "Qwen3 30B A3B Thinking 2507",
+      "id": "Qwen/Qwen4-35B-A3B",
+      "displayName": "Qwen4 35B-A3B",
       "family": "qwen",
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image",
+            "video"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 262144,
-        "maxOutput": 32768,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
-        "attachment": false,
+        "structuredOutput": true,
+        "attachment": true,
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2025-07-30",
-        "lastUpdated": "2025-07-30",
+        "releaseDate": "2026-12-04",
+        "lastUpdated": "2026-12-04",
         "status": null
       },
       "pricing": {
@@ -31670,83 +31635,90 @@
     },
     {
       "provider": "modelscope",
-      "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-      "displayName": "Qwen3 Coder 30B A3B Instruct",
-      "family": "qwen-coder",
-      "kind": "llm",
-      "subcategories": [
-        "chat"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 262144,
-        "maxOutput": 65536,
-        "reasoning": false,
-        "toolCall": true,
-        "attachment": false,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2025-07-31",
-        "lastUpdated": "2025-07-31",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0,
-          "output": 0
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0,
-            "output": 0
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "modelscope",
-      "id": "ZhipuAI/GLM-4.6",
-      "displayName": "GLM-4.6",
-      "family": "glm",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "displayName": "DeepSeek V4.1 Flash 1017",
+      "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning"
+        "reasoning",
+        "vision"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 202752,
-        "maxOutput": 98304,
+        "contextWindow": 1000000,
+        "maxOutput": 384000,
         "reasoning": true,
         "toolCall": true,
-        "attachment": false,
+        "structuredOutput": true,
+        "attachment": true,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": "2025-07",
-        "releaseDate": "2025-09-30",
-        "lastUpdated": "2025-09-30",
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-10-17",
+        "lastUpdated": "2026-10-17",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0,
+            "output": 0
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "modelscope",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1000000,
+        "maxOutput": 384000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
@@ -33222,54 +33194,52 @@
     },
     {
       "provider": "nano-gpt",
-      "id": "deepseek/deepseek-v4.1-flash-1214-uncensored",
-      "displayName": "DeepSeek V4.1 Flash 1214 Uncensored",
-      "family": "deepseek",
+      "id": "perplexity/hydra-1-flash",
+      "displayName": "Hydra 1 Flash",
+      "family": null,
       "kind": "llm",
       "subcategories": [
         "chat",
-        "reasoning",
-        "vision"
+        "reasoning"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text",
-            "image"
+            "text"
           ],
           "output": [
             "text"
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 256000,
+        "maxOutput": 32768,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "openWeights": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-15",
-        "lastUpdated": "2026-12-15",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.165,
-          "output": 0.66,
-          "cacheRead": 0.011,
-          "cacheWrite": 0.165
+          "input": 0.15,
+          "output": 0.5,
+          "cacheRead": 0.03,
+          "cacheWrite": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.165,
-            "output": 0.66,
-            "cache_read": 0.011,
-            "cache_write": 0.165
+            "input": 0.15,
+            "output": 0.5,
+            "cache_read": 0.03,
+            "cache_write": 0
           }
         }
       },
@@ -36609,7 +36579,7 @@
       "provider": "openrouter",
       "id": "langchain/raven-1:free",
       "displayName": "raven-1 (free)",
-      "family": null,
+      "family": "raven",
       "kind": "systemone",
       "subcategories": [],
       "capabilities": {
@@ -36625,14 +36595,13 @@
         "maxOutput": 0,
         "reasoning": false,
         "toolCall": false,
-        "structuredOutput": false,
         "attachment": false,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
         "releaseDate": "2026-12-16",
         "lastUpdated": "2026-12-16",
-        "status": null
+        "status": "beta"
       },
       "pricing": {
         "currency": "USD",
@@ -36656,60 +36625,15 @@
     },
     {
       "provider": "openrouter",
-      "id": "levanto/sage2",
-      "displayName": "Sage 2",
-      "family": null,
-      "kind": "systemone",
-      "subcategories": [],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 32768,
-        "maxOutput": 0,
-        "reasoning": false,
-        "toolCall": false,
-        "structuredOutput": false,
-        "attachment": false,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-17",
-        "lastUpdated": "2026-12-17",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.1,
-          "output": 1
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.1,
-            "output": 1
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "openrouter",
-      "id": "perplexity/guardian-1-decider",
-      "displayName": "Guardian 1 Decider",
-      "family": "decider",
-      "kind": "systemone",
-      "subcategories": [],
+      "id": "mistralai/mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "family": "mistral-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -36720,37 +36644,141 @@
             "text"
           ]
         },
-        "contextWindow": 262144,
-        "maxOutput": 0,
-        "reasoning": false,
-        "toolCall": false,
-        "structuredOutput": false,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
         "attachment": true,
         "temperature": false,
-        "openWeights": false,
+        "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-16",
-        "lastUpdated": "2026-12-16",
-        "status": null
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": null,
+        "supportedParameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ]
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.02,
-          "output": 0
+          "input": 0.084,
+          "output": 0.24,
+          "cacheRead": 0.01
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.02,
-            "output": 0
+            "input": 0.084,
+            "output": 0.24,
+            "cache_read": 0.01
+          },
+          "openrouter": {
+            "prompt": "0.000000084",
+            "completion": "0.00000024",
+            "input_cache_read": "0.00000001"
           }
         }
       },
       "sources": [
-        "models.dev"
+        "models.dev",
+        "openrouter-models-json"
+      ]
+    },
+    {
+      "provider": "openrouter",
+      "id": "mistralai/mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "family": "mistral-nano",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
+        "status": null,
+        "supportedParameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ]
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.042,
+          "output": 0.12,
+          "cacheRead": 0.005
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.042,
+            "output": 0.12,
+            "cache_read": 0.005
+          },
+          "openrouter": {
+            "prompt": "0.000000042",
+            "completion": "0.00000012",
+            "input_cache_read": "0.000000005"
+          }
+        }
+      },
+      "sources": [
+        "models.dev",
+        "openrouter-models-json"
       ]
     },
     {
@@ -37045,9 +37073,9 @@
     },
     {
       "provider": "orcarouter",
-      "id": "minimax/minimax-m4",
-      "displayName": "MiniMax-M4",
-      "family": "minimax-m",
+      "id": "deepseek/deepseek-v4.1-flash-1214-free",
+      "displayName": "DeepSeek V4.1 Flash 1214 (free)",
+      "family": "deepseek-flash-free",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -37058,40 +37086,38 @@
         "modalities": {
           "input": [
             "text",
-            "image",
-            "video"
+            "image"
           ],
           "output": [
             "text"
           ]
         },
         "contextWindow": 1000000,
-        "maxOutput": 262144,
+        "maxOutput": 384000,
         "reasoning": true,
         "toolCall": true,
+        "structuredOutput": true,
         "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-03",
-        "lastUpdated": "2026-12-03",
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.8,
-          "output": 3.1,
-          "cacheRead": 0.05
+          "input": 0,
+          "output": 0
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.8,
-            "output": 3.1,
-            "cache_read": 0.05
+            "input": 0,
+            "output": 0
           }
         }
       },
@@ -40854,9 +40880,9 @@
     },
     {
       "provider": "regolo-ai",
-      "id": "gemma4-31b",
-      "displayName": "Gemma 4 31B IT",
-      "family": "gemma",
+      "id": "deepseek-v4.1-flash",
+      "displayName": "DeepSeek V4.1 Flash",
+      "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -40873,32 +40899,32 @@
             "text"
           ]
         },
-        "contextWindow": 100000,
-        "maxOutput": 100000,
+        "contextWindow": 750000,
+        "maxOutput": 96000,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
         "attachment": true,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": "2025-01",
-        "releaseDate": "2026-04-02",
-        "lastUpdated": "2026-04-02",
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-09-10",
+        "lastUpdated": "2026-09-10",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.46,
-          "output": 2.42
+          "input": 0.49,
+          "output": 1.95
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.46,
-            "output": 2.42
+            "input": 0.49,
+            "output": 1.95
           }
         }
       },
@@ -40908,8 +40934,8 @@
     },
     {
       "provider": "regolo-ai",
-      "id": "glm5.2",
-      "displayName": "GLM-5.2",
+      "id": "glm5.3",
+      "displayName": "GLM-5.3",
       "family": "glm",
       "kind": "llm",
       "subcategories": [
@@ -40925,7 +40951,7 @@
             "text"
           ]
         },
-        "contextWindow": 96000,
+        "contextWindow": 750000,
         "maxOutput": 96000,
         "reasoning": true,
         "toolCall": true,
@@ -40934,23 +40960,23 @@
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-06-16",
-        "lastUpdated": "2026-06-16",
+        "releaseDate": "2026-08-14",
+        "lastUpdated": "2026-08-14",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 2.31,
-          "output": 6
+          "input": 2.49,
+          "output": 7.47
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 2.31,
-            "output": 6
+            "input": 2.49,
+            "output": 7.47
           }
         }
       },
@@ -40997,15 +41023,15 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.58,
-          "output": 2.42
+          "input": 0.54,
+          "output": 3.68
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.58,
-            "output": 2.42
+            "input": 0.54,
+            "output": 3.68
           }
         }
       },
@@ -42986,6 +43012,62 @@
     },
     {
       "provider": "saygm",
+      "id": "deepseek-v4.1-flash-1214-tee",
+      "displayName": "DeepSeek V4.1 Flash 1214 TEE",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.35,
+          "output": 1.4,
+          "cacheRead": 0.049
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.35,
+            "output": 1.4,
+            "cache_read": 0.049
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "saygm",
       "id": "ergo-1.0",
       "displayName": "Ergo 1.0",
       "family": "ergo",
@@ -43040,67 +43122,6 @@
     },
     {
       "provider": "saygm",
-      "id": "gemini-4-neon",
-      "displayName": "Gemini 4 Neon",
-      "family": "gemini",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65536,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": "2026-03",
-        "releaseDate": "2026-11-18",
-        "lastUpdated": "2026-11-18",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 2.472,
-          "output": 12.36,
-          "cacheRead": 0.1236,
-          "inputAudio": 2.472
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 2.472,
-            "output": 12.36,
-            "cache_read": 0.1236,
-            "input_audio": 2.472
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "saygm",
       "id": "gpt-6.3-astra",
       "displayName": "GPT-6.3 Astra",
       "family": "gpt-astra",
@@ -43138,19 +43159,19 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 6.592,
-          "output": 32.96,
-          "cacheRead": 0.3296,
-          "cacheWrite": 8.24
+          "input": 7.2512,
+          "output": 36.256,
+          "cacheRead": 0.36256,
+          "cacheWrite": 9.064
         },
         "tiers": [
           {
             "minContextTokens": 272000,
             "baseline": {
-              "input": 13.184,
-              "output": 49.44,
-              "cacheRead": 0.6592,
-              "cacheWrite": 16.48
+              "input": 14.5024,
+              "output": 54.384,
+              "cacheRead": 0.72512,
+              "cacheWrite": 18.128
             },
             "source": "models.dev"
           }
@@ -43158,16 +43179,16 @@
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 6.592,
-            "output": 32.96,
-            "cache_read": 0.3296,
-            "cache_write": 8.24,
+            "input": 7.2512,
+            "output": 36.256,
+            "cache_read": 0.36256,
+            "cache_write": 9.064,
             "tiers": [
               {
-                "input": 13.184,
-                "output": 49.44,
-                "cache_read": 0.6592,
-                "cache_write": 16.48,
+                "input": 14.5024,
+                "output": 54.384,
+                "cache_read": 0.72512,
+                "cache_write": 18.128,
                 "tier": {
                   "type": "context",
                   "size": 272000
@@ -43175,10 +43196,10 @@
               }
             ],
             "context_over_200k": {
-              "input": 13.184,
-              "output": 49.44,
-              "cache_read": 0.6592,
-              "cache_write": 16.48
+              "input": 14.5024,
+              "output": 54.384,
+              "cache_read": 0.72512,
+              "cache_write": 18.128
             }
           }
         }
@@ -43799,9 +43820,9 @@
     },
     {
       "provider": "sensenova",
-      "id": "sensenova-6.8-flash-lite",
-      "displayName": "SenseNova 6.8 Flash Lite",
-      "family": null,
+      "id": "sensenova-6.9-flash",
+      "displayName": "SenseNova 6.9 Flash",
+      "family": "sensenova-flash",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -43818,8 +43839,8 @@
             "text"
           ]
         },
-        "contextWindow": 262144,
-        "maxOutput": 65536,
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -43827,25 +43848,25 @@
         "temperature": true,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-08-11",
-        "lastUpdated": "2026-08-28",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0
+          "input": 0.15,
+          "output": 0.6,
+          "cacheRead": 0.015
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0,
-            "output": 0,
-            "cache_read": 0
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.015
           }
         }
       },
@@ -47441,9 +47462,99 @@
     },
     {
       "provider": "tencent-token-plan-intl",
-      "id": "glm-5.4",
-      "displayName": "GLM-5.4",
-      "family": "glm",
+      "id": "deepseek-v4.1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1000000,
+        "maxOutput": 384000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "tencent-token-plan-intl",
+      "id": "deepseek/deepseek-flash",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1000000,
+        "maxOutput": 384000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "tencent-token-plan-intl",
+      "id": "minimax-m4-highspeed",
+      "displayName": "MiniMax-M4-Highspeed",
+      "family": "minimax-m",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -47462,106 +47573,15 @@
           ]
         },
         "contextWindow": 1000000,
-        "maxOutput": 131072,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
-        "structuredOutput": true,
         "attachment": true,
-        "temperature": true,
+        "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-11-23",
-        "lastUpdated": "2026-11-23",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": null,
-        "tiers": [],
-        "source": null
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "tencent-token-plan-intl",
-      "id": "hy4",
-      "displayName": "Hy4",
-      "family": "hy",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65536,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-11-04",
-        "lastUpdated": "2026-11-04",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": null,
-        "tiers": [],
-        "source": null
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "tencent-token-plan-intl",
-      "id": "hy4-flash",
-      "displayName": "Hy4 flash",
-      "family": "hy-flash",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65536,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-11-16",
-        "lastUpdated": "2026-11-16",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
@@ -48370,12 +48390,13 @@
     },
     {
       "provider": "thinkingmachines",
-      "id": "thinkingmachines/Inkling-2-Mini-Base",
-      "displayName": "Inkling 2 Mini Base",
-      "family": "inkling-mini-base",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:peft:262144:serving",
+      "displayName": "DeepSeek V4.1 Flash 1214",
+      "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
-        "chat"
+        "chat",
+        "reasoning"
       ],
       "capabilities": {
         "modalities": {
@@ -48386,33 +48407,33 @@
             "text"
           ]
         },
-        "contextWindow": 524288,
-        "maxOutput": 65536,
-        "reasoning": false,
-        "toolCall": false,
+        "contextWindow": 262144,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
         "attachment": false,
         "temperature": true,
         "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-11",
-        "lastUpdated": "2026-12-11",
-        "status": null
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": "beta"
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.5,
-          "cacheRead": 0.015
+          "input": 0.35,
+          "output": 1.4,
+          "cacheRead": 0.035
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.5,
-            "cache_read": 0.015
+            "input": 0.35,
+            "output": 1.4,
+            "cache_read": 0.035
           }
         }
       },
@@ -48422,7 +48443,7 @@
     },
     {
       "provider": "thinkingmachines",
-      "id": "thinkingmachines/Inkling-2-Mini-Base:peft:262144",
+      "id": "thinkingmachines/Inkling-2-Mini-Base",
       "displayName": "Inkling 2 Mini Base",
       "family": "inkling-mini-base",
       "kind": "llm",
@@ -48836,6 +48857,62 @@
     },
     {
       "provider": "togetherai",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+      "displayName": "DeepSeek V4.1 Flash 1214 Spot",
+      "family": "deepseek-flash",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 384000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": "2025-05",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.06,
+          "output": 0.24,
+          "cacheRead": 0.0012
+        },
+        "tiers": [],
+        "source": "models.dev",
+        "raw": {
+          "modelsDev": {
+            "input": 0.06,
+            "output": 0.24,
+            "cache_read": 0.0012
+          }
+        }
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "togetherai",
       "id": "stepfun-ai/Step-5",
       "displayName": "Step 5",
       "family": "step",
@@ -48883,62 +48960,6 @@
             "input": 1,
             "output": 2.7,
             "cache_read": 0.1
-          }
-        }
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "togetherai",
-      "id": "thinkingmachines/Inkling-2-Small",
-      "displayName": "Inkling 2 Small",
-      "family": "inkling-small",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 262144,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": "2026-09",
-        "releaseDate": "2026-11-05",
-        "lastUpdated": "2026-11-12",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.3,
-          "output": 1,
-          "cacheRead": 0.03
-        },
-        "tiers": [],
-        "source": "models.dev",
-        "raw": {
-          "modelsDev": {
-            "input": 0.3,
-            "output": 1,
-            "cache_read": 0.03
           }
         }
       },
@@ -51523,11 +51544,15 @@
     },
     {
       "provider": "vercel",
-      "id": "google/gemini-decision-2",
-      "displayName": "Gemini Decision 2",
-      "family": "gemini-decision",
-      "kind": "systemone",
-      "subcategories": [],
+      "id": "mistral/mistral-5-flash",
+      "displayName": "Mistral 5 Flash",
+      "family": "mistral",
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -51539,31 +51564,32 @@
             "text"
           ]
         },
-        "contextWindow": 262144,
-        "maxOutput": 0,
-        "reasoning": false,
-        "toolCall": false,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
+        "reasoning": true,
+        "toolCall": true,
         "attachment": true,
-        "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-15",
-        "lastUpdated": "2026-12-15",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.1,
-          "output": 0
+          "input": 0.21,
+          "output": 0.6,
+          "cacheRead": 0.025
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.1,
-            "output": 0
+            "input": 0.21,
+            "output": 0.6,
+            "cache_read": 0.025
           }
         }
       },
@@ -51573,9 +51599,9 @@
     },
     {
       "provider": "vercel",
-      "id": "quiverai/arrow-2.5",
-      "displayName": "Arrow 2.5",
-      "family": "arrow",
+      "id": "mistral/mistral-5-nano",
+      "displayName": "Mistral 5 Nano",
+      "family": "mistral",
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -51586,36 +51612,39 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "pdf"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 131072,
-        "maxOutput": 65536,
+        "contextWindow": 1048576,
+        "maxOutput": 262144,
         "reasoning": true,
         "toolCall": true,
         "attachment": true,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-15",
-        "lastUpdated": "2026-12-15",
+        "releaseDate": "2026-12-17",
+        "lastUpdated": "2026-12-17",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0,
-          "output": 0
+          "input": 0.105,
+          "output": 0.3,
+          "cacheRead": 0.0125
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0,
-            "output": 0
+            "input": 0.105,
+            "output": 0.3,
+            "cache_read": 0.0125
           }
         }
       },
@@ -51644,7 +51673,9 @@
         "maxOutput": 0,
         "reasoning": false,
         "toolCall": false,
+        "structuredOutput": true,
         "attachment": true,
+        "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
         "releaseDate": "2026-12-16",
@@ -51673,8 +51704,8 @@
     },
     {
       "provider": "verda",
-      "id": "deepseek-4-1-flash-1017",
-      "displayName": "DeepSeek V4.1 Flash 1017",
+      "id": "deepseek-4-1-flash-1214",
+      "displayName": "DeepSeek V4.1 Flash 1214",
       "family": "deepseek-flash",
       "kind": "llm",
       "subcategories": [
@@ -51693,32 +51724,32 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 393216,
+        "maxOutput": 131072,
         "reasoning": true,
         "toolCall": true,
         "attachment": true,
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": "2025-05",
-        "releaseDate": "2026-10-17",
-        "lastUpdated": "2026-10-17",
+        "releaseDate": "2026-12-14",
+        "lastUpdated": "2026-12-14",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.006
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.012
         },
         "tiers": [],
         "source": "models.dev",
         "raw": {
           "modelsDev": {
-            "input": 0.15,
-            "output": 0.6,
-            "cache_read": 0.006
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.012
           }
         }
       },
@@ -51803,7 +51834,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 1048576,
+        "maxOutput": 131072,
         "reasoning": true,
         "toolCall": true,
         "attachment": true,
@@ -53236,7 +53267,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0.3,
-          "output": 1.2,
+          "output": 0.6,
           "cacheRead": 0.006
         },
         "tiers": [],
@@ -53244,7 +53275,7 @@
         "raw": {
           "modelsDev": {
             "input": 0.3,
-            "output": 1.2,
+            "output": 0.6,
             "cache_read": 0.006
           }
         }
