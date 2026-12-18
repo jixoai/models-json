@@ -15,21 +15,21 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "fa64207eaacff070efeb924086c978a21ad287c0abb33e85eb99b52dad096881",
-      "bytes": 430260,
+      "sha256": "ae0b7b4ae4e91f9f86397b9680be5e2e2a204312481c6b9bc8e7d51460147398",
+      "bytes": 458973,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
-      "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed."
+      "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
     },
     {
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "4479a4767629745b2af713dbb86799dce6410ee726c7060be18fcd92e5e88c69",
-      "bytes": 552566,
+      "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
+      "bytes": 590702,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
-      "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed."
+      "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
     }
   ],
   "taxonomy": {
@@ -120,6 +120,12 @@
       ]
     },
     {
+      "id": "assemblyai",
+      "name": "AssemblyAI",
+      "doc": "https://openrouter.ai/assemblyai",
+      "env": []
+    },
+    {
       "id": "bailing",
       "name": "Bailing",
       "api": "https://api.ant-ling.com/v1",
@@ -167,6 +173,12 @@
       ]
     },
     {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "doc": "https://openrouter.ai/deepgram",
+      "env": []
+    },
+    {
       "id": "deepseek",
       "name": "DeepSeek",
       "api": "https://api.deepseek.com",
@@ -209,6 +221,12 @@
       "id": "inclusionai",
       "name": "InclusionAI (Ant Group)",
       "doc": "https://openrouter.ai/inclusionai",
+      "env": []
+    },
+    {
+      "id": "inworld-ai",
+      "name": "Inworld AI",
+      "doc": "https://openrouter.ai/inworld-ai",
       "env": []
     },
     {
@@ -275,6 +293,12 @@
       ]
     },
     {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "doc": "https://openrouter.ai/nvidia",
+      "env": []
+    },
+    {
       "id": "openai",
       "name": "OpenAI",
       "doc": "https://platform.openai.com/docs/models",
@@ -314,6 +338,12 @@
       "id": "sourceful",
       "name": "Sourceful",
       "doc": "https://openrouter.ai/sourceful",
+      "env": []
+    },
+    {
+      "id": "speechify",
+      "name": "Speechify",
+      "doc": "https://openrouter.ai/speechify",
       "env": []
     },
     {
@@ -1977,6 +2007,304 @@
     },
     {
       "provider": "qwen",
+      "id": "qwen-audio-3.1-asr-flash",
+      "displayName": "Qwen: Qwen-Audio-3.1-ASR Flash",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen-audio-3.1-asr-flash-filetrans",
+      "displayName": "Qwen: Qwen-Audio-3.1-ASR Flash Filetrans",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen-audio-3.1-realtime-flash",
+      "displayName": "Qwen: Qwen Audio 3.1 Realtime Flash",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen-audio-3.1-realtime-plus",
+      "displayName": "Qwen: Qwen Audio 3.1 Realtime Plus",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen-audio-3.1-tts-flash",
+      "displayName": "Qwen: Qwen-Audio-3.1-TTS Flash",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen-audio-3.1-tts-next",
+      "displayName": "Qwen: Qwen-Audio-3.1-TTS Next",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen-audio-3.1-tts-plus",
+      "displayName": "Qwen: Qwen-Audio-3.1-TTS Plus",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
       "id": "qwen-image-2.1-pro",
       "displayName": "Qwen: Qwen Image 2.1 Pro",
       "family": null,
@@ -2489,6 +2817,90 @@
     },
     {
       "provider": "qwen",
+      "id": "qwen3-asr-0.6b",
+      "displayName": "Qwen: Qwen3 ASR 0.6B",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen3-asr-1.7b",
+      "displayName": "Qwen: Qwen3 ASR 1.7B",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
       "id": "qwen3-coder",
       "displayName": "Qwen: Qwen3 Coder 480B A35B",
       "family": null,
@@ -2798,6 +3210,48 @@
         },
         "tiers": [],
         "source": "openrouter-models-json"
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "qwen",
+      "id": "qwen3-tts-1.7b",
+      "displayName": "Qwen: Qwen3 TTS 1.7B",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -5413,6 +5867,174 @@
       ]
     },
     {
+      "provider": "assemblyai",
+      "id": "assemblyai-tts-1",
+      "displayName": "AssemblyAI: TTS 1",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "assemblyai",
+      "id": "assemblyai-tts-1-1",
+      "displayName": "AssemblyAI: TTS 1.1",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "assemblyai",
+      "id": "universal-3-5-pro",
+      "displayName": "AssemblyAI: Universal-3.5 Pro",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "assemblyai",
+      "id": "universal-3-6-pro",
+      "displayName": "AssemblyAI: Universal-3.6 Pro",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "black-forest-labs",
       "id": "flux-3-1-image",
       "displayName": "Black Forest Labs: FLUX 3.1 Image",
@@ -6365,6 +6987,132 @@
         },
         "tiers": [],
         "source": "openrouter-models-json"
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "bytedance-seed",
+      "id": "seed-audio-1-0",
+      "displayName": "ByteDance Seed: Seed Audio 1.0",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "bytedance-seed",
+      "id": "seed-audio-1-5",
+      "displayName": "ByteDance Seed: Seed Audio 1.5",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "bytedance-seed",
+      "id": "seed-tts-3-0",
+      "displayName": "ByteDance Seed: Seed-TTS 3.0",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -8279,6 +9027,216 @@
       ]
     },
     {
+      "provider": "cohere",
+      "id": "transcribe-2",
+      "displayName": "Cohere: Transcribe 2",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "cohere",
+      "id": "transcribe-2-nano",
+      "displayName": "Cohere: Transcribe 2 Nano",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "deepgram",
+      "id": "aura-2",
+      "displayName": "Deepgram: Aura-2",
+      "family": null,
+      "kind": "llm",
+      "subcategories": [
+        "chat"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "deepgram",
+      "id": "flux-tts",
+      "displayName": "Deepgram: Flux TTS",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "deepgram",
+      "id": "nova-3",
+      "displayName": "Deepgram: Nova-3",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "deepseek",
       "id": "deepseek-chat",
       "displayName": "DeepSeek: DeepSeek V3",
@@ -9185,14 +10143,18 @@
       "id": "eleven-v3-conversational",
       "displayName": "ElevenLabs: Eleven v3 Conversational",
       "family": null,
-      "kind": "audio",
-      "subcategories": [],
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "audio"
           ],
           "output": [
+            "text",
             "audio"
           ]
         },
@@ -9201,7 +10163,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9305,14 +10267,18 @@
       "id": "realtime-v1-mini",
       "displayName": "ElevenLabs: Realtime v1 Mini",
       "family": null,
-      "kind": "audio",
-      "subcategories": [],
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "audio"
           ],
           "output": [
+            "text",
             "audio"
           ]
         },
@@ -9321,7 +10287,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9346,14 +10312,16 @@
       "displayName": "ElevenLabs: Scribe v2",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "asr"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "audio"
           ],
           "output": [
-            "audio"
+            "text"
           ]
         },
         "contextWindow": null,
@@ -9361,7 +10329,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9386,14 +10354,16 @@
       "displayName": "ElevenLabs: Scribe v2 Medical",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "asr"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "audio"
           ],
           "output": [
-            "audio"
+            "text"
           ]
         },
         "contextWindow": null,
@@ -9401,7 +10371,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9426,14 +10396,16 @@
       "displayName": "ElevenLabs: Scribe v2 Realtime",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "asr"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "audio"
           ],
           "output": [
-            "audio"
+            "text"
           ]
         },
         "contextWindow": null,
@@ -9441,7 +10413,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9466,14 +10438,16 @@
       "displayName": "ElevenLabs: Scribe v3 Live",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "asr"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "audio"
           ],
           "output": [
-            "audio"
+            "text"
           ]
         },
         "contextWindow": null,
@@ -9481,7 +10455,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9506,7 +10480,9 @@
       "displayName": "Fish Audio: Drama 3",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -9545,14 +10521,18 @@
       "id": "realtime-1-mini",
       "displayName": "Fish Audio: Realtime-1 Mini",
       "family": null,
-      "kind": "audio",
-      "subcategories": [],
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "audio"
           ],
           "output": [
+            "text",
             "audio"
           ]
         },
@@ -9561,7 +10541,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9586,7 +10566,9 @@
       "displayName": "Fish Audio: S1",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -9626,7 +10608,9 @@
       "displayName": "Fish Audio: S2 Pro",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -9666,7 +10650,9 @@
       "displayName": "Fish Audio: S2.1 Pro",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -9706,7 +10692,9 @@
       "displayName": "Fish Audio: S3 Pro",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -9746,14 +10734,16 @@
       "displayName": "Fish Audio: Transcribe 1",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "asr"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "audio"
           ],
           "output": [
-            "audio"
+            "text"
           ]
         },
         "contextWindow": null,
@@ -9761,7 +10751,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -9786,14 +10776,16 @@
       "displayName": "Fish Audio: Transcribe 1 Pro",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "asr"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text"
+            "audio"
           ],
           "output": [
-            "audio"
+            "text"
           ]
         },
         "contextWindow": null,
@@ -9801,7 +10793,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
-        "attachment": false,
+        "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -10050,13 +11042,56 @@
     },
     {
       "provider": "google",
+      "id": "gemini-2.5-flash-tts",
+      "displayName": "Gemini 2.5 Flash TTS",
+      "family": "gemini-tts-flash",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 32768,
+        "maxOutput": 16384,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": "2025-01",
+        "releaseDate": "2025-09-30",
+        "lastUpdated": "2025-12-10",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.5,
+          "output": 10
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
       "id": "gemini-2.5-pro-preview",
       "displayName": "Google: Gemini 2.5 Pro Preview 06-05",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -10096,6 +11131,51 @@
       },
       "sources": [
         "openrouter"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-2.5-pro-tts",
+      "displayName": "Gemini 2.5 Pro TTS",
+      "family": "gemini-tts-pro",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 32768,
+        "maxOutput": 16384,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": "2025-01",
+        "releaseDate": "2025-09-30",
+        "lastUpdated": "2025-12-10",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 1,
+          "output": 20
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
       ]
     },
     {
@@ -10350,9 +11430,7 @@
       "displayName": "Google: Gemini 3.1 Flash Lite",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -10451,9 +11529,7 @@
       "displayName": "Google: Gemini 3.1 Flash Lite Preview",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -10675,9 +11751,7 @@
       "displayName": "Google: Gemini 3.5 Flash",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -10820,6 +11894,94 @@
     },
     {
       "provider": "google",
+      "id": "gemini-3.5-transcribe",
+      "displayName": "Gemini 3.5 Transcribe",
+      "family": "gemini-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 98304,
+        "maxOutput": 32768,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-08-26",
+        "lastUpdated": "2026-08-26",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 2,
+          "output": 12,
+          "inputAudio": 2
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.5-transcribe-live",
+      "displayName": "Gemini 3.5 Transcribe Live",
+      "family": "gemini-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-08-26",
+        "lastUpdated": "2026-08-26",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
       "id": "gemini-3.6-flash",
       "displayName": "Gemini 3.6 Flash",
       "family": "gemini-flash",
@@ -10876,9 +12038,7 @@
       "displayName": "Google: Gemini 3.7 Flash",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -10975,13 +12135,193 @@
     },
     {
       "provider": "google",
+      "id": "gemini-3.8-flash-lite-tts",
+      "displayName": "Gemini 3.8 Flash-Lite TTS",
+      "family": "gemini-tts-flash-lite",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 8192,
+        "maxOutput": 16384,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-22",
+        "lastUpdated": "2026-09-22",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.8-flash-tts",
+      "displayName": "Gemini 3.8 Flash TTS",
+      "family": "gemini-tts-flash",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 8192,
+        "maxOutput": 16384,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-22",
+        "lastUpdated": "2026-09-22",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.8-live",
+      "displayName": "Gemini 3.8 Live",
+      "family": "gemini-live",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-15",
+        "lastUpdated": "2026-09-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.75,
+          "output": 4.5,
+          "inputAudio": 3,
+          "outputAudio": 12
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.8-live-extended-thinking",
+      "displayName": "Gemini 3.8 Live Extended Thinking",
+      "family": "gemini-live",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-15",
+        "lastUpdated": "2026-09-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.75,
+          "output": 4.5,
+          "inputAudio": 3,
+          "outputAudio": 12
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
       "id": "gemini-4-argon",
       "displayName": "Google: Gemini 4 Argon",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -11329,6 +12669,94 @@
       },
       "sources": [
         "models.dev"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-live-1",
+      "displayName": "Google: Gemini Live 1",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-live-duplex-1",
+      "displayName": "Google: Gemini Live Duplex 1",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
       ]
     },
     {
@@ -12279,6 +13707,216 @@
       ]
     },
     {
+      "provider": "heygen",
+      "id": "heygen-voice-1",
+      "displayName": "HeyGen: HeyGen Voice",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "heygen",
+      "id": "heygen-voice-1-turbo",
+      "displayName": "HeyGen: HeyGen Voice Turbo",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
+      "id": "inworld-stt-1",
+      "displayName": "Inworld AI: Inworld STT-1",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
+      "id": "inworld-tts-2",
+      "displayName": "Inworld AI: Inworld TTS-2",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
+      "id": "inworld-tts-2-flash",
+      "displayName": "Inworld AI: Inworld TTS-2 Flash",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "krea",
       "id": "k3-edit",
       "displayName": "Krea: K3 Edit",
@@ -12640,9 +14278,7 @@
       "displayName": "Meta: Muse Ember",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -12943,6 +14579,50 @@
     },
     {
       "provider": "meta",
+      "id": "muse-realtime-voice-1.0",
+      "displayName": "Meta: Muse Realtime Voice 1.0",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "meta",
       "id": "muse-spark-1.1",
       "displayName": "Muse Spark 1.1",
       "family": "muse-spark",
@@ -13103,9 +14783,7 @@
       "displayName": "Meta: Muse Spark Open",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -13198,13 +14876,53 @@
     },
     {
       "provider": "meta",
-      "id": "muse-wonder",
-      "displayName": "Meta: Muse Wonder",
+      "id": "muse-voice-transcribe-1.0",
+      "displayName": "Meta: Muse Voice Transcribe 1.0",
       "family": null,
       "kind": "audio",
       "subcategories": [
         "asr"
       ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "meta",
+      "id": "muse-wonder",
+      "displayName": "Meta: Muse Wonder",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -13296,6 +15014,92 @@
       },
       "sources": [
         "models.dev"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "azure-llm-speech",
+      "displayName": "Microsoft: Azure LLM Speech",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "azure-realtime",
+      "displayName": "Microsoft: Azure Realtime",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
       ]
     },
     {
@@ -13488,6 +15292,300 @@
     },
     {
       "provider": "microsoft",
+      "id": "mai-transcribe-1.5",
+      "displayName": "Microsoft AI: MAI-Transcribe 1.5",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "mai-transcribe-2",
+      "displayName": "Microsoft AI: MAI-Transcribe 2",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "mai-transcribe-2.5",
+      "displayName": "Microsoft AI: MAI-Transcribe 2.5",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "mai-voice-2",
+      "displayName": "Microsoft AI: MAI-Voice-2",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "mai-voice-2-flash",
+      "displayName": "Microsoft AI: MAI-Voice-2-Flash",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "mai-voice-2.1",
+      "displayName": "Microsoft AI: MAI-Voice-2.1",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "mai-voice-2.1-flash",
+      "displayName": "Microsoft AI: MAI-Voice-2.1-Flash",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
       "id": "phi-4",
       "displayName": "Microsoft: Phi 4",
       "family": null,
@@ -13526,6 +15624,50 @@
         },
         "tiers": [],
         "source": "openrouter-models-json"
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "microsoft",
+      "id": "realtime-flash-1",
+      "displayName": "Microsoft: Realtime Flash 1 (preview)",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -14072,6 +16214,90 @@
       ]
     },
     {
+      "provider": "minimax",
+      "id": "speech-2.8-hd",
+      "displayName": "MiniMax: Speech 2.8 HD",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "minimax",
+      "id": "speech-2.8-turbo",
+      "displayName": "MiniMax: Speech 2.8 Turbo",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "mistral",
       "id": "ministral-14b-2512",
       "displayName": "Ministral 3 14B",
@@ -14516,6 +16742,132 @@
     },
     {
       "provider": "mistral",
+      "id": "voxtral-mini-3b-2507",
+      "displayName": "Voxtral Mini 3B",
+      "family": "voxtral-mini",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 32000,
+        "maxOutput": 32000,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2025-07-15",
+        "lastUpdated": "2025-07-15",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "id": "voxtral-mini-transcribe-3-0",
+      "displayName": "Voxtral Mini Transcribe 3",
+      "family": "voxtral-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-10-20",
+        "lastUpdated": "2026-10-20",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "id": "voxtral-mini-tts-3-0",
+      "displayName": "Voxtral TTS 3",
+      "family": "voxtral-tts",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-10-20",
+        "lastUpdated": "2026-10-20",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "mistral",
       "id": "voxtral-small-2507",
       "displayName": "Voxtral Small",
       "family": "voxtral-small",
@@ -14605,6 +16957,48 @@
         },
         "tiers": [],
         "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "id": "voxtral-small-transcribe-3-0",
+      "displayName": "Voxtral Small Transcribe 3",
+      "family": "voxtral-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-10-20",
+        "lastUpdated": "2026-10-20",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
       },
       "sources": [
         "models.dev"
@@ -15041,9 +17435,7 @@
       "displayName": "Mistral: Voxtral Small 24B 2507",
       "family": null,
       "kind": "audio",
-      "subcategories": [
-        "asr"
-      ],
+      "subcategories": [],
       "capabilities": {
         "modalities": {
           "input": [
@@ -15381,6 +17773,90 @@
       },
       "sources": [
         "models.dev"
+      ]
+    },
+    {
+      "provider": "nvidia",
+      "id": "nemotron-3.5-asr-streaming-multilingual-0.6b",
+      "displayName": "NVIDIA: Nemotron 3.5 ASR Streaming Multilingual 0.6B",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "nvidia",
+      "id": "nemotron-3.5-transcribe",
+      "displayName": "NVIDIA: Nemotron 3.5 Transcribe",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
       ]
     },
     {
@@ -18479,7 +20955,9 @@
       "displayName": "OpenAI: GPT Audio",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -18524,7 +21002,9 @@
       "displayName": "OpenAI: GPT Audio Mini",
       "family": null,
       "kind": "audio",
-      "subcategories": [],
+      "subcategories": [
+        "tts"
+      ],
       "capabilities": {
         "modalities": {
           "input": [
@@ -18856,6 +21336,96 @@
     },
     {
       "provider": "openai",
+      "id": "gpt-live-1",
+      "displayName": "GPT-Live 1",
+      "family": "gpt-live",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": "2025-07-31",
+        "releaseDate": "2026-09-10",
+        "lastUpdated": "2026-09-10",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-live-transcribe",
+      "displayName": "GPT Live Transcribe (OpenAI)",
+      "family": "gpt-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-07-28",
+        "lastUpdated": "2026-07-28",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
       "id": "gpt-oss-120b",
       "displayName": "OpenAI: gpt-oss-120b",
       "family": null,
@@ -18996,6 +21566,294 @@
     },
     {
       "provider": "openai",
+      "id": "gpt-realtime-1.5",
+      "displayName": "GPT-Realtime-1.5",
+      "family": "gpt-realtime",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 32000,
+        "maxOutput": 4096,
+        "reasoning": false,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": "2024-09-30",
+        "releaseDate": "2026-02-23",
+        "lastUpdated": "2026-02-23",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 4,
+          "output": 16,
+          "cacheRead": 0.4,
+          "inputAudio": 32,
+          "outputAudio": 64
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-realtime-2",
+      "displayName": "gpt-realtime-2",
+      "family": "gpt-realtime",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 128000,
+        "maxOutput": 32000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": "2024-09-30",
+        "releaseDate": "2026-05-07",
+        "lastUpdated": "2026-05-07",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 4,
+          "output": 24,
+          "cacheRead": 0.4,
+          "inputAudio": 32,
+          "outputAudio": 64
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-realtime-2.1",
+      "displayName": "gpt-realtime-2.1",
+      "family": "gpt-realtime",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 128000,
+        "maxOutput": 32000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": "2024-09-30",
+        "releaseDate": "2026-07-06",
+        "lastUpdated": "2026-07-06",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 4,
+          "output": 24,
+          "cacheRead": 0.4,
+          "inputAudio": 32,
+          "outputAudio": 64
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-realtime-mini",
+      "displayName": "GPT-Realtime mini",
+      "family": "gpt-realtime-mini",
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": 32000,
+        "maxOutput": 4096,
+        "reasoning": false,
+        "toolCall": true,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": "2023-10-01",
+        "releaseDate": "2025-10-06",
+        "lastUpdated": "2025-10-06",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.6,
+          "output": 2.4,
+          "cacheRead": 0.06,
+          "inputAudio": 10,
+          "outputAudio": 20
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-realtime-whisper",
+      "displayName": "gpt-realtime-whisper",
+      "family": "whisper",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 16000,
+        "maxOutput": 2000,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-05-07",
+        "lastUpdated": "2026-05-07",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-transcribe",
+      "displayName": "GPT Transcribe (OpenAI)",
+      "family": "gpt-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-07-28",
+        "lastUpdated": "2026-07-28",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0,
+          "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
       "id": "text-embedding-3-large",
       "displayName": "text-embedding-3-large",
       "family": "text-embedding",
@@ -19121,6 +21979,223 @@
         "baseline": {
           "input": 0.1,
           "output": 0
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "tts-1",
+      "displayName": "TTS-1",
+      "family": "gpt-tts",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2023-11-06",
+        "lastUpdated": "2023-11-06",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "tts-1-hd",
+      "displayName": "TTS-1 HD",
+      "family": "gpt-tts",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2023-11-06",
+        "lastUpdated": "2023-11-06",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "whisper-1",
+      "displayName": "Whisper",
+      "family": "whisper",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 448000,
+        "maxOutput": 4096,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2023-03-01",
+        "lastUpdated": "2023-03-01",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "whisper-large-v3",
+      "displayName": "Whisper Large v3",
+      "family": "whisper",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 448,
+        "maxOutput": 448,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2023-11-06",
+        "lastUpdated": "2023-11-06",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.01,
+          "output": 0.01
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "openai",
+      "id": "whisper-large-v3-turbo",
+      "displayName": "Whisper Large v3 Turbo",
+      "family": "whisper",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 448,
+        "maxOutput": 448,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2024-10-01",
+        "lastUpdated": "2024-10-01",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.0023,
+          "output": 0.0023,
+          "outputAudio": 2.3
         },
         "tiers": [],
         "source": "models.dev"
@@ -20581,6 +23656,48 @@
       ]
     },
     {
+      "provider": "speechify",
+      "id": "simba-3.5",
+      "displayName": "Speechify: Simba 3.5",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "stepfun",
       "id": "step-1o-turbo-vision",
       "displayName": "Step-1o Turbo Vision",
@@ -21005,6 +24122,90 @@
       ]
     },
     {
+      "provider": "stepfun",
+      "id": "stepaudio-3-asr-max",
+      "displayName": "StepFun: StepAudio 3 ASR Max",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "stepfun",
+      "id": "stepaudio-3-tts",
+      "displayName": "StepFun: StepAudio 3 TTS",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "tencent-tokenhub",
       "id": "hy-mt3-lite",
       "displayName": "Hy-MT3 Lite",
@@ -21379,6 +24580,176 @@
         },
         "tiers": [],
         "source": "openrouter-models-json"
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "x-ai",
+      "id": "grok-stt-1.0",
+      "displayName": "SpaceXSI: Grok STT 1.0",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "x-ai",
+      "id": "grok-stt-2.0",
+      "displayName": "SpaceXSI: Grok STT 2.0",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "x-ai",
+      "id": "grok-voice",
+      "displayName": "xAI: Grok Voice",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "x-ai",
+      "id": "grok-voice-tts-1.0",
+      "displayName": "SpaceXSI: Grok Voice TTS 1.0",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
       },
       "sources": [
         "openrouter"
@@ -21968,6 +25339,90 @@
         "knowledgeCutoff": null,
         "releaseDate": "2026-10-01",
         "lastUpdated": "2026-10-01",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "xai",
+      "id": "grok-tts",
+      "displayName": "Grok TTS",
+      "family": "grok-tts",
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": 15000,
+        "maxOutput": 15000,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-03-16",
+        "lastUpdated": "2026-03-16",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "xai",
+      "id": "grok-voice-transcribe-2.0",
+      "displayName": "Grok Voice STT 1.0",
+      "family": "grok-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 15000,
+        "maxOutput": 15000,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-17",
+        "lastUpdated": "2026-09-17",
         "status": null
       },
       "pricing": {

@@ -5,7 +5,7 @@
   "retrievedAt": "2026-12-18",
   "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
   "licenseUrl": "https://openrouter.ai/docs",
-  "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed.",
+  "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price.",
   "providers": {
     "alibaba": {
       "id": "alibaba",
@@ -151,6 +151,31 @@
       "id": "z-ai",
       "name": "Z.ai (Zhipu)",
       "doc": "https://openrouter.ai/z-ai"
+    },
+    "deepgram": {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "doc": "https://openrouter.ai/deepgram"
+    },
+    "assemblyai": {
+      "id": "assemblyai",
+      "name": "AssemblyAI",
+      "doc": "https://openrouter.ai/assemblyai"
+    },
+    "nvidia": {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "doc": "https://openrouter.ai/nvidia"
+    },
+    "inworld-ai": {
+      "id": "inworld-ai",
+      "name": "Inworld AI",
+      "doc": "https://openrouter.ai/inworld-ai"
+    },
+    "speechify": {
+      "id": "speechify",
+      "name": "Speechify",
+      "doc": "https://openrouter.ai/speechify"
     }
   },
   "models": [
@@ -1897,6 +1922,102 @@
       "creator": "anthropic"
     },
     {
+      "id": "assemblyai/assemblyai-tts-1",
+      "name": "AssemblyAI: TTS 1",
+      "createdAt": null,
+      "canonicalSlug": "assemblyai/assemblyai-tts-1",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "assemblyai",
+      "creator": "assemblyai"
+    },
+    {
+      "id": "assemblyai/assemblyai-tts-1-1",
+      "name": "AssemblyAI: TTS 1.1",
+      "createdAt": null,
+      "canonicalSlug": "assemblyai/assemblyai-tts-1-1",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "assemblyai",
+      "creator": "assemblyai"
+    },
+    {
+      "id": "assemblyai/universal-3-5-pro",
+      "name": "AssemblyAI: Universal-3.5 Pro",
+      "createdAt": null,
+      "canonicalSlug": "assemblyai/universal-3-5-pro",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "assemblyai",
+      "creator": "assemblyai"
+    },
+    {
+      "id": "assemblyai/universal-3-6-pro",
+      "name": "AssemblyAI: Universal-3.6 Pro",
+      "createdAt": null,
+      "canonicalSlug": "assemblyai/universal-3-6-pro",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "assemblyai",
+      "creator": "assemblyai"
+    },
+    {
       "id": "black-forest-labs/flux-3-1-image",
       "name": "Black Forest Labs: FLUX 3.1 Image",
       "createdAt": 1796323632,
@@ -2643,6 +2764,78 @@
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": "",
+      "expirationDate": null,
+      "provider": "bytedance-seed",
+      "creator": "bytedance"
+    },
+    {
+      "id": "bytedance-seed/seed-audio-1-0",
+      "name": "ByteDance Seed: Seed Audio 1.0",
+      "createdAt": null,
+      "canonicalSlug": "bytedance-seed/seed-audio-1-0",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "bytedance-seed",
+      "creator": "bytedance"
+    },
+    {
+      "id": "bytedance-seed/seed-audio-1-5",
+      "name": "ByteDance Seed: Seed Audio 1.5",
+      "createdAt": null,
+      "canonicalSlug": "bytedance-seed/seed-audio-1-5",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "bytedance-seed",
+      "creator": "bytedance"
+    },
+    {
+      "id": "bytedance-seed/seed-tts-3-0",
+      "name": "ByteDance Seed: Seed-TTS 3.0",
+      "createdAt": null,
+      "canonicalSlug": "bytedance-seed/seed-tts-3-0",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
       "expirationDate": null,
       "provider": "bytedance-seed",
       "creator": "bytedance"
@@ -3616,6 +3809,126 @@
       "expirationDate": null,
       "provider": "cohere",
       "creator": "cohere"
+    },
+    {
+      "id": "cohere/transcribe-2",
+      "name": "Cohere: Transcribe 2",
+      "createdAt": null,
+      "canonicalSlug": "cohere/transcribe-2",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "cohere",
+      "creator": "cohere"
+    },
+    {
+      "id": "cohere/transcribe-2-nano",
+      "name": "Cohere: Transcribe 2 Nano",
+      "createdAt": null,
+      "canonicalSlug": "cohere/transcribe-2-nano",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "cohere",
+      "creator": "cohere"
+    },
+    {
+      "id": "deepgram/aura-2",
+      "name": "Deepgram: Aura-2",
+      "createdAt": null,
+      "canonicalSlug": "deepgram/aura-2",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "deepgram",
+      "creator": "deepgram"
+    },
+    {
+      "id": "deepgram/flux-tts",
+      "name": "Deepgram: Flux TTS",
+      "createdAt": null,
+      "canonicalSlug": "deepgram/flux-tts",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "deepgram",
+      "creator": "deepgram"
+    },
+    {
+      "id": "deepgram/nova-3",
+      "name": "Deepgram: Nova-3",
+      "createdAt": null,
+      "canonicalSlug": "deepgram/nova-3",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "deepgram",
+      "creator": "deepgram"
     },
     {
       "id": "deepseek/deepseek-chat",
@@ -4747,9 +5060,11 @@
       "createdAt": null,
       "canonicalSlug": "elevenlabs/eleven-v3-conversational",
       "inputModalities": [
-        "text"
+        "text",
+        "audio"
       ],
       "outputModalities": [
+        "text",
         "audio"
       ],
       "modality": "text->audio",
@@ -4819,9 +5134,11 @@
       "createdAt": null,
       "canonicalSlug": "elevenlabs/realtime-v1-mini",
       "inputModalities": [
-        "text"
+        "text",
+        "audio"
       ],
       "outputModalities": [
+        "text",
         "audio"
       ],
       "modality": "text->audio",
@@ -4843,10 +5160,10 @@
       "createdAt": null,
       "canonicalSlug": "elevenlabs/scribe-v2",
       "inputModalities": [
-        "text"
+        "audio"
       ],
       "outputModalities": [
-        "audio"
+        "text"
       ],
       "modality": "text->audio",
       "contextLength": null,
@@ -4867,10 +5184,10 @@
       "createdAt": null,
       "canonicalSlug": "elevenlabs/scribe-v2-medical",
       "inputModalities": [
-        "text"
+        "audio"
       ],
       "outputModalities": [
-        "audio"
+        "text"
       ],
       "modality": "text->audio",
       "contextLength": null,
@@ -4891,10 +5208,10 @@
       "createdAt": null,
       "canonicalSlug": "elevenlabs/scribe-v2-realtime",
       "inputModalities": [
-        "text"
+        "audio"
       ],
       "outputModalities": [
-        "audio"
+        "text"
       ],
       "modality": "text->audio",
       "contextLength": null,
@@ -4915,10 +5232,10 @@
       "createdAt": null,
       "canonicalSlug": "elevenlabs/scribe-v3-live",
       "inputModalities": [
-        "text"
+        "audio"
       ],
       "outputModalities": [
-        "audio"
+        "text"
       ],
       "modality": "text->audio",
       "contextLength": null,
@@ -4963,9 +5280,11 @@
       "createdAt": null,
       "canonicalSlug": "fish-audio/realtime-1-mini",
       "inputModalities": [
-        "text"
+        "text",
+        "audio"
       ],
       "outputModalities": [
+        "text",
         "audio"
       ],
       "modality": "text->audio",
@@ -5131,10 +5450,10 @@
       "createdAt": null,
       "canonicalSlug": "fish-audio/transcribe-1",
       "inputModalities": [
-        "text"
+        "audio"
       ],
       "outputModalities": [
-        "audio"
+        "text"
       ],
       "modality": "text->audio",
       "contextLength": null,
@@ -5155,10 +5474,10 @@
       "createdAt": null,
       "canonicalSlug": "fish-audio/transcribe-1-pro",
       "inputModalities": [
-        "text"
+        "audio"
       ],
       "outputModalities": [
-        "audio"
+        "text"
       ],
       "modality": "text->audio",
       "contextLength": null,
@@ -5311,6 +5630,30 @@
       "creator": "google"
     },
     {
+      "id": "google/gemini-2.5-flash-tts",
+      "name": "Google: Gemini 2.5 Flash TTS",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-2.5-flash-tts",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
       "id": "google/gemini-2.5-pro-preview",
       "name": "Google: Gemini 2.5 Pro Preview 06-05",
       "createdAt": 1749137257,
@@ -5356,6 +5699,30 @@
       "isOpenWeight": false,
       "huggingFaceId": "",
       "expirationDate": "2026-12-28",
+      "provider": "google",
+      "creator": "google"
+    },
+    {
+      "id": "google/gemini-2.5-pro-tts",
+      "name": "Google: Gemini 2.5 Pro TTS",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-2.5-pro-tts",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
       "provider": "google",
       "creator": "google"
     },
@@ -6350,6 +6717,30 @@
       "creator": "google"
     },
     {
+      "id": "google/gemini-3.5-transcribe",
+      "name": "Google: Gemini 3.5 Transcribe",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-3.5-transcribe",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
       "id": "google/gemini-3.6-flash",
       "name": "Google: Gemini 3.6 Flash",
       "createdAt": 1784646733,
@@ -6601,6 +6992,54 @@
       "creator": "google"
     },
     {
+      "id": "google/gemini-3.8-flash-lite-tts",
+      "name": "Google: Gemini 3.8 Flash Lite TTS",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-3.8-flash-lite-tts",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
+      "id": "google/gemini-3.8-flash-tts",
+      "name": "Google: Gemini 3.8 Flash TTS",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-3.8-flash-tts",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
       "id": "google/gemini-3.8-flash:batch",
       "name": "Google: Gemini 3.8 Flash (batch)",
       "createdAt": 1788362056,
@@ -6642,6 +7081,32 @@
         "tools"
       ],
       "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
+      "id": "google/gemini-3.8-live",
+      "name": "Google: Gemini 3.8 Live",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-3.8-live",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": null,
@@ -7050,6 +7515,58 @@
         "top_p"
       ],
       "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
+      "id": "google/gemini-live-1",
+      "name": "Google: Gemini Live 1",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-live-1",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "google",
+      "creator": "google"
+    },
+    {
+      "id": "google/gemini-live-duplex-1",
+      "name": "Google: Gemini Live Duplex 1",
+      "createdAt": null,
+      "canonicalSlug": "google/gemini-live-duplex-1",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": null,
@@ -8105,6 +8622,54 @@
       "creator": "heygen"
     },
     {
+      "id": "heygen/heygen-voice-1",
+      "name": "HeyGen: HeyGen Voice",
+      "createdAt": null,
+      "canonicalSlug": "heygen/heygen-voice-1",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "heygen",
+      "creator": "heygen"
+    },
+    {
+      "id": "heygen/heygen-voice-1-turbo",
+      "name": "HeyGen: HeyGen Voice Turbo",
+      "createdAt": null,
+      "canonicalSlug": "heygen/heygen-voice-1-turbo",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "heygen",
+      "creator": "heygen"
+    },
+    {
       "id": "inclusionai/ling-3.0-flash",
       "name": "inclusionAI: Ling 3.0 Flash",
       "createdAt": 1784818580,
@@ -8331,6 +8896,78 @@
       "expirationDate": "2027-01-10",
       "provider": "inclusionai",
       "creator": "ant"
+    },
+    {
+      "id": "inworld-ai/inworld-stt-1",
+      "name": "Inworld AI: Inworld STT-1",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-stt-1",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "inworld-ai",
+      "creator": "inworld-ai"
+    },
+    {
+      "id": "inworld-ai/inworld-tts-2",
+      "name": "Inworld AI: Inworld TTS-2",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-tts-2",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "inworld-ai",
+      "creator": "inworld-ai"
+    },
+    {
+      "id": "inworld-ai/inworld-tts-2-flash",
+      "name": "Inworld AI: Inworld TTS-2 Flash",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-tts-2-flash",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "inworld-ai",
+      "creator": "inworld-ai"
     },
     {
       "id": "krea/k3-edit",
@@ -9017,6 +9654,32 @@
       "creator": "meta"
     },
     {
+      "id": "meta/muse-realtime-voice-1.0",
+      "name": "Meta: Muse Realtime Voice 1.0",
+      "createdAt": null,
+      "canonicalSlug": "meta/muse-realtime-voice-1.0",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "meta",
+      "creator": "meta"
+    },
+    {
       "id": "meta/muse-spark-1.1",
       "name": "Meta: Muse Spark 1.1",
       "createdAt": 1784215741,
@@ -9241,6 +9904,30 @@
       "creator": "meta"
     },
     {
+      "id": "meta/muse-voice-transcribe-1.0",
+      "name": "Meta: Muse Voice Transcribe 1.0",
+      "createdAt": null,
+      "canonicalSlug": "meta/muse-voice-transcribe-1.0",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "meta",
+      "creator": "meta"
+    },
+    {
       "id": "meta/muse-wonder",
       "name": "Meta: Muse Wonder",
       "createdAt": 1791807945,
@@ -9285,6 +9972,56 @@
       "expirationDate": null,
       "provider": "meta",
       "creator": "meta"
+    },
+    {
+      "id": "microsoft/azure-llm-speech",
+      "name": "Microsoft: Azure LLM Speech",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/azure-llm-speech",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/azure-realtime",
+      "name": "Microsoft: Azure Realtime",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/azure-realtime",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
     },
     {
       "id": "microsoft/mai-image-2.6",
@@ -9517,6 +10254,174 @@
       "creator": "microsoft"
     },
     {
+      "id": "microsoft/mai-transcribe-1.5",
+      "name": "Microsoft AI: MAI-Transcribe 1.5",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-transcribe-1.5",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/mai-transcribe-2",
+      "name": "Microsoft AI: MAI-Transcribe 2",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-transcribe-2",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/mai-transcribe-2.5",
+      "name": "Microsoft AI: MAI-Transcribe 2.5",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-transcribe-2.5",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/mai-voice-2",
+      "name": "Microsoft AI: MAI-Voice-2",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-voice-2",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/mai-voice-2-flash",
+      "name": "Microsoft AI: MAI-Voice-2-Flash",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-voice-2-flash",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/mai-voice-2.1",
+      "name": "Microsoft AI: MAI-Voice-2.1",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-voice-2.1",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/mai-voice-2.1-flash",
+      "name": "Microsoft AI: MAI-Voice-2.1-Flash",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/mai-voice-2.1-flash",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
       "id": "microsoft/phi-4",
       "name": "Microsoft: Phi 4",
       "createdAt": 1736489872,
@@ -9554,6 +10459,32 @@
       "isOpenWeight": true,
       "huggingFaceId": "microsoft/phi-4",
       "expirationDate": "2026-12-31",
+      "provider": "microsoft",
+      "creator": "microsoft"
+    },
+    {
+      "id": "microsoft/realtime-flash-1",
+      "name": "Microsoft: Realtime Flash 1 (preview)",
+      "createdAt": null,
+      "canonicalSlug": "microsoft/realtime-flash-1",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
       "provider": "microsoft",
       "creator": "microsoft"
     },
@@ -10104,6 +11035,54 @@
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": "",
+      "expirationDate": null,
+      "provider": "minimax",
+      "creator": "minimax"
+    },
+    {
+      "id": "minimax/speech-2.8-hd",
+      "name": "MiniMax: Speech 2.8 HD",
+      "createdAt": null,
+      "canonicalSlug": "minimax/speech-2.8-hd",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "minimax",
+      "creator": "minimax"
+    },
+    {
+      "id": "minimax/speech-2.8-turbo",
+      "name": "MiniMax: Speech 2.8 Turbo",
+      "createdAt": null,
+      "canonicalSlug": "minimax/speech-2.8-turbo",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
       "expirationDate": null,
       "provider": "minimax",
       "creator": "minimax"
@@ -11354,6 +12333,54 @@
       "expirationDate": null,
       "provider": "moonshotai",
       "creator": "moonshot"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b",
+      "name": "NVIDIA: Nemotron 3.5 ASR Streaming Multilingual 0.6B",
+      "createdAt": null,
+      "canonicalSlug": "nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "nvidia",
+      "creator": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-transcribe",
+      "name": "NVIDIA: Nemotron 3.5 Transcribe",
+      "createdAt": null,
+      "canonicalSlug": "nvidia/nemotron-3.5-transcribe",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "nvidia",
+      "creator": "nvidia"
     },
     {
       "id": "openai/gpt-4.1",
@@ -15751,6 +16778,32 @@
       "creator": "openai"
     },
     {
+      "id": "openai/gpt-live-1",
+      "name": "OpenAI: GPT-Live 1",
+      "createdAt": null,
+      "canonicalSlug": "openai/gpt-live-1",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "openai",
+      "creator": "openai"
+    },
+    {
       "id": "openai/gpt-oss-120b",
       "name": "OpenAI: gpt-oss-120b",
       "createdAt": 1754414231,
@@ -16252,6 +17305,178 @@
       "knowledgeCutoff": "2024-06-30",
       "isOpenWeight": true,
       "huggingFaceId": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-asr-flash",
+      "name": "Qwen: Qwen-Audio-3.1-ASR Flash",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-asr-flash",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-asr-flash-filetrans",
+      "name": "Qwen: Qwen-Audio-3.1-ASR Flash Filetrans",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-asr-flash-filetrans",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-realtime-flash",
+      "name": "Qwen: Qwen Audio 3.1 Realtime Flash",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-realtime-flash",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-realtime-plus",
+      "name": "Qwen: Qwen Audio 3.1 Realtime Plus",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-realtime-plus",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-tts-flash",
+      "name": "Qwen: Qwen-Audio-3.1-TTS Flash",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-tts-flash",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-tts-next",
+      "name": "Qwen: Qwen-Audio-3.1-TTS Next",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-tts-next",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen-audio-3.1-tts-plus",
+      "name": "Qwen: Qwen-Audio-3.1-TTS Plus",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen-audio-3.1-tts-plus",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
       "expirationDate": null,
       "provider": "qwen",
       "creator": "alibaba"
@@ -16858,6 +18083,54 @@
       "creator": "alibaba"
     },
     {
+      "id": "qwen/qwen3-asr-0.6b",
+      "name": "Qwen: Qwen3 ASR 0.6B",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen3-asr-0.6b",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen3-asr-1.7b",
+      "name": "Qwen: Qwen3 ASR 1.7B",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen3-asr-1.7b",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
       "id": "qwen/qwen3-coder",
       "name": "Qwen: Qwen3 Coder 480B A35B",
       "createdAt": 1753230546,
@@ -17123,6 +18396,30 @@
       "knowledgeCutoff": null,
       "isOpenWeight": true,
       "huggingFaceId": "Qwen/Qwen3-Reranker-8B",
+      "expirationDate": null,
+      "provider": "qwen",
+      "creator": "alibaba"
+    },
+    {
+      "id": "qwen/qwen3-tts-1.7b",
+      "name": "Qwen: Qwen3 TTS 1.7B",
+      "createdAt": null,
+      "canonicalSlug": "qwen/qwen3-tts-1.7b",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
       "expirationDate": null,
       "provider": "qwen",
       "creator": "alibaba"
@@ -20253,6 +21550,30 @@
       "creator": "sourceful"
     },
     {
+      "id": "speechify/simba-3.5",
+      "name": "Speechify: Simba 3.5",
+      "createdAt": null,
+      "canonicalSlug": "speechify/simba-3.5",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "speechify",
+      "creator": "speechify"
+    },
+    {
       "id": "stepfun/step-3.7-flash",
       "name": "StepFun: Step 3.7 Flash",
       "createdAt": 1779985069,
@@ -20343,6 +21664,54 @@
       "knowledgeCutoff": null,
       "isOpenWeight": true,
       "huggingFaceId": "stepfun-ai/Step-5",
+      "expirationDate": null,
+      "provider": "stepfun",
+      "creator": "stepfun"
+    },
+    {
+      "id": "stepfun/stepaudio-3-asr-max",
+      "name": "StepFun: StepAudio 3 ASR Max",
+      "createdAt": null,
+      "canonicalSlug": "stepfun/stepaudio-3-asr-max",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "stepfun",
+      "creator": "stepfun"
+    },
+    {
+      "id": "stepfun/stepaudio-3-tts",
+      "name": "StepFun: StepAudio 3 TTS",
+      "createdAt": null,
+      "canonicalSlug": "stepfun/stepaudio-3-tts",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
       "expirationDate": null,
       "provider": "stepfun",
       "creator": "stepfun"
@@ -21278,6 +22647,104 @@
         "top_logprobs",
         "top_p"
       ],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "x-ai",
+      "creator": "xai"
+    },
+    {
+      "id": "x-ai/grok-stt-1.0",
+      "name": "SpaceXSI: Grok STT 1.0",
+      "createdAt": null,
+      "canonicalSlug": "x-ai/grok-stt-1.0",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "x-ai",
+      "creator": "xai"
+    },
+    {
+      "id": "x-ai/grok-stt-2.0",
+      "name": "SpaceXSI: Grok STT 2.0",
+      "createdAt": null,
+      "canonicalSlug": "x-ai/grok-stt-2.0",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "x-ai",
+      "creator": "xai"
+    },
+    {
+      "id": "x-ai/grok-voice",
+      "name": "xAI: Grok Voice",
+      "createdAt": null,
+      "canonicalSlug": "x-ai/grok-voice",
+      "inputModalities": [
+        "text",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "modality": "text+audio->text+audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null,
+      "provider": "x-ai",
+      "creator": "xai"
+    },
+    {
+      "id": "x-ai/grok-voice-tts-1.0",
+      "name": "SpaceXSI: Grok Voice TTS 1.0",
+      "createdAt": null,
+      "canonicalSlug": "x-ai/grok-voice-tts-1.0",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
       "reasoning": false,
       "knowledgeCutoff": null,
       "isOpenWeight": false,

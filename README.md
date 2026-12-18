@@ -25,7 +25,7 @@ This repository is a **producer of data**, not a runtime service:
 
 | Path | Purpose |
 | --- | --- |
-| `dist/models.json` | Generated creator-only catalog projection (schema v1 shape, ~0.5 MB: 27 creators / 462 models, no deployer gateways). Commit it; pin a commit or release as needed. |
+| `dist/models.json` | Generated creator-only catalog projection (schema v1 shape, ~0.5 MB: 32 creators / 541 models, no deployer gateways). Commit it; pin a commit or release as needed. |
 | `dist/models.lite.json` | Generated lite snapshot selected from the creator-only catalog: at most 3 newest dated models per provider (top-per-provider), with explicit selection counts. |
 | `dist/models.csv` | RFC 4180 CSV projection of `dist/models.json` (one row per model; creator-only). |
 | `dist/models.lite.csv` | RFC 4180 CSV projection of `dist/models.lite.json`. |

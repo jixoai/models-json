@@ -1529,9 +1529,9 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
 
   const catalog = first.artifact;
   assert.equal(catalog.schemaVersion, '2');
-  assert.equal(catalog.creators.length, 27);
-  assert.equal(catalog.audit.creators, 27);
-  assert.equal(catalog.audit.creatorsWithActiveModels, 27);
+  assert.equal(catalog.creators.length, 32);
+  assert.equal(catalog.audit.creators, 32);
+  assert.equal(catalog.audit.creatorsWithActiveModels, 32);
   assert.equal(catalog.audit.thirdPartyProviders, 0);
   assert.ok(!first.text.includes('302ai'), '302ai must not appear anywhere in the creator artifact');
   assert.equal(catalog.providers.filter((provider) => !provider.official).length, 0);

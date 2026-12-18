@@ -30,11 +30,11 @@
       "zhipuai"
     ],
     "counts": {
-      "candidates": 462,
+      "candidates": 541,
       "included": 93,
-      "excludedNoDate": 31,
+      "excludedNoDate": 83,
       "excludedFuture": 0,
-      "excludedBeyondTop": 338
+      "excludedBeyondTop": 365
     }
   },
   "sources": [
@@ -51,21 +51,21 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "fa64207eaacff070efeb924086c978a21ad287c0abb33e85eb99b52dad096881",
-      "bytes": 430260,
+      "sha256": "ae0b7b4ae4e91f9f86397b9680be5e2e2a204312481c6b9bc8e7d51460147398",
+      "bytes": 458973,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
-      "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed."
+      "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
     },
     {
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "4479a4767629745b2af713dbb86799dce6410ee726c7060be18fcd92e5e88c69",
-      "bytes": 552566,
+      "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
+      "bytes": 590702,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
-      "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed."
+      "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
     }
   ],
   "taxonomy": {
@@ -3085,49 +3085,41 @@
     },
     {
       "provider": "mistral",
-      "id": "mistral-large-4",
-      "displayName": "Mistral Large 4",
-      "family": "mistral-large",
-      "kind": "llm",
+      "id": "voxtral-mini-transcribe-3-0",
+      "displayName": "Voxtral Mini Transcribe 3",
+      "family": "voxtral-transcribe",
+      "kind": "audio",
       "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
+        "asr"
       ],
       "capabilities": {
         "modalities": {
           "input": [
-            "text",
-            "image",
-            "pdf"
+            "audio"
           ],
           "output": [
             "text"
           ]
         },
-        "contextWindow": 1048576,
-        "maxOutput": 262144,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
+        "contextWindow": 0,
+        "maxOutput": 0,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
         "attachment": true,
-        "temperature": true,
-        "openWeights": true,
+        "temperature": false,
+        "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-10-05",
-        "lastUpdated": "2026-10-05",
+        "releaseDate": "2026-10-20",
+        "lastUpdated": "2026-10-20",
         "status": null
       },
       "pricing": {
         "currency": "USD",
         "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.7,
-          "output": 2.1,
-          "cacheRead": 0.07
-        },
+        "baseline": null,
         "tiers": [],
-        "source": "models.dev"
+        "source": null
       },
       "sources": [
         "models.dev"
@@ -4564,66 +4556,6 @@
     },
     {
       "provider": "xai",
-      "id": "grok-4.6",
-      "displayName": "Grok 4.6",
-      "family": "grok",
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 500000,
-        "maxOutput": 500000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": "2026-02-01",
-        "releaseDate": "2026-08-12",
-        "lastUpdated": "2026-08-12",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 2,
-          "output": 6,
-          "cacheRead": 0.5
-        },
-        "tiers": [
-          {
-            "minContextTokens": 200000,
-            "baseline": {
-              "input": 4,
-              "output": 12,
-              "cacheRead": 1
-            },
-            "source": "models.dev"
-          }
-        ],
-        "source": "models.dev"
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "xai",
       "id": "grok-4.7",
       "displayName": "Grok 4.7",
       "family": "grok",
@@ -4713,6 +4645,48 @@
         "knowledgeCutoff": null,
         "releaseDate": "2026-10-01",
         "lastUpdated": "2026-10-01",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "xai",
+      "id": "grok-voice-transcribe-2.0",
+      "displayName": "Grok Voice STT 1.0",
+      "family": "grok-transcribe",
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 15000,
+        "maxOutput": 15000,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-17",
+        "lastUpdated": "2026-09-17",
         "status": null
       },
       "pricing": {

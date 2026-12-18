@@ -61,6 +61,21 @@
       "homepage": "https://www.anthropic.com/"
     },
     {
+      "id": "assemblyai",
+      "name": "AssemblyAI",
+      "vendor": "assemblyai",
+      "iconName": "assemblyai",
+      "officialProviders": [
+        "assemblyai"
+      ],
+      "canonicalNamespaces": [
+        "assemblyai"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://www.assemblyai.com/"
+    },
+    {
       "id": "black-forest-labs",
       "name": "Black Forest Labs",
       "vendor": "black-forest-labs",
@@ -110,6 +125,21 @@
       ],
       "allowMissingCanonical": true,
       "homepage": "https://cohere.com/"
+    },
+    {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "vendor": "deepgram",
+      "iconName": "deepgram",
+      "officialProviders": [
+        "deepgram"
+      ],
+      "canonicalNamespaces": [
+        "deepgram"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://deepgram.com/"
     },
     {
       "id": "deepseek",
@@ -184,6 +214,21 @@
       "allowMissingCanonical": true,
       "officialIdPrefixes": [],
       "homepage": "https://www.heygen.com/"
+    },
+    {
+      "id": "inworld-ai",
+      "name": "Inworld AI",
+      "vendor": "inworld-ai",
+      "iconName": "inworld-ai",
+      "officialProviders": [
+        "inworld-ai"
+      ],
+      "canonicalNamespaces": [
+        "inworld-ai"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://inworld.ai/"
     },
     {
       "id": "krea",
@@ -291,6 +336,21 @@
       "homepage": "https://www.moonshot.ai/"
     },
     {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "vendor": "nvidia",
+      "iconName": "nvidia",
+      "officialProviders": [
+        "nvidia"
+      ],
+      "canonicalNamespaces": [
+        "nvidia"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://www.nvidia.com/"
+    },
+    {
       "id": "openai",
       "name": "OpenAI",
       "vendor": "openai",
@@ -362,6 +422,21 @@
       "allowMissingCanonical": true,
       "officialIdPrefixes": [],
       "homepage": "https://www.sourceful.com/"
+    },
+    {
+      "id": "speechify",
+      "name": "Speechify",
+      "vendor": "speechify",
+      "iconName": "speechify",
+      "officialProviders": [
+        "speechify"
+      ],
+      "canonicalNamespaces": [
+        "speechify"
+      ],
+      "allowMissingCanonical": true,
+      "officialIdPrefixes": [],
+      "homepage": "https://speechify.com/"
     },
     {
       "id": "stepfun",
