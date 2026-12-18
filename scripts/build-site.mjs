@@ -87,16 +87,33 @@ export function kindCounts(models) {
 export function baselineSummary(pricing) {
   if (!pricing || pricing.baseline === null || typeof pricing.baseline !== 'object') return null;
   const baseline = pricing.baseline;
+  const timeTiers = Array.isArray(pricing.timeTiers) ? pricing.timeTiers : [];
+  const peak = timeTiers.find((tier) => tier && tier.id === 'peak') || null;
   return {
     input: baseline.input ?? null,
     output: baseline.output ?? null,
     cacheRead: baseline.cacheRead ?? null,
     cacheWrite: baseline.cacheWrite ?? null,
     tierCount: Array.isArray(pricing.tiers) ? pricing.tiers.length : 0,
+    ...(timeTiers.length > 0
+      ? {
+          timeTierCount: timeTiers.length,
+          peak: peak && peak.prices
+            ? {
+                input: peak.prices.input ?? null,
+                output: peak.prices.output ?? null,
+                cacheRead: peak.prices.cacheRead ?? null,
+                cacheWrite: peak.prices.cacheWrite ?? null,
+              }
+            : null,
+          peakMultiplier: peak && typeof peak.multiplier === 'number' ? peak.multiplier : null,
+          pricingStatus: pricing.status ?? null,
+        }
+      : {}),
   };
 }
 
-export function buildSearchIndex(catalog) {
+export function buildSearchIndex(catalog, source = 'dist/models.json') {
   const models = catalog.models.map((model) => ({
     provider: model.provider,
     id: model.id,
@@ -106,10 +123,12 @@ export function buildSearchIndex(catalog) {
     contextWindow: model.capabilities?.contextWindow ?? null,
     releaseDate: model.capabilities?.releaseDate ?? null,
     pricing: baselineSummary(model.pricing),
+    ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
+    ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
   }));
   return {
     schemaVersion: 1,
-    source: 'dist/models.json',
+    source,
     count: models.length,
     models,
   };
@@ -130,10 +149,17 @@ export function buildDetailModel(model) {
           unit: model.pricing.unit,
           baseline: model.pricing.baseline,
           tiers: model.pricing.tiers,
+          ...(Array.isArray(model.pricing.timeTiers) && model.pricing.timeTiers.length > 0
+            ? { timeTiers: model.pricing.timeTiers }
+            : {}),
           source: model.pricing.source,
+          ...(model.pricing.sourceUrl ? { sourceUrl: model.pricing.sourceUrl } : {}),
+          ...(model.pricing.status ? { status: model.pricing.status } : {}),
         }
       : model.pricing,
     sources: model.sources,
+    ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
+    ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
   };
 }
 
@@ -201,7 +227,7 @@ export function buildCatalogMeta(catalog, lite, options = {}) {
   return {
     schemaVersion: 1,
     catalogSchemaVersion: catalog.schemaVersion,
-    generatedFrom: 'dist/models.json',
+    generatedFrom: options.generatedFrom ?? 'dist/models.json',
     asOf: lite.asOf,
     counts: {
       models: catalog.models.length,

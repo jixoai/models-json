@@ -15,10 +15,34 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate } from './lib/json-schema-lite.mjs';
+import { MODELS_DEV_PRICE_FIELDS, priceLineFromFields } from './lib/price.mjs';
+import {
+  DEFERRED_POLICY,
+  KINDS,
+  SUBCATEGORIES,
+  deriveSubcategories,
+  kindFromModelsDevType,
+  modalitiesFromRecord,
+} from './build.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_OUT = path.join(ROOT, 'dist', 'creators', 'deepseek.json');
+const DEFAULT_CATALOG_OUT = path.join(ROOT, 'dist', 'creators', 'catalog.json');
 const SCHEMA_PATH = path.join(ROOT, 'schema', 'creator', 'v1', 'deepseek.schema.json');
+const CREATOR_CATALOG_SCHEMA_PATH = path.join(ROOT, 'schema', 'creator', 'v2', 'catalog.schema.json');
+const CREATORS_CONFIG_PATH = path.join(ROOT, 'config', 'creators.json');
+const OFFICIAL_PROVIDERS_FIXTURE = path.join(
+  ROOT,
+  'fixtures',
+  'creators',
+  'models-dev-official-2026-12-18.json',
+);
+const CREATOR_CATALOG_SCAN_FIXTURE = path.join(
+  ROOT,
+  'fixtures',
+  'creators',
+  'catalog-scan-2026-12-18.json',
+);
 const OFFICIAL_FACTS_FIXTURE = path.join(
   ROOT,
   'fixtures',
@@ -43,6 +67,8 @@ const CATALOG_SCAN_FIXTURE = path.join(
 
 const SCHEMA_URL =
   'https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json';
+const CREATOR_CATALOG_SCHEMA_URL =
+  'https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v2/catalog.schema.json';
 const OFFICIAL_URL = 'https://api-docs.deepseek.com/quick_start/pricing';
 const MODELS_DEV_URL = 'https://models.dev/api.json?type=all';
 const RETRIEVED_AT = '2026-12-17';
@@ -73,6 +99,22 @@ const EXPECTED_PEAK_WINDOW = {
   ],
   excludes: 'Chinese public holidays',
 };
+const DEEPSEEK_PRICING_LICENSE =
+  'DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.';
+const CREATOR_CATALOG_ICONS_NOTE =
+  'iconName is the creator mark only. It is resolved from the creator registry and never from the provider. No provider-logo fallback. Icon assets and /icons/ are later slices; AVIF remains experimental.';
+const THIRD_PARTY_PROVIDER_EXAMPLES = [
+  '302ai',
+  'openrouter',
+  'amazon-bedrock',
+  'google-vertex',
+  'azure',
+  'fireworks-ai',
+  'siliconflow',
+];
+// The aggregate artifact intentionally does not echo deployer names: the
+// reseller list is validation-only so the creator-only data has no "302ai"
+// model attribution, even in audit metadata.
 
 function assertEqual(actual, expected, label) {
   if (actual !== expected) {
@@ -553,6 +595,763 @@ function assertArrayEqual(actual, expected, pathLabel, label, push) {
   }
 }
 
+function compareStrings(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function nullableString(value) {
+  return typeof value === 'string' && value !== '' ? value : null;
+}
+
+function nonNegativeIntegerOrNull(value) {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : null;
+}
+
+function assertHttpsOrNull(value, label) {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== 'string' || !/^https:\/\//.test(value)) {
+    throw new Error(label + ' must be an https URL or null');
+  }
+  return value;
+}
+
+/**
+ * Parse config/creators.json. The registry is the auditable creator list:
+ * one canonical id per creator, its official provider ids, canonical id
+ * namespaces, and the narrow rules for a missing canonical_model_id.
+ */
+export function parseCreatorConfig(raw) {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('creator config must be a JSON object');
+  }
+  if (raw.configVersion !== '1') throw new Error('creator config configVersion must be "1"');
+  const policy = raw.policy;
+  if (policy === null || typeof policy !== 'object' || Array.isArray(policy)) {
+    throw new Error('creator config policy must be an object');
+  }
+  for (const key of ['name', 'identity', 'description', 'iconNamePolicy']) {
+    if (typeof policy[key] !== 'string' || policy[key] === '') {
+      throw new Error('creator config policy.' + key + ' is required');
+    }
+  }
+  if (policy.officialProviderOnly !== true) {
+    throw new Error('creator config policy.officialProviderOnly must be true');
+  }
+  if (policy.thirdPartyProviders !== 0) {
+    throw new Error('creator config policy.thirdPartyProviders must be 0');
+  }
+  if (!Array.isArray(raw.creators) || raw.creators.length !== 16) {
+    throw new Error('creator config must list exactly 16 creators');
+  }
+
+  const seenCreators = new Set();
+  const seenProviders = new Map();
+  const seenNamespaces = new Map();
+  const creators = raw.creators.map((entry) => {
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error('creator config entries must be objects');
+    }
+    for (const key of ['id', 'name', 'vendor', 'iconName']) {
+      if (typeof entry[key] !== 'string' || entry[key] === '') {
+        throw new Error('creator config entry has no ' + key);
+      }
+    }
+    if (!/^[a-z0-9-]+$/.test(entry.id)) {
+      throw new Error('creator config id must be a lower-case slug: ' + entry.id);
+    }
+    if (seenCreators.has(entry.id)) throw new Error('duplicate creator id: ' + entry.id);
+    seenCreators.add(entry.id);
+    if (!Array.isArray(entry.officialProviders) || entry.officialProviders.length === 0) {
+      throw new Error(entry.id + ' must list at least one official provider');
+    }
+    if (!Array.isArray(entry.canonicalNamespaces) || entry.canonicalNamespaces.length === 0) {
+      throw new Error(entry.id + ' must list at least one canonical namespace');
+    }
+    if (typeof entry.allowMissingCanonical !== 'boolean') {
+      throw new Error(entry.id + ' must declare allowMissingCanonical');
+    }
+    const officialProviders = entry.officialProviders.map((providerId) => {
+      if (typeof providerId !== 'string' || providerId === '') {
+        throw new Error(entry.id + ' has an invalid official provider id');
+      }
+      if (seenProviders.has(providerId)) {
+        throw new Error(
+          'official provider ' + providerId + ' is assigned to both ' + seenProviders.get(providerId) + ' and ' + entry.id,
+        );
+      }
+      seenProviders.set(providerId, entry.id);
+      return providerId;
+    });
+    if (new Set(officialProviders).size !== officialProviders.length) {
+      throw new Error(entry.id + ' lists an official provider twice');
+    }
+    const canonicalNamespaces = entry.canonicalNamespaces.map((namespace) => {
+      if (typeof namespace !== 'string' || namespace === '') {
+        throw new Error(entry.id + ' has an invalid canonical namespace');
+      }
+      if (seenNamespaces.has(namespace)) {
+        throw new Error(
+          'canonical namespace ' + namespace + ' is assigned to both ' + seenNamespaces.get(namespace) + ' and ' + entry.id,
+        );
+      }
+      seenNamespaces.set(namespace, entry.id);
+      return namespace;
+    });
+    const prefixes = entry.officialIdPrefixes ?? [];
+    if (!Array.isArray(prefixes) || prefixes.some((prefix) => typeof prefix !== 'string' || prefix === '')) {
+      throw new Error(entry.id + ' officialIdPrefixes must be a non-empty-string array');
+    }
+    return {
+      id: entry.id,
+      name: entry.name,
+      vendor: entry.vendor,
+      iconName: entry.iconName,
+      officialProviders,
+      canonicalNamespaces,
+      allowMissingCanonical: entry.allowMissingCanonical,
+      officialIdPrefixes: prefixes.slice(),
+      homepage: assertHttpsOrNull(entry.homepage, entry.id + ' homepage'),
+      pricingFacts: typeof entry.pricingFacts === 'string' ? entry.pricingFacts : null,
+    };
+  });
+
+  return {
+    configVersion: raw.configVersion,
+    policy: {
+      name: policy.name,
+      identity: policy.identity,
+      officialProviderOnly: true,
+      thirdPartyProviders: 0,
+      description: policy.description,
+      iconNamePolicy: policy.iconNamePolicy,
+    },
+    creators,
+    ids: creators.map((creator) => creator.id).sort(compareStrings),
+    officialProviderIds: [...seenProviders.keys()].sort(compareStrings),
+  };
+}
+
+function creatorAttribution(creator, model) {
+  const canonical = model.canonical_model_id;
+  if (canonical !== undefined && canonical !== null) {
+    if (typeof canonical !== 'string' || canonical.trim() === '' || !canonical.includes('/')) {
+      return { drop: 'malformedCanonicalIdRows' };
+    }
+    const namespace = canonical.split('/')[0];
+    if (!creator.canonicalNamespaces.includes(namespace)) {
+      return { drop: 'otherCreatorNamespaceRows' };
+    }
+    return { canonicalId: canonical, source: 'models.dev' };
+  }
+  const syntheticId = creator.id + '/' + model.id;
+  if (creator.allowMissingCanonical) {
+    return { canonicalId: syntheticId, source: 'official-provider-id' };
+  }
+  const lowerId = model.id.toLowerCase();
+  if (creator.officialIdPrefixes.some((prefix) => lowerId.startsWith(prefix.toLowerCase()))) {
+    return { canonicalId: syntheticId, source: 'official-provider-id' };
+  }
+  return { drop: 'missingCanonicalIdRows' };
+}
+
+function tiersFromModelsDevCost(cost) {
+  if (cost === null || typeof cost !== 'object' || Array.isArray(cost)) return [];
+  const byThreshold = new Map();
+  if (Array.isArray(cost.tiers)) {
+    for (const tier of cost.tiers) {
+      if (tier === null || typeof tier !== 'object' || Array.isArray(tier)) continue;
+      const meta = tier.tier;
+      if (!meta || meta.type !== 'context') continue;
+      if (!Number.isInteger(meta.size) || meta.size < 0) continue;
+      const line = normalizePriceLine(priceLineFromFields(tier, MODELS_DEV_PRICE_FIELDS));
+      if (line) byThreshold.set(meta.size, { ...(byThreshold.get(meta.size) || {}), ...line });
+    }
+  }
+  if (byThreshold.size === 0 && cost.context_over_200k && typeof cost.context_over_200k === 'object') {
+    const line = normalizePriceLine(priceLineFromFields(cost.context_over_200k, MODELS_DEV_PRICE_FIELDS));
+    if (line) byThreshold.set(200000, line);
+  }
+  return [...byThreshold.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([minContextTokens, baseline]) => ({ minContextTokens, baseline, source: 'models.dev' }));
+}
+
+function normalizePriceLine(line) {
+  if (line === null || typeof line !== 'object' || Array.isArray(line)) return null;
+  const out = {};
+  for (const key of ['input', 'output', 'cacheRead', 'cacheWrite', 'reasoning', 'inputAudio', 'outputAudio']) {
+    if (Object.prototype.hasOwnProperty.call(line, key)) {
+      const value = line[key];
+      if (value === null || (typeof value === 'number' && Number.isFinite(value) && value >= 0)) {
+        out[key] = value;
+      }
+    }
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+function deepSeekOfficialPricing(officialModel, facts) {
+  const baseline = {
+    input: officialModel.prices.input.offPeak,
+    output: officialModel.prices.output.offPeak,
+    cacheRead: officialModel.prices.cacheHit.offPeak,
+    cacheWrite: null,
+  };
+  const peak = {
+    input: officialModel.prices.input.peak,
+    output: officialModel.prices.output.peak,
+    cacheRead: officialModel.prices.cacheHit.peak,
+    cacheWrite: null,
+  };
+  return {
+    baseline,
+    timeTiers: [
+      { id: 'off-peak', default: true, multiplier: 1, prices: baseline },
+      {
+        id: 'peak',
+        default: false,
+        multiplier: 2,
+        prices: peak,
+        window: facts.peakPolicy,
+      },
+    ],
+  };
+}
+
+function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) {
+  const model = chosen.model;
+  const label = 'models.dev ' + chosen.provider + '/' + model.id;
+  const modalities = modalitiesFromRecord(model.modalities, label + '.modalities');
+  const kind = kindFromModelsDevType(model.type, modalities, label);
+  const capabilities = {
+    modalities,
+    contextWindow: nonNegativeIntegerOrNull(model.limit?.context),
+    maxOutput: nonNegativeIntegerOrNull(model.limit?.output),
+    vision: modalities.input.includes('image'),
+    reasoning: model.reasoning === true,
+    toolCall: model.tool_call === true,
+    structuredOutput: model.structured_output === true,
+    attachment: model.attachment === true,
+    temperature: model.temperature === true,
+    openWeights: model.open_weights === true,
+    knowledgeCutoff: nullableString(model.knowledge),
+    releaseDate: nullableString(model.release_date),
+    lastUpdated: nullableString(model.last_updated),
+    status: nullableString(model.status),
+    source: 'models.dev-official-provider',
+    sourceUrl: provenance.url,
+    retrievedAt: provenance.retrievedAt,
+    sha256: provenance.sha256,
+  };
+
+  const pricing = {
+    currency: 'USD',
+    unit: 'per_1m_tokens',
+    baseline: normalizePriceLine(priceLineFromFields(model.cost, MODELS_DEV_PRICE_FIELDS)),
+    tiers: tiersFromModelsDevCost(model.cost),
+    timeTiers: [],
+    source: 'models.dev-official-provider',
+    sourceUrl: provenance.url,
+    retrievedAt: provenance.retrievedAt,
+    sha256: provenance.sha256,
+    status: 'published',
+  };
+  const sources = ['models.dev'];
+  let version = null;
+
+  if (factsBundle) {
+    const officialModel = factsBundle.byId.get(model.id);
+    if (!officialModel) {
+      throw new Error(
+        'official pricing facts have no row for ' + creator.id + '/' + model.id + '; refresh the facts fixture',
+      );
+    }
+    if (capabilities.contextWindow !== factsBundle.facts.contextWindow) {
+      throw new Error(
+        creator.id + '/' + model.id + ' contextWindow ' + capabilities.contextWindow +
+        ' does not match the official facts ' + factsBundle.facts.contextWindow,
+      );
+    }
+    if (capabilities.maxOutput !== factsBundle.facts.maxOutput) {
+      throw new Error(
+        creator.id + '/' + model.id + ' maxOutput ' + capabilities.maxOutput +
+        ' does not match the official facts ' + factsBundle.facts.maxOutput,
+      );
+    }
+    if (capabilities.vision !== officialModel.vision) {
+      throw new Error(
+        creator.id + '/' + model.id + ' vision flag does not match the official facts',
+      );
+    }
+    const officialPricing = deepSeekOfficialPricing(officialModel, factsBundle.facts);
+    pricing.baseline = officialPricing.baseline;
+    pricing.tiers = [];
+    pricing.timeTiers = officialPricing.timeTiers;
+    pricing.source = 'deepseek-official';
+    pricing.sourceUrl = OFFICIAL_URL;
+    pricing.retrievedAt = RETRIEVED_AT;
+    pricing.sha256 = factsBundle.facts.officialPageSha256;
+    pricing.status = 'official-time-tiers';
+    capabilities.contextWindow = factsBundle.facts.contextWindow;
+    capabilities.maxOutput = factsBundle.facts.maxOutput;
+    capabilities.vision = officialModel.vision;
+    capabilities.toolCall = officialModel.toolCalls;
+    capabilities.structuredOutput = officialModel.jsonOutput;
+    capabilities.source = 'deepseek-official+models.dev';
+    capabilities.sourceUrl = OFFICIAL_URL;
+    capabilities.retrievedAt = RETRIEVED_AT;
+    capabilities.sha256 = factsBundle.facts.officialPageSha256;
+    version = officialModel.version;
+    sources.push('deepseek-pricing');
+  } else if (
+    !pricing.baseline ||
+    (pricing.baseline.input === undefined && pricing.baseline.output === undefined)
+  ) {
+    pricing.status = 'missing-token-price';
+  }
+
+  const aliases = [...new Set(group.rows.filter((row) => row !== chosen).map((row) => row.model.id))]
+    .filter((alias) => alias !== model.id)
+    .sort(compareStrings);
+
+  return {
+    id: model.id,
+    canonicalId: group.canonicalId,
+    canonicalIdSource: group.source,
+    provider: chosen.provider,
+    displayName: nullableString(model.name) || model.id,
+    ...(version ? { version } : {}),
+    family: nullableString(model.family),
+    kind,
+    subcategories: deriveSubcategories(kind, {
+      type: model.type,
+      modalities,
+      reasoning: model.reasoning === true,
+    }),
+    status: model.status === 'beta' ? 'beta' : model.status === 'alpha' ? 'alpha' : 'active',
+    aliases,
+    vendor: creator.vendor,
+    iconName: creator.iconName,
+    creator: creator.id,
+    capabilities,
+    pricing,
+    sources,
+    identitySource: provenance,
+  };
+}
+
+/**
+ * Build the aggregate creator-only catalog from the committed models.dev
+ * official-provider fixture, the creator registry and the catalog scan.
+ */
+export async function buildCreatorCatalog({ root = ROOT } = {}) {
+  const [configRaw, fixtureRaw, scanRaw, schemaText] = await Promise.all([
+    readFile(path.join(root, path.relative(ROOT, CREATORS_CONFIG_PATH)), 'utf8'),
+    readFile(path.join(root, path.relative(ROOT, OFFICIAL_PROVIDERS_FIXTURE)), 'utf8'),
+    readFile(path.join(root, path.relative(ROOT, CREATOR_CATALOG_SCAN_FIXTURE)), 'utf8'),
+    readFile(path.join(root, path.relative(ROOT, CREATOR_CATALOG_SCHEMA_PATH)), 'utf8'),
+  ]);
+  const config = parseCreatorConfig(JSON.parse(configRaw));
+  const fixture = JSON.parse(fixtureRaw.toString('utf8'));
+  const scan = JSON.parse(scanRaw);
+  const schema = JSON.parse(schemaText);
+  if (fixture.sourceUrl !== MODELS_DEV_URL) {
+    throw new Error('creator fixture sourceUrl must be ' + MODELS_DEV_URL);
+  }
+  if (config.officialProviderIds.some((providerId) => !fixture.providers?.[providerId])) {
+    const missing = config.officialProviderIds.filter((providerId) => !fixture.providers?.[providerId]);
+    throw new Error('creator fixture is missing official provider row(s): ' + missing.join(', '));
+  }
+  const fixtureSha256 = createHash('sha256').update(fixtureRaw).digest('hex');
+  const fixtureBytes = fixtureRaw.length;
+  const modelsDevSource = {
+    id: 'models.dev',
+    kind: 'identity-parameters-and-official-provider-pricing',
+    url: fixture.sourceUrl,
+    retrievedAt: fixture.retrievedAt,
+    sha256: fixtureSha256,
+    bytes: fixtureBytes,
+    sourceSha256: fixture.sourceSha256,
+    sourceBytes: fixture.sourceBytes,
+    license: fixture.license,
+    licenseUrl: fixture.licenseUrl,
+    note: fixture.note,
+  };
+  const provenance = {
+    sourceId: 'models.dev',
+    url: fixture.sourceUrl,
+    retrievedAt: fixture.retrievedAt,
+    sha256: fixtureSha256,
+    bytes: fixtureBytes,
+    sourceSha256: fixture.sourceSha256,
+    sourceBytes: fixture.sourceBytes,
+  };
+
+  const factsBundles = new Map();
+  for (const creator of config.creators) {
+    if (!creator.pricingFacts) continue;
+    const factsPath = path.join(root, creator.pricingFacts);
+    const facts = validateOfficialFacts(JSON.parse(await readFile(factsPath, 'utf8')));
+    factsBundles.set(creator.id, {
+      facts,
+      byId: new Map(facts.models.map((model) => [model.id, model])),
+      source: {
+        id: 'deepseek-pricing',
+        kind: 'official-pricing',
+        url: OFFICIAL_URL,
+        retrievedAt: RETRIEVED_AT,
+        sha256: facts.officialPageSha256,
+        bytes: facts.officialPageBytes,
+        license: DEEPSEEK_PRICING_LICENSE,
+      },
+    });
+  }
+
+  const providerOwners = new Map();
+  const creators = [];
+  const providers = [];
+
+  for (const creator of config.creators) {
+    const groups = new Map();
+    const drops = {
+      otherCreatorNamespaceRows: 0,
+      missingCanonicalIdRows: 0,
+      malformedCanonicalIdRows: 0,
+      deprecatedOnlyGroups: 0,
+    };
+    const missingOfficialProviders = [];
+    let scannedRows = 0;
+    let activeRows = 0;
+
+    for (const providerId of creator.officialProviders) {
+      const provider = fixture.providers[providerId];
+      if (!provider) {
+        missingOfficialProviders.push(providerId);
+        continue;
+      }
+      for (const [modelId, model] of Object.entries(provider.models || {})) {
+        scannedRows += 1;
+        if (model.status !== 'deprecated') activeRows += 1;
+        const attribution = creatorAttribution(creator, { ...model, id: modelId });
+        if (attribution.drop) {
+          drops[attribution.drop] += 1;
+          continue;
+        }
+        const key = attribution.canonicalId;
+        if (!groups.has(key)) {
+          groups.set(key, {
+            canonicalId: key,
+            source: attribution.source,
+            rows: [],
+          });
+        }
+        const group = groups.get(key);
+        if (attribution.source === 'models.dev') group.source = 'models.dev';
+        group.rows.push({ provider: providerId, model: { ...model, id: modelId } });
+      }
+    }
+
+    const models = [];
+    let aliasesFolded = 0;
+    for (const group of groups.values()) {
+      const active = group.rows.filter((row) => row.model.status !== 'deprecated');
+      if (active.length === 0) {
+        drops.deprecatedOnlyGroups += 1;
+        continue;
+      }
+      active.sort((a, b) => {
+        const providerOrder = creator.officialProviders.indexOf(a.provider) - creator.officialProviders.indexOf(b.provider);
+        if (providerOrder !== 0) return providerOrder;
+        return compareStrings(a.model.id, b.model.id);
+      });
+      const chosen = active[0];
+      const built = buildCreatorModel({
+        creator,
+        group,
+        chosen,
+        factsBundle: factsBundles.get(creator.id) ?? null,
+        provenance,
+      });
+      aliasesFolded += built.aliases.length;
+      providerOwners.set(chosen.provider, creator.id);
+      models.push(built);
+    }
+    models.sort((a, b) => compareStrings(a.provider, b.provider) || compareStrings(a.id, b.id));
+
+    if (factsBundles.has(creator.id)) {
+      const factsBundle = factsBundles.get(creator.id);
+      const activeIds = new Set(models.map((model) => model.id));
+      for (const officialModel of factsBundle.facts.models) {
+        if (!activeIds.has(officialModel.id)) {
+          throw new Error(
+            'official pricing facts model ' + officialModel.id + ' is not an active official row for ' + creator.id,
+          );
+        }
+      }
+    }
+
+    const gap =
+      models.length === 0
+        ? 'no-active-official-models'
+        : missingOfficialProviders.length > 0
+          ? 'partial-official-provider-coverage'
+          : null;
+
+    const primaryProvider = fixture.providers[creator.officialProviders[0]];
+    creators.push({
+      id: creator.id,
+      name: creator.name,
+      vendor: creator.vendor,
+      iconName: creator.iconName,
+      homepage: creator.homepage,
+      docsUrl: primaryProvider?.doc ?? null,
+      pricingUrl: creator.pricingFacts ? OFFICIAL_URL : null,
+      pricingProvenance: creator.pricingFacts
+        ? 'official-pricing-page'
+        : 'models.dev-official-provider-row',
+      officialProviders: creator.officialProviders.slice(),
+      canonicalNamespaces: creator.canonicalNamespaces.slice(),
+      models,
+      coverage: {
+        officialProviders: creator.officialProviders.slice(),
+        missingOfficialProviders,
+        scannedRows,
+        activeRows,
+        modelCount: models.length,
+        aliasCount: aliasesFolded,
+        dropped: drops,
+        canonicalGroupCount: groups.size,
+      },
+      gap,
+    });
+  }
+
+  for (const providerId of [...providerOwners.keys()].sort(compareStrings)) {
+    const provider = fixture.providers[providerId];
+    const creatorId = providerOwners.get(providerId);
+    providers.push({
+      id: providerId,
+      name: provider.name,
+      official: true,
+      creator: creatorId,
+      api: nullableString(provider.api),
+      doc: nullableString(provider.doc),
+      npm: nullableString(provider.npm),
+      env: Array.isArray(provider.env) ? provider.env.filter((value) => typeof value === 'string') : [],
+    });
+  }
+
+  const sources = [modelsDevSource];
+  for (const [creatorId, bundle] of factsBundles) {
+    if (creators.find((creator) => creator.id === creatorId)?.models.some((model) => model.sources.includes('deepseek-pricing'))) {
+      sources.push(bundle.source);
+    }
+  }
+  sources.sort((a, b) => compareStrings(a.id, b.id));
+
+  const models = creators.flatMap((creator) => creator.models);
+  const sumDrops = {
+    otherCreatorNamespaceRows: 0,
+    missingCanonicalIdRows: 0,
+    malformedCanonicalIdRows: 0,
+    deprecatedOnlyGroups: 0,
+  };
+  for (const creator of creators) {
+    for (const key of Object.keys(sumDrops)) sumDrops[key] += creator.coverage.dropped[key] || 0;
+  }
+
+  const artifact = {
+    $schema: CREATOR_CATALOG_SCHEMA_URL,
+    schemaVersion: '2',
+    asOf: fixture.retrievedAt,
+    policy: config.policy,
+    creators,
+    providers,
+    sources,
+    taxonomy: {
+      kinds: KINDS.map((kind) => ({ kind, subcategories: SUBCATEGORIES[kind].slice() })),
+      deferredPolicy: DEFERRED_POLICY,
+    },
+    icons: {
+      policy: 'creator-mark-only',
+      providerLogoFallback: false,
+      formats: ['svg', 'png', 'webp'],
+      avif: 'experimental',
+      note: CREATOR_CATALOG_ICONS_NOTE,
+    },
+    audit: {
+      creators: creators.length,
+      creatorsWithActiveModels: creators.filter((creator) => creator.models.length > 0).length,
+      creatorsWithGaps: creators
+        .filter((creator) => creator.gap !== null)
+        .map((creator) => ({ id: creator.id, gap: creator.gap })),
+      models: models.length,
+      providers: providers.length,
+      officialRowsScanned: creators.reduce((sum, creator) => sum + creator.coverage.scannedRows, 0),
+      activeRows: creators.reduce((sum, creator) => sum + creator.coverage.activeRows, 0),
+      aliasCount: creators.reduce((sum, creator) => sum + creator.coverage.aliasCount, 0),
+      dropped: sumDrops,
+      thirdPartyProviders: 0,
+      catalogSnapshot: {
+        catalogCommit: scan.catalogCommit,
+        catalogAsOf: scan.catalogAsOf,
+        catalogModels: scan.catalogModels,
+        catalogProviders: scan.catalogProviders,
+        liteModels: scan.liteModels,
+        liteProviders: scan.liteProviders,
+        officialRows: scan.officialRows,
+        officialProvidersUsed: scan.officialProvidersUsed,
+        thirdPartyRows: scan.thirdPartyRows,
+        thirdPartyProviders: scan.thirdPartyProviders,
+        deepseekRows: scan.deepseekRows,
+      },
+    },
+  };
+
+  const errors = validateCreatorCatalog(artifact, schema);
+  if (errors.length > 0) {
+    throw new Error(
+      'creator catalog validation failed:\n' +
+        errors.map((error) => '  ' + (error.path || '/') + ': ' + error.message).join('\n'),
+    );
+  }
+  return { artifact, text: renderCreatorCatalog(artifact), schema };
+}
+
+export function renderCreatorCatalog(artifact) {
+  return JSON.stringify(artifact, null, 2) + '\n';
+}
+
+export function validateCreatorCatalog(artifact, schema) {
+  const errors = validate(schema, artifact);
+  const push = (pathLabel, message) => errors.push({ path: pathLabel, message });
+
+  if (!artifact || !Array.isArray(artifact.creators)) {
+    push('/', 'creator catalog must include creators');
+    return errors;
+  }
+  if (artifact.creators.length !== 16) push('/creators', 'must contain exactly 16 creators');
+  const creatorIds = new Set();
+  const creatorById = new Map();
+  const assignedProviders = new Map();
+  for (const creator of artifact.creators) {
+    if (creatorIds.has(creator.id)) push('/creators/' + creator.id, 'duplicate creator id');
+    creatorIds.add(creator.id);
+    creatorById.set(creator.id, creator);
+    if (!creator.vendor) push('/creators/' + creator.id + '/vendor', 'vendor is required');
+    if (!creator.iconName) push('/creators/' + creator.id + '/iconName', 'iconName is required');
+    for (const providerId of creator.officialProviders) {
+      if (assignedProviders.has(providerId)) {
+        push('/creators/' + creator.id + '/officialProviders', 'provider assigned twice: ' + providerId);
+      }
+      assignedProviders.set(providerId, creator.id);
+    }
+    if (creator.models.length === 0 && creator.gap === null) {
+      push('/creators/' + creator.id + '/gap', 'an empty creator must declare a gap');
+    }
+  }
+  if (!creatorById.has('perplexity')) push('/creators', 'perplexity must be listed with an explicit gap');
+  else if (creatorById.get('perplexity').models.length !== 0) {
+    push('/creators/perplexity/models', 'perplexity has no active official rows in this snapshot');
+  }
+
+  const providerById = new Map();
+  for (const provider of artifact.providers || []) {
+    if (providerById.has(provider.id)) push('/providers/' + provider.id, 'duplicate provider');
+    providerById.set(provider.id, provider);
+    if (provider.official !== true) push('/providers/' + provider.id + '/official', 'must be true');
+    if (!creatorById.has(provider.creator)) {
+      push('/providers/' + provider.id + '/creator', 'unknown creator');
+    }
+    if (THIRD_PARTY_PROVIDER_EXAMPLES.includes(provider.id)) {
+      push('/providers/' + provider.id, 'deployer/reseller provider is not allowed');
+    }
+  }
+
+  const modelKeys = new Set();
+  for (const creator of artifact.creators) {
+    const activeIds = new Set(creator.models.map((model) => model.id));
+    for (const model of creator.models) {
+      const base = '/creators/' + creator.id + '/models/' + model.id;
+      const key = model.provider + '/' + model.id;
+      if (modelKeys.has(key)) push(base, 'duplicate provider/model key');
+      modelKeys.add(key);
+      const provider = providerById.get(model.provider);
+      if (!provider) push(base + '/provider', 'provider is not in the official provider list');
+      else if (provider.creator !== creator.id) push(base + '/provider', 'provider belongs to another creator');
+      if (!creator.officialProviders.includes(model.provider)) {
+        push(base + '/provider', 'provider is not an official provider of this creator');
+      }
+      if (model.vendor !== creator.vendor) push(base + '/vendor', 'vendor must be the creator');
+      if (model.iconName !== creator.iconName) push(base + '/iconName', 'iconName must be the creator mark');
+      if (!model.iconName) push(base + '/iconName', 'iconName must not be null');
+      if (!model.canonicalId) push(base + '/canonicalId', 'canonicalId is required');
+      if (model.canonicalIdSource === 'models.dev') {
+        const namespace = model.canonicalId.split('/')[0];
+        if (!creator.canonicalNamespaces.includes(namespace)) {
+          push(base + '/canonicalId', 'canonical namespace is not declared for this creator');
+        }
+      } else if (model.canonicalIdSource === 'official-provider-id') {
+        if (!model.canonicalId.startsWith(creator.id + '/')) {
+          push(base + '/canonicalId', 'synthetic canonical id must use the creator namespace');
+        }
+      }
+      if (new Set(model.aliases).size !== model.aliases.length) push(base + '/aliases', 'aliases are not unique');
+      for (const alias of model.aliases) {
+        if (activeIds.has(alias)) push(base + '/aliases', 'alias is another active model id: ' + alias);
+      }
+      for (const section of ['capabilities', 'pricing']) {
+        if (model[section].sourceUrl !== model.identitySource.url && section === 'capabilities' && model.capabilities.source !== 'deepseek-official+models.dev') {
+          push(base + '/' + section + '/sourceUrl', 'source URL is not the identity source');
+        }
+        if (!/^[a-f0-9]{64}$/.test(model[section].sha256)) push(base + '/' + section + '/sha256', 'missing sha256');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(model[section].retrievedAt)) {
+          push(base + '/' + section + '/retrievedAt', 'missing retrieval date');
+        }
+      }
+      const pricing = model.pricing;
+      if (pricing.baseline === null) {
+        if (pricing.status !== 'missing-token-price') {
+          push(base + '/pricing/status', 'null baseline must be explicit as missing-token-price');
+        }
+      } else if (pricing.baseline.input === undefined && pricing.baseline.output === undefined) {
+        push(base + '/pricing/baseline', 'baseline must carry an input or output price');
+      }
+      if (pricing.status === 'official-time-tiers') {
+        if (!Array.isArray(pricing.timeTiers) || pricing.timeTiers.length !== 2) {
+          push(base + '/pricing/timeTiers', 'official pricing must carry off-peak and peak tiers');
+        }
+        if (pricing.source !== 'deepseek-official') {
+          push(base + '/pricing/source', 'official time tiers must come from the official page');
+        }
+      }
+      if (creator.id === 'deepseek' && (model.id === 'deepseek-flash' || model.id === 'deepseek-v4-pro')) {
+        if (model.pricing.source !== 'deepseek-official') {
+          push(base + '/pricing/source', 'DeepSeek pricing must come from the official page');
+        }
+      }
+    }
+  }
+
+  const models = artifact.creators.flatMap((creator) => creator.models);
+  if (artifact.audit?.models !== models.length) push('/audit/models', 'audit does not match model count');
+  if (artifact.audit?.providers !== (artifact.providers || []).length) {
+    push('/audit/providers', 'audit does not match provider count');
+  }
+  if (artifact.audit?.thirdPartyProviders !== 0) push('/audit/thirdPartyProviders', 'must be zero');
+  if (artifact.icons?.providerLogoFallback !== false) {
+    push('/icons/providerLogoFallback', 'provider logo fallback must be false');
+  }
+  const sourceIds = (artifact.sources || []).map((source) => source.id).sort();
+  if (!sourceIds.includes('models.dev')) push('/sources', 'models.dev source is required');
+  const deepseek = artifact.creators.find((creator) => creator.id === 'deepseek');
+  if (deepseek) {
+    if (deepseek.models.length !== 2) push('/creators/deepseek/models', 'must contain the two active DeepSeek models');
+    if (!sourceIds.includes('deepseek-pricing')) push('/sources', 'deepseek-pricing source is required');
+  }
+  return errors;
+}
+
 export function renderCreatorArtifact(artifact) {
   return JSON.stringify(artifact, null, 2) + '\n';
 }
@@ -593,7 +1392,7 @@ export async function buildCreatorArtifact({ root = ROOT } = {}) {
 }
 
 function parseArgs(argv) {
-  const args = { check: false, out: DEFAULT_OUT, help: false };
+  const args = { check: false, out: DEFAULT_OUT, catalogOut: DEFAULT_CATALOG_OUT, help: false };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === '--check') {
@@ -602,6 +1401,10 @@ function parseArgs(argv) {
       index += 1;
       if (!argv[index]) throw new Error('--out requires a path');
       args.out = path.resolve(argv[index]);
+    } else if (arg === '--catalog-out') {
+      index += 1;
+      if (!argv[index]) throw new Error('--catalog-out requires a path');
+      args.catalogOut = path.resolve(argv[index]);
     } else if (arg === '--help' || arg === '-h') {
       args.help = true;
     } else {
@@ -611,45 +1414,46 @@ function parseArgs(argv) {
   return args;
 }
 
+async function checkCommitted(filePath, text, label) {
+  let committed;
+  try {
+    committed = await readFile(filePath, 'utf8');
+  } catch (error) {
+    if (error && error.code === 'ENOENT') {
+      console.error('check failed: ' + filePath + ' does not exist');
+      return false;
+    }
+    throw error;
+  }
+  if (committed !== text) {
+    console.error('check failed: ' + filePath + ' differs from a build of the committed fixtures');
+    return false;
+  }
+  console.error('check ok: ' + label + ' ' + filePath);
+  return true;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log('Usage: node scripts/build-creators.mjs [--check] [--out <path>]');
+    console.log(
+      'Usage: node scripts/build-creators.mjs [--check] [--out <path>] [--catalog-out <path>]',
+    );
     return;
   }
   const { artifact, text } = await buildCreatorArtifact();
+  const { artifact: catalog, text: catalogText } = await buildCreatorCatalog();
   if (args.check) {
-    let committed;
-    try {
-      committed = await readFile(args.out, 'utf8');
-    } catch (error) {
-      if (error && error.code === 'ENOENT') {
-        console.error('check failed: ' + args.out + ' does not exist');
-        process.exitCode = 1;
-        return;
-      }
-      throw error;
-    }
-    if (committed !== text) {
-      console.error('check failed: ' + args.out + ' differs from a build of the committed fixtures');
-      process.exitCode = 1;
-      return;
-    }
-    console.error(
-      'check ok: ' +
-        args.out +
-        ' (' +
-        artifact.audit.artifact.activeModels +
-        ' models, ' +
-        artifact.audit.artifact.providers +
-        ' provider, official sha256 ' +
-        artifact.sources.find((source) => source.id === 'deepseek-pricing').sha256.slice(0, 12) +
-        ')',
-    );
+    let ok = true;
+    ok = (await checkCommitted(args.out, text, 'DeepSeek artifact')) && ok;
+    ok = (await checkCommitted(args.catalogOut, catalogText, 'creator catalog')) && ok;
+    if (!ok) process.exitCode = 1;
     return;
   }
   await mkdir(path.dirname(args.out), { recursive: true });
   await writeFile(args.out, text, 'utf8');
+  await mkdir(path.dirname(args.catalogOut), { recursive: true });
+  await writeFile(args.catalogOut, catalogText, 'utf8');
   console.error(
     'wrote ' +
       args.out +
@@ -662,6 +1466,23 @@ async function main() {
       ' third-party providers, ' +
       artifact.audit.artifact.aliasesFolded +
       ' aliases)',
+  );
+  console.error(
+    'wrote ' +
+      args.catalogOut +
+      ' (' +
+      catalog.audit.creators +
+      ' creators, ' +
+      catalog.audit.creatorsWithActiveModels +
+      ' with active models, ' +
+      catalog.audit.models +
+      ' models, ' +
+      catalog.audit.providers +
+      ' official providers, ' +
+      catalog.audit.dropped.otherCreatorNamespaceRows +
+      ' other-creator rows dropped, ' +
+      catalog.audit.dropped.deprecatedOnlyGroups +
+      ' deprecated-only groups dropped)',
   );
 }
 

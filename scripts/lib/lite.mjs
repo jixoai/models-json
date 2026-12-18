@@ -1,7 +1,15 @@
-// Lite catalog selection: mainstream providers OR models with a valid
-// releaseDate (falling back to lastUpdated) within the configured window
-// ending at the explicit build `asOf` date. Everything here is a pure
-// function of its inputs so a fixed asOf produces byte-identical output.
+// Lite catalog selection.
+//
+// Two deterministic policies are supported:
+//   - mainstream-or-recent: the curated mainstream providers OR an effective
+//     date inside the trailing window. This is the historical policy.
+//   - top-per-provider: at most N newest models per provider, ranked by the
+//     effective date (releaseDate, falling back to lastUpdated) and then by
+//     model id. Every provider is represented; models without a usable date
+//     are excluded explicitly.
+//
+// Everything here is a pure function of its inputs so a fixed asOf produces
+// byte-identical output.
 
 import { readFile } from 'node:fs/promises';
 
@@ -91,8 +99,19 @@ export function parseMainstreamConfig(raw) {
   if (typeof policy.name !== 'string' || policy.name === '') {
     throw new Error('mainstream config policy.name is required');
   }
-  if (!Number.isInteger(policy.windowMonths) || policy.windowMonths <= 0) {
-    throw new Error('mainstream config policy.windowMonths must be a positive integer');
+  if (policy.name === 'mainstream-or-recent') {
+    if (!Number.isInteger(policy.windowMonths) || policy.windowMonths <= 0) {
+      throw new Error('mainstream config policy.windowMonths must be a positive integer');
+    }
+  } else if (policy.name === 'top-per-provider') {
+    if (!Number.isInteger(policy.topPerProvider) || policy.topPerProvider <= 0) {
+      throw new Error('mainstream config policy.topPerProvider must be a positive integer');
+    }
+    if (policy.windowMonths !== undefined && (!Number.isInteger(policy.windowMonths) || policy.windowMonths <= 0)) {
+      throw new Error('mainstream config policy.windowMonths must be a positive integer when present');
+    }
+  } else {
+    throw new Error('unsupported mainstream config policy: ' + policy.name);
   }
   if (!Array.isArray(raw.providers) || raw.providers.length === 0) {
     throw new Error('mainstream config providers must be a non-empty array');
@@ -120,7 +139,12 @@ export function parseMainstreamConfig(raw) {
     configVersion: raw.configVersion,
     policy: {
       name: policy.name,
-      windowMonths: policy.windowMonths,
+      windowMonths: Number.isInteger(policy.windowMonths) ? policy.windowMonths : null,
+      topPerProvider: Number.isInteger(policy.topPerProvider) ? policy.topPerProvider : null,
+      ranking:
+        policy.name === 'top-per-provider'
+          ? 'effectiveDate desc, model id asc'
+          : null,
     },
     providers,
     ids,
@@ -170,18 +194,86 @@ export function buildLiteCatalog(catalog, options) {
   }
 
   const windowMonths = config.policy.windowMonths;
-  const cutoffDate = subtractMonthsIsoDate(asOf, windowMonths);
+  const topPerProvider = config.policy.topPerProvider;
   const mainstream = new Set(config.ids);
   const includedProviders = new Set();
   const models = [];
-  for (const model of catalog.models) {
-    const viaProvider = mainstream.has(model.provider);
-    const effectiveDate = modelFreshnessDate(model);
-    const viaDate = effectiveDate !== null && isWithinWindow(effectiveDate, asOf, windowMonths);
-    if (!viaProvider && !viaDate) continue;
-    includedProviders.add(model.provider);
-    models.push(structuredClone(model));
+  let selection;
+
+  if (config.policy.name === 'top-per-provider') {
+    const buckets = new Map();
+    let excludedNoDate = 0;
+    let excludedFuture = 0;
+    for (const model of catalog.models) {
+      const effectiveDate = modelFreshnessDate(model);
+      if (effectiveDate === null) {
+        excludedNoDate += 1;
+        continue;
+      }
+      if (effectiveDate > asOf) {
+        excludedFuture += 1;
+        continue;
+      }
+      const bucket = buckets.get(model.provider) || [];
+      bucket.push({ model, effectiveDate });
+      buckets.set(model.provider, bucket);
+    }
+    const includedKeys = new Set();
+    let excludedBeyondTop = 0;
+    for (const [provider, bucket] of buckets) {
+      bucket.sort(
+        (a, b) =>
+          compareStrings(b.effectiveDate, a.effectiveDate) ||
+          compareStrings(a.model.id, b.model.id),
+      );
+      for (let index = 0; index < bucket.length; index += 1) {
+        if (index < topPerProvider) {
+          includedKeys.add(provider + '/' + bucket[index].model.id);
+        } else {
+          excludedBeyondTop += 1;
+        }
+      }
+    }
+    for (const model of catalog.models) {
+      if (!includedKeys.has(model.provider + '/' + model.id)) continue;
+      includedProviders.add(model.provider);
+      models.push(structuredClone(model));
+    }
+    selection = {
+      policy: 'top-per-provider',
+      windowMonths: null,
+      cutoffDate: null,
+      topPerProvider,
+      ranking: config.policy.ranking,
+      mainstreamConfig: configPath,
+      mainstreamProviders: config.ids.slice(),
+      counts: {
+        candidates: catalog.models.length,
+        included: models.length,
+        excludedNoDate,
+        excludedFuture,
+        excludedBeyondTop,
+      },
+    };
+  } else {
+    const cutoffDate = subtractMonthsIsoDate(asOf, windowMonths);
+    for (const model of catalog.models) {
+      const viaProvider = mainstream.has(model.provider);
+      const effectiveDate = modelFreshnessDate(model);
+      const viaDate = effectiveDate !== null && isWithinWindow(effectiveDate, asOf, windowMonths);
+      if (!viaProvider && !viaDate) continue;
+      includedProviders.add(model.provider);
+      models.push(structuredClone(model));
+    }
+    selection = {
+      policy: config.policy.name,
+      windowMonths,
+      cutoffDate,
+      mainstreamConfig: configPath,
+      mainstreamProviders: config.ids.slice(),
+    };
   }
+
   const providers = catalog.providers
     .filter((provider) => includedProviders.has(provider.id))
     .map((provider) => structuredClone(provider));
@@ -190,13 +282,7 @@ export function buildLiteCatalog(catalog, options) {
   if (Object.prototype.hasOwnProperty.call(catalog, '$schema')) lite.$schema = catalog.$schema;
   lite.schemaVersion = catalog.schemaVersion;
   lite.asOf = asOf;
-  lite.selection = {
-    policy: config.policy.name,
-    windowMonths,
-    cutoffDate,
-    mainstreamConfig: configPath,
-    mainstreamProviders: config.ids.slice(),
-  };
+  lite.selection = selection;
   lite.sources = structuredClone(catalog.sources);
   lite.taxonomy = structuredClone(catalog.taxonomy);
   lite.providers = providers;
@@ -230,6 +316,17 @@ export function diffLiteSelection(fullCatalog, liteCatalog, config, configPath =
   }
   if (expected.selection.cutoffDate !== (liteCatalog.selection && liteCatalog.selection.cutoffDate)) {
     differences.push('selection.cutoffDate differs from expected ' + expected.selection.cutoffDate);
+  }
+  if (expected.selection.topPerProvider !== (liteCatalog.selection && liteCatalog.selection.topPerProvider)) {
+    differences.push(
+      'selection.topPerProvider differs from expected ' + expected.selection.topPerProvider,
+    );
+  }
+  if (expected.selection.ranking !== (liteCatalog.selection && liteCatalog.selection.ranking)) {
+    differences.push('selection.ranking differs from expected ' + expected.selection.ranking);
+  }
+  if (JSON.stringify(expected.selection.counts) !== JSON.stringify(liteCatalog.selection && liteCatalog.selection.counts)) {
+    differences.push('selection.counts differs from the deterministic selection counts');
   }
   if (expected.selection.mainstreamConfig !== (liteCatalog.selection && liteCatalog.selection.mainstreamConfig)) {
     differences.push(

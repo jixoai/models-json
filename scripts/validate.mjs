@@ -18,7 +18,7 @@ import {
   findMissingMainstreamProviders,
   loadMainstreamConfig,
 } from './lib/lite.mjs';
-import { validateCreatorArtifact } from './build-creators.mjs';
+import { validateCreatorArtifact, validateCreatorCatalog } from './build-creators.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -32,6 +32,8 @@ const DEFAULTS = {
   config: path.join(ROOT, DEFAULT_CONFIG_PATH),
   creators: path.join(DIST, 'creators', 'deepseek.json'),
   creatorSchema: path.join(ROOT, 'schema', 'creator', 'v1', 'deepseek.schema.json'),
+  creatorCatalog: path.join(DIST, 'creators', 'catalog.json'),
+  creatorCatalogSchema: path.join(ROOT, 'schema', 'creator', 'v2', 'catalog.schema.json'),
 };
 
 const KINDS = ['llm', 'realtime', 'image', 'audio', 'embedding', 'systemone', 'video'];
@@ -58,6 +60,8 @@ function parseArgs(argv) {
     '--config': 'config',
     '--creators': 'creators',
     '--creator-schema': 'creatorSchema',
+    '--creator-catalog': 'creatorCatalog',
+    '--creator-catalog-schema': 'creatorCatalogSchema',
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
@@ -252,7 +256,8 @@ async function main() {
     console.log(
       'Usage: node scripts/validate.mjs [--catalog <path>] [--schema <path>] [--lite <path>] ' +
       '[--csv <path>] [--lite-csv <path>] [--columns <path>] [--config <path>] ' +
-      '[--creators <path>] [--creator-schema <path>]',
+      '[--creators <path>] [--creator-schema <path>] [--creator-catalog <path>] ' +
+      '[--creator-catalog-schema <path>]',
     );
     return;
   }
@@ -268,12 +273,18 @@ async function main() {
     readFile(args.creatorSchema, 'utf8'),
     readFile(args.creators, 'utf8'),
   ]);
+  const [creatorCatalogSchemaText, creatorCatalogText] = await Promise.all([
+    readFile(args.creatorCatalogSchema, 'utf8'),
+    readFile(args.creatorCatalog, 'utf8'),
+  ]);
   const schema = JSON.parse(schemaText);
   const catalog = JSON.parse(catalogText);
   const lite = JSON.parse(liteText);
   const columnsSidecar = JSON.parse(columnsText);
   const creatorSchema = JSON.parse(creatorSchemaText);
   const creator = JSON.parse(creatorText);
+  const creatorCatalogSchema = JSON.parse(creatorCatalogSchemaText);
+  const creatorCatalog = JSON.parse(creatorCatalogText);
   const config = await loadMainstreamConfig(args.config);
 
   const errors = [];
@@ -284,6 +295,12 @@ async function main() {
   for (const error of validateCreatorArtifact(creator, creatorSchema)) {
     errors.push({
       path: '/creators/deepseek.json' + (error.path || ''),
+      message: error.message,
+    });
+  }
+  for (const error of validateCreatorCatalog(creatorCatalog, creatorCatalogSchema)) {
+    errors.push({
+      path: '/creators/catalog.json' + (error.path || ''),
       message: error.message,
     });
   }
@@ -368,7 +385,8 @@ async function main() {
     'artifacts ok: liteProviders=' + lite.providers.length +
     ', liteModels=' + lite.models.length +
     ', asOf=' + lite.asOf +
-    ', cutoff=' + lite.selection.cutoffDate +
+    ', policy=' + lite.selection.policy +
+    ', cutoff=' + (lite.selection.cutoffDate ?? 'none') +
     ', csvRows=' + fullCsvValidation.rowCount +
     ', liteCsvRows=' + liteCsvValidation.rowCount +
     ', csvColumns=' + columnsSidecar.columns.length +
@@ -380,6 +398,14 @@ async function main() {
     ', thirdPartyProviders=' + creator.audit.artifact.thirdPartyProviders +
     ', aliases=' + creator.audit.artifact.aliasesFolded +
     ', asOf=' + creator.asOf,
+  );
+  console.log(
+    'creator catalog ok: ' + creatorCatalog.audit.creators + ' creators' +
+    ', ' + creatorCatalog.audit.creatorsWithActiveModels + ' with active models' +
+    ', models=' + creatorCatalog.audit.models +
+    ', officialProviders=' + creatorCatalog.audit.providers +
+    ', thirdPartyProviders=' + creatorCatalog.audit.thirdPartyProviders +
+    ', asOf=' + creatorCatalog.asOf,
   );
 }
 

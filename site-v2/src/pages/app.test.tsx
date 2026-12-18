@@ -96,7 +96,7 @@ describe("site routes", () => {
     renderApp("/models/deepseek/deepseek-flash/");
     expect(await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" })).toBeInTheDocument();
     expect(screen.getByText("Pricing")).toBeInTheDocument();
-    expect(screen.getByText("$0.150")).toBeInTheDocument();
+    expect(screen.getAllByText("$0.150").length).toBeGreaterThan(0);
     expect(screen.getByText("1.0M tokens")).toBeInTheDocument();
     expect(document.title).toBe("DeepSeek V4.1 Flash — models-json");
   });
@@ -120,6 +120,27 @@ describe("site routes", () => {
     }
     const pricingCard = screen.getByText("Pricing").closest('[data-slot="card"]');
     expect(pricingCard?.querySelector('[data-slot="card-content"]')).toHaveClass("min-w-0");
+  });
+
+  it("shows official time-of-day peak pricing on the detail page", async () => {
+    renderApp("/models/deepseek/deepseek-flash/");
+    expect(await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" })).toBeInTheDocument();
+    expect(screen.getByText(/Official time-of-day pricing is published/)).toBeInTheDocument();
+    expect(screen.getByText(/Peak · ×2/)).toBeInTheDocument();
+    expect(screen.getByText(/Chinese public holidays/)).toBeInTheDocument();
+    expect(screen.getAllByText("$0.300").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /Official pricing source/ })).toHaveAttribute(
+      "href",
+      "https://api-docs.deepseek.com/quick_start/pricing",
+    );
+  });
+
+  it("shows the calculator time-of-day selector and a no-silent-off-peak note", async () => {
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    expect(screen.getByLabelText("Time-of-day pricing")).toBeInTheDocument();
+    expect(screen.getByText(/never silently applies the off-peak line/)).toBeInTheDocument();
+    expect(screen.getByText(/Peak applies during/)).toBeInTheDocument();
   });
 
   it("keeps baseline and tier pricing tables in one scroll container on a tiered model", async () => {

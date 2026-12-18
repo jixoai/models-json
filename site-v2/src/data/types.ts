@@ -16,12 +16,30 @@ export interface CatalogTier {
   cacheWrite?: number | null;
 }
 
+export interface TimeTierWindow {
+  timezone?: string | null;
+  days?: string[];
+  ranges?: Array<{ start: string; end: string }>;
+  excludes?: string | null;
+}
+
+export interface CatalogTimeTier {
+  id: string;
+  default?: boolean;
+  multiplier?: number;
+  prices: BaselinePrices;
+  window?: TimeTierWindow | null;
+}
+
 export interface CatalogPricing {
   currency?: string | null;
   unit?: string | null;
   baseline: BaselinePrices | null;
   tiers?: CatalogTier[];
+  timeTiers?: CatalogTimeTier[];
   source?: string | null;
+  sourceUrl?: string | null;
+  status?: string | null;
 }
 
 export interface CatalogCapabilities {
@@ -53,7 +71,9 @@ export interface CatalogModelDetail {
   capabilities: CatalogCapabilities;
   pricing: CatalogPricing | null;
   sources?: string[];
-  // Reserved for the vendor/icon overlay added by a later slice.
+  // Creator-only fields: vendor is the creator id, iconName is the creator
+  // mark. Both are independent of provider and are filled by the creator
+  // catalog (`dist/creators/catalog.json`), not inferred from the provider.
   vendor?: string | null;
   iconName?: string | null;
 }
@@ -64,6 +84,12 @@ export interface SearchRowPricing {
   cacheRead?: number | null;
   cacheWrite?: number | null;
   tierCount?: number | null;
+  // Official time-of-day pricing, when published. `peak` is the peak tier's
+  // explicit line; `peakMultiplier` is the tier multiplier (2 for DeepSeek).
+  timeTierCount?: number | null;
+  peak?: BaselinePrices | null;
+  peakMultiplier?: number | null;
+  pricingStatus?: string | null;
 }
 
 export interface SearchIndexRow {
@@ -75,7 +101,8 @@ export interface SearchIndexRow {
   contextWindow: number | null;
   releaseDate: string | null;
   pricing: SearchRowPricing | null;
-  // Reserved for the vendor/icon overlay added by a later slice.
+  // Creator-only fields, carried on the compact browse/search rows so the
+  // overlay and cards can show the creator without a provider lookup.
   vendor?: string | null;
   iconName?: string | null;
 }
@@ -116,10 +143,16 @@ export interface CatalogMeta {
   };
   selection: {
     policy: string;
-    windowMonths: number;
-    cutoffDate: string;
+    windowMonths: number | null;
+    cutoffDate: string | null;
     mainstreamConfig: string;
     mainstreamProviders: string[];
+    creators?: number;
+    creatorsWithActiveModels?: number;
+    creatorModels?: number;
+    creatorProviders?: number;
+    thirdPartyProviders?: number;
+    provenance?: string;
   };
   taxonomy: {
     kinds: Array<{ kind: string; subcategories: string[] }>;

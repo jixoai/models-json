@@ -26,27 +26,27 @@ const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:13681";
 const WIDTHS = [320, 360, 390, 1280];
 
 const BASELINE_PATH = "/models/deepseek/deepseek-flash/";
-const TIERED_PATH = "/models/302ai/MiniMax-M3/";
-const CALCULATOR_PATH = "/calculator/?model=302ai%2FMiniMax-M3";
-const LONG_H1_PATH = "/models/siliconflow-cn/PaddlePaddle/PaddleOCR-VL-1.5/";
+const TIERED_PATH = "/models/alibaba/qwen3.7-flash/";
+const CALCULATOR_PATH = "/calculator/?model=alibaba%2Fqwen3.7-flash";
+const LONG_H1_PATH = "/models/google/gemini-3.1-pro-preview-customtools/";
 
 const TABLE_CASES = [
   {
     key: "baseline",
-    label: "pricing baseline table",
+    label: "pricing baseline and time-tier tables",
     path: BASELINE_PATH,
     heading: "DeepSeek",
     cardTitle: "Pricing",
     lastHeader: "Cache write",
-    expectedTables: 1,
-    wheelIndex: 0,
+    expectedTables: 2,
+    wheelIndex: 1,
     screenshotPrefix: "pricing",
   },
   {
     key: "tiered",
     label: "pricing tables on a tiered model",
     path: TIERED_PATH,
-    heading: "MiniMax-M3",
+    heading: "Qwen3.7 Flash",
     cardTitle: "Pricing",
     lastHeader: "Cache write",
     expectedTables: 2,
@@ -300,12 +300,12 @@ async function main() {
 
       consoleErrors.length = 0;
       await page.goto(BASE_URL + LONG_H1_PATH, { waitUntil: "networkidle" });
-      await waitForHeading(page, "PaddleOCR");
+      await waitForHeading(page, "Gemini 3.1 Pro Preview Custom Tools");
       const heading = await readHeading(page);
       const headingScreenshot = "heading-" + width + ".png";
       await page
         .locator('[data-slot="card"]')
-        .filter({ hasText: "PaddlePaddle/PaddleOCR-VL-1.5" })
+        .filter({ hasText: "google/gemini-3.1-pro-preview-customtools" })
         .first()
         .screenshot({ path: path.join(OUT, headingScreenshot) });
 

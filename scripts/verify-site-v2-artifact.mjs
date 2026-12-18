@@ -28,12 +28,14 @@ const ROUTES = [
   { page: "404.html", canonical: SITE_ORIGIN + "/404.html" },
 ];
 
-// Issue #8 acceptance URLs. Provider/id pairs must encode to the exact URL text.
+// Creator-only deep links. The site now serves only official creator rows, so
+// these replace the pre-#23 reseller rows. The URL text must equal the static
+// directory text (the codec itself is unit-tested with `~3A`/`~40` ids).
 const DEEP_LINKS = [
-  { provider: "amazon-bedrock", id: "amazon.nova-2-lite-v1:0", url: "models/amazon-bedrock/amazon.nova-2-lite-v1~3A0/" },
-  { provider: "cloudflare-workers-ai", id: "@cf/aisingapore/gemma-sea-lion-v4-27b-it", url: "models/cloudflare-workers-ai/~40cf/aisingapore/gemma-sea-lion-v4-27b-it/" },
-  { provider: "edenai", id: "~claude-opus-latest", url: "models/edenai/~7Eclaude-opus-latest/" },
-  { provider: "abacus", id: "MiniMaxAI/MiniMax-M3", url: "models/abacus/MiniMaxAI/MiniMax-M3/" },
+  { provider: "deepseek", id: "deepseek-flash", url: "models/deepseek/deepseek-flash/" },
+  { provider: "alibaba", id: "qwen3.8-max", url: "models/alibaba/qwen3.8-max/" },
+  { provider: "tencent-tokenhub", id: "hy4", url: "models/tencent-tokenhub/hy4/" },
+  { provider: "volcengine", id: "doubao-seed-2-2-turbo-261215", url: "models/volcengine/doubao-seed-2-2-turbo-261215/" },
 ];
 
 async function pathExists(target) {
@@ -99,13 +101,54 @@ async function main() {
   const meta = JSON.parse(await readFile(path.join(dir, "site-data/catalog-meta.json"), "utf8"));
   const search = JSON.parse(await readFile(path.join(dir, "site-data/search-index.json"), "utf8"));
   const models = meta.counts.models;
-  // Lower-bound sanity floor only: the deployed catalog grows daily, so the
-  // exact shell count always derives from this artifact's catalog metadata.
-  if (!Number.isInteger(models) || models < 10000) {
-    throw new Error("unexpected catalog model count " + models);
+  const creatorCatalog = JSON.parse(
+    await readFile(path.join(ROOT, "dist", "creators", "catalog.json"), "utf8"),
+  );
+  const expectedModels = creatorCatalog.audit.models;
+  if (!Number.isInteger(models) || models !== expectedModels) {
+    throw new Error("catalog model count " + models + " != creator catalog " + expectedModels);
+  }
+  if (meta.generatedFrom !== "dist/creators/catalog.json") {
+    throw new Error("catalog metadata was not generated from the creator-only catalog");
   }
   if (!Array.isArray(search.models) || search.count !== search.models.length || search.count !== models) {
     throw new Error("search index count " + search.count + " != catalog " + models);
+  }
+  const deepseekSearch = search.models.find(
+    (model) => model.provider === "deepseek" && model.id === "deepseek-flash",
+  );
+  if (!deepseekSearch || deepseekSearch.pricing?.timeTierCount !== 2) {
+    throw new Error("search index is missing the DeepSeek off-peak/peak time tiers");
+  }
+  if (deepseekSearch.pricing?.peak?.input !== 0.3 || deepseekSearch.pricing?.peak?.output !== 1.2) {
+    throw new Error("search index is missing the DeepSeek peak prices");
+  }
+
+  const shardDir = path.join(dir, "site-data", "models");
+  let deepseekDetail = null;
+  for (const name of await readdir(shardDir)) {
+    if (!name.endsWith(".json")) continue;
+    const chunk = JSON.parse(await readFile(path.join(shardDir, name), "utf8"));
+    const found = (chunk.models || []).find(
+      (model) => model.provider === "deepseek" && model.id === "deepseek-flash",
+    );
+    if (found) {
+      deepseekDetail = found;
+      break;
+    }
+  }
+  const peakTier = deepseekDetail?.pricing?.timeTiers?.find((tier) => tier.id === "peak");
+  if (
+    !peakTier ||
+    peakTier.prices?.input !== 0.3 ||
+    peakTier.prices?.output !== 1.2 ||
+    peakTier.multiplier !== 2 ||
+    peakTier.window?.timezone !== "UTC"
+  ) {
+    throw new Error("DeepSeek detail shard is missing the official peak time tier");
+  }
+  if (deepseekDetail.pricing?.status !== "official-time-tiers") {
+    throw new Error("DeepSeek detail shard is missing the official time-tier status");
   }
 
   const htmlCount = await countHtml(dir);

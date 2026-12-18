@@ -43,8 +43,8 @@ const SCHEMA_PATH = 'schema/v1/models-catalog.schema.json';
 const SCHEMA_VERSION = '1';
 const SCHEMA_URL = 'https://raw.githubusercontent.com/jixoai/models-json/main/' + SCHEMA_PATH;
 
-const KINDS = ['llm', 'realtime', 'image', 'audio', 'embedding', 'systemone', 'video'];
-const SUBCATEGORIES = {
+export const KINDS = ['llm', 'realtime', 'image', 'audio', 'embedding', 'systemone', 'video'];
+export const SUBCATEGORIES = {
   llm: ['chat', 'reasoning', 'code', 'vision'],
   realtime: ['voice'],
   image: ['t2i', 'i2i'],
@@ -53,7 +53,7 @@ const SUBCATEGORIES = {
   systemone: ['moderation', 'guardrail', 'classification', 'rerank', 'scoring'],
   video: ['t2v', 'i2v'],
 };
-const DEFERRED_POLICY =
+export const DEFERRED_POLICY =
   'Only first-class subcategory tokens are emitted. Deferred tokens (ocr, omni, inpaint, upscale, ' +
   'voice-clone, music, multimodal, v2v, lip-sync) are vocabulary-only and never appear in a snapshot.';
 
@@ -208,7 +208,7 @@ function normalizeModalityList(list, label) {
   return tokens;
 }
 
-function modalitiesFromRecord(modalities, label) {
+export function modalitiesFromRecord(modalities, label) {
   assertObject(modalities, label);
   return {
     input: normalizeModalityList(modalities.input, label + '.input'),
@@ -233,7 +233,7 @@ function modalitiesFromArchitecture(architecture, label) {
   };
 }
 
-function kindFromModelsDevType(type, modalities, label) {
+export function kindFromModelsDevType(type, modalities, label) {
   if (typeof type === 'string' && Object.prototype.hasOwnProperty.call(MODEL_TYPE_TO_KIND, type)) {
     return MODEL_TYPE_TO_KIND[type];
   }
@@ -258,7 +258,7 @@ function kindFromOpenRouterModalities(modalities) {
   return 'llm';
 }
 
-function deriveSubcategories(kind, facts) {
+export function deriveSubcategories(kind, facts) {
   const input = new Set(facts.modalities.input);
   const output = new Set(facts.modalities.output);
   const derived = new Set();

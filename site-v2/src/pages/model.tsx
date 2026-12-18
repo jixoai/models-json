@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { loadMeta, loadModel } from "@/data/catalog";
 import { normalizeModelConfig, resolveTierLines } from "@/pricing/pricing";
-import { formatContext, formatCurrency, formatDate, formatTokens } from "@/lib/format";
+import { formatContext, formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { calculatorPath, parseRoute } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -69,8 +69,10 @@ export function ModelPage() {
 
   const normalized = normalizeModelConfig(model, { custom: false }).model;
   const tierLines = normalized ? resolveTierLines(normalized) : [];
-  const baseline = model.pricing?.baseline;
-  const currency = model.pricing?.currency || "USD";
+  const pricing = model.pricing;
+  const baseline = pricing?.baseline;
+  const timeTiers = pricing?.timeTiers ?? [];
+  const currency = pricing?.currency || "USD";
   const priced = Boolean(baseline && (baseline.input != null || baseline.output != null));
   const caps = model.capabilities || {};
 
@@ -196,7 +198,11 @@ export function ModelPage() {
           ) : null}
 
           <Table>
-            <TableCaption>Baseline price line for {model.displayName}.</TableCaption>
+            <TableCaption>
+              {timeTiers.length > 0
+                ? "Off-peak baseline price line for " + model.displayName + "."
+                : "Baseline price line for " + model.displayName + "."}
+            </TableCaption>
             <TableHeader>
               <TableRow>
                 <TableHead>Line</TableHead>
@@ -208,7 +214,9 @@ export function ModelPage() {
             </TableHeader>
             <TableBody>
               <TableRow>
-                <TableCell className="font-medium">Baseline</TableCell>
+                <TableCell className="font-medium">
+                  {timeTiers.length > 0 ? "Off-peak baseline" : "Baseline"}
+                </TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.input ?? null, currency)}</TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.output ?? null, currency)}</TableCell>
                 <TableCell className="price-figure text-end">{formatCurrency(baseline?.cacheRead ?? null, currency)}</TableCell>
@@ -216,6 +224,68 @@ export function ModelPage() {
               </TableRow>
             </TableBody>
           </Table>
+
+          {timeTiers.length > 0 ? (
+            <>
+              <p className="text-sm text-muted-foreground">
+                Official time-of-day pricing is published. The baseline above is the default
+                off-peak line; the peak line applies during the published window.
+              </p>
+              <Table>
+                <TableCaption>
+                  Official time-of-day tiers for {model.displayName}. Prices are per 1,000,000
+                  tokens.
+                </TableCaption>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Tier</TableHead>
+                    <TableHead className="text-end">Input</TableHead>
+                    <TableHead className="text-end">Output</TableHead>
+                    <TableHead className="text-end">Cache read</TableHead>
+                    <TableHead className="text-end">Cache write</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {timeTiers.map((tier) => (
+                    <TableRow key={tier.id}>
+                      <TableCell className="font-medium">
+                        {tier.id === "off-peak"
+                          ? "Off-peak"
+                          : tier.id === "peak"
+                            ? "Peak"
+                            : tier.id}
+                        {tier.multiplier && tier.multiplier !== 1 ? " · ×" + tier.multiplier : ""}
+                        {tier.default ? " (default)" : ""}
+                      </TableCell>
+                      <TableCell className="price-figure text-end">{formatCurrency(tier.prices.input ?? null, currency)}</TableCell>
+                      <TableCell className="price-figure text-end">{formatCurrency(tier.prices.output ?? null, currency)}</TableCell>
+                      <TableCell className="price-figure text-end">{formatCurrency(tier.prices.cacheRead ?? null, currency)}</TableCell>
+                      <TableCell className="price-figure text-end">{formatCurrency(tier.prices.cacheWrite ?? null, currency)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                {timeTiers.map((tier) => (
+                  <li key={tier.id}>
+                    {tier.id === "off-peak" ? "Off-peak" : tier.id === "peak" ? "Peak" : tier.id}
+                    {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
+                      " window: " +
+                      formatTimeTierWindow(tier.window)}
+                  </li>
+                ))}
+              </ul>
+              {pricing?.sourceUrl ? (
+                <a
+                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                  href={pricing.sourceUrl}
+                >
+                  Official pricing source
+                  <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+            </>
+          ) : null}
 
           {tierLines.length > 0 ? (
             <Table>
@@ -243,6 +313,10 @@ export function ModelPage() {
                 ))}
               </TableBody>
             </Table>
+          ) : timeTiers.length > 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No context-size tiers; official time-of-day tiers are listed above.
+            </p>
           ) : (
             <p className="text-sm text-muted-foreground">No catalog price tiers are published for this model.</p>
           )}

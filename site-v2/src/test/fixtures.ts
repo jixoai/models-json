@@ -4,6 +4,8 @@ import type { CatalogMeta, CatalogModelDetail, SearchIndexRow, SearchNameTuple }
 
 function searchRow(model: CatalogModelDetail): SearchIndexRow {
   const baseline = model.pricing?.baseline;
+  const timeTiers = model.pricing?.timeTiers ?? [];
+  const peak = timeTiers.find((tier) => tier.id === "peak") ?? null;
   return {
     provider: model.provider,
     id: model.id,
@@ -19,6 +21,21 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
           cacheRead: baseline.cacheRead ?? null,
           cacheWrite: baseline.cacheWrite ?? null,
           tierCount: model.pricing?.tiers?.length ?? 0,
+          ...(timeTiers.length > 0
+            ? {
+                timeTierCount: timeTiers.length,
+                peak: peak
+                  ? {
+                      input: peak.prices.input ?? null,
+                      output: peak.prices.output ?? null,
+                      cacheRead: peak.prices.cacheRead ?? null,
+                      cacheWrite: peak.prices.cacheWrite ?? null,
+                    }
+                  : null,
+                peakMultiplier: peak?.multiplier ?? null,
+                pricingStatus: model.pricing?.status ?? null,
+              }
+            : {}),
         }
       : null,
   };
@@ -46,9 +63,34 @@ export const testModels: CatalogModelDetail[] = [
       unit: "per_1m_tokens",
       baseline: { input: 0.15, output: 0.6, cacheRead: 0.003 },
       tiers: [],
-      source: "models.dev",
+      timeTiers: [
+        {
+          id: "off-peak",
+          default: true,
+          multiplier: 1,
+          prices: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+        },
+        {
+          id: "peak",
+          default: false,
+          multiplier: 2,
+          prices: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+          window: {
+            timezone: "UTC",
+            days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            ranges: [
+              { start: "01:00", end: "04:00" },
+              { start: "06:00", end: "10:00" },
+            ],
+            excludes: "Chinese public holidays",
+          },
+        },
+      ],
+      source: "deepseek-official",
+      sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing",
+      status: "official-time-tiers",
     },
-    sources: ["models.dev"],
+    sources: ["deepseek-pricing", "models.dev"],
   },
   {
     provider: "minimax",
@@ -180,6 +222,11 @@ export const testMeta: CatalogMeta = {
   ],
   sources: [
     { id: "models.dev", url: "https://models.dev/api.json", status: "available" },
+    {
+      id: "deepseek-pricing",
+      url: "https://api-docs.deepseek.com/quick_start/pricing",
+      status: "available",
+    },
     { id: "openrouter-models-json", url: "https://example.com/openrouter.json", status: "available" },
   ],
   featured: testSearchRows.slice(0, 3),

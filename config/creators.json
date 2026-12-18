@@ -1,0 +1,177 @@
+{
+  "configVersion": "1",
+  "policy": {
+    "name": "creator-only-official-providers",
+    "identity": "models.dev canonical_model_id",
+    "officialProviderOnly": true,
+    "thirdPartyProviders": 0,
+    "description": "A model belongs to the team or company that created it, not to the API gateway or reseller that deploys it. Rows are grouped by models.dev canonical_model_id; only rows served by the creator's official provider ids are read. A canonical id whose namespace is another creator's is dropped even when it appears under an official provider. A deprecated-only canonical group is not emitted. A missing canonical id is accepted only for a creator-owned official provider, or for an explicit official id prefix on a provider that also hosts third-party models; accepted rows carry canonicalIdSource=official-provider-id. The output is additive to schema v1 and never replaces dist/models.json or dist/models.lite.json.",
+    "iconNamePolicy": "iconName identifies the creator mark only. It is orthogonal to provider and vendor: the same creator keeps one iconName across its official endpoints, and no provider logo is substituted. Icon assets and /icons/ are later slices."
+  },
+  "creators": [
+    {
+      "id": "alibaba",
+      "name": "Alibaba",
+      "vendor": "alibaba",
+      "iconName": "alibaba",
+      "officialProviders": ["alibaba", "alibaba-cn"],
+      "canonicalNamespaces": ["alibaba"],
+      "allowMissingCanonical": false,
+      "officialIdPrefixes": ["qwen", "tongyi"],
+      "homepage": "https://www.alibabacloud.com/"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "vendor": "anthropic",
+      "iconName": "anthropic",
+      "officialProviders": ["anthropic"],
+      "canonicalNamespaces": ["anthropic"],
+      "allowMissingCanonical": true,
+      "homepage": "https://www.anthropic.com/"
+    },
+    {
+      "id": "bytedance",
+      "name": "ByteDance",
+      "vendor": "bytedance",
+      "iconName": "bytedance",
+      "officialProviders": ["byteplus", "volcengine"],
+      "canonicalNamespaces": ["bytedance-seed"],
+      "allowMissingCanonical": false,
+      "officialIdPrefixes": ["doubao-", "seed-"],
+      "homepage": "https://www.byteplus.com/"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "vendor": "cohere",
+      "iconName": "cohere",
+      "officialProviders": ["cohere"],
+      "canonicalNamespaces": ["cohere"],
+      "allowMissingCanonical": true,
+      "homepage": "https://cohere.com/"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "vendor": "deepseek",
+      "iconName": "deepseek",
+      "officialProviders": ["deepseek"],
+      "canonicalNamespaces": ["deepseek"],
+      "allowMissingCanonical": true,
+      "homepage": "https://www.deepseek.com/",
+      "pricingFacts": "fixtures/creators/deepseek/deepseek-pricing-facts-2026-12-17.json"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "vendor": "google",
+      "iconName": "google",
+      "officialProviders": ["google"],
+      "canonicalNamespaces": ["google"],
+      "allowMissingCanonical": true,
+      "homepage": "https://ai.google.dev/"
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "vendor": "meta",
+      "iconName": "meta",
+      "officialProviders": ["meta"],
+      "canonicalNamespaces": ["meta"],
+      "allowMissingCanonical": true,
+      "homepage": "https://ai.meta.com/"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "vendor": "minimax",
+      "iconName": "minimax",
+      "officialProviders": ["minimax", "minimax-cn"],
+      "canonicalNamespaces": ["minimax"],
+      "allowMissingCanonical": true,
+      "homepage": "https://www.minimax.io/"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "vendor": "mistral",
+      "iconName": "mistral",
+      "officialProviders": ["mistral"],
+      "canonicalNamespaces": ["mistral"],
+      "allowMissingCanonical": true,
+      "homepage": "https://mistral.ai/"
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot AI",
+      "vendor": "moonshot",
+      "iconName": "moonshot",
+      "officialProviders": ["moonshotai", "moonshotai-cn"],
+      "canonicalNamespaces": ["moonshotai"],
+      "allowMissingCanonical": true,
+      "homepage": "https://www.moonshot.ai/"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "vendor": "openai",
+      "iconName": "openai",
+      "officialProviders": ["openai"],
+      "canonicalNamespaces": ["openai"],
+      "allowMissingCanonical": true,
+      "homepage": "https://openai.com/"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "vendor": "perplexity",
+      "iconName": "perplexity",
+      "officialProviders": ["perplexity"],
+      "canonicalNamespaces": ["perplexity"],
+      "allowMissingCanonical": true,
+      "homepage": "https://www.perplexity.ai/"
+    },
+    {
+      "id": "stepfun",
+      "name": "StepFun",
+      "vendor": "stepfun",
+      "iconName": "stepfun",
+      "officialProviders": ["stepfun", "stepfun-ai"],
+      "canonicalNamespaces": ["stepfun"],
+      "allowMissingCanonical": true,
+      "homepage": "https://www.stepfun.com/"
+    },
+    {
+      "id": "tencent",
+      "name": "Tencent",
+      "vendor": "tencent",
+      "iconName": "tencent",
+      "officialProviders": ["tencent-tokenhub"],
+      "canonicalNamespaces": ["tencent"],
+      "allowMissingCanonical": false,
+      "officialIdPrefixes": ["hy", "hunyuan", "tencent"],
+      "homepage": "https://cloud.tencent.com/"
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "vendor": "xai",
+      "iconName": "xai",
+      "officialProviders": ["xai"],
+      "canonicalNamespaces": ["xai"],
+      "allowMissingCanonical": true,
+      "homepage": "https://x.ai/"
+    },
+    {
+      "id": "zhipu",
+      "name": "Zhipu AI",
+      "vendor": "zhipu",
+      "iconName": "zhipu",
+      "officialProviders": ["zhipuai"],
+      "canonicalNamespaces": ["zhipuai"],
+      "allowMissingCanonical": true,
+      "homepage": "https://z.ai/"
+    }
+  ]
+}

@@ -55,9 +55,16 @@ import {
 } from './build-site.mjs';
 import {
   buildCreatorArtifact,
+  buildCreatorCatalog,
   validateCreatorArtifact,
+  validateCreatorCatalog,
   validateOfficialFacts,
 } from './build-creators.mjs';
+import {
+  buildCreatorSiteCatalog,
+  buildCreatorSiteData,
+  buildSearchNames,
+} from './build-site-v2-data.mjs';
 import {
   calcModelCost,
   calcTurnCost,
@@ -202,12 +209,35 @@ test('schema validator accepts the committed lite catalog and rejects lite drift
   assert.ok(!Object.prototype.hasOwnProperty.call(FULL, 'asOf'));
   assert.ok(!Object.prototype.hasOwnProperty.call(FULL, 'selection'));
   assert.ok(isValidIsoDate(LITE.asOf));
-  assert.equal(LITE.selection.cutoffDate, subtractMonthsIsoDate(LITE.asOf, LITE.selection.windowMonths));
+  if (LITE.selection.policy === 'mainstream-or-recent') {
+    assert.equal(LITE.selection.cutoffDate, subtractMonthsIsoDate(LITE.asOf, LITE.selection.windowMonths));
+  } else {
+    assert.equal(LITE.selection.policy, 'top-per-provider');
+    assert.equal(LITE.selection.windowMonths, null);
+    assert.equal(LITE.selection.cutoffDate, null);
+    assert.equal(LITE.selection.topPerProvider, 3);
+  }
 
   const broken = structuredClone(LITE);
   broken.selection.policy = 'something-else';
   const errors = validate(SCHEMA, broken);
   assert.ok(errors.some((error) => error.path === '/selection/policy'));
+
+  const incompleteTop = structuredClone(LITE);
+  delete incompleteTop.selection.ranking;
+  assert.ok(
+    validate(SCHEMA, incompleteTop).some((error) => error.path === '/selection'),
+    'schema-only consumers must reject a top-per-provider selection without ranking',
+  );
+
+  const legacyWithNullWindow = structuredClone(LITE);
+  legacyWithNullWindow.selection.policy = 'mainstream-or-recent';
+  legacyWithNullWindow.selection.windowMonths = null;
+  legacyWithNullWindow.selection.cutoffDate = null;
+  assert.ok(
+    validate(SCHEMA, legacyWithNullWindow).some((error) => error.path === '/selection'),
+    'schema-only consumers must reject mainstream-or-recent with a null window',
+  );
 });
 
 test('patch schema accepts the example patch', async () => {
@@ -216,8 +246,9 @@ test('patch schema accepts the example patch', async () => {
 });
 
 test('mainstream config ids all exist in the snapshot; a typo fails loudly', () => {
-  assert.equal(CONFIG.policy.name, 'mainstream-or-recent');
-  assert.equal(CONFIG.policy.windowMonths, 12);
+  assert.equal(CONFIG.policy.name, 'top-per-provider');
+  assert.equal(CONFIG.policy.topPerProvider, 3);
+  assert.equal(CONFIG.policy.windowMonths, null);
   assert.equal(CONFIG.ids.length, CONFIG.providers.length);
   assert.deepEqual(CONFIG.ids, CONFIG.ids.slice().sort());
   assert.deepEqual(findMissingMainstreamProviders(CONFIG, FULL), []);
@@ -244,6 +275,13 @@ test('mainstream config ids all exist in the snapshot; a typo fails loudly', () 
   const duplicateRaw = structuredClone(CONFIG_RAW);
   duplicateRaw.providers.push({ ...duplicateRaw.providers[0] });
   assert.throws(() => parseMainstreamConfig(duplicateRaw), /duplicate mainstream provider id/);
+
+  const badTop = structuredClone(CONFIG_RAW);
+  badTop.policy.topPerProvider = 0;
+  assert.throws(() => parseMainstreamConfig(badTop), /topPerProvider must be a positive integer/);
+  const unknownPolicy = structuredClone(CONFIG_RAW);
+  unknownPolicy.policy.name = 'everything';
+  assert.throws(() => parseMainstreamConfig(unknownPolicy), /unsupported mainstream config policy/);
 });
 
 test('lite catalog is a strict subset of full and matches deterministic selection', () => {
@@ -251,19 +289,49 @@ test('lite catalog is a strict subset of full and matches deterministic selectio
   assert.ok(LITE.models.length < FULL.models.length, 'lite must be a strict subset of full');
   assert.ok(LITE.providers.length <= FULL.providers.length);
   assert.deepEqual(LITE.selection.mainstreamProviders, CONFIG.ids);
-  assert.equal(LITE.selection.windowMonths, 12);
+  assert.equal(LITE.selection.windowMonths, null);
+  assert.equal(LITE.selection.cutoffDate, null);
   assert.equal(LITE.selection.mainstreamConfig, DEFAULT_CONFIG_PATH);
-  assert.equal(LITE.selection.policy, 'mainstream-or-recent');
+  assert.equal(LITE.selection.policy, 'top-per-provider');
+  assert.equal(LITE.selection.topPerProvider, 3);
+  assert.equal(LITE.selection.ranking, 'effectiveDate desc, model id asc');
+  assert.ok(LITE.selection.counts, 'top-per-provider must record selection counts');
+  assert.equal(LITE.selection.counts.candidates, FULL.models.length);
+  assert.equal(LITE.selection.counts.included, LITE.models.length);
+  assert.ok(LITE.selection.counts.excludedNoDate > 0);
+  assert.equal(LITE.selection.counts.excludedFuture, 0);
+  assert.ok(LITE.selection.counts.excludedBeyondTop > 0);
+  const ratio = LITE.models.length / FULL.models.length;
+  assert.ok(
+    LITE.models.length <= FULL.providers.length * CONFIG.policy.topPerProvider,
+    'lite cannot exceed topPerProvider per provider; got ' + LITE.models.length + '/' + FULL.providers.length,
+  );
+  assert.equal(LITE.models.length, LITE.selection.counts.included);
+  assert.equal(LITE.selection.counts.candidates, FULL.models.length);
+  assert.equal(
+    LITE.selection.counts.included +
+      LITE.selection.counts.excludedNoDate +
+      LITE.selection.counts.excludedFuture +
+      LITE.selection.counts.excludedBeyondTop,
+    LITE.selection.counts.candidates,
+    'selection counts must account for every candidate row',
+  );
+  assert.ok(ratio > 0, 'lite must not be empty');
 
   const fullModelIndex = new Map();
   for (const model of FULL.models) fullModelIndex.set(model.provider + '/' + model.id, model);
   const seen = new Set();
+  const perProvider = new Map();
   for (const model of LITE.models) {
     const key = model.provider + '/' + model.id;
     assert.ok(!seen.has(key), 'duplicate lite model ' + key);
     seen.add(key);
     assert.ok(fullModelIndex.has(key), 'lite model missing from full: ' + key);
     assert.deepEqual(model, fullModelIndex.get(key), 'lite model differs from full: ' + key);
+    perProvider.set(model.provider, (perProvider.get(model.provider) || 0) + 1);
+  }
+  for (const [provider, count] of perProvider) {
+    assert.ok(count <= CONFIG.policy.topPerProvider, provider + ' has ' + count + ' lite models');
   }
   const fullProviderIndex = new Map(FULL.providers.map((provider) => [provider.id, provider]));
   for (const provider of LITE.providers) {
@@ -274,23 +342,30 @@ test('lite catalog is a strict subset of full and matches deterministic selectio
   assert.deepEqual(LITE.taxonomy, FULL.taxonomy);
   assert.deepEqual(diffLiteSelection(FULL, LITE, CONFIG), []);
 
-  // Every full model's membership must follow the documented rule.
-  const mainstream = new Set(CONFIG.ids);
-  const expectedKeys = [];
+  // Every included row must be the newest N by effective date for its provider.
+  const buckets = new Map();
   for (const model of FULL.models) {
     const date = modelFreshnessDate(model);
-    const included = mainstream.has(model.provider) || (date !== null && isWithinWindow(date, LITE.asOf, 12));
-    if (included) expectedKeys.push(model.provider + '/' + model.id);
+    if (date === null || date > LITE.asOf) continue;
+    const bucket = buckets.get(model.provider) || [];
+    bucket.push({ key: model.provider + '/' + model.id, date, id: model.id });
+    buckets.set(model.provider, bucket);
+  }
+  const expectedKeys = new Set();
+  for (const bucket of buckets.values()) {
+    bucket.sort((a, b) => (a.date === b.date ? (a.id < b.id ? -1 : 1) : a.date < b.date ? 1 : -1));
+    for (const row of bucket.slice(0, CONFIG.policy.topPerProvider)) expectedKeys.add(row.key);
   }
   assert.deepEqual(
     LITE.models.map((model) => model.provider + '/' + model.id),
-    expectedKeys,
+    FULL.models
+      .map((model) => model.provider + '/' + model.id)
+      .filter((key) => expectedKeys.has(key)),
   );
-  assert.ok(LITE.models.some((model) => !mainstream.has(model.provider)), 'expected recent non-mainstream models in lite');
   const expectedSet = new Set(expectedKeys);
   assert.ok(
-    FULL.models.some((model) => !mainstream.has(model.provider) && !expectedSet.has(model.provider + '/' + model.id)),
-    'expected at least one old non-mainstream model excluded from lite',
+    FULL.models.some((model) => !expectedSet.has(model.provider + '/' + model.id)),
+    'expected older models outside the top-per-provider selection',
   );
 });
 
@@ -422,6 +497,59 @@ test('lite selection applies mainstream OR recent window with fallback and order
   assert.deepEqual(lite.providers.map((provider) => provider.id), ['main', 'other']);
   assert.equal(diffLiteSelection(catalog, lite, miniConfig).length, 0);
   assert.throws(() => buildLiteCatalog(catalog, { asOf: '2026-02-30', config: miniConfig }), /asOf/);
+});
+
+test('top-per-provider lite ranks newest dated rows and counts every exclusion', () => {
+  const topConfig = parseMainstreamConfig({
+    configVersion: '1',
+    policy: { name: 'top-per-provider', topPerProvider: 2 },
+    providers: [{ id: 'main', vendor: 'Main', group: 'test', note: 'test' }],
+  });
+  const make = (provider, id, releaseDate, lastUpdated = null) => ({
+    provider,
+    id,
+    displayName: id,
+    family: null,
+    kind: 'llm',
+    subcategories: ['chat'],
+    capabilities: { modalities: { input: ['text'], output: ['text'] }, releaseDate, lastUpdated },
+    pricing: { currency: 'USD', unit: 'per_1m_tokens', baseline: null, tiers: [], source: null },
+    sources: ['models.dev'],
+  });
+  const catalog = {
+    schemaVersion: '1',
+    sources: [{ id: 'models.dev', url: 'u', status: 'available', sha256: 'a'.repeat(64), bytes: 1 }],
+    taxonomy: { kinds: [], deferredPolicy: 'x' },
+    providers: [
+      { id: 'main', name: 'Main' },
+      { id: 'other', name: 'Other' },
+    ],
+    models: [
+      make('main', 'm-new', '2026-12-01'),
+      make('main', 'm-old', '2024-01-01'),
+      make('main', 'm-mid', '2026-06-01'),
+      make('main', 'm-undated', null, null),
+      make('other', 'o-new', '2026-11-01'),
+      make('other', 'o-future', '2026-12-20'),
+      make('other', 'o-fallback', null, '2026-05-01'),
+    ],
+  };
+  const lite = buildLiteCatalog(catalog, { asOf: '2026-12-17', config: topConfig });
+  assert.deepEqual(
+    lite.models.map((model) => model.id),
+    ['m-new', 'm-mid', 'o-new', 'o-fallback'],
+  );
+  assert.deepEqual(lite.selection.counts, {
+    candidates: 7,
+    included: 4,
+    excludedNoDate: 1,
+    excludedFuture: 1,
+    excludedBeyondTop: 1,
+  });
+  assert.equal(lite.selection.policy, 'top-per-provider');
+  assert.equal(lite.selection.topPerProvider, 2);
+  assert.equal(lite.selection.windowMonths, null);
+  assert.equal(lite.selection.cutoffDate, null);
 });
 
 test('CSV column contract and committed CSV files round-trip', () => {
@@ -651,7 +779,7 @@ test('release notes include counts, source revisions, and asset digests', () => 
   assert.ok(notes.startsWith('# models-json v2026.12.16\n'));
   assert.ok(notes.includes('| Full (`models.json`) | ' + FULL.providers.length + ' | ' + FULL.models.length + ' |'));
   assert.ok(notes.includes('| Lite (`models.lite.json`) | ' + LITE.providers.length + ' | ' + LITE.models.length + ' |'));
-  assert.ok(notes.includes('Lite selection: policy `mainstream-or-recent`, asOf `' + LITE.asOf + '`'));
+  assert.ok(notes.includes('Lite selection: policy `top-per-provider`, asOf `' + LITE.asOf + '`'));
   for (const source of FULL.sources) {
     assert.ok(notes.includes(source.id));
     if (source.sha256) assert.ok(notes.includes(source.sha256));
@@ -1384,6 +1512,244 @@ test('official facts and artifact gates reject a 01:00 → 02:00 peak window', a
     errors.some((error) => error.path.includes('/window/ranges')),
     '02:00 must fail the artifact peak-window gate',
   );
+});
+
+test('creator catalog is official-provider-only, deployer-free and deterministic', async () => {
+  const first = await buildCreatorCatalog();
+  const second = await buildCreatorCatalog();
+  assert.equal(first.text, second.text, 'creator catalog must be deterministic');
+  assert.deepEqual(validateCreatorCatalog(first.artifact, first.schema), []);
+
+  const catalog = first.artifact;
+  assert.equal(catalog.schemaVersion, '2');
+  assert.equal(catalog.creators.length, 16);
+  assert.equal(catalog.audit.creators, 16);
+  assert.equal(catalog.audit.creatorsWithActiveModels, 15);
+  assert.equal(catalog.audit.thirdPartyProviders, 0);
+  assert.ok(!first.text.includes('302ai'), '302ai must not appear anywhere in the creator artifact');
+  assert.equal(catalog.providers.filter((provider) => !provider.official).length, 0);
+  assert.deepEqual(
+    catalog.audit.creatorsWithGaps,
+    [{ id: 'perplexity', gap: 'no-active-official-models' }],
+  );
+  const perplexity = catalog.creators.find((creator) => creator.id === 'perplexity');
+  assert.equal(perplexity.models.length, 0);
+  assert.equal(perplexity.gap, 'no-active-official-models');
+  assert.ok(perplexity.coverage.dropped.deprecatedOnlyGroups > 0);
+  assert.ok(perplexity.coverage.scannedRows > 0, 'Perplexity rows were scanned, not skipped');
+
+  for (const forbidden of ['302ai', 'openrouter', 'amazon-bedrock', 'google-vertex']) {
+    assert.ok(!catalog.providers.some((provider) => provider.id === forbidden), 'deployer provider leaked: ' + forbidden);
+    assert.ok(
+      !catalog.creators.some((creator) => creator.models.some((model) => model.provider === forbidden)),
+      'deployer model leaked: ' + forbidden,
+    );
+  }
+
+  const providerById = new Map(catalog.providers.map((provider) => [provider.id, provider]));
+  const seen = new Set();
+  for (const creator of catalog.creators) {
+    assert.ok(creator.officialProviders.length > 0);
+    assert.equal(creator.coverage.modelCount, creator.models.length, creator.id + ' modelCount is in models');
+    assert.equal(
+      creator.coverage.aliasCount,
+      creator.models.reduce((sum, model) => sum + model.aliases.length, 0),
+      creator.id + ' aliasCount is in unique alias ids',
+    );
+    assert.ok(
+      creator.coverage.scannedRows >= creator.coverage.activeRows,
+      creator.id + ' scannedRows must cover activeRows',
+    );
+    assert.ok(
+      creator.coverage.canonicalGroupCount >= creator.coverage.modelCount,
+      creator.id + ' canonicalGroupCount is in canonical groups',
+    );
+    for (const model of creator.models) {
+      const key = model.provider + '/' + model.id;
+      assert.ok(!seen.has(key), 'duplicate creator model ' + key);
+      seen.add(key);
+      const provider = providerById.get(model.provider);
+      assert.ok(provider, 'provider is listed for ' + key);
+      assert.equal(provider.creator, creator.id, 'provider belongs to the creator for ' + key);
+      assert.equal(model.creator, creator.id);
+      assert.equal(model.vendor, creator.vendor, 'vendor is the creator for ' + key);
+      assert.equal(model.iconName, creator.iconName, 'iconName is the creator mark for ' + key);
+      assert.equal(model.identitySource.sourceId, 'models.dev');
+      assert.match(model.identitySource.sha256, /^[a-f0-9]{64}$/);
+      assert.match(model.identitySource.url, /^https:\/\//);
+      assert.match(model.identitySource.retrievedAt, /^\d{4}-\d{2}-\d{2}$/);
+      if (model.pricing.baseline === null) {
+        assert.equal(model.pricing.status, 'missing-token-price', 'missing price must be explicit for ' + key);
+      } else {
+        assert.ok(
+          model.pricing.status === 'published' || model.pricing.status === 'official-time-tiers',
+          'priced model must carry a pricing status for ' + key,
+        );
+      }
+    }
+  }
+  assert.ok(catalog.audit.models > 100, 'creator catalog should be a meaningful catalog, got ' + catalog.audit.models);
+  assert.equal(catalog.audit.models, seen.size);
+  assert.equal(catalog.audit.providers, catalog.providers.length);
+  assert.equal(
+    catalog.audit.officialRowsScanned,
+    catalog.creators.reduce((sum, creator) => sum + creator.coverage.scannedRows, 0),
+  );
+  assert.equal(
+    catalog.audit.dropped.otherCreatorNamespaceRows,
+    catalog.creators.reduce((sum, creator) => sum + creator.coverage.dropped.otherCreatorNamespaceRows, 0),
+  );
+
+  const committed = await readFile(path.join(DIST, 'creators', 'catalog.json'), 'utf8');
+  assert.equal(committed, first.text, 'committed creator catalog must match a fixture build');
+});
+
+test('creator catalog keeps only each creator identity and folds aliases', async () => {
+  const { artifact } = await buildCreatorCatalog();
+  const creatorById = new Map(artifact.creators.map((creator) => [creator.id, creator]));
+
+  const tencent = creatorById.get('tencent');
+  assert.ok(tencent.models.length > 0);
+  for (const model of tencent.models) {
+    assert.ok(model.canonicalId.startsWith('tencent/'), 'tencent must not claim a hosted model: ' + model.canonicalId);
+    assert.ok(!model.canonicalId.startsWith('deepseek/'), 'tencent hosted DeepSeek leaked');
+    assert.ok(!model.canonicalId.startsWith('zhipuai/'), 'tencent hosted GLM leaked');
+    assert.ok(!model.canonicalId.startsWith('moonshotai/'), 'tencent hosted Kimi leaked');
+  }
+  assert.ok(tencent.coverage.dropped.otherCreatorNamespaceRows > 0);
+
+  const alibaba = creatorById.get('alibaba');
+  assert.ok(alibaba.models.length > 0);
+  for (const model of alibaba.models) {
+    assert.ok(['alibaba', 'alibaba-cn'].includes(model.provider));
+    assert.ok(model.canonicalId.startsWith('alibaba/'), 'alibaba must not claim a hosted model: ' + model.canonicalId);
+    assert.equal(model.vendor, 'alibaba');
+    assert.equal(model.iconName, 'alibaba');
+  }
+  assert.ok(alibaba.coverage.dropped.otherCreatorNamespaceRows > 0);
+
+  const bytedance = creatorById.get('bytedance');
+  assert.ok(bytedance.models.length > 0);
+  for (const model of bytedance.models) {
+    assert.ok(['byteplus', 'volcengine'].includes(model.provider));
+    assert.ok(model.canonicalId.startsWith('bytedance-seed/'), 'bytedance must not claim a hosted model');
+  }
+  assert.ok(bytedance.coverage.dropped.otherCreatorNamespaceRows > 0);
+
+  const deepseek = creatorById.get('deepseek');
+  assert.deepEqual(deepseek.models.map((model) => model.id), ['deepseek-flash', 'deepseek-v4-pro']);
+  const flash = deepseek.models.find((model) => model.id === 'deepseek-flash');
+  assert.deepEqual(flash.aliases, ['deepseek-v4-flash', 'deepseek-v4-flash-vision-exp']);
+  assert.ok(!deepseek.models.some((model) => model.id === 'deepseek-v4-flash'));
+  assert.equal(flash.pricing.source, 'deepseek-official');
+  assert.equal(flash.pricing.status, 'official-time-tiers');
+  assert.deepEqual(flash.pricing.baseline, {
+    input: 0.15,
+    output: 0.6,
+    cacheRead: 0.003,
+    cacheWrite: null,
+  });
+
+  // The aggregate DeepSeek entry must agree with the frozen v1 artifact.
+  const { artifact: v1 } = await buildCreatorArtifact();
+  for (const v1Model of v1.models) {
+    const aggregate = deepseek.models.find((model) => model.id === v1Model.id);
+    assert.ok(aggregate, 'aggregate is missing ' + v1Model.id);
+    assert.equal(aggregate.canonicalId, v1Model.canonicalId);
+    assert.deepEqual(aggregate.aliases, v1Model.aliases);
+    assert.deepEqual(aggregate.pricing.baseline, v1Model.pricing.baseline);
+    assert.deepEqual(aggregate.pricing.timeTiers, v1Model.pricing.timeTiers);
+  }
+});
+
+test('creator site data carries vendor/iconName independently and never deployers', async () => {
+  const { artifact } = await buildCreatorCatalog();
+  const siteCatalog = buildCreatorSiteCatalog(artifact);
+  assert.equal(siteCatalog.models.length, artifact.audit.models);
+  assert.equal(siteCatalog.providers.length, artifact.audit.providers);
+
+  const alibabaCn = siteCatalog.models.find((model) => model.provider === 'alibaba-cn');
+  assert.ok(alibabaCn, 'expected a regional official endpoint row');
+  assert.equal(alibabaCn.vendor, 'alibaba');
+  assert.equal(alibabaCn.iconName, 'alibaba');
+  assert.notEqual(alibabaCn.provider, alibabaCn.vendor, 'provider and vendor are orthogonal');
+
+  const data = buildCreatorSiteData(artifact);
+  assert.equal(data.searchIndex.count, artifact.audit.models);
+  assert.equal(data.searchIndex.models.length, artifact.audit.models);
+  assert.equal(data.meta.counts.models, artifact.audit.models);
+  assert.equal(data.meta.counts.providers, artifact.audit.providers);
+  assert.equal(data.meta.generatedFrom, 'dist/creators/catalog.json');
+  assert.equal(data.meta.selection.policy, 'creator-only-official-providers');
+  assert.equal(data.meta.selection.thirdPartyProviders, 0);
+  assert.equal(data.meta.selection.creatorModels, artifact.audit.models);
+
+  const tampered = structuredClone(artifact);
+  tampered.audit.thirdPartyProviders = 3;
+  const tamperedData = buildCreatorSiteData(tampered);
+  assert.equal(
+    tamperedData.meta.selection.thirdPartyProviders,
+    3,
+    'site metadata must derive thirdPartyProviders from the catalog audit, not hardcode 0',
+  );
+
+  const deepseekSearch = data.searchIndex.models.find(
+    (model) => model.provider === 'deepseek' && model.id === 'deepseek-flash',
+  );
+  assert.ok(deepseekSearch, 'DeepSeek search row is present');
+  assert.equal(deepseekSearch.pricing.timeTierCount, 2);
+  assert.deepEqual(deepseekSearch.pricing.peak, {
+    input: 0.3,
+    output: 1.2,
+    cacheRead: 0.006,
+    cacheWrite: null,
+  });
+  assert.equal(deepseekSearch.pricing.peakMultiplier, 2);
+  assert.equal(deepseekSearch.pricing.pricingStatus, 'official-time-tiers');
+
+  const names = buildSearchNames(data.searchIndex);
+  assert.equal(names.source, 'dist/creators/catalog.json');
+  assert.equal(names.count, artifact.audit.models);
+  for (const [provider, id, displayName, kind, vendor, iconName] of names.models) {
+    assert.equal(typeof provider, 'string');
+    assert.equal(typeof id, 'string');
+    assert.equal(typeof displayName, 'string');
+    assert.equal(typeof kind, 'string');
+    assert.ok(vendor, 'vendor must be filled for ' + provider + '/' + id);
+    assert.ok(iconName, 'iconName must be filled for ' + provider + '/' + id);
+    assert.ok(!['302ai', 'openrouter', 'amazon-bedrock'].includes(provider), 'deployer in name tuple: ' + provider);
+  }
+  assert.ok(!JSON.stringify(names).includes('"302ai"'), '302ai must not appear in the name index');
+
+  let shardModels = 0;
+  let deepseekDetail = null;
+  for (const chunk of data.chunks) {
+    for (const model of chunk.models) {
+      shardModels += 1;
+      assert.ok(model.vendor, 'detail model vendor present for ' + model.provider + '/' + model.id);
+      assert.ok(model.iconName, 'detail model iconName present for ' + model.provider + '/' + model.id);
+      assert.ok(!Object.prototype.hasOwnProperty.call(model.pricing, 'raw'));
+      assert.ok(!['302ai', 'openrouter', 'amazon-bedrock'].includes(model.provider));
+      if (model.provider === 'deepseek' && model.id === 'deepseek-flash') deepseekDetail = model;
+    }
+  }
+  assert.equal(shardModels, artifact.audit.models);
+  assert.ok(deepseekDetail, 'DeepSeek detail shard must include deepseek-flash');
+  assert.equal(deepseekDetail.pricing.status, 'official-time-tiers');
+  assert.equal(deepseekDetail.pricing.sourceUrl, 'https://api-docs.deepseek.com/quick_start/pricing');
+  assert.equal(deepseekDetail.pricing.timeTiers.length, 2);
+  assert.deepEqual(
+    deepseekDetail.pricing.timeTiers.map((tier) => tier.id),
+    ['off-peak', 'peak'],
+  );
+  assert.deepEqual(deepseekDetail.pricing.timeTiers[1].prices, {
+    input: 0.3,
+    output: 1.2,
+    cacheRead: 0.006,
+    cacheWrite: null,
+  });
+  assert.equal(deepseekDetail.pricing.timeTiers[1].multiplier, 2);
+  assert.equal(deepseekDetail.pricing.timeTiers[1].window.timezone, 'UTC');
 });
 
 test('workflows are structured for PR check-only and main release/Pages deploys', async () => {

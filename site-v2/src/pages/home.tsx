@@ -14,7 +14,7 @@ import { usePageMeta } from "@/lib/use-page-meta";
 export function HomePage() {
   usePageMeta(
     "models-json — public AI model catalog snapshot",
-    "A daily-built public catalog of AI models: context windows, capabilities and prices, with a browser and a token price calculator.",
+    "A public snapshot of AI models: context windows, capabilities and prices, with a browser and a token price calculator.",
   );
   const state = useAsyncData(loadMeta, []);
 
@@ -71,7 +71,7 @@ export function HomePage() {
               <Stat label="With price tiers" value={formatCount(meta.counts.withTiers)} />
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
-              <span>Lite catalog: {formatCount(meta.counts.liteModels)} models</span>
+              <span>Creator-only catalog: {formatCount(meta.counts.liteModels)} models</span>
               <span>Catalog schema v{meta.catalogSchemaVersion}</span>
             </div>
           </CardContent>
