@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-17T05:37:48.904Z",
+  "generatedAt": "2026-12-18T06:35:02.449Z",
   "checks": [
     {
       "width": 320,
@@ -560,24 +560,24 @@
           }
         },
         "tiered": {
-          "path": "/models/302ai/MiniMax-M3/",
+          "path": "/models/alibaba/qwen3.7-flash/",
           "start": {
             "cardMissing": false,
             "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 384,
+                "scrollWidth": 393,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 424.65625,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 256,
-                "scrollWidth": 420,
+                "scrollWidth": 422,
                 "scrollLeft": 0,
-                "lastHeaderRight": 451.96875,
+                "lastHeaderRight": 454.390625,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -590,17 +590,17 @@
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 384,
-                "scrollLeft": 128,
-                "lastHeaderRight": 288,
+                "scrollWidth": 393,
+                "scrollLeft": 137,
+                "lastHeaderRight": 287.65625,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 256,
-                "scrollWidth": 420,
-                "scrollLeft": 164,
-                "lastHeaderRight": 287.96875,
+                "scrollWidth": 422,
+                "scrollLeft": 166,
+                "lastHeaderRight": 288.390625,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -613,17 +613,17 @@
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 384,
+                "scrollWidth": 393,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 424.65625,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 256,
-                "scrollWidth": 420,
-                "scrollLeft": 164,
-                "lastHeaderRight": 287.96875,
+                "scrollWidth": 422,
+                "scrollLeft": 166,
+                "lastHeaderRight": 288.390625,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -636,16 +636,16 @@
           }
         },
         "calculator": {
-          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "path": "/calculator/?model=alibaba%2Fqwen3.7-flash",
           "start": {
             "cardMissing": false,
             "tableCount": 1,
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 545,
+                "scrollWidth": 565,
                 "scrollLeft": 0,
-                "lastHeaderRight": 577.328125,
+                "lastHeaderRight": 597.46875,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -658,9 +658,9 @@
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 545,
-                "scrollLeft": 289,
-                "lastHeaderRight": 288.328125,
+                "scrollWidth": 565,
+                "scrollLeft": 309,
+                "lastHeaderRight": 288.46875,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -673,9 +673,9 @@
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 545,
+                "scrollWidth": 565,
                 "scrollLeft": 200,
-                "lastHeaderRight": 377.328125,
+                "lastHeaderRight": 397.46875,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -690,11 +690,11 @@
       },
       "heading": {
         "missing": false,
-        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "text": "Gemini 3.1 Pro Preview Custom Tools",
         "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
         "scrollWidth": 196,
         "clientWidth": 196,
-        "textRight": 277.765625,
+        "textRight": 284.5,
         "cardRight": 304,
         "pageOverflow": 0
       },
@@ -759,24 +759,24 @@
           }
         },
         "tiered": {
-          "path": "/models/302ai/MiniMax-M3/",
+          "path": "/models/alibaba/qwen3.7-flash/",
           "start": {
             "cardMissing": false,
             "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 384,
+                "scrollWidth": 393,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 424.65625,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 296,
-                "scrollWidth": 420,
+                "scrollWidth": 422,
                 "scrollLeft": 0,
-                "lastHeaderRight": 451.96875,
+                "lastHeaderRight": 454.390625,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -789,17 +789,17 @@
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 384,
-                "scrollLeft": 88,
-                "lastHeaderRight": 328,
+                "scrollWidth": 393,
+                "scrollLeft": 97,
+                "lastHeaderRight": 327.65625,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 296,
-                "scrollWidth": 420,
-                "scrollLeft": 124,
-                "lastHeaderRight": 327.96875,
+                "scrollWidth": 422,
+                "scrollLeft": 126,
+                "lastHeaderRight": 328.390625,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -812,17 +812,17 @@
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 384,
+                "scrollWidth": 393,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 424.65625,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 296,
-                "scrollWidth": 420,
-                "scrollLeft": 124,
-                "lastHeaderRight": 327.96875,
+                "scrollWidth": 422,
+                "scrollLeft": 126,
+                "lastHeaderRight": 328.390625,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -835,16 +835,16 @@
           }
         },
         "calculator": {
-          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "path": "/calculator/?model=alibaba%2Fqwen3.7-flash",
           "start": {
             "cardMissing": false,
             "tableCount": 1,
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 545,
+                "scrollWidth": 565,
                 "scrollLeft": 0,
-                "lastHeaderRight": 577.328125,
+                "lastHeaderRight": 597.46875,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -857,9 +857,9 @@
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 545,
-                "scrollLeft": 249,
-                "lastHeaderRight": 328.328125,
+                "scrollWidth": 565,
+                "scrollLeft": 269,
+                "lastHeaderRight": 328.46875,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -872,9 +872,9 @@
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 545,
+                "scrollWidth": 565,
                 "scrollLeft": 200,
-                "lastHeaderRight": 377.328125,
+                "lastHeaderRight": 397.46875,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -889,11 +889,11 @@
       },
       "heading": {
         "missing": false,
-        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "text": "Gemini 3.1 Pro Preview Custom Tools",
         "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
         "scrollWidth": 236,
         "clientWidth": 236,
-        "textRight": 326.671875,
+        "textRight": 289.09375,
         "cardRight": 344,
         "pageOverflow": 0
       },
@@ -958,24 +958,24 @@
           }
         },
         "tiered": {
-          "path": "/models/302ai/MiniMax-M3/",
+          "path": "/models/alibaba/qwen3.7-flash/",
           "start": {
             "cardMissing": false,
             "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 384,
+                "scrollWidth": 393,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 424.65625,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 326,
-                "scrollWidth": 420,
+                "scrollWidth": 422,
                 "scrollLeft": 0,
-                "lastHeaderRight": 451.96875,
+                "lastHeaderRight": 454.390625,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -988,17 +988,17 @@
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 384,
-                "scrollLeft": 58,
-                "lastHeaderRight": 358,
+                "scrollWidth": 393,
+                "scrollLeft": 67,
+                "lastHeaderRight": 357.65625,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 326,
-                "scrollWidth": 420,
-                "scrollLeft": 94,
-                "lastHeaderRight": 357.96875,
+                "scrollWidth": 422,
+                "scrollLeft": 96,
+                "lastHeaderRight": 358.390625,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1011,17 +1011,17 @@
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 384,
+                "scrollWidth": 393,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 424.65625,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               },
               {
                 "clientWidth": 326,
-                "scrollWidth": 420,
-                "scrollLeft": 94,
-                "lastHeaderRight": 357.96875,
+                "scrollWidth": 422,
+                "scrollLeft": 96,
+                "lastHeaderRight": 358.390625,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1034,16 +1034,16 @@
           }
         },
         "calculator": {
-          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "path": "/calculator/?model=alibaba%2Fqwen3.7-flash",
           "start": {
             "cardMissing": false,
             "tableCount": 1,
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 545,
+                "scrollWidth": 565,
                 "scrollLeft": 0,
-                "lastHeaderRight": 577.328125,
+                "lastHeaderRight": 597.46875,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1056,9 +1056,9 @@
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 545,
-                "scrollLeft": 219,
-                "lastHeaderRight": 358.328125,
+                "scrollWidth": 565,
+                "scrollLeft": 239,
+                "lastHeaderRight": 358.46875,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1071,9 +1071,9 @@
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 545,
+                "scrollWidth": 565,
                 "scrollLeft": 200,
-                "lastHeaderRight": 377.328125,
+                "lastHeaderRight": 397.46875,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1088,11 +1088,11 @@
       },
       "heading": {
         "missing": false,
-        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "text": "Gemini 3.1 Pro Preview Custom Tools",
         "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
         "scrollWidth": 266,
         "clientWidth": 266,
-        "textRight": 356.640625,
+        "textRight": 289.09375,
         "cardRight": 374,
         "pageOverflow": 0
       },
@@ -1157,7 +1157,7 @@
           }
         },
         "tiered": {
-          "path": "/models/302ai/MiniMax-M3/",
+          "path": "/models/alibaba/qwen3.7-flash/",
           "start": {
             "cardMissing": false,
             "tableCount": 2,
@@ -1233,7 +1233,7 @@
           }
         },
         "calculator": {
-          "path": "/calculator/?model=302ai%2FMiniMax-M3",
+          "path": "/calculator/?model=alibaba%2Fqwen3.7-flash",
           "start": {
             "cardMissing": false,
             "tableCount": 1,
@@ -1287,11 +1287,11 @@
       },
       "heading": {
         "missing": false,
-        "text": "PaddlePaddle/PaddleOCR-VL-1.5",
+        "text": "Gemini 3.1 Pro Preview Custom Tools",
         "className": "mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl",
         "scrollWidth": 938,
         "clientWidth": 938,
-        "textRight": 556.25,
+        "textRight": 597.171875,
         "cardRight": 1232,
         "pageOverflow": 0
       },

@@ -298,7 +298,7 @@ requests to another origin.
 Slice 2 lowers the data column by switching site-v2 to the creator-only catalog:
 187 models, 17 official providers, search index 53,278 bytes raw / 5,265 bytes
 gzip (level 9), largest detail shard 11,848 bytes raw / 1,571 bytes gzip, meta
-7,291 bytes raw / 2,650 bytes gzip and name index 14,038 bytes raw / 2,378
+7,286 bytes raw / 2,649 bytes gzip and name index 14,038 bytes raw / 2,378
 bytes gzip at the 2026-12-18 creator snapshot. The budgets above are unchanged
 ceilings, not targets to fill; they leave room for the 12-locale and icon
 slices.
