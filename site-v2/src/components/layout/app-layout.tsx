@@ -28,14 +28,18 @@ function AppShell({ children }: { children?: ReactNode }) {
     <SearchProvider>
       <a className="skip-link" href="#main">{t("common.skip")}</a>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="page-wrap min-h-[60svh] py-8 outline-none md:py-12">
-        <Suspense
-          fallback={<div role="status" className="py-16 text-center text-sm text-muted-foreground">{t("common.loadingPage")}</div>}
-        >
+      <Suspense
+        fallback={
+          <main id="main" tabIndex={-1} className="page-wrap min-h-[calc(100svh-8rem)] py-8 outline-none md:py-12">
+            <div role="status" className="py-16 text-center text-sm text-muted-foreground">{t("common.loadingPage")}</div>
+          </main>
+        }
+      >
+        <main id="main" tabIndex={-1} className="page-wrap min-h-[calc(100svh-8rem)] py-8 outline-none md:py-12">
           {children ?? <Outlet />}
-        </Suspense>
-      </main>
-      <SiteFooter />
+        </main>
+        <SiteFooter />
+      </Suspense>
       <ScrollRestoration />
     </SearchProvider>
   );

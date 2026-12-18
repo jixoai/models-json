@@ -20,7 +20,10 @@
     "evidence:icons": "node scripts/evidence-icons.mjs",
     "check:mobile": "node scripts/check-mobile-polish.mjs",
     "check:i18n": "node ../scripts/i18n-check.mjs",
-    "evidence:i18n": "node scripts/evidence-i18n.mjs"
+    "evidence:i18n": "node scripts/evidence-i18n.mjs",
+    "evidence:matrix": "node scripts/evidence-state-matrix.mjs",
+    "audit:launch": "node scripts/audit-launch.mjs",
+    "audit:icons": "node scripts/audit-icons.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

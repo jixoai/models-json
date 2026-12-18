@@ -192,6 +192,18 @@ values, plus a manifest bound to `codeHead`, the Node version, the build-test
 count, the artifact-hash algorithm/file count and the `dist/` hash. It also
 refuses a dirty worktree.
 
+For the Slice 7 launch evidence and audits:
+
+```bash
+pnpm evidence:matrix     # route × state × theme × width matrix (real triggers, N/A cells)
+pnpm audit:launch        # 24-cell DOM/a11y/perf audit -> evidence/launch-audit.json
+pnpm audit:icons         # real ZIP + canvas custom-render smoke -> evidence/launch-icons.json
+```
+
+`evidence/state-matrix/` contains the generated `report.html`, `manifest.json`
+and 80 viewport screenshots plus 40 explicit N/A cells (`UNCOVERED=0`); see
+`../docs/SITE-V2-LAUNCH.md` for the launch checklist and residual follow-ups.
+
 For the #14/#15/#21 narrow-viewport checks:
 
 ```bash
