@@ -297,7 +297,7 @@ requests to another origin.
 
 Slice 2 lowers the data column by switching site-v2 to the creator-only catalog:
 187 models, 17 official providers, search index 53,628 bytes raw / 5,362 bytes
-gzip (level 9), meta 7,665 bytes raw / 2,750 bytes gzip (featured rows carry
+gzip (level 9), meta 7,694 bytes raw / 2,763 bytes gzip (featured rows carry
 vendor/iconName and defaultTimeTier) and name index 14,038 bytes raw / 2,378
 bytes gzip at the 2026-12-18 creator snapshot. The icon slice adds a committed
 static asset matrix (not in the initial route payload): 16 creator marks, 1,075
