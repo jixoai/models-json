@@ -402,6 +402,12 @@ Pricing provenance is deliberate and two-tiered:
   `retrievedAt` and the committed fixture `sha256` are on every pricing block;
   the raw models.dev response digest/bytes are in `sources[]`.
 
+The site projection keeps `timeTiers`, `status` and `sourceUrl`. Model pages
+render the off-peak baseline plus the official peak table and UTC window;
+search cards show the peak line, and the calculator has a Time-of-day pricing
+selector with an explicit note so a peak calculation is never silently reduced
+to off-peak.
+
 The frozen schema-v1 DeepSeek artifact (`dist/creators/deepseek.json`) is still
 generated from its own fixtures under `fixtures/creators/deepseek/` and remains
 byte-for-byte reproducible:
