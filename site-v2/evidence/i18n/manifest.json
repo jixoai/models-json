@@ -1,0 +1,320 @@
+{
+  "codeHead": "3d5799979ddaa5e37a18135a659aadce38cf7027",
+  "baseUrl": "http://127.0.0.1:13681",
+  "artifactHash": "c98c78576ede873f0f8f29572466ff6fa1ed6c66414649cf7dc4b27bbcda582b",
+  "deviceScaleFactor": 2,
+  "generatedAt": "2026-12-18T09:55:23.810Z",
+  "matrix": {
+    "routes": [
+      "home-ja",
+      "browse-de",
+      "calculator-ru",
+      "icons-ar"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "widths": [
+      1280,
+      390
+    ],
+    "expected": 16,
+    "covered": 16,
+    "uncovered": 0
+  },
+  "localeChecks": [
+    {
+      "route": "home-ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/?lang=ja"
+    },
+    {
+      "route": "browse-de",
+      "lang": "de",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/models/?lang=de"
+    },
+    {
+      "route": "calculator-ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=USD&fx=7.2&mode=auto"
+    },
+    {
+      "route": "icons-ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "url": "http://127.0.0.1:13681/icons/?icon=deepseek&formats=svg%2Cwebp&sizes=32%2C64%2C128"
+    },
+    {
+      "route": "home-ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/?lang=ja"
+    },
+    {
+      "route": "browse-de",
+      "lang": "de",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/models/?lang=de"
+    },
+    {
+      "route": "calculator-ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=USD&fx=7.2&mode=auto&lang=ru"
+    },
+    {
+      "route": "icons-ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "url": "http://127.0.0.1:13681/icons/?icon=deepseek&formats=svg%2Cwebp&sizes=32%2C64%2C128&lang=ar"
+    },
+    {
+      "route": "home-ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/?lang=ja"
+    },
+    {
+      "route": "browse-de",
+      "lang": "de",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/models/?lang=de"
+    },
+    {
+      "route": "calculator-ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=USD&fx=7.2&mode=auto&lang=ru"
+    },
+    {
+      "route": "icons-ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "url": "http://127.0.0.1:13681/icons/?icon=deepseek&formats=svg%2Cwebp&sizes=32%2C64%2C128&lang=ar"
+    },
+    {
+      "route": "home-ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/?lang=ja"
+    },
+    {
+      "route": "browse-de",
+      "lang": "de",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/models/?lang=de"
+    },
+    {
+      "route": "calculator-ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=USD&fx=7.2&mode=auto&lang=ru"
+    },
+    {
+      "route": "icons-ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "url": "http://127.0.0.1:13681/icons/?icon=deepseek&formats=svg%2Cwebp&sizes=32%2C64%2C128&lang=ar"
+    }
+  ],
+  "screenshots": [
+    {
+      "route": "home-ja",
+      "path": "/?lang=ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "home-ja-light-1280.png",
+      "bytes": 1123468,
+      "sha256": "ea3ae99a7bc5798357b161169703eadc62d90f7a89331b1149b1fcec00ef3e96"
+    },
+    {
+      "route": "browse-de",
+      "path": "/models/?lang=de",
+      "lang": "de",
+      "dir": "ltr",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "browse-de-light-1280.png",
+      "bytes": 1075936,
+      "sha256": "f85d0a6e8951a43f84a298901ffb37fc77782618e0149210d6b904d79dd3aac0"
+    },
+    {
+      "route": "calculator-ru",
+      "path": "/calculator/?model=deepseek/deepseek-flash&lang=ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "calculator-ru-light-1280.png",
+      "bytes": 1239316,
+      "sha256": "25c2249aff2cf138f4b56d5178f3d116a3e233981dd3df7d01ea011ffdfae1b4"
+    },
+    {
+      "route": "icons-ar",
+      "path": "/icons/?icon=deepseek&lang=ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "width": 1280,
+      "height": 900,
+      "file": "icons-ar-light-1280.png",
+      "bytes": 740913,
+      "sha256": "173338d98a6fb80c4f47fdfff29673e2a00e78da0ec5b92102354f29ba6daaaf"
+    },
+    {
+      "route": "home-ja",
+      "path": "/?lang=ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "home-ja-dark-1280.png",
+      "bytes": 828593,
+      "sha256": "3a58c07d55fa670494500b11022761f6b31844677ce9d94bc3df67d8125b2405"
+    },
+    {
+      "route": "browse-de",
+      "path": "/models/?lang=de",
+      "lang": "de",
+      "dir": "ltr",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "browse-de-dark-1280.png",
+      "bytes": 743344,
+      "sha256": "b1d6b5788fb4a81f28f412034c9353a9918527d4c0b3a321cd7875fa8bf02c27"
+    },
+    {
+      "route": "calculator-ru",
+      "path": "/calculator/?model=deepseek/deepseek-flash&lang=ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "calculator-ru-dark-1280.png",
+      "bytes": 957151,
+      "sha256": "8048bf582cd073ba5a8d5bd2cabefb4a6d79524a5598f237ac5acd383d538e83"
+    },
+    {
+      "route": "icons-ar",
+      "path": "/icons/?icon=deepseek&lang=ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "width": 1280,
+      "height": 900,
+      "file": "icons-ar-dark-1280.png",
+      "bytes": 546662,
+      "sha256": "aaaac61ddd06bde986e7f4ebbe1adf5b10727a754d1d9d7d946b9e15a7192d6b"
+    },
+    {
+      "route": "home-ja",
+      "path": "/?lang=ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "home-ja-light-390.png",
+      "bytes": 947599,
+      "sha256": "a50dc76552f0e13557205769c79f3c50193ebc2927d5d69a3c43d090a703f8ee"
+    },
+    {
+      "route": "browse-de",
+      "path": "/models/?lang=de",
+      "lang": "de",
+      "dir": "ltr",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "browse-de-light-390.png",
+      "bytes": 1344924,
+      "sha256": "4a3b39b5f26ad2ca063063db5a410734099eb4ca724094e89e8b00801b1c59cb"
+    },
+    {
+      "route": "calculator-ru",
+      "path": "/calculator/?model=deepseek/deepseek-flash&lang=ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "calculator-ru-light-390.png",
+      "bytes": 1144283,
+      "sha256": "696bff8aee1d343b91ea377785930fe5a56a3bc98ac76953a5927ab5b55fae3a"
+    },
+    {
+      "route": "icons-ar",
+      "path": "/icons/?icon=deepseek&lang=ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "icons-ar-light-390.png",
+      "bytes": 354291,
+      "sha256": "ee5a24bf6c59a516066eeaa6b66946b00669655c82c47dd44002c1c4f4a9c6a8"
+    },
+    {
+      "route": "home-ja",
+      "path": "/?lang=ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "home-ja-dark-390.png",
+      "bytes": 710432,
+      "sha256": "fa0c43ba739757b087469a2e714869160d1558b14e1148075780bf5a98502d0c"
+    },
+    {
+      "route": "browse-de",
+      "path": "/models/?lang=de",
+      "lang": "de",
+      "dir": "ltr",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "browse-de-dark-390.png",
+      "bytes": 997519,
+      "sha256": "3200858ed8ba753550c1d3b2afb8efb862f8da044b52d1a01d8ee4f938e1524d"
+    },
+    {
+      "route": "calculator-ru",
+      "path": "/calculator/?model=deepseek/deepseek-flash&lang=ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "calculator-ru-dark-390.png",
+      "bytes": 867954,
+      "sha256": "bf205aedb6ebb107be014091e657fc7024e921add525527d7c6bb128dbbb7ba1"
+    },
+    {
+      "route": "icons-ar",
+      "path": "/icons/?icon=deepseek&lang=ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "icons-ar-dark-390.png",
+      "bytes": 270038,
+      "sha256": "c74baaaa8f35f6b3c7e931e4764c7d055adfa7a257e17d2c1410518a862d8391"
+    }
+  ],
+  "consoleErrors": [],
+  "overflows": []
+}
