@@ -1,9 +1,9 @@
 {
-  "codeHead": "3d5799979ddaa5e37a18135a659aadce38cf7027",
+  "codeHead": "47ac91b4b393d2df2051064a1806a212337a6888",
   "baseUrl": "http://127.0.0.1:13681",
-  "artifactHash": "c98c78576ede873f0f8f29572466ff6fa1ed6c66414649cf7dc4b27bbcda582b",
+  "artifactHash": "3dcb74d75ef452a76c251a55eb5c4866d07683086a6fdaa5950501e16e049906",
   "deviceScaleFactor": 2,
-  "generatedAt": "2026-12-18T09:55:23.810Z",
+  "generatedAt": "2026-12-18T11:47:18.079Z",
   "matrix": {
     "routes": [
       "home-ja",
@@ -70,7 +70,7 @@
       "route": "icons-ar",
       "lang": "ar",
       "dir": "rtl",
-      "url": "http://127.0.0.1:13681/icons/?icon=deepseek&formats=svg%2Cwebp&sizes=32%2C64%2C128&lang=ar"
+      "url": "http://127.0.0.1:13681/icons/?icon=deepseek&formats=svg%2Cwebp&sizes=32%2C64%2C128"
     },
     {
       "route": "home-ja",
@@ -131,8 +131,8 @@
       "width": 1280,
       "height": 900,
       "file": "home-ja-light-1280.png",
-      "bytes": 1123468,
-      "sha256": "ea3ae99a7bc5798357b161169703eadc62d90f7a89331b1149b1fcec00ef3e96"
+      "bytes": 1510351,
+      "sha256": "8cc7873e95b7a4e72ce546a582f5318157b6dfcd7d54036106aa8f6de4e64e0e"
     },
     {
       "route": "browse-de",
@@ -143,8 +143,8 @@
       "width": 1280,
       "height": 900,
       "file": "browse-de-light-1280.png",
-      "bytes": 1075936,
-      "sha256": "f85d0a6e8951a43f84a298901ffb37fc77782618e0149210d6b904d79dd3aac0"
+      "bytes": 2607499,
+      "sha256": "c8b3c669d5b57dbc371b6f613fc6b2dede2a716cbd889235a5d7f914d98527ed"
     },
     {
       "route": "calculator-ru",
@@ -155,8 +155,8 @@
       "width": 1280,
       "height": 900,
       "file": "calculator-ru-light-1280.png",
-      "bytes": 1239316,
-      "sha256": "25c2249aff2cf138f4b56d5178f3d116a3e233981dd3df7d01ea011ffdfae1b4"
+      "bytes": 1245378,
+      "sha256": "f4374e8f76118165d709f79ddebf5145cbf0d75343e824dabeba501ffeb3b923"
     },
     {
       "route": "icons-ar",
@@ -167,8 +167,8 @@
       "width": 1280,
       "height": 900,
       "file": "icons-ar-light-1280.png",
-      "bytes": 740913,
-      "sha256": "173338d98a6fb80c4f47fdfff29673e2a00e78da0ec5b92102354f29ba6daaaf"
+      "bytes": 748147,
+      "sha256": "d3a4170d0dc87d2217d89c55e3d4d5b512823eb2d20f9b4ebdd3e79158dd9abf"
     },
     {
       "route": "home-ja",
@@ -179,8 +179,8 @@
       "width": 1280,
       "height": 900,
       "file": "home-ja-dark-1280.png",
-      "bytes": 828593,
-      "sha256": "3a58c07d55fa670494500b11022761f6b31844677ce9d94bc3df67d8125b2405"
+      "bytes": 1307559,
+      "sha256": "de49dc982adb4beb48e519d0383dd0b25d4a5abc5a9d81abcc6746ac837481f8"
     },
     {
       "route": "browse-de",
@@ -191,8 +191,8 @@
       "width": 1280,
       "height": 900,
       "file": "browse-de-dark-1280.png",
-      "bytes": 743344,
-      "sha256": "b1d6b5788fb4a81f28f412034c9353a9918527d4c0b3a321cd7875fa8bf02c27"
+      "bytes": 2578620,
+      "sha256": "a85c55bcfacd464318896fbefa12ae95a484c192f2907a34bdd1e34341a53693"
     },
     {
       "route": "calculator-ru",
@@ -203,8 +203,8 @@
       "width": 1280,
       "height": 900,
       "file": "calculator-ru-dark-1280.png",
-      "bytes": 957151,
-      "sha256": "8048bf582cd073ba5a8d5bd2cabefb4a6d79524a5598f237ac5acd383d538e83"
+      "bytes": 966908,
+      "sha256": "482db975f119a7cb4af6ba57a3eb317e7fece2a78bb2ef3ed7c09db818f46c0d"
     },
     {
       "route": "icons-ar",
@@ -215,8 +215,8 @@
       "width": 1280,
       "height": 900,
       "file": "icons-ar-dark-1280.png",
-      "bytes": 546662,
-      "sha256": "aaaac61ddd06bde986e7f4ebbe1adf5b10727a754d1d9d7d946b9e15a7192d6b"
+      "bytes": 555629,
+      "sha256": "f8a4f32a91781e56d8d0cd4b633d61e50cf925474204448456dec23f1a96ca23"
     },
     {
       "route": "home-ja",
@@ -227,8 +227,8 @@
       "width": 390,
       "height": 844,
       "file": "home-ja-light-390.png",
-      "bytes": 947599,
-      "sha256": "a50dc76552f0e13557205769c79f3c50193ebc2927d5d69a3c43d090a703f8ee"
+      "bytes": 1132237,
+      "sha256": "ebc1e1b929e3e93240fe8d952aa4bb563d91cb676206fc5fd9f0495822cf2daa"
     },
     {
       "route": "browse-de",
@@ -239,8 +239,8 @@
       "width": 390,
       "height": 844,
       "file": "browse-de-light-390.png",
-      "bytes": 1344924,
-      "sha256": "4a3b39b5f26ad2ca063063db5a410734099eb4ca724094e89e8b00801b1c59cb"
+      "bytes": 3107400,
+      "sha256": "95cc084a27ce7bc9805f4966d3bf9373e72bb11ffd5b7a27b27c021bc6b1f871"
     },
     {
       "route": "calculator-ru",
@@ -251,8 +251,8 @@
       "width": 390,
       "height": 844,
       "file": "calculator-ru-light-390.png",
-      "bytes": 1144283,
-      "sha256": "696bff8aee1d343b91ea377785930fe5a56a3bc98ac76953a5927ab5b55fae3a"
+      "bytes": 1143048,
+      "sha256": "fc81570dc89e65a063f31e052fd932e54a5cc1c8a1d369b629f78684c717ef4a"
     },
     {
       "route": "icons-ar",
@@ -263,8 +263,8 @@
       "width": 390,
       "height": 844,
       "file": "icons-ar-light-390.png",
-      "bytes": 354291,
-      "sha256": "ee5a24bf6c59a516066eeaa6b66946b00669655c82c47dd44002c1c4f4a9c6a8"
+      "bytes": 359729,
+      "sha256": "2432d756ffc312c41de99ea9ea50b9c298f18544ee57a939f134bc4ba28bb0a9"
     },
     {
       "route": "home-ja",
@@ -275,8 +275,8 @@
       "width": 390,
       "height": 844,
       "file": "home-ja-dark-390.png",
-      "bytes": 710432,
-      "sha256": "fa0c43ba739757b087469a2e714869160d1558b14e1148075780bf5a98502d0c"
+      "bytes": 968002,
+      "sha256": "81c849910253c9d9a0e134a10250423a48a6394593dbf81a7049b1b447557e67"
     },
     {
       "route": "browse-de",
@@ -287,8 +287,8 @@
       "width": 390,
       "height": 844,
       "file": "browse-de-dark-390.png",
-      "bytes": 997519,
-      "sha256": "3200858ed8ba753550c1d3b2afb8efb862f8da044b52d1a01d8ee4f938e1524d"
+      "bytes": 6516028,
+      "sha256": "5950c81c7a0388902f3b5d888539b334283b38c7862b9f8bace1ac1c805e9069"
     },
     {
       "route": "calculator-ru",
@@ -299,8 +299,8 @@
       "width": 390,
       "height": 844,
       "file": "calculator-ru-dark-390.png",
-      "bytes": 867954,
-      "sha256": "bf205aedb6ebb107be014091e657fc7024e921add525527d7c6bb128dbbb7ba1"
+      "bytes": 873038,
+      "sha256": "1baf565d73c2af101099b12ecd7c99d481be2e9bb8e15276cb574c1ab15709b7"
     },
     {
       "route": "icons-ar",
@@ -311,8 +311,8 @@
       "width": 390,
       "height": 844,
       "file": "icons-ar-dark-390.png",
-      "bytes": 270038,
-      "sha256": "c74baaaa8f35f6b3c7e931e4764c7d055adfa7a257e17d2c1410518a862d8391"
+      "bytes": 276363,
+      "sha256": "00fe408fe824e8ceecebecec4f0f1b4f769746d0e2b7d5b50de3bd87bb033f85"
     }
   ],
   "consoleErrors": [],

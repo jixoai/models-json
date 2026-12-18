@@ -49,8 +49,8 @@ describe("i18n catalogs and runtime", () => {
   });
 
   it("interpolates and falls back to English for unknown keys", () => {
-    expect(translate("en", "browse.page", { page: 2, totalPages: 5 })).toBe("Page 2 of 5");
-    expect(translate("de", "browse.page", { page: 2, totalPages: 5 })).toContain("2");
+    expect(translate("en", "browse.groupCount", { count: 5 })).toBe("5 groups");
+    expect(translate("de", "browse.groupCount", { count: 5 })).toContain("5");
     expect(translate("ja", "missing.key")).toBe("missing.key");
   });
 

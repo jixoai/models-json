@@ -11,7 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Button } from "@/components/ui/button";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -99,7 +99,7 @@ export function SearchTrigger({
 }) {
   const { t } = useI18n();
   const { openSearch, registerTrigger } = useSearch();
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLInputElement>(null);
   const isApple = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
   const hero = variant === "hero";
 
@@ -109,23 +109,41 @@ export function SearchTrigger({
   }, [registerTrigger]);
 
   return (
-    <Button
-      ref={ref}
-      type="button"
-      variant="outline"
+    <InputGroup
       onClick={() => openSearch(ref.current)}
       className={cn(
-        "h-11 justify-start gap-2 px-2.5 text-muted-foreground",
-        hero ? "w-full px-3" : "w-11 justify-center px-0 sm:w-56 sm:justify-start",
+        "cursor-pointer bg-card/45 shadow-[inset_0_1px_0_var(--glass-rim),0_1px_2px_var(--glass-contact)]",
+        hero ? "h-12 w-full max-w-xl rounded-2xl" : "w-11 sm:w-60",
         className,
       )}
-      aria-label={t("nav.search")}
     >
-      <SearchIcon aria-hidden="true" />
-      <span className={cn("flex-1 text-start font-normal", hero ? "block" : "hidden sm:block")}>
-        {t("nav.search")}
-      </span>
-      <span className="kbd hidden sm:inline-flex" aria-hidden="true">{isApple ? "⌘K" : "Ctrl K"}</span>
-    </Button>
+      <InputGroupAddon
+        className={cn(
+          "pointer-events-none",
+          !hero && "max-sm:w-full max-sm:justify-center max-sm:px-0",
+        )}
+      >
+        <SearchIcon className="size-4" aria-hidden="true" />
+      </InputGroupAddon>
+      <InputGroupInput
+        ref={ref}
+        readOnly
+        type="text"
+        aria-label={t("nav.search")}
+        placeholder={t("nav.search")}
+        value=""
+        onChange={() => {}}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openSearch(ref.current);
+          }
+        }}
+        className={cn("pointer-events-none cursor-pointer", !hero && "max-sm:hidden")}
+      />
+      <InputGroupAddon align="inline-end" className={cn("pointer-events-none", hero ? "flex" : "hidden sm:flex")}>
+        <span className="kbd" aria-hidden="true">{isApple ? "⌘K" : "Ctrl K"}</span>
+      </InputGroupAddon>
+    </InputGroup>
   );
 }

@@ -1,5 +1,6 @@
-import { GitBranchIcon } from "lucide-react";
 import { NavLink } from "react-router";
+import { GitHubIcon } from "@/components/icons/github-icon";
+import { LogoMark } from "@/components/logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { SearchTrigger } from "@/components/search/search-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -30,8 +31,8 @@ export function SiteHeader() {
           className="flex min-h-11 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           aria-label={t("nav.home")}
         >
-          <span className="brand-mark" aria-hidden="true">M</span>
-          <span className="hidden text-sm font-semibold tracking-tight sm:inline">models-json</span>
+          <LogoMark size={36} className="shrink-0" />
+          <span className="brand-wordmark hidden sm:inline">JixoAI <span>Models</span></span>
         </NavLink>
 
         <nav className="ms-3 hidden items-center gap-1 md:flex" aria-label={t("nav.primary")}>
@@ -58,7 +59,7 @@ export function SiteHeader() {
             title={t("nav.github")}
             className={buttonVariants({ variant: "ghost", size: "icon", className: "size-11" })}
           >
-            <GitBranchIcon aria-hidden="true" />
+            <GitHubIcon className="size-5" />
           </a>
         </div>
       </div>

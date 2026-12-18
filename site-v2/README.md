@@ -1,4 +1,4 @@
-# models-json site v2
+# JixoAI Models site v2
 
 Isolated scaffold for the site v2 plan in [`../docs/SITE-V2.md`](../docs/SITE-V2.md).
 `.github/workflows/pages.yml` deploys the artifact built at `../_site-v2/`; the
@@ -88,7 +88,7 @@ compact name index. Data budgets are enforced by
 
 - `src/i18n/locales.json` lists the twelve launch locales (`en`, `zh-CN`,
   `zh-TW`, `ja`, `ko`, `fr`, `de`, `ru`, `es`, `ar`, `pt-BR`, `it`; `ar` is
-  RTL). `src/i18n/messages/<locale>.json` holds 247 flat keys; plural messages
+  RTL). `src/i18n/messages/<locale>.json` holds 388 flat keys; plural messages
   are objects resolved with `Intl.PluralRules(locale)`, placeholders use
   `{name}`. All catalogs are same-origin static JSON bundled at build time
   (no runtime translation service). `reviewStatus` records `ai-assisted`
@@ -106,8 +106,16 @@ compact name index. Data budgets are enforced by
   to `evidence/i18n/`.
 - Static shells carry reciprocal `hreflang` alternates and `x-default` on
   top-level pages, only `x-default` on model shells, plus `sitemap.xml` for
-  top-level and model URLs. Calculator transient status/error messages and a
-  few advanced custom-model field captions remain English in this slice.
+  top-level and model URLs. Calculator transient status/error messages,
+  custom-model captions, model cards, icon-service statuses and the price
+  explorer are localized across all twelve catalogs.
+- Redesign (2026-12-18): the brand is JixoAI Models with a superellipse
+  liquid-glass logo; the home page uses React Bits DotGrid + SpotlightCard
+  (MIT + Commons Clause, `src/components/reactbits/`) with redundant sections
+  removed; the header search uses an `InputGroup`; browse lists every model
+  with vendor/provider/kind/month/letter/family grouping, sorting and sticky
+  jump navigation; the model page leads with an interactive price explorer
+  (draggable curve, sliders, currency, pricing mode and time-of-day tiers).
 
 ### Brand icons and the `/icons/` service
 

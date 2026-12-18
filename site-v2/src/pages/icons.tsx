@@ -327,16 +327,13 @@ export function IconsPage() {
       if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
       await navigator.clipboard.writeText(text);
       setCopyFallback(null);
-      setStatus({ kind: "success", text: "SVG source copied to the clipboard." });
+      setStatus({ kind: "success", text: t("icons.copiedSvg") });
     } catch (error) {
       const svgText = await fetch(svg.stablePath).then((response) => response.text()).catch(() => "");
       setCopyFallback(svgText || null);
       setStatus({
         kind: "error",
-        text:
-          "Copy failed (" +
-          (error instanceof Error ? error.message : String(error)) +
-          "). Select the SVG source below manually.",
+        text: t("icons.copyFailed", { error: error instanceof Error ? error.message : String(error) }),
       });
     }
   }
@@ -360,14 +357,11 @@ export function IconsPage() {
         throw new Error("image/png is not supported on this clipboard");
       }
       await navigator.clipboard.write([new ItemCtor({ "image/png": blob })]);
-      setStatus({ kind: "success", text: "PNG (" + png.size + " px) copied to the clipboard." });
+      setStatus({ kind: "success", text: t("icons.copiedPng", { size: png.size ?? 0 }) });
     } catch (error) {
       setStatus({
         kind: "error",
-        text:
-          "PNG copy unavailable (" +
-          (error instanceof Error ? error.message : String(error)) +
-          "); use the PNG download link instead.",
+        text: t("icons.copyPngFailed", { error: error instanceof Error ? error.message : String(error) }),
       });
     }
   }
@@ -377,17 +371,17 @@ export function IconsPage() {
     if (
       (selectedVariants.length > 512 || totalBytes > 25 * 1024 * 1024) &&
       typeof window !== "undefined" &&
-      !window.confirm("This selection has " + selectedVariants.length + " files / " + totalBytes + " bytes. Build the ZIP anyway?")
+      !window.confirm(t("icons.zipConfirm", { count: selectedVariants.length, bytes: totalBytes }))
     ) {
       return;
     }
-    setStatus({ kind: "info", text: "Building ZIP in the browser…" });
+    setStatus({ kind: "info", text: t("icons.zipBuilding") });
     try {
       const { downloadZip } = await import("client-zip");
       const files: Array<{ name: string; input: Blob }> = [];
       for (const variant of selectedVariants) {
         const response = await fetch(variant.path, { credentials: "same-origin" });
-        if (!response.ok) throw new Error("Could not read " + variant.path + " (HTTP " + response.status + ")");
+        if (!response.ok) throw new Error(t("icons.fileReadFailed", { path: variant.path, status: response.status }));
         files.push({ name: variantFileName(detail.iconName, variant), input: await response.blob() });
       }
       for (const [name, path] of [
@@ -395,7 +389,7 @@ export function IconsPage() {
         ["NOTICE", "/icons/NOTICE"],
       ] as const) {
         const response = await fetch(path, { credentials: "same-origin" });
-        if (!response.ok) throw new Error("Could not read " + path);
+        if (!response.ok) throw new Error(t("icons.fileReadFailed", { path, status: response.status }));
         files.push({ name, input: await response.blob() });
       }
       files.push({
@@ -434,15 +428,12 @@ export function IconsPage() {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setStatus({
         kind: "success",
-        text: "ZIP built with " + selectedVariants.length + " files (" + totalBytes + " bytes in variants).",
+        text: t("icons.zipBuilt", { count: selectedVariants.length, bytes: totalBytes }),
       });
     } catch (error) {
       setStatus({
         kind: "error",
-        text:
-          "ZIP failed (" +
-          (error instanceof Error ? error.message : String(error)) +
-          "). Your selection is preserved; retry or download files individually.",
+        text: t("icons.zipFailed", { error: error instanceof Error ? error.message : String(error) }),
       });
     }
   }
@@ -455,18 +446,13 @@ export function IconsPage() {
     canvas.toBlob(
       (blob) => {
         if (!blob) {
-          setStatus({ kind: "error", text: "This browser could not encode the custom render." });
+          setStatus({ kind: "error", text: t("icons.customEncodeFailed") });
           return;
         }
         if (blob.type !== mime) {
           setStatus({
             kind: "error",
-            text:
-              "This browser fell back to " +
-              (blob.type || "an unknown type") +
-              " instead of " +
-              mime +
-              "; the file is labeled with its real type. Use the static matrix for AVIF.",
+            text: t("icons.customFallback", { actual: blob.type || t("icons.unknownType"), expected: mime }),
           });
         }
         const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/avif" ? "avif" : "png";
@@ -481,7 +467,7 @@ export function IconsPage() {
         if (blob.type === mime) {
           setStatus({
             kind: "success",
-            text: "Downloaded a browser re-rendered " + customSize + "px " + ext.toUpperCase() + " (not part of the static matrix).",
+            text: t("icons.customDownloaded", { size: customSize, format: ext.toUpperCase() }),
           });
         }
       },
@@ -532,7 +518,7 @@ export function IconsPage() {
           <a className="underline" href={manifest.notice}>
             {manifest.notice}
           </a>{" "}
-          · Source:{" "}
+          · {t("icons.sourceLabel")}{" "}
           <a className="underline" href={manifest.sourceUrl} rel="noreferrer" target="_blank">
             {t("icons.source")}
             <ExternalLinkIcon className="inline size-3" aria-hidden="true" />
@@ -542,7 +528,7 @@ export function IconsPage() {
 
       {status ? (
         <Alert variant={status.kind === "error" ? "destructive" : "default"}>
-          <AlertTitle>{status.kind === "error" ? "Icon service error" : "Icon service"}</AlertTitle>
+          <AlertTitle>{status.kind === "error" ? t("icons.statusError") : t("icons.label")}</AlertTitle>
           <AlertDescription>
             <p role="status" aria-live="polite">{status.text}</p>
           </AlertDescription>
@@ -570,7 +556,7 @@ export function IconsPage() {
             {filteredIcons.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("icons.noMatches", { query: query.trim() })}</p>
             ) : (
-              <ul className="max-h-[28rem] space-y-1 overflow-y-auto pe-1">
+              <ul className="space-y-1">
                 {filteredIcons.map((icon) => (
                   <li key={icon.iconName}>
                     <button
@@ -601,7 +587,7 @@ export function IconsPage() {
 
         <div className="min-w-0 space-y-6">
           {detailState.status === "loading" && !detail ? (
-            <LoadingPanel label="Loading the selected icon" rows={2} />
+            <LoadingPanel label={t("icons.loadingDetail")} rows={2} />
           ) : detailState.status === "error" ? (
             <ErrorPanel
               title={t("icons.iconLoadError")}
@@ -650,7 +636,7 @@ export function IconsPage() {
                         <span
                           className="model-icon-mask"
                           role="img"
-                          aria-label={detail.displayName + " logo"}
+                          aria-label={t("icons.logoAria", { name: detail.displayName })}
                           style={{
                             width: previewSize,
                             height: previewSize,
@@ -664,7 +650,7 @@ export function IconsPage() {
                           src={previewSource}
                           width={previewSize}
                           height={previewSize}
-                          alt={detail.displayName + " logo"}
+                          alt={t("icons.logoAria", { name: detail.displayName })}
                           style={{ display: "block", objectFit: "contain" }}
                         />
                       )}
@@ -717,10 +703,10 @@ export function IconsPage() {
                   </div>
                   {copyFallback ? (
                     <div className="space-y-1">
-                      <p className="text-xs text-muted-foreground">SVG source (clipboard unavailable):</p>
+                      <p className="text-xs text-muted-foreground">{t("icons.svgSourceLabel")}</p>
                       <textarea
                         readOnly
-                        aria-label="SVG source fallback"
+                        aria-label={t("icons.svgSourceAria")}
                         value={copyFallback}
                         rows={4}
                         className="w-full rounded-lg border border-border bg-muted/30 p-2 font-mono text-xs"
@@ -761,7 +747,7 @@ export function IconsPage() {
                       </TableCaption>
                       <TableHeader>
                         <TableRow>
-                          <TableHead scope="col" className="text-start">Format</TableHead>
+                          <TableHead scope="col" className="text-start">{t("icons.formatColumn")}</TableHead>
                           {ICON_SIZES.map((size) => (
                             <TableHead key={size} scope="col">
                               <button
@@ -870,7 +856,7 @@ export function IconsPage() {
                         items={[
                           { value: "png", label: "PNG" },
                           { value: "webp", label: "WebP" },
-                          { value: "avif", label: "AVIF (if supported)" },
+                          { value: "avif", label: t("icons.avifIfSupported") },
                         ]}
                         value={customFormat}
                         onValueChange={(value) => setCustomFormat(value || "png")}
@@ -881,7 +867,7 @@ export function IconsPage() {
                         <SelectContent>
                           <SelectItem value="png">PNG</SelectItem>
                           <SelectItem value="webp">WebP</SelectItem>
-                          <SelectItem value="avif">AVIF (if supported)</SelectItem>
+                          <SelectItem value="avif">{t("icons.avifIfSupported")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -907,7 +893,7 @@ export function IconsPage() {
                       ref={canvasRef}
                       width={customSize}
                       height={customSize}
-                      aria-label={"Custom " + customSize + " px render preview"}
+                      aria-label={t("icons.customCanvasAria", { size: customSize })}
                       className="max-h-64 max-w-64 rounded-lg border border-border bg-muted/20"
                     />
                     <p className="max-w-md text-xs text-muted-foreground">{t("icons.customNote")}</p>

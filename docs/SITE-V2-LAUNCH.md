@@ -1,4 +1,4 @@
-# models-json site v2 — Slice 7 launch acceptance (2026-12-18)
+# JixoAI Models site v2 — Slice 7 launch acceptance (2026-12-18)
 
 Status of the final slice (#25): state-matrix evidence, automated launch audit,
 browser icon-download smoke and the definition-of-done checklist. The site
@@ -155,3 +155,27 @@ To reproduce: `pnpm --prefix site-v2 install --frozen-lockfile`,
 127.0.0.1:13681, commit code (evidence scripts require a clean worktree), run
 the evidence/audit commands, then reclaim the preview process and verify the
 port is closed.
+
+
+## Redesign pass (2026-12-18)
+
+- Brand/logo: JixoAI Models naming across shells, metadata, header/footer and
+  12 locale catalogs; squircle + liquid-glass `LogoMark` and static
+  `favicon.svg`.
+- Home: React Bits `DotGrid` cover and `SpotlightCard` snapshot (React Bits
+  MIT + Commons Clause attribution in `src/components/reactbits/`); removed
+  duplicate browse/calculator/download sections covered by navigation; search
+  trigger is an `InputGroup`; official GitHub mark.
+- Browse: all models on one page (no pagination), six grouping modes, seven
+  sort modes, sticky group jump navigation; fixed locale-only filter labels.
+- Model detail: pricing-first hierarchy, interactive price explorer with
+  draggable/hoverable curve, context/hit-rate/output sliders and numeric
+  inputs, currency/fx, pricing mode and time-of-day tiers.
+- Scroll/i18n: removed nested `overflow-y-auto` trap in the `/icons/` list;
+  wheel and touch scroll verified on `/icons/` and `/calculator/`; 388 keys
+  across 12 locales with transient statuses and custom-model captions
+  localized; `i18n-check` 0 warnings.
+- Verification: `pnpm --prefix site-v2 typecheck`, 110 site-v2 tests,
+  `node --test scripts/test.mjs` (44), `node --test
+  scripts/build-site-v2.test.mjs` (9), `check:mobile` 112/0, site build and
+  artifact verification.
