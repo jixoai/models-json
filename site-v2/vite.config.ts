@@ -35,6 +35,7 @@ export default defineConfig({
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
       "@oracle-pricing": fileURLToPath(new URL("../site/assets/lib/pricing.mjs", import.meta.url)),
+      "@oracle-store": fileURLToPath(new URL("../site/assets/lib/store.mjs", import.meta.url)),
       "@oracle-data": fileURLToPath(new URL("../site/assets/lib/data.mjs", import.meta.url)),
     },
   },

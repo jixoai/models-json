@@ -2,6 +2,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
+import {
+  CUSTOM_SET_FORMAT,
+  CUSTOM_STORAGE_KEY,
+  MAX_SHARE_URL_LENGTH,
+  encodeShareConfig,
+  newCustomModel,
+  saveCustomModels,
+} from "@/calculator/storage";
 import { clearDataCache } from "@/data/catalog";
 import { routes } from "@/router";
 import { installFetchMock } from "@/test/fixtures";
@@ -37,6 +45,7 @@ let fetchMock: ReturnType<typeof installFetchMock>;
 
 beforeEach(() => {
   clearDataCache();
+  localStorage.clear();
   fetchMock = installFetchMock();
 });
 
@@ -260,5 +269,193 @@ describe("site routes", () => {
     expect(close).not.toBeNull();
     await user.click(close as HTMLButtonElement);
     await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+});
+
+describe("calculator custom models", () => {
+  it("creates, edits and persists a versioned custom model", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+
+    await user.click(screen.getByRole("button", { name: "New custom model" }));
+    const name = await screen.findByLabelText("Display name");
+    expect(name).toHaveValue("Custom model 1");
+    await user.clear(name);
+    await user.type(name, "My Custom Model");
+
+    await waitFor(() => {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY) as string);
+      expect(raw.format).toBe(CUSTOM_SET_FORMAT);
+      expect(raw.version).toBe(1);
+      expect(raw.models[0].displayName).toBe("My Custom Model");
+    });
+    expect(screen.getByText("Selected: custom:custom-model-1")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(router.state.location.search).toContain("model=custom%3Acustom-model-1");
+      expect(router.state.location.search).toContain("cfg=");
+    });
+  });
+
+  it("restores a saved custom model from localStorage and selects it", async () => {
+    const model = newCustomModel(
+      { id: "stored-model", displayName: "Stored model", input: 2, output: 8, cacheRead: 0.2 },
+      [],
+    );
+    saveCustomModels([model]);
+
+    const user = userEvent.setup();
+    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    await user.click(screen.getByRole("button", { name: /^Stored model/ }));
+
+    expect(await screen.findByLabelText("Display name")).toHaveValue("Stored model");
+    expect(screen.getByText("Selected: custom:stored-model")).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.search).toContain("cfg="));
+  });
+
+  it("clones a catalog model and saves price edits", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+
+    await user.click(screen.getByRole("button", { name: "Clone as custom model" }));
+    const input = await screen.findByLabelText("Input (uncached)");
+    expect(input).toHaveValue(0.15);
+    await user.clear(input);
+    await user.type(input, "9");
+
+    await waitFor(() => {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY) as string);
+      expect(raw.models[0].input).toBe(9);
+    });
+    expect(screen.getByLabelText("Display name")).toHaveValue("DeepSeek V4.1 Flash (custom)");
+    await waitFor(() =>
+      expect(router.state.location.search).toContain("model=custom%3Adeepseek-v4-1-flash-custom"),
+    );
+  });
+
+  it("adds tiers and clamps multiplier inputs", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    await user.click(screen.getByRole("button", { name: "New custom model" }));
+
+    const multiplier = await screen.findByLabelText("Input ×");
+    await user.clear(multiplier);
+    await user.type(multiplier, "0.5");
+    await user.click(screen.getByRole("button", { name: "Add tier" }));
+    expect(screen.getByLabelText("Input ×")).toHaveValue(1);
+
+    expect(await screen.findByLabelText("Min context (K)")).toHaveValue(300);
+    expect(screen.getByLabelText("Input / 1M")).toHaveValue(2);
+    expect(screen.getByLabelText("Output / 1M")).toHaveValue(8);
+    await waitFor(() => {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY) as string);
+      expect(raw.models[0].tiers[0].minContextTokens).toBe(300_000);
+    });
+  });
+
+  it("imports a single model from pasted JSON and rejects malformed input", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+    const textarea = screen.getByLabelText("Paste model or catalog JSON");
+
+    fireEvent.change(textarea, {
+      target: {
+        value: JSON.stringify({
+          id: "pasted",
+          provider: "demo",
+          displayName: "Pasted model",
+          input: 1,
+          output: 2,
+        }),
+      },
+    });
+    await user.click(screen.getByRole("button", { name: "Import pasted JSON" }));
+    expect(await screen.findByText(/Imported 1 model/)).toBeInTheDocument();
+    expect(await screen.findByLabelText("Display name")).toHaveValue("Pasted model");
+    expect(screen.getByText("Selected: custom:pasted")).toBeInTheDocument();
+
+    fireEvent.change(textarea, { target: { value: "{broken" } });
+    await user.click(screen.getByRole("button", { name: "Import pasted JSON" }));
+    expect(await screen.findByText(/Import failed:/)).toBeInTheDocument();
+    expect(screen.getByText("Calculator error")).toBeInTheDocument();
+  });
+
+  it("imports a full catalog file and makes its models searchable", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+
+    const entries = Array.from({ length: 201 }, (_, index) => ({
+      provider: "imported",
+      id: "m-" + index,
+      displayName: "Imported " + index,
+      pricing: { baseline: { input: 1, output: 2 }, tiers: [] },
+    }));
+    const file = new File([JSON.stringify({ models: entries })], "catalog.json", {
+      type: "application/json",
+    });
+    await user.upload(screen.getByLabelText("Import JSON file"), file);
+    expect(await screen.findByText(/Imported a catalog with 201 models/)).toBeInTheDocument();
+
+    const search = screen.getByLabelText("Search models for the calculator");
+    await user.click(search);
+    await user.type(search, "Imported 200");
+    const option = await screen.findByRole("button", { name: /Imported 200/ });
+    await user.click(option);
+    expect(await screen.findByLabelText("Display name")).toHaveValue("Imported 200");
+    expect(screen.getByText("Selected: custom:m-200")).toBeInTheDocument();
+  });
+
+  it("opens a cfg= share link and warns on a malformed cfg value", async () => {
+    const model = newCustomModel(
+      { id: "shared-model", displayName: "Shared model", input: 3, output: 6, cacheRead: 0.3 },
+      [],
+    );
+    const cfg = encodeShareConfig(model);
+    const first = renderApp("/calculator/?model=custom:shared-model&cfg=" + cfg);
+    expect(await screen.findByText("Selected: custom:shared-model")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Display name")).toHaveValue("Shared model");
+    expect((await screen.findAllByText("Total per turn")).length).toBeGreaterThan(0);
+    first.unmount();
+
+    renderApp("/calculator/?cfg=not-base64!");
+    expect(await screen.findByText(/not a valid shared configuration/)).toBeInTheDocument();
+  });
+
+  it("deletes a custom model and clears its stored payload", async () => {
+    const model = newCustomModel({ id: "delete-me", displayName: "Delete me" }, []);
+    saveCustomModels([model]);
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=custom:delete-me");
+    await screen.findByLabelText("Display name");
+
+    await user.click(screen.getByRole("button", { name: "Delete custom model" }));
+    await waitFor(() => {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_STORAGE_KEY) as string);
+      expect(raw.models).toEqual([]);
+    });
+  });
+
+  it("copies a share URL inside the URL budget", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per turn");
+
+    await user.click(screen.getByRole("button", { name: "Copy share URL" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+    const url = writeText.mock.calls[0][0] as string;
+    expect(url).toContain("/calculator/?");
+    expect(url).toContain("model=deepseek%2Fdeepseek-flash");
+    expect(url.length).toBeLessThanOrEqual(MAX_SHARE_URL_LENGTH);
+    expect(await screen.findByText(/Share URL copied/)).toBeInTheDocument();
   });
 });
