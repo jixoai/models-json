@@ -30,12 +30,12 @@ function AppShell({ children }: { children?: ReactNode }) {
       <SiteHeader />
       <Suspense
         fallback={
-          <main id="main" tabIndex={-1} className="page-wrap min-h-[calc(100svh-8rem)] py-8 outline-none md:py-12">
+          <main id="main" tabIndex={-1} className="page-wrap min-h-[calc(100svh-3rem)] py-8 outline-none md:py-12">
             <div role="status" className="py-16 text-center text-sm text-muted-foreground">{t("common.loadingPage")}</div>
           </main>
         }
       >
-        <main id="main" tabIndex={-1} className="page-wrap min-h-[calc(100svh-8rem)] py-8 outline-none md:py-12">
+        <main id="main" tabIndex={-1} className="page-wrap min-h-[calc(100svh-3rem)] py-8 outline-none md:py-12">
           {children ?? <Outlet />}
         </main>
         <SiteFooter />

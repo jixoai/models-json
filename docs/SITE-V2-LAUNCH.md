@@ -56,8 +56,8 @@ generated from the manifest.
   horizontal overflow; document `lang`/`dir`, title, description, canonical,
   main heading, image width/height/alt, interactive accessible names and form
   control labels all pass; no debug/fixture text matched.
-- **LCP**: max 408 ms locally (all cells < 2.0 s target).
-- **CLS**: max 0.0325 (all cells < 0.05 target). The footer is rendered only
+- **LCP**: max 448 ms locally (all cells < 2.0 s target; 404–448 ms across audit runs).
+- **CLS**: max 0.0129 on the final run (observed ≤ 0.033 across reruns; all cells < 0.05 target). The footer is rendered only
   with the Suspense-resolved page, the main shell reserves
   `calc(100svh - 3rem)`, and the calculator featured quick-picks render only
   after the picker is focused/searched, so loading data does not push visible
