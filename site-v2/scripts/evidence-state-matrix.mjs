@@ -101,7 +101,7 @@ const ROUTES = [
     path: "/this-route-does-not-exist",
     successReady: () => document.body.innerText.includes("Page not found"),
     statesOverride: { loading: "n/a", empty: "n/a", error: "n/a" },
-    n/aReasons: {
+    naReasons: {
       loading: "404 renders a static empty state without a data request.",
       empty: "The 404 page is itself the empty/not-found state.",
       error: "No data request exists on the 404 route.",
@@ -168,7 +168,7 @@ async function artifactHash() {
 
 function isNa(route, state) {
   if (state === "permission") return PERMISSION_NA;
-  if (route.statesOverride?.[state] === "n/a") return route.n/aReasons[state];
+  if (route.statesOverride?.[state] === "n/a") return route.naReasons[state];
   if (state === "empty" && route.empty?.na) return route.empty.na;
   return null;
 }
