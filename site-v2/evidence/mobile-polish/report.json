@@ -1,35 +1,50 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-18T06:35:02.449Z",
+  "generatedAt": "2026-12-18T07:04:05.588Z",
   "checks": [
     {
       "width": 320,
-      "name": "pricing baseline table has 1 table(s)",
+      "name": "pricing baseline and time-tier tables has 2 table(s)",
       "pass": true
     },
     {
       "width": 320,
-      "name": "pricing baseline table table 1: single scroll container",
+      "name": "pricing baseline and time-tier tables table 1: single scroll container",
       "pass": true
     },
     {
       "width": 320,
-      "name": "pricing baseline table table 1: overflows its container",
+      "name": "pricing baseline and time-tier tables table 1: overflows its container",
       "pass": true
     },
     {
       "width": 320,
-      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "name": "pricing baseline and time-tier tables table 1: programmatic scroll reaches Cache write",
       "pass": true
     },
     {
       "width": 320,
-      "name": "pricing baseline table: horizontal wheel scrolls the table",
+      "name": "pricing baseline and time-tier tables table 2: single scroll container",
       "pass": true
     },
     {
       "width": 320,
-      "name": "pricing baseline table: no console errors",
+      "name": "pricing baseline and time-tier tables table 2: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing baseline and time-tier tables table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing baseline and time-tier tables: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "pricing baseline and time-tier tables: no console errors",
       "pass": true
     },
     {
@@ -129,32 +144,47 @@
     },
     {
       "width": 360,
-      "name": "pricing baseline table has 1 table(s)",
+      "name": "pricing baseline and time-tier tables has 2 table(s)",
       "pass": true
     },
     {
       "width": 360,
-      "name": "pricing baseline table table 1: single scroll container",
+      "name": "pricing baseline and time-tier tables table 1: single scroll container",
       "pass": true
     },
     {
       "width": 360,
-      "name": "pricing baseline table table 1: overflows its container",
+      "name": "pricing baseline and time-tier tables table 1: overflows its container",
       "pass": true
     },
     {
       "width": 360,
-      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "name": "pricing baseline and time-tier tables table 1: programmatic scroll reaches Cache write",
       "pass": true
     },
     {
       "width": 360,
-      "name": "pricing baseline table: horizontal wheel scrolls the table",
+      "name": "pricing baseline and time-tier tables table 2: single scroll container",
       "pass": true
     },
     {
       "width": 360,
-      "name": "pricing baseline table: no console errors",
+      "name": "pricing baseline and time-tier tables table 2: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing baseline and time-tier tables table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing baseline and time-tier tables: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "pricing baseline and time-tier tables: no console errors",
       "pass": true
     },
     {
@@ -254,32 +284,47 @@
     },
     {
       "width": 390,
-      "name": "pricing baseline table has 1 table(s)",
+      "name": "pricing baseline and time-tier tables has 2 table(s)",
       "pass": true
     },
     {
       "width": 390,
-      "name": "pricing baseline table table 1: single scroll container",
+      "name": "pricing baseline and time-tier tables table 1: single scroll container",
       "pass": true
     },
     {
       "width": 390,
-      "name": "pricing baseline table table 1: overflows its container",
+      "name": "pricing baseline and time-tier tables table 1: overflows its container",
       "pass": true
     },
     {
       "width": 390,
-      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "name": "pricing baseline and time-tier tables table 1: programmatic scroll reaches Cache write",
       "pass": true
     },
     {
       "width": 390,
-      "name": "pricing baseline table: horizontal wheel scrolls the table",
+      "name": "pricing baseline and time-tier tables table 2: single scroll container",
       "pass": true
     },
     {
       "width": 390,
-      "name": "pricing baseline table: no console errors",
+      "name": "pricing baseline and time-tier tables table 2: overflows its container",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing baseline and time-tier tables table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing baseline and time-tier tables: horizontal wheel scrolls the table",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "pricing baseline and time-tier tables: no console errors",
       "pass": true
     },
     {
@@ -379,32 +424,47 @@
     },
     {
       "width": 1280,
-      "name": "pricing baseline table has 1 table(s)",
+      "name": "pricing baseline and time-tier tables has 2 table(s)",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "pricing baseline table table 1: single scroll container",
+      "name": "pricing baseline and time-tier tables table 1: single scroll container",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "pricing baseline table table 1: fits at 1280",
+      "name": "pricing baseline and time-tier tables table 1: fits at 1280",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "pricing baseline table table 1: programmatic scroll reaches Cache write",
+      "name": "pricing baseline and time-tier tables table 1: programmatic scroll reaches Cache write",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "pricing baseline table: wheel leaves a fitting table at scrollLeft 0",
+      "name": "pricing baseline and time-tier tables table 2: single scroll container",
       "pass": true
     },
     {
       "width": 1280,
-      "name": "pricing baseline table: no console errors",
+      "name": "pricing baseline and time-tier tables table 2: fits at 1280",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing baseline and time-tier tables table 2: programmatic scroll reaches Cache write",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing baseline and time-tier tables: wheel leaves a fitting table at scrollLeft 0",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "pricing baseline and time-tier tables: no console errors",
       "pass": true
     },
     {
@@ -511,13 +571,21 @@
           "path": "/models/deepseek/deepseek-flash/",
           "start": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 384,
+                "scrollWidth": 446,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 478.34375,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 256,
+                "scrollWidth": 448,
+                "scrollLeft": 0,
+                "lastHeaderRight": 480.296875,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -526,13 +594,21 @@
           },
           "end": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 384,
-                "scrollLeft": 128,
-                "lastHeaderRight": 288,
+                "scrollWidth": 446,
+                "scrollLeft": 190,
+                "lastHeaderRight": 288.34375,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 256,
+                "scrollWidth": 448,
+                "scrollLeft": 192,
+                "lastHeaderRight": 288.296875,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -541,13 +617,21 @@
           },
           "afterWheel": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 256,
-                "scrollWidth": 384,
-                "scrollLeft": 128,
-                "lastHeaderRight": 288,
+                "scrollWidth": 446,
+                "scrollLeft": 0,
+                "lastHeaderRight": 478.34375,
+                "containerRight": 288,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 256,
+                "scrollWidth": 448,
+                "scrollLeft": 192,
+                "lastHeaderRight": 288.296875,
                 "containerRight": 288,
                 "nestedScrollWrapper": false
               }
@@ -710,13 +794,21 @@
           "path": "/models/deepseek/deepseek-flash/",
           "start": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 384,
+                "scrollWidth": 446,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 478.34375,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 296,
+                "scrollWidth": 448,
+                "scrollLeft": 0,
+                "lastHeaderRight": 480.296875,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -725,13 +817,21 @@
           },
           "end": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 384,
-                "scrollLeft": 88,
-                "lastHeaderRight": 328,
+                "scrollWidth": 446,
+                "scrollLeft": 150,
+                "lastHeaderRight": 328.34375,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 296,
+                "scrollWidth": 448,
+                "scrollLeft": 152,
+                "lastHeaderRight": 328.296875,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -740,13 +840,21 @@
           },
           "afterWheel": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 296,
-                "scrollWidth": 384,
-                "scrollLeft": 88,
-                "lastHeaderRight": 328,
+                "scrollWidth": 446,
+                "scrollLeft": 0,
+                "lastHeaderRight": 478.34375,
+                "containerRight": 328,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 296,
+                "scrollWidth": 448,
+                "scrollLeft": 152,
+                "lastHeaderRight": 328.296875,
                 "containerRight": 328,
                 "nestedScrollWrapper": false
               }
@@ -909,13 +1017,21 @@
           "path": "/models/deepseek/deepseek-flash/",
           "start": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 384,
+                "scrollWidth": 446,
                 "scrollLeft": 0,
-                "lastHeaderRight": 416,
+                "lastHeaderRight": 478.34375,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 326,
+                "scrollWidth": 448,
+                "scrollLeft": 0,
+                "lastHeaderRight": 480.296875,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -924,13 +1040,21 @@
           },
           "end": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 384,
-                "scrollLeft": 58,
-                "lastHeaderRight": 358,
+                "scrollWidth": 446,
+                "scrollLeft": 120,
+                "lastHeaderRight": 358.34375,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 326,
+                "scrollWidth": 448,
+                "scrollLeft": 122,
+                "lastHeaderRight": 358.296875,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -939,13 +1063,21 @@
           },
           "afterWheel": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
               {
                 "clientWidth": 326,
-                "scrollWidth": 384,
-                "scrollLeft": 58,
-                "lastHeaderRight": 358,
+                "scrollWidth": 446,
+                "scrollLeft": 0,
+                "lastHeaderRight": 478.34375,
+                "containerRight": 358,
+                "nestedScrollWrapper": false
+              },
+              {
+                "clientWidth": 326,
+                "scrollWidth": 448,
+                "scrollLeft": 122,
+                "lastHeaderRight": 358.296875,
                 "containerRight": 358,
                 "nestedScrollWrapper": false
               }
@@ -1108,8 +1240,16 @@
           "path": "/models/deepseek/deepseek-flash/",
           "start": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              },
               {
                 "clientWidth": 1152,
                 "scrollWidth": 1152,
@@ -1123,8 +1263,16 @@
           },
           "end": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              },
               {
                 "clientWidth": 1152,
                 "scrollWidth": 1152,
@@ -1138,8 +1286,16 @@
           },
           "afterWheel": {
             "cardMissing": false,
-            "tableCount": 1,
+            "tableCount": 2,
             "tables": [
+              {
+                "clientWidth": 1152,
+                "scrollWidth": 1152,
+                "scrollLeft": 0,
+                "lastHeaderRight": 1216,
+                "containerRight": 1216,
+                "nestedScrollWrapper": false
+              },
               {
                 "clientWidth": 1152,
                 "scrollWidth": 1152,
