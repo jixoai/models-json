@@ -440,6 +440,41 @@ describe("site routes", () => {
   });
 });
 
+describe("localized URL state sync", () => {
+  it("keeps lang and stops replacing the calculator URL after sync settles", async () => {
+    localStorage.setItem("models-json.site-v2.locale", "zh-CN");
+    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await waitFor(() => {
+      expect(router.state.location.search).toContain("ctx=");
+      expect(router.state.location.search).toContain("lang=zh-CN");
+    });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const settled = router.state.location.search;
+    const navigateSpy = vi.spyOn(router, "navigate");
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    expect(navigateSpy).not.toHaveBeenCalled();
+    expect(router.state.location.search).toBe(settled);
+    navigateSpy.mockRestore();
+  });
+
+  it("keeps lang and stops replacing the icon URL after sync settles", async () => {
+    localStorage.setItem("models-json.site-v2.locale", "zh-CN");
+    const { router } = renderApp("/icons/?icon=deepseek");
+    await screen.findByRole("heading", { level: 1, name: "品牌图标服务" });
+    await waitFor(() => {
+      expect(router.state.location.search).toContain("formats=");
+      expect(router.state.location.search).toContain("lang=zh-CN");
+    });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const settled = router.state.location.search;
+    const navigateSpy = vi.spyOn(router, "navigate");
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    expect(navigateSpy).not.toHaveBeenCalled();
+    expect(router.state.location.search).toBe(settled);
+    navigateSpy.mockRestore();
+  });
+});
+
 describe("redesigned surfaces", () => {
   it("uses the JixoAI Models brand, InputGroup search and official GitHub mark", async () => {
     renderApp("/");
