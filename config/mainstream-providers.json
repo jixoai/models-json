@@ -13,9 +13,17 @@
   },
   "rationale": "This is a curated list of model vendors and their first-party API catalogs that ordinary consumers recognize as mainstream. It is a list of actual provider ids in the models.dev snapshot, not product names: regional endpoint variants of the same vendor are included when the upstream publishes separate catalog entries (for example alibaba/alibaba-cn, moonshotai/moonshotai-cn, minimax/minimax-cn, stepfun/stepfun-ai) so both global and China catalogs are represented. google-vertex is Google's Vertex AI endpoint and is explicitly in scope. Multi-vendor routers and reseller clouds (openrouter, amazon-bedrock, azure, togetherai, fireworks-ai, groq, siliconflow, etc.) and subscription/coding-plan clones (alibaba-coding-plan*, alibaba-token-plan*, kimi-code-plan-*, minimax*-coding-plan, zhipuai-coding-plan, stepfun-*-step-plan, tencent-coding-plan, tencent-token-plan*, volcengine-coding-plan) are intentionally excluded from the curated registry: they resell or clone catalogs rather than representing a vendor's primary catalog. Under the top-per-provider lite policy they still receive the same top-three recency ranking as every other provider id, but their rows are deployment offers, not creator declarations; the creator-only catalog (config/creators.json) is the source for creator attribution.",
   "ownerRequestMapping": {
-    "alibaba/qwen": ["alibaba", "alibaba-cn"],
-    "bytedance": ["byteplus", "volcengine"],
-    "tencent": ["tencent-tokenhub"],
+    "alibaba/qwen": [
+      "alibaba",
+      "alibaba-cn"
+    ],
+    "bytedance": [
+      "byteplus",
+      "volcengine"
+    ],
+    "tencent": [
+      "tencent-tokenhub"
+    ],
     "baidu": [],
     "note": "The snapshot has no provider id named bytedance, tencent, baidu, or qwen. ByteDance publishes byteplus (BytePlus ModelArk) and volcengine (Volcengine Ark); Tencent's main model gateway is tencent-tokenhub; there is no Baidu/Qianfan/ERNIE provider in this snapshot, so it is not listed (never add an id that does not exist)."
   },
@@ -63,12 +71,6 @@
       "note": "Gemini API"
     },
     {
-      "id": "google-vertex",
-      "vendor": "Google Cloud",
-      "group": "first-party-cloud",
-      "note": "Vertex AI endpoint (explicitly in scope)"
-    },
-    {
       "id": "meta",
       "vendor": "Meta",
       "group": "frontier-lab",
@@ -81,12 +83,6 @@
       "note": "MiniMax global endpoint"
     },
     {
-      "id": "minimax-cn",
-      "vendor": "MiniMax",
-      "group": "china-flagship",
-      "note": "MiniMax China endpoint"
-    },
-    {
       "id": "mistral",
       "vendor": "Mistral AI",
       "group": "frontier-lab",
@@ -97,12 +93,6 @@
       "vendor": "Moonshot AI / Kimi",
       "group": "china-flagship",
       "note": "Moonshot global endpoint"
-    },
-    {
-      "id": "moonshotai-cn",
-      "vendor": "Moonshot AI / Kimi",
-      "group": "china-flagship",
-      "note": "Moonshot China endpoint"
     },
     {
       "id": "openai",
@@ -121,12 +111,6 @@
       "vendor": "StepFun",
       "group": "china-flagship",
       "note": "StepFun China endpoint"
-    },
-    {
-      "id": "stepfun-ai",
-      "vendor": "StepFun",
-      "group": "china-flagship",
-      "note": "StepFun global endpoint"
     },
     {
       "id": "tencent-tokenhub",

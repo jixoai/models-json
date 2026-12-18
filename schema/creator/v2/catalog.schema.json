@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v2/catalog.schema.json",
   "title": "jixoai/models-json creator-only catalog v2",
-  "description": "Aggregate creator-only view of the catalog. A model belongs to the team or company that created it; only the creator's official provider rows are read. This artifact is additive to schema v1 and never replaces dist/models.json or dist/models.lite.json.",
+  "description": "Aggregate creator-only view of the catalog. A model belongs to the team or company that created it; only the creator's official provider rows and first-party OpenRouter author entries are read. dist/models.json and dist/models.lite.json are projections of this creator-only dataset.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,28 +21,47 @@
     "$schema": {
       "const": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v2/catalog.schema.json"
     },
-    "schemaVersion": { "const": "2" },
-    "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-    "policy": { "$ref": "#/$defs/policy" },
+    "schemaVersion": {
+      "const": "2"
+    },
+    "asOf": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
     "creators": {
       "type": "array",
       "minItems": 16,
-      "maxItems": 16,
-      "items": { "$ref": "#/$defs/creator" }
+      "items": {
+        "$ref": "#/$defs/creator"
+      },
+      "maxItems": 64
     },
     "providers": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/provider" }
+      "items": {
+        "$ref": "#/$defs/provider"
+      }
     },
     "sources": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/source" }
+      "items": {
+        "$ref": "#/$defs/source"
+      }
     },
-    "taxonomy": { "$ref": "#/$defs/taxonomy" },
-    "icons": { "$ref": "#/$defs/icons" },
-    "audit": { "$ref": "#/$defs/audit" }
+    "taxonomy": {
+      "$ref": "#/$defs/taxonomy"
+    },
+    "icons": {
+      "$ref": "#/$defs/icons"
+    },
+    "audit": {
+      "$ref": "#/$defs/audit"
+    }
   },
   "$defs": {
     "policy": {
@@ -57,12 +76,26 @@
         "iconNamePolicy"
       ],
       "properties": {
-        "name": { "const": "creator-only-official-providers" },
-        "identity": { "const": "models.dev canonical_model_id" },
-        "officialProviderOnly": { "const": true },
-        "thirdPartyProviders": { "const": 0 },
-        "description": { "type": "string", "minLength": 1 },
-        "iconNamePolicy": { "type": "string", "minLength": 1 }
+        "name": {
+          "const": "creator-only-official-providers"
+        },
+        "identity": {
+          "const": "models.dev canonical_model_id"
+        },
+        "officialProviderOnly": {
+          "const": true
+        },
+        "thirdPartyProviders": {
+          "const": 0
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iconNamePolicy": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "creator": {
@@ -84,33 +117,77 @@
         "gap"
       ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-        "name": { "type": "string", "minLength": 1 },
-        "vendor": { "type": "string", "minLength": 1 },
-        "iconName": { "type": "string", "minLength": 1 },
-        "homepage": { "type": ["string", "null"], "pattern": "^https://" },
-        "docsUrl": { "type": ["string", "null"], "pattern": "^https://" },
-        "pricingUrl": { "type": ["string", "null"], "pattern": "^https://" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iconName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "docsUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "pricingUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
         "pricingProvenance": {
-          "enum": ["official-pricing-page", "models.dev-official-provider-row"]
+          "enum": [
+            "official-pricing-page",
+            "models.dev-official-provider-row",
+            "openrouter-author-catalog"
+          ]
         },
         "officialProviders": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "canonicalNamespaces": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "models": {
           "type": "array",
-          "items": { "$ref": "#/$defs/model" }
+          "items": {
+            "$ref": "#/$defs/model"
+          }
         },
-        "coverage": { "$ref": "#/$defs/coverage" },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
         "gap": {
           "enum": [
             null,
@@ -138,19 +215,42 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "missingOfficialProviders": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "scannedRows": { "type": "integer", "minimum": 0 },
-        "activeRows": { "type": "integer", "minimum": 0 },
-        "modelCount": { "type": "integer", "minimum": 0 },
-        "aliasCount": { "type": "integer", "minimum": 0 },
-        "dropped": { "$ref": "#/$defs/dropped" },
-        "canonicalGroupCount": { "type": "integer", "minimum": 0 }
+        "scannedRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "activeRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modelCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aliasCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "$ref": "#/$defs/dropped"
+        },
+        "canonicalGroupCount": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "dropped": {
@@ -163,28 +263,80 @@
         "deprecatedOnlyGroups"
       ],
       "properties": {
-        "otherCreatorNamespaceRows": { "type": "integer", "minimum": 0 },
-        "missingCanonicalIdRows": { "type": "integer", "minimum": 0 },
-        "malformedCanonicalIdRows": { "type": "integer", "minimum": 0 },
-        "deprecatedOnlyGroups": { "type": "integer", "minimum": 0 }
+        "otherCreatorNamespaceRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missingCanonicalIdRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "malformedCanonicalIdRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deprecatedOnlyGroups": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "provider": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "official", "creator", "api", "doc", "npm", "env"],
+      "required": [
+        "id",
+        "name",
+        "official",
+        "creator",
+        "api",
+        "doc",
+        "npm",
+        "env"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "official": { "const": true },
-        "creator": { "type": "string", "minLength": 1 },
-        "api": { "type": ["string", "null"], "pattern": "^https://" },
-        "doc": { "type": ["string", "null"], "pattern": "^https://" },
-        "npm": { "type": ["string", "null"] },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "official": {
+          "const": true
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "doc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "npm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "env": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -211,17 +363,49 @@
         "identitySource"
       ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "canonicalId": { "type": "string", "minLength": 1 },
-        "canonicalIdSource": {
-          "enum": ["models.dev", "official-provider-id"]
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
-        "provider": { "type": "string", "minLength": 1 },
-        "displayName": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 },
-        "family": { "type": ["string", "null"] },
+        "canonicalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonicalIdSource": {
+          "enum": [
+            "models.dev",
+            "official-provider-id",
+            "openrouter"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "kind": {
-          "enum": ["llm", "realtime", "image", "audio", "embedding", "systemone", "video"]
+          "enum": [
+            "llm",
+            "realtime",
+            "image",
+            "audio",
+            "embedding",
+            "systemone",
+            "video"
+          ]
         },
         "subcategories": {
           "type": "array",
@@ -248,24 +432,54 @@
             ]
           }
         },
-        "status": { "enum": ["active", "beta", "alpha"] },
+        "status": {
+          "enum": [
+            "active",
+            "beta",
+            "alpha"
+          ]
+        },
         "aliases": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "vendor": { "type": "string", "minLength": 1 },
-        "iconName": { "type": "string", "minLength": 1 },
-        "creator": { "type": "string", "minLength": 1 },
-        "capabilities": { "$ref": "#/$defs/capabilities" },
-        "pricing": { "$ref": "#/$defs/pricing" },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iconName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "pricing": {
+          "$ref": "#/$defs/pricing"
+        },
         "sources": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["models.dev", "deepseek-pricing"] }
+          "items": {
+            "enum": [
+              "models.dev",
+              "deepseek-pricing",
+              "openrouter"
+            ]
+          }
         },
-        "identitySource": { "$ref": "#/$defs/provenance" }
+        "identitySource": {
+          "$ref": "#/$defs/provenance"
+        }
       }
     },
     "capabilities": {
@@ -292,42 +506,121 @@
         "sha256"
       ],
       "properties": {
-        "modalities": { "$ref": "#/$defs/modalities" },
-        "contextWindow": { "type": ["integer", "null"], "minimum": 0 },
-        "maxOutput": { "type": ["integer", "null"], "minimum": 0 },
-        "vision": { "type": "boolean" },
-        "reasoning": { "type": "boolean" },
-        "toolCall": { "type": "boolean" },
-        "structuredOutput": { "type": "boolean" },
-        "attachment": { "type": "boolean" },
-        "temperature": { "type": "boolean" },
-        "openWeights": { "type": "boolean" },
-        "knowledgeCutoff": { "type": ["string", "null"] },
-        "releaseDate": { "type": ["string", "null"] },
-        "lastUpdated": { "type": ["string", "null"] },
-        "status": { "type": ["string", "null"] },
-        "source": { "type": "string", "minLength": 1 },
-        "sourceUrl": { "type": "string", "pattern": "^https://" },
-        "retrievedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        "modalities": {
+          "$ref": "#/$defs/modalities"
+        },
+        "contextWindow": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maxOutput": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "vision": {
+          "type": "boolean"
+        },
+        "reasoning": {
+          "type": "boolean"
+        },
+        "toolCall": {
+          "type": "boolean"
+        },
+        "structuredOutput": {
+          "type": "boolean"
+        },
+        "attachment": {
+          "type": "boolean"
+        },
+        "temperature": {
+          "type": "boolean"
+        },
+        "openWeights": {
+          "type": "boolean"
+        },
+        "knowledgeCutoff": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "releaseDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastUpdated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
     "modalities": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["input", "output"],
+      "required": [
+        "input",
+        "output"
+      ],
       "properties": {
         "input": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["text", "image", "audio", "video", "pdf"] }
+          "items": {
+            "enum": [
+              "text",
+              "image",
+              "audio",
+              "video",
+              "pdf"
+            ]
+          }
         },
         "output": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["text", "image", "audio", "video", "pdf"] }
+          "items": {
+            "enum": [
+              "text",
+              "image",
+              "audio",
+              "video",
+              "pdf"
+            ]
+          }
         }
       }
     },
@@ -347,25 +640,56 @@
         "status"
       ],
       "properties": {
-        "currency": { "const": "USD" },
-        "unit": { "const": "per_1m_tokens" },
+        "currency": {
+          "const": "USD"
+        },
+        "unit": {
+          "const": "per_1m_tokens"
+        },
         "baseline": {
-          "oneOf": [{ "$ref": "#/$defs/priceLine" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "$ref": "#/$defs/priceLine"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "tiers": {
           "type": "array",
-          "items": { "$ref": "#/$defs/contextTier" }
+          "items": {
+            "$ref": "#/$defs/contextTier"
+          }
         },
         "timeTiers": {
           "type": "array",
-          "items": { "$ref": "#/$defs/timeTier" }
+          "items": {
+            "$ref": "#/$defs/timeTier"
+          }
         },
-        "source": { "type": "string", "minLength": 1 },
-        "sourceUrl": { "type": "string", "pattern": "^https://" },
-        "retrievedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
         "status": {
-          "enum": ["published", "missing-token-price", "official-time-tiers"]
+          "enum": [
+            "published",
+            "missing-token-price",
+            "official-time-tiers"
+          ]
         }
       }
     },
@@ -374,43 +698,123 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
-        "input": { "type": ["number", "null"], "minimum": 0 },
-        "output": { "type": ["number", "null"], "minimum": 0 },
-        "cacheRead": { "type": ["number", "null"], "minimum": 0 },
-        "cacheWrite": { "type": ["number", "null"], "minimum": 0 },
-        "reasoning": { "type": ["number", "null"], "minimum": 0 },
-        "inputAudio": { "type": ["number", "null"], "minimum": 0 },
-        "outputAudio": { "type": ["number", "null"], "minimum": 0 }
+        "input": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cacheRead": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cacheWrite": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reasoning": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "inputAudio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "outputAudio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
       }
     },
     "contextTier": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["minContextTokens", "baseline", "source"],
+      "required": [
+        "minContextTokens",
+        "baseline",
+        "source"
+      ],
       "properties": {
-        "minContextTokens": { "type": "integer", "minimum": 0 },
-        "baseline": { "$ref": "#/$defs/priceLine" },
-        "source": { "type": "string", "minLength": 1 }
+        "minContextTokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline": {
+          "$ref": "#/$defs/priceLine"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "timeTier": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "default", "multiplier", "prices"],
+      "required": [
+        "id",
+        "default",
+        "multiplier",
+        "prices"
+      ],
       "properties": {
-        "id": { "enum": ["off-peak", "peak"] },
-        "default": { "type": "boolean" },
-        "multiplier": { "type": "number", "minimum": 0 },
-        "prices": { "$ref": "#/$defs/priceLine" },
-        "window": { "$ref": "#/$defs/peakWindow" }
+        "id": {
+          "enum": [
+            "off-peak",
+            "peak"
+          ]
+        },
+        "default": {
+          "type": "boolean"
+        },
+        "multiplier": {
+          "type": "number",
+          "minimum": 0
+        },
+        "prices": {
+          "$ref": "#/$defs/priceLine"
+        },
+        "window": {
+          "$ref": "#/$defs/peakWindow"
+        }
       }
     },
     "peakWindow": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["timezone", "days", "ranges", "excludes"],
+      "required": [
+        "timezone",
+        "days",
+        "ranges",
+        "excludes"
+      ],
       "properties": {
-        "timezone": { "const": "UTC" },
+        "timezone": {
+          "const": "UTC"
+        },
         "days": {
           "type": "array",
           "uniqueItems": true,
@@ -432,59 +836,149 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["start", "end"],
+            "required": [
+              "start",
+              "end"
+            ],
             "properties": {
-              "start": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
-              "end": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" }
+              "start": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "end": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              }
             }
           }
         },
-        "excludes": { "type": "string", "minLength": 1 }
+        "excludes": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sourceId", "url", "retrievedAt", "sha256", "bytes"],
+      "required": [
+        "sourceId",
+        "url",
+        "retrievedAt",
+        "sha256",
+        "bytes"
+      ],
       "properties": {
-        "sourceId": { "type": "string", "minLength": 1 },
-        "url": { "type": "string", "pattern": "^https://" },
-        "retrievedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "bytes": { "type": "integer", "minimum": 1 },
-        "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "sourceBytes": { "type": "integer", "minimum": 1 },
-        "providerId": { "type": "string", "minLength": 1 },
-        "modelId": { "type": "string", "minLength": 1 }
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "providerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "url", "retrievedAt", "sha256", "bytes", "license"],
+      "required": [
+        "id",
+        "kind",
+        "url",
+        "retrievedAt",
+        "sha256",
+        "bytes",
+        "license"
+      ],
       "properties": {
-        "id": { "enum": ["models.dev", "deepseek-pricing"] },
+        "id": {
+          "enum": [
+            "models.dev",
+            "deepseek-pricing",
+            "openrouter"
+          ]
+        },
         "kind": {
           "enum": [
             "identity-parameters-and-official-provider-pricing",
-            "official-pricing"
+            "official-pricing",
+            "model-parameters-and-pricing"
           ]
         },
-        "url": { "type": "string", "pattern": "^https://" },
-        "retrievedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "bytes": { "type": "integer", "minimum": 1 },
-        "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "sourceBytes": { "type": "integer", "minimum": 1 },
-        "license": { "type": "string", "minLength": 1 },
-        "licenseUrl": { "type": "string", "pattern": "^https://" },
-        "note": { "type": "string", "minLength": 1 }
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenseUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "taxonomy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kinds", "deferredPolicy"],
+      "required": [
+        "kinds",
+        "deferredPolicy"
+      ],
       "properties": {
         "kinds": {
           "type": "array",
@@ -493,19 +987,36 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind", "subcategories"],
+            "required": [
+              "kind",
+              "subcategories"
+            ],
             "properties": {
               "kind": {
-                "enum": ["llm", "realtime", "image", "audio", "embedding", "systemone", "video"]
+                "enum": [
+                  "llm",
+                  "realtime",
+                  "image",
+                  "audio",
+                  "embedding",
+                  "systemone",
+                  "video"
+                ]
               },
               "subcategories": {
                 "type": "array",
-                "items": { "type": "string", "minLength": 1 }
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             }
           }
         },
-        "deferredPolicy": { "type": "string", "minLength": 1 }
+        "deferredPolicy": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "icons": {
@@ -519,16 +1030,31 @@
         "note"
       ],
       "properties": {
-        "policy": { "const": "creator-mark-only" },
-        "providerLogoFallback": { "const": false },
+        "policy": {
+          "const": "creator-mark-only"
+        },
+        "providerLogoFallback": {
+          "const": false
+        },
         "formats": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["svg", "png", "webp"] }
+          "items": {
+            "enum": [
+              "svg",
+              "png",
+              "webp"
+            ]
+          }
         },
-        "avif": { "const": "experimental" },
-        "note": { "type": "string", "minLength": 1 }
+        "avif": {
+          "const": "experimental"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "audit": {
@@ -548,27 +1074,61 @@
         "catalogSnapshot"
       ],
       "properties": {
-        "creators": { "const": 16 },
-        "creatorsWithActiveModels": { "type": "integer", "minimum": 0 },
+        "creators": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "creatorsWithActiveModels": {
+          "type": "integer",
+          "minimum": 0
+        },
         "creatorsWithGaps": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "gap"],
+            "required": [
+              "id",
+              "gap"
+            ],
             "properties": {
-              "id": { "type": "string", "minLength": 1 },
-              "gap": { "type": "string", "minLength": 1 }
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gap": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         },
-        "models": { "type": "integer", "minimum": 0 },
-        "providers": { "type": "integer", "minimum": 1 },
-        "officialRowsScanned": { "type": "integer", "minimum": 0 },
-        "activeRows": { "type": "integer", "minimum": 0 },
-        "aliasCount": { "type": "integer", "minimum": 0 },
-        "dropped": { "$ref": "#/$defs/dropped" },
-        "thirdPartyProviders": { "const": 0 },
+        "models": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "providers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "officialRowsScanned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "activeRows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aliasCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "$ref": "#/$defs/dropped"
+        },
+        "thirdPartyProviders": {
+          "const": 0
+        },
         "catalogSnapshot": {
           "type": "object",
           "additionalProperties": false,
@@ -586,17 +1146,50 @@
             "deepseekRows"
           ],
           "properties": {
-            "catalogCommit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
-            "catalogAsOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-            "catalogModels": { "type": "integer", "minimum": 1 },
-            "catalogProviders": { "type": "integer", "minimum": 1 },
-            "liteModels": { "type": "integer", "minimum": 0 },
-            "liteProviders": { "type": "integer", "minimum": 0 },
-            "officialRows": { "type": "integer", "minimum": 0 },
-            "officialProvidersUsed": { "type": "integer", "minimum": 0 },
-            "thirdPartyRows": { "type": "integer", "minimum": 0 },
-            "thirdPartyProviders": { "type": "integer", "minimum": 0 },
-            "deepseekRows": { "type": "integer", "minimum": 0 }
+            "catalogCommit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{7,40}$"
+            },
+            "catalogAsOf": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "catalogModels": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "catalogProviders": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "liteModels": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "liteProviders": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "officialRows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "officialProvidersUsed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "thirdPartyRows": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "thirdPartyProviders": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "deepseekRows": {
+              "type": "integer",
+              "minimum": 0
+            }
           }
         }
       }

@@ -8,10 +8,13 @@ Upstream pricing is preserved verbatim alongside the normalized view.
 
 This repository is a **producer of data**, not a runtime service:
 
-- It builds `dist/models.json` (full) and `dist/models.lite.json` (lite) plus
-  RFC 4180 CSV views from documented public upstreams once a day.
-- Consumers (Keel and others) embed or vendor a snapshot pinned to a commit or
-  a GitHub Release; the full snapshot keeps the schema v1 contract unchanged.
+- It builds a creator-only catalog (`dist/creators/catalog.json`) and projects
+  it to `dist/models.json` (schema v1) with `dist/models.lite.json` (lite)
+  selected from that creator-only set, plus RFC 4180 CSV views.
+- Sources are models.dev official-provider rows plus first-party OpenRouter
+  author entries (chat, image, video, audio/TTS/ASR, rerank); reseller and
+  deployer gateways are excluded. Consumers embed a snapshot pinned to a commit
+  or release.
 - There is **no network dependency at runtime**: a consumer never has to call
   this repository or any upstream to render a model list.
 - Local differences (negotiated prices, regional catalog edits, capability
@@ -22,9 +25,9 @@ This repository is a **producer of data**, not a runtime service:
 
 | Path | Purpose |
 | --- | --- |
-| `dist/models.json` | Generated full catalog snapshot (schema v1, unchanged shape). Commit it; pin a commit or release as needed. |
-| `dist/models.lite.json` | Generated lite snapshot: at most 3 newest dated models per provider (top-per-provider), with explicit selection counts. |
-| `dist/models.csv` | RFC 4180 CSV projection of `dist/models.json` (one row per model). |
+| `dist/models.json` | Generated creator-only catalog projection (schema v1 shape, ~0.5 MB: 27 creators / 462 models, no deployer gateways). Commit it; pin a commit or release as needed. |
+| `dist/models.lite.json` | Generated lite snapshot selected from the creator-only catalog: at most 3 newest dated models per provider (top-per-provider), with explicit selection counts. |
+| `dist/models.csv` | RFC 4180 CSV projection of `dist/models.json` (one row per model; creator-only). |
 | `dist/models.lite.csv` | RFC 4180 CSV projection of `dist/models.lite.json`. |
 | `dist/models.csv.columns.json` | Machine-readable column contract for both CSV files. |
 | `dist/creators/deepseek.json` | Additive creator-only DeepSeek artifact (schema v1): 2 active official models, 1 official provider, peak/off-peak official prices and provenance. |
@@ -814,7 +817,7 @@ upgraded to the hash form immediately, but it is not canonical. Hash forms of
 
 The home page loads only the 63 KB metadata file. Search/calculator load the
 search index. A model detail or a calculator preset loads exactly one shard.
-The full `dist/models.json` (14 MB) is never sent to the browser; the existing
+The creator-only `dist/models.json` (≈0.5 MB) is not sent to the browser as a whole; the site-v2 uses compact same-origin search/detail payloads; the existing
 release assets remain the canonical downloadable catalog.
 
 ### Price calculator
