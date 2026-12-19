@@ -438,5 +438,6 @@
   "icons.bgDark": "Dunkel",
   "icons.bgCustom": "Benutzerdefiniert",
   "icons.foregroundScale": "Vordergrundskalierung (%)",
-  "icons.foregroundScaleAria": "Vordergrundskalierung anpassen"
+  "icons.foregroundScaleAria": "Vordergrundskalierung anpassen",
+  "footer.updated": "Aktualisiert am {date}"
 }

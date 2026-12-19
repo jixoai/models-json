@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
-import { buildCreatorSiteData, searchNamesText } from "./build-site-v2-data.mjs";
+import { buildCreatorSiteData, buildReleaseInfo, searchNamesText } from "./build-site-v2-data.mjs";
 import { SITE_ORIGIN, shardName } from "./build-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -232,7 +232,8 @@ export async function writeHostingFiles(outDir) {
 }
 
 async function writeSiteData(outDir, creatorCatalog) {
-  const data = buildCreatorSiteData(creatorCatalog);
+  const release = await buildReleaseInfo(ROOT, creatorCatalog.asOf);
+  const data = buildCreatorSiteData(creatorCatalog, { release });
   const dataDir = path.join(outDir, "site-data");
   await mkdir(path.join(dataDir, "models"), { recursive: true });
   await writeFile(path.join(dataDir, "search-index.json"), data.searchText, "utf8");

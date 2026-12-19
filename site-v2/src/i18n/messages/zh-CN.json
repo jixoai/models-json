@@ -436,5 +436,6 @@
   "icons.bgDark": "深色",
   "icons.bgCustom": "自定义",
   "icons.foregroundScale": "前景缩放（%）",
-  "icons.foregroundScaleAria": "调整前景缩放"
+  "icons.foregroundScaleAria": "调整前景缩放",
+  "footer.updated": "更新于 {date}"
 }

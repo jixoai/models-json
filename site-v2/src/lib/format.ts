@@ -34,6 +34,31 @@ export function formatDate(value: string | null | undefined): string {
   return String(value);
 }
 
+export function formatBytes(bytes: number | null | undefined, locale = "en-US"): string {
+  if (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes < 0) return "—";
+  if (bytes < 1024) return formatCount(bytes, locale) + " B";
+  const useMb = bytes >= 1024 * 1024;
+  const value = bytes / (useMb ? 1024 * 1024 : 1024);
+  const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
+  return (
+    new Intl.NumberFormat(locale || "en-US", { maximumFractionDigits: digits }).format(value) +
+    (useMb ? " MB" : " KB")
+  );
+}
+
+export function formatTimestamp(value: string | null | undefined, locale = "en-US"): string {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat(locale || "en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
 export function formatTimeTierWindow(
   window:
     | {

@@ -1,10 +1,15 @@
 import { Link } from "react-router";
 import { LogoMark } from "@/components/logo";
+import { loadMeta } from "@/data/catalog";
 import { useI18n } from "@/i18n";
 import { GITHUB_URL, RELEASE_ASSETS, RELEASE_BASE } from "@/lib/constants";
+import { formatBytes, formatTimestamp } from "@/lib/format";
+import { useAsyncData } from "@/lib/use-async-data";
 
 export function SiteFooter() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const metaState = useAsyncData(loadMeta, []);
+  const release = metaState.data?.release;
   return (
     <footer className="glass-panel mt-20">
       <div className="page-wrap grid gap-8 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
@@ -28,15 +33,28 @@ export function SiteFooter() {
 
         <nav aria-label={t("footer.release")} className="space-y-2 text-sm">
           <p className="section-label">{t("footer.release")}</p>
-          {RELEASE_ASSETS.slice(0, 4).map((asset) => (
-            <a
-              key={asset}
-              className="block font-mono text-xs text-muted-foreground hover:text-foreground"
-              href={RELEASE_BASE + "/" + asset}
-            >
-              {asset}
-            </a>
-          ))}
+          {release?.updatedAt ? (
+            <p className="text-[0.65rem] text-muted-foreground">
+              {t("footer.updated", { date: formatTimestamp(release.updatedAt, locale) })}
+            </p>
+          ) : null}
+          {RELEASE_ASSETS.slice(0, 4).map((asset) => {
+            const info = release?.assets.find((entry) => entry.name === asset);
+            return (
+              <a
+                key={asset}
+                className="flex items-baseline justify-between gap-3 font-mono text-xs text-muted-foreground hover:text-foreground"
+                href={RELEASE_BASE + "/" + asset}
+              >
+                <span className="min-w-0 truncate">{asset}</span>
+                {info ? (
+                  <span className="shrink-0 font-sans text-[0.65rem] tabular-nums text-muted-foreground">
+                    {formatBytes(info.bytes, locale)}
+                  </span>
+                ) : null}
+              </a>
+            );
+          })}
           <a className="block text-xs text-muted-foreground hover:text-foreground" href={GITHUB_URL + "/releases/latest"}>
             {t("footer.allReleases")}
           </a>

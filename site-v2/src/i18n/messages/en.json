@@ -438,5 +438,6 @@
   "icons.bgDark": "Dark",
   "icons.bgCustom": "Custom",
   "icons.foregroundScale": "Foreground scale (%)",
-  "icons.foregroundScaleAria": "Adjust foreground scale"
+  "icons.foregroundScaleAria": "Adjust foreground scale",
+  "footer.updated": "Updated {date}"
 }

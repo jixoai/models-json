@@ -5,6 +5,10 @@
 // the creator, independent of the provider. No deployer/reseller provider is
 // present because the input is dist/creators/catalog.json.
 
+import { execFileSync } from "node:child_process";
+import { stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildCatalogMeta,
   buildDetailChunks,
@@ -12,7 +16,42 @@ import {
   payloadSizes,
 } from "./build-site.mjs";
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CREATOR_SOURCE = "dist/creators/catalog.json";
+const RELEASE_FILES = [
+  ["models.json", "dist/models.json"],
+  ["models.lite.json", "dist/models.lite.json"],
+  ["models.csv", "dist/models.csv"],
+  ["models.lite.csv", "dist/models.lite.csv"],
+  ["models.csv.columns.json", "dist/models.csv.columns.json"],
+  ["models-catalog.schema.json", "schema/v1/models-catalog.schema.json"],
+  ["patch.schema.json", "schema/v1/patch.schema.json"],
+];
+
+/** Release asset sizes plus the catalog/dist last-changed timestamp. */
+export async function buildReleaseInfo(root = ROOT, asOf = "") {
+  const assets = [];
+  for (const [name, relative] of RELEASE_FILES) {
+    try {
+      const info = await stat(path.join(root, relative));
+      assets.push({ name, bytes: info.size });
+    } catch {
+      // An optional release artifact may be absent in a reduced checkout.
+    }
+  }
+  let updatedAt = asOf ? asOf + "T00:00:00.000Z" : "";
+  try {
+    const gitDate = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cI", "--", "dist/models.json"],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    if (gitDate) updatedAt = gitDate;
+  } catch {
+    // Keep the snapshot-date fallback outside a git checkout.
+  }
+  return { updatedAt, assets };
+}
 
 export function buildSearchNames(searchIndex) {
   const models = searchIndex.models.map((model) => [
@@ -127,6 +166,7 @@ export function buildCreatorSiteData(creatorCatalog, options = {}) {
       shardCount,
       payloads,
       generatedFrom: CREATOR_SOURCE,
+      ...(options.release ? { release: options.release } : {}),
     });
     const nextText = JSON.stringify(meta);
     const nextBytes = Buffer.byteLength(nextText, "utf8");

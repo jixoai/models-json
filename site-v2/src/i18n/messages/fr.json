@@ -440,5 +440,6 @@
   "icons.bgDark": "Sombre",
   "icons.bgCustom": "Personnalisé",
   "icons.foregroundScale": "Échelle du premier plan (%)",
-  "icons.foregroundScaleAria": "Ajuster l’échelle du premier plan"
+  "icons.foregroundScaleAria": "Ajuster l’échelle du premier plan",
+  "footer.updated": "Mis à jour le {date}"
 }

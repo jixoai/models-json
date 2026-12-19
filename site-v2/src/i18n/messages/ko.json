@@ -436,5 +436,6 @@
   "icons.bgDark": "어두움",
   "icons.bgCustom": "사용자 지정",
   "icons.foregroundScale": "전경 배율(%)",
-  "icons.foregroundScaleAria": "전경 배율 조정"
+  "icons.foregroundScaleAria": "전경 배율 조정",
+  "footer.updated": "업데이트: {date}"
 }

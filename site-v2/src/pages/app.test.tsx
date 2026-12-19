@@ -64,6 +64,16 @@ describe("site routes", () => {
     expect((await screen.findAllByText(/2026-12-16/)).length).toBeGreaterThan(0);
   });
 
+  it("shows release asset sizes and the last update time in the footer", async () => {
+    renderApp("/");
+    await screen.findByRole("heading", { level: 1, name: /Every model/ });
+    expect(await screen.findByText("594 KB")).toBeInTheDocument();
+    expect(screen.getByText("112 KB")).toBeInTheDocument();
+    expect(screen.getByText("143 KB")).toBeInTheDocument();
+    expect(screen.getByText("25.7 KB")).toBeInTheDocument();
+    expect(screen.getByText(/^Updated /)).toBeInTheDocument();
+  });
+
   it("applies ?lang=ja, localizes chrome and preserves lang on navigation", async () => {
     const { router } = renderApp("/?lang=ja");
     expect(
