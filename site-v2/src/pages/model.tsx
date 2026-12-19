@@ -10,6 +10,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { loadMeta, loadModel } from "@/data/catalog";
+import { useInitialSiteData } from "@/data/site-data-context";
 import { normalizeModelConfig, resolveTierLines } from "@/pricing/pricing";
 import { useI18n } from "@/i18n";
 import { formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
@@ -24,14 +25,20 @@ export function ModelPage() {
   const provider = route.name === "detail" ? route.provider : "";
   const id = route.name === "detail" ? route.id : "";
 
+  const initial = useInitialSiteData();
+  const initialModel =
+    initial?.model && initial.model.provider === provider && initial.model.id === id
+      ? initial.model
+      : undefined;
   const modelState = useAsyncData(
     () => (provider && id ? loadModel(provider, id) : Promise.resolve(null)),
     [provider, id],
+    initialModel,
   );
   const titleName =
     modelState.data?.displayName ?? (route.name === "detail" ? provider + "/" + id : t("model.notFound"));
   usePageMeta(titleName + " — JixoAI Models", t("model.metaDescription"));
-  const metaState = useAsyncData(loadMeta, []);
+  const metaState = useAsyncData(loadMeta, [], initial?.meta);
   const sourceUrls = useMemo(() => {
     const map = new Map<string, string>();
     for (const source of metaState.data?.sources || []) {

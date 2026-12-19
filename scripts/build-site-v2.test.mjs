@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import {
   assertNoInlineScript,
+  assertPrerenderedRoot,
   assertSafeModelSegment,
   buildSitemapXml,
   localizedAlternates,
@@ -35,6 +36,20 @@ test("renderShell replaces title, description, canonical and og tags", () => {
   assert.ok(html.includes('<link rel="canonical" href="https://models.jixoai.com/models/a/b/" />'));
   assert.ok(html.includes('<meta property="og:title" content="A &amp; B — models-json" />'));
   assert.ok(html.includes("/assets/index-abc.js"));
+});
+
+test("renderShell injects prerendered markup into the empty root mount", () => {
+  const body = '<a class="skip-link" href="#main">Skip</a><main id="main">Prerendered</main>';
+  const html = renderShell(TEMPLATE, {
+    title: "T",
+    description: "D",
+    canonical: "https://models.jixoai.com/",
+    body,
+  });
+  assert.ok(html.includes('<div id="root">' + body + "</div>"));
+  assert.ok(!html.includes('<div id="root"></div>'));
+  assert.doesNotThrow(() => assertPrerenderedRoot(html, "test"));
+  assert.throws(() => assertPrerenderedRoot(TEMPLATE, "test"), /missing prerendered content/);
 });
 
 test("renderShell adds noindex only when asked", () => {

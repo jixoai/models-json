@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { LogoMark } from "@/components/logo";
 import { loadMeta } from "@/data/catalog";
+import { useInitialSiteData } from "@/data/site-data-context";
 import { useI18n } from "@/i18n";
 import { GITHUB_URL, RELEASE_ASSETS, RELEASE_BASE } from "@/lib/constants";
 import { formatBytes, formatTimestamp } from "@/lib/format";
@@ -8,7 +9,8 @@ import { useAsyncData } from "@/lib/use-async-data";
 
 export function SiteFooter() {
   const { t, locale } = useI18n();
-  const metaState = useAsyncData(loadMeta, []);
+  const initial = useInitialSiteData();
+  const metaState = useAsyncData(loadMeta, [], initial?.meta);
   const release = metaState.data?.release;
   return (
     <footer className="glass-panel mt-20">

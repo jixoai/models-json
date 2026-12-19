@@ -6,22 +6,20 @@ import SpotlightCard from "@/components/reactbits/spotlight-card";
 import { SearchTrigger } from "@/components/search/search-provider";
 import { ErrorPanel, LoadingPanel } from "@/components/state-panel";
 import { loadMeta } from "@/data/catalog";
+import { useInitialSiteData } from "@/data/site-data-context";
 import { useI18n } from "@/i18n";
 import { formatCount } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 function useDocumentTheme(): "light" | "dark" {
-  const [theme, setTheme] = useState<"light" | "dark">(() =>
-    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light",
-  );
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => {
     if (typeof document === "undefined") return;
-    const observer = new MutationObserver(() => {
+    const sync = () =>
       setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-    });
+    sync();
+    const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => observer.disconnect();
   }, []);
@@ -31,7 +29,8 @@ function useDocumentTheme(): "light" | "dark" {
 export function HomePage() {
   const { t, locale } = useI18n();
   usePageMeta(t("home.metaTitle"), t("home.metaDescription"));
-  const state = useAsyncData(loadMeta, []);
+  const initial = useInitialSiteData();
+  const state = useAsyncData(loadMeta, [], initial?.meta);
   const theme = useDocumentTheme();
 
   if (state.status === "loading") {
