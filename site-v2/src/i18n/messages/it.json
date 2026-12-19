@@ -443,5 +443,11 @@
   "icons.viewMatrix": "Matrice statica",
   "icons.actualSize": "Dimensione reale",
   "icons.quickDownloads": "Download rapidi",
-  "calc.compareAddOption": "Aggiungi {name} al confronto"
+  "calc.compareAddOption": "Aggiungi {name} al confronto",
+  "calc.clearQuery": "Cancella ricerca",
+  "icons.backgroundShape": "Forma dello sfondo",
+  "icons.shapeSquare": "Quadrato",
+  "icons.shapeSuperellipse": "Superellisse",
+  "icons.cornerRadius": "Raggio degli angoli",
+  "icons.cornerRadiusAria": "Regola il raggio degli angoli"
 }

@@ -7,7 +7,7 @@ import {
   SearchIcon,
   XIcon,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { ErrorPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -20,9 +20,15 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useI18n } from "@/i18n";
+import {
+  DEFAULT_CORNER_RADIUS,
+  backgroundShapePath,
+  traceBackgroundShape,
+  type IconBackgroundShape,
+} from "@/lib/icon-artwork";
+import { ICON_FORMATS, ICON_SIZES } from "@/lib/icons";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { ICON_FORMATS, ICON_SIZES } from "@/lib/icons";
 
 interface IconManifestIndexEntry {
   iconName: string;
@@ -127,6 +133,90 @@ function iconVectorPath(icon: IconManifestIndexEntry): string {
   return "/icons/" + icon.iconName + "/" + icon.sourceHash + "/vector.svg";
 }
 
+function BackgroundShapeLayer({
+  fill,
+  shape,
+  cornerRadius,
+}: {
+  fill: string | null;
+  shape: IconBackgroundShape;
+  cornerRadius: number;
+}) {
+  if (!fill) return null;
+  return (
+    <svg
+      data-slot="icon-background-shape"
+      data-shape={shape}
+      className="pointer-events-none absolute inset-0 size-full"
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d={backgroundShapePath(100, shape, cornerRadius)} fill={fill} />
+    </svg>
+  );
+}
+
+function IconArtwork({
+  detail,
+  previewSource,
+  maskImage,
+  fill,
+  shape,
+  cornerRadius,
+  previewInk,
+  width,
+  height,
+  accessible,
+  label,
+  children,
+}: {
+  detail: IconManifestDetail;
+  previewSource: string;
+  maskImage: string;
+  fill: string | null;
+  shape: IconBackgroundShape;
+  cornerRadius: number;
+  previewInk: "light" | "dark";
+  width: string | number;
+  height: string | number;
+  accessible?: boolean;
+  label?: string;
+  children?: ReactNode;
+}) {
+  const monochrome = detail.ink === "mono";
+  return (
+    <>
+      <BackgroundShapeLayer fill={fill} shape={shape} cornerRadius={cornerRadius} />
+      {monochrome ? (
+        <span
+          role={accessible ? "img" : undefined}
+          aria-label={accessible ? label : undefined}
+          aria-hidden={accessible ? undefined : true}
+          className="model-icon-mask relative block max-h-none max-w-none shrink-0"
+          style={{
+            width,
+            height,
+            color: previewInk === "dark" ? "#fafafa" : "#18181b",
+            WebkitMaskImage: "url(" + maskImage + ")",
+            maskImage: "url(" + maskImage + ")",
+          }}
+        />
+      ) : (
+        <img
+          src={previewSource}
+          alt={accessible ? label || "" : ""}
+          aria-hidden={accessible ? undefined : true}
+          draggable={false}
+          className="relative block max-h-none max-w-none shrink-0 object-contain"
+          style={{ width, height }}
+        />
+      )}
+      {children}
+    </>
+  );
+}
+
 export function IconsPage() {
   const { t } = useI18n();
   usePageMeta(t("icons.metaTitle"), t("icons.metaDescription"));
@@ -170,6 +260,8 @@ export function IconsPage() {
   const [customQuality, setCustomQuality] = useState("0.85");
   const [customBackground, setCustomBackground] = useState<CustomBackground>("transparent");
   const [customBgColor, setCustomBgColor] = useState("#ffffff");
+  const [customShape, setCustomShape] = useState<IconBackgroundShape>("square");
+  const [customCornerRadius, setCustomCornerRadius] = useState(DEFAULT_CORNER_RADIUS);
   const [customScale, setCustomScale] = useState(100);
   const [viewMode, setViewMode] = useState<"preview" | "matrix">("preview");
   const [railOpen, setRailOpen] = useState(false);
@@ -250,7 +342,8 @@ export function IconsPage() {
       context.clearRect(0, 0, customSize, customSize);
       if (fill) {
         context.fillStyle = fill;
-        context.fillRect(0, 0, customSize, customSize);
+        traceBackgroundShape(context, customSize, customShape, customCornerRadius);
+        context.fill();
       }
       const drawSize = (customSize * customScale) / 100;
       const offset = (customSize - drawSize) / 2;
@@ -277,7 +370,7 @@ export function IconsPage() {
     return () => {
       cancelled = true;
     };
-  }, [detail, customSize, customBackground, customBgColor, customScale, previewInk]);
+  }, [detail, customSize, customBackground, customBgColor, customShape, customCornerRadius, customScale, previewInk]);
 
   function chooseBackground(mode: CustomBackground): void {
     setCustomBackground(mode);
@@ -965,43 +1058,29 @@ export function IconsPage() {
 
                     <div className="rounded-3xl border border-border/60 bg-card/45 p-4 sm:p-6">
                       <div className="flex flex-col items-center gap-5">
-                        <div
-                          className={
-                            "relative flex aspect-square w-full max-w-[23rem] items-center justify-center overflow-hidden rounded-2xl border border-border/70 " +
-                            (fill ? "" : "checkerboard")
-                          }
-                          style={fill ? { backgroundColor: fill } : undefined}
-                        >
-                          {detail.ink === "mono" ? (
-                            <span
-                              role="img"
-                              aria-label={t("icons.logoAria", { name: detail.displayName })}
-                              className="model-icon-mask block"
-                              style={{
-                                width: customScale + "%",
-                                height: customScale + "%",
-                                color: previewInk === "dark" ? "#fafafa" : "#18181b",
-                                WebkitMaskImage: "url(" + maskImage + ")",
-                                maskImage: "url(" + maskImage + ")",
-                              }}
+                        <div className="relative flex aspect-square w-full max-w-[23rem] items-center justify-center overflow-hidden rounded-2xl border border-border/70 checkerboard">
+                          <IconArtwork
+                            detail={detail}
+                            previewSource={previewSource}
+                            maskImage={maskImage}
+                            fill={fill}
+                            shape={customShape}
+                            cornerRadius={customCornerRadius}
+                            previewInk={previewInk}
+                            width={customScale + "%"}
+                            height={customScale + "%"}
+                            accessible
+                            label={t("icons.logoAria", { name: detail.displayName })}
+                          >
+                            <canvas
+                              ref={canvasRef}
+                              width={customSize}
+                              height={customSize}
+                              aria-label={t("icons.customCanvasAria", { size: customSize })}
+                              aria-hidden="true"
+                              className="pointer-events-none absolute size-px opacity-0"
                             />
-                          ) : (
-                            <img
-                              src={previewSource}
-                              alt={t("icons.logoAria", { name: detail.displayName })}
-                              draggable={false}
-                              className="block object-contain"
-                              style={{ width: customScale + "%", height: customScale + "%" }}
-                            />
-                          )}
-                          <canvas
-                            ref={canvasRef}
-                            width={customSize}
-                            height={customSize}
-                            aria-label={t("icons.customCanvasAria", { size: customSize })}
-                            aria-hidden="true"
-                            className="pointer-events-none absolute size-px opacity-0"
-                          />
+                          </IconArtwork>
                         </div>
 
                         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[0.65rem] text-muted-foreground">
@@ -1011,37 +1090,20 @@ export function IconsPage() {
                             return (
                               <span key={size} className="flex items-center gap-1.5">
                                 <span
-                                  className={
-                                    "flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 " +
-                                    (fill ? "" : "checkerboard")
-                                  }
-                                  style={{
-                                    width: size,
-                                    height: size,
-                                    backgroundColor: fill ?? undefined,
-                                  }}
+                                  className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 checkerboard"
+                                  style={{ width: size, height: size }}
                                 >
-                                  {detail.ink === "mono" ? (
-                                    <span
-                                      className="model-icon-mask block shrink-0"
-                                      aria-hidden="true"
-                                      style={{
-                                        width: scaled,
-                                        height: scaled,
-                                        color: previewInk === "dark" ? "#fafafa" : "#18181b",
-                                        WebkitMaskImage: "url(" + maskImage + ")",
-                                        maskImage: "url(" + maskImage + ")",
-                                      }}
-                                    />
-                                  ) : (
-                                    <img
-                                      src={previewSource}
-                                      alt=""
-                                      aria-hidden="true"
-                                      className="block shrink-0 object-contain"
-                                      style={{ width: scaled, height: scaled }}
-                                    />
-                                  )}
+                                  <IconArtwork
+                                    detail={detail}
+                                    previewSource={previewSource}
+                                    maskImage={maskImage}
+                                    fill={fill}
+                                    shape={customShape}
+                                    cornerRadius={customCornerRadius}
+                                    previewInk={previewInk}
+                                    width={scaled}
+                                    height={scaled}
+                                  />
                                 </span>
                                 <span className="price-figure">{size}px</span>
                               </span>
@@ -1245,6 +1307,86 @@ export function IconsPage() {
                             </label>
                           </div>
                         </div>
+
+                        <div className="space-y-1.5">
+                          <Label className="text-xs text-muted-foreground">
+                            {t("icons.backgroundShape")}
+                          </Label>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={customShape === "square" ? "default" : "outline"}
+                              aria-pressed={customShape === "square"}
+                              className="justify-start"
+                              onClick={() => setCustomShape("square")}
+                            >
+                              <svg className="size-3.5 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+                                <path d={backgroundShapePath(100, "square", 0)} fill="currentColor" />
+                              </svg>
+                              {t("icons.shapeSquare")}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={customShape === "superellipse" ? "default" : "outline"}
+                              aria-pressed={customShape === "superellipse"}
+                              className="justify-start"
+                              onClick={() => setCustomShape("superellipse")}
+                            >
+                              <svg className="size-3.5 shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+                                <path
+                                  d={backgroundShapePath(100, "superellipse", customCornerRadius)}
+                                  fill="currentColor"
+                                />
+                              </svg>
+                              {t("icons.shapeSuperellipse")}
+                            </Button>
+                          </div>
+                        </div>
+
+                        {customShape === "superellipse" ? (
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <Label htmlFor="icon-custom-radius" className="text-xs text-muted-foreground">
+                                {t("icons.cornerRadius")}
+                              </Label>
+                              <span className="price-figure text-xs text-muted-foreground">
+                                {customCornerRadius}%
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-3">
+                              <input
+                                type="range"
+                                aria-label={t("icons.cornerRadiusAria")}
+                                min={0}
+                                max={50}
+                                step={1}
+                                value={customCornerRadius}
+                                onChange={(event) =>
+                                  setCustomCornerRadius(
+                                    Math.max(0, Math.min(50, Math.round(Number(event.target.value) || 0))),
+                                  )
+                                }
+                                className="range-input h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-[var(--brand)]"
+                              />
+                              <Input
+                                id="icon-custom-radius"
+                                type="number"
+                                min={0}
+                                max={50}
+                                step={1}
+                                value={customCornerRadius}
+                                onChange={(event) =>
+                                  setCustomCornerRadius(
+                                    Math.max(0, Math.min(50, Math.round(Number(event.target.value) || 0))),
+                                  )
+                                }
+                                className="price-figure text-end"
+                              />
+                            </div>
+                          </div>
+                        ) : null}
 
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2">

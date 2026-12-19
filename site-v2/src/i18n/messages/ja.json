@@ -439,5 +439,11 @@
   "icons.viewMatrix": "静的マトリックス",
   "icons.actualSize": "実寸",
   "icons.quickDownloads": "クイックダウンロード",
-  "calc.compareAddOption": "{name} を比較に追加"
+  "calc.compareAddOption": "{name} を比較に追加",
+  "calc.clearQuery": "検索をクリア",
+  "icons.backgroundShape": "背景の形状",
+  "icons.shapeSquare": "正方形",
+  "icons.shapeSuperellipse": "スーパー楕円",
+  "icons.cornerRadius": "角丸",
+  "icons.cornerRadiusAria": "角丸を調整"
 }

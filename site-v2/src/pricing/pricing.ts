@@ -70,6 +70,9 @@ export interface NormalizedModel {
   defaultContextK: number | null;
   custom: boolean;
   sourceLabel: string;
+  /** Creator identity metadata, carried through the calculator/model UI for ModelIcon. */
+  vendor?: string | null;
+  iconName?: string | null;
 }
 
 export interface NormalizeOptions {
@@ -712,6 +715,8 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
   const provider = String(record.provider ?? record.providerId ?? options.provider ?? "custom").trim() || "custom";
   const displayName = String(record.displayName ?? record.name ?? id).trim() || id;
   const currency = String(record.currency ?? pricing.currency ?? options.currency ?? "USD").trim().toUpperCase() || "USD";
+  const vendor = typeof record.vendor === "string" && record.vendor.trim() ? record.vendor.trim() : null;
+  const iconName = typeof record.iconName === "string" && record.iconName.trim() ? record.iconName.trim() : null;
 
   if (input === null && output === null && cacheRead === null) {
     errors.push("No token prices found. The calculator will start at 0 until you add prices.");
@@ -741,6 +746,8 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     sourceLabel: String(
       record.sourceLabel ?? options.sourceLabel ?? (record.provider ? "Catalog · " + record.provider : "Custom"),
     ),
+    ...(vendor ? { vendor } : {}),
+    ...(iconName ? { iconName } : {}),
   };
 
   const warnings: string[] = [];

@@ -441,5 +441,11 @@
   "icons.viewMatrix": "Statische Matrix",
   "icons.actualSize": "Originalgröße",
   "icons.quickDownloads": "Schnelldownloads",
-  "calc.compareAddOption": "{name} zum Vergleich hinzufügen"
+  "calc.compareAddOption": "{name} zum Vergleich hinzufügen",
+  "calc.clearQuery": "Suche löschen",
+  "icons.backgroundShape": "Hintergrundform",
+  "icons.shapeSquare": "Quadrat",
+  "icons.shapeSuperellipse": "Superellipse",
+  "icons.cornerRadius": "Eckenradius",
+  "icons.cornerRadiusAria": "Eckenradius anpassen"
 }

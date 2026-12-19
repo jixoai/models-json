@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { ModelIdentity } from "@/components/model-identity";
 import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens } from "@/lib/format";
 import {
@@ -174,9 +175,12 @@ export function CostCurve({
                 style={{ backgroundColor: entry.color }}
                 aria-hidden="true"
               />
-              <span className={entry.active ? "truncate font-medium" : "truncate text-muted-foreground"}>
-                {entry.label}
-              </span>
+              <ModelIdentity
+                model={entry.model}
+                size={16}
+                className="min-w-0"
+                nameClassName={entry.active ? "font-medium" : "text-muted-foreground"}
+              />
             </span>
           ))}
         </div>

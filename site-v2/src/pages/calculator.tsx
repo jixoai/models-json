@@ -16,8 +16,9 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
+import { ModelCompareCombobox } from "@/components/model-compare-combobox";
 import { ModelComparison, comparisonColor, optionsForModel } from "@/components/model-comparison";
-import { ModelIcon } from "@/components/model-icon";
+import { ModelIdentity } from "@/components/model-identity";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -25,7 +26,6 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -269,6 +269,7 @@ export function ComparatorPage() {
     return keys;
   });
   const [compareQuery, setCompareQuery] = useState("");
+  const [compareOpen, setCompareOpen] = useState(false);
   const [importText, setImportText] = useState("");
   const [importedEntries, setImportedEntries] = useState<Array<Record<string, unknown>>>([]);
   const [importedRows, setImportedRows] = useState<SearchIndexRow[]>([]);
@@ -545,14 +546,28 @@ export function ComparatorPage() {
   }, [pickerQuery, pickerSource, importedRows, metaState.data]);
 
   const compareMatches = useMemo(() => {
+    const excluded = new Set<string>([modelKey, ...compareKeys]);
+    const catalogRows = (indexState.data?.models || []).filter((row) => !excluded.has(keyOf(row)));
     const query = compareQuery.trim();
-    if (!query) return [] as SearchIndexRow[];
-    const catalogRows = (indexState.data?.models || []).filter((row) => {
-      const key = keyOf(row);
-      return key !== modelKey && !compareKeys.includes(key);
-    });
-    return searchNames(catalogRows, query, 5).map((entry) => entry.model);
-  }, [compareQuery, indexState.data, modelKey, compareKeys]);
+    if (query) {
+      if (!indexState.data) return [] as SearchIndexRow[];
+      return searchNames(catalogRows, query, 8).map((entry) => entry.model);
+    }
+    const seen = new Set<string>();
+    const picks: SearchIndexRow[] = [];
+    const addRows = (rows: SearchIndexRow[]) => {
+      for (const row of rows) {
+        const key = keyOf(row);
+        if (excluded.has(key) || seen.has(key)) continue;
+        seen.add(key);
+        picks.push(row);
+        if (picks.length >= 8) break;
+      }
+    };
+    addRows(metaState.data?.featured || []);
+    addRows(catalogRows);
+    return picks;
+  }, [compareQuery, indexState.data, metaState.data, modelKey, compareKeys]);
 
   const compareSuggestions = useMemo(() => {
     const featured = metaState.data?.featured || [];
@@ -852,6 +867,8 @@ export function ComparatorPage() {
       {
         displayName: t("calc.cloneName", { name: activeModel.displayName }),
         provider: activeModel.provider,
+        ...(activeModel.vendor ? { vendor: activeModel.vendor } : {}),
+        ...(activeModel.iconName ? { iconName: activeModel.iconName } : {}),
         currency: activeModel.currency,
         input: activeModel.input,
         output: activeModel.output,
@@ -1113,9 +1130,16 @@ export function ComparatorPage() {
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
                 <div className="min-w-0">
                   <p className="section-label">{t("calc.library")}</p>
-                  <p className="mt-0.5 truncate text-sm font-semibold">
-                    {activeModel ? activeModel.displayName : t("calc.model")}
-                  </p>
+                  {activeModel ? (
+                    <ModelIdentity
+                      model={activeModel}
+                      size={20}
+                      className="mt-0.5 min-w-0"
+                      nameClassName="text-sm font-semibold"
+                    />
+                  ) : (
+                    <p className="mt-0.5 truncate text-sm font-semibold">{t("calc.model")}</p>
+                  )}
                 </div>
                 <Button
                   type="button"
@@ -1176,9 +1200,15 @@ export function ComparatorPage() {
                               type="button"
                               size="sm"
                               variant={selectedKey === modelKey ? "default" : "outline"}
+                              className="h-auto min-h-7 max-w-full justify-start gap-1.5 rounded-lg px-2 py-1"
                               onClick={() => selectCatalogRow(entry)}
                             >
-                              {entry.displayName}
+                              <ModelIdentity
+                                model={entry}
+                                size={16}
+                                className="min-w-0"
+                                nameClassName="text-xs"
+                              />
                               {importedKeys.has(key) ? (
                                 <Badge variant="secondary">{t("calc.importedBadge")}</Badge>
                               ) : null}
@@ -1201,12 +1231,13 @@ export function ComparatorPage() {
                     {activeModel ? (
                       <div className="space-y-2.5 rounded-xl border border-border/60 bg-background/40 p-3">
                         <div className="flex min-w-0 items-start gap-2">
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium">{activeModel.displayName}</p>
-                            <p className="mt-0.5 truncate font-mono text-[0.65rem] text-muted-foreground">
-                              {activeModel.provider}/{activeModel.id} · {activeModel.sourceLabel}
-                            </p>
-                          </div>
+                          <ModelIdentity
+                            model={activeModel}
+                            size={24}
+                            className="min-w-0 flex-1"
+                            nameClassName="text-sm font-medium"
+                            meta={activeModel.provider + "/" + activeModel.id + " · " + activeModel.sourceLabel}
+                          />
                           <Badge variant="outline" className="shrink-0 text-[0.6rem] uppercase tracking-wide">
                             {activeModel.kind}
                           </Badge>
@@ -1668,10 +1699,15 @@ export function ComparatorPage() {
                                 type="button"
                                 size="sm"
                                 variant={active ? "default" : "outline"}
-                                className="min-w-0 max-w-full justify-start"
+                                className="h-auto min-h-7 min-w-0 max-w-full justify-start gap-1.5 rounded-lg px-2 py-1"
                                 onClick={() => selectStoredCustom(model)}
                               >
-                                <span className="truncate">{model.displayName}</span>
+                                <ModelIdentity
+                                  model={model}
+                                  size={16}
+                                  className="min-w-0"
+                                  nameClassName="text-xs"
+                                />
                                 <span className="font-mono text-[0.6rem] opacity-70">
                                   {model.provider}/{model.id}
                                 </span>
@@ -2017,14 +2053,12 @@ export function ComparatorPage() {
                               title={t("calc.model")}
                               aria-label={t("calc.model") + ": " + activeModel.displayName}
                             >
-                              <ModelIcon
-                                vendorId={activeModel.provider}
-                                name={activeModel.provider}
+                              <ModelIdentity
+                                model={activeModel}
                                 size={20}
-                                decorative
-                                className="shrink-0"
+                                className="min-w-0"
+                                nameClassName="text-xs font-normal"
                               />
-                              <span className="truncate">{activeModel.displayName}</span>
                               <ChevronDownIcon
                                 className="size-3.5 shrink-0 text-muted-foreground"
                                 aria-hidden="true"
@@ -2056,18 +2090,26 @@ export function ComparatorPage() {
                     <Card className="min-w-0 border-border/60 bg-card/60 shadow-none">
                       <CardHeader className="pb-2">
                         <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
-                            <CardDescription className="mt-0.5 text-xs">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
+                              <Badge
+                                variant="outline"
+                                className="shrink-0 text-[0.6rem] uppercase tracking-wide"
+                              >
+                                {activeModel.kind}
+                              </Badge>
+                            </div>
+                            <ModelIdentity
+                              model={activeModel}
+                              size={24}
+                              className="mt-1.5 min-w-0"
+                              nameClassName="text-sm font-semibold"
+                            />
+                            <CardDescription className="mt-1 text-xs">
                               {t("calc.effectivePricesDesc")}
                             </CardDescription>
                           </div>
-                          <Badge
-                            variant="outline"
-                            className="shrink-0 text-[0.6rem] uppercase tracking-wide"
-                          >
-                            {activeModel.kind}
-                          </Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-3">
@@ -2129,74 +2171,27 @@ export function ComparatorPage() {
                         onAdd={addCompare}
                         onRemove={removeCompare}
                         onPromote={promoteModel}
-                        onFocusAdd={() => compareInputRef.current?.focus()}
+                        onFocusAdd={() => {
+                          compareInputRef.current?.focus();
+                          setCompareOpen(true);
+                        }}
                         addControl={
-                          <div className="relative">
-                            <InputGroup className="h-9 rounded-xl bg-background/85">
-                              <InputGroupAddon>
-                                <SearchIcon aria-hidden="true" />
-                              </InputGroupAddon>
-                              <InputGroupInput
-                                ref={compareInputRef}
-                                type="search"
-                                aria-label={t("calc.compareAddSearch")}
-                                placeholder={t("calc.compareAddPlaceholder")}
-                                value={compareQuery}
-                                onFocus={() => setPickerRequested(true)}
-                                onChange={(event) => {
-                                  setPickerRequested(true);
-                                  setCompareQuery(event.target.value);
-                                }}
-                              />
-                            </InputGroup>
-                            {compareQuery.trim() ? (
-                              <div className="absolute inset-x-0 top-full z-20 mt-1.5 rounded-xl border border-border/80 bg-popover p-1.5 shadow-xl">
-                                {indexState.status === "loading" ? (
-                                  <p role="status" className="px-2 py-1.5 text-xs text-muted-foreground">
-                                    {t("calc.loadingIndex")}
-                                  </p>
-                                ) : null}
-                                {compareMatches.length > 0 ? (
-                                  <ScrollArea className="max-h-60" contentClassName="space-y-0.5">
-                                    {compareMatches.map((entry) => {
-                                      const key = keyOf(entry);
-                                      return (
-                                        <button
-                                          key={key}
-                                          type="button"
-                                          aria-label={t("calc.compareAddOption", { name: entry.displayName })}
-                                          onClick={() => addCompare(key)}
-                                          className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm transition-colors hover:bg-muted/60"
-                                        >
-                                          <PlusIcon
-                                            className="size-3.5 shrink-0 text-muted-foreground"
-                                            aria-hidden="true"
-                                          />
-                                          <span className="min-w-0 flex-1 truncate">{entry.displayName}</span>
-                                          <span
-                                            className="shrink-0 font-mono text-[0.6rem] text-muted-foreground"
-                                            aria-hidden="true"
-                                          >
-                                            {entry.kind}
-                                          </span>
-                                        </button>
-                                      );
-                                    })}
-                                  </ScrollArea>
-                                ) : null}
-                                {compareQuery.trim() &&
-                                indexState.status === "success" &&
-                                compareMatches.length === 0 ? (
-                                  <p className="px-2 py-1.5 text-xs text-muted-foreground">
-                                    {t("calc.compareNoMatches", { query: compareQuery.trim() })}
-                                  </p>
-                                ) : null}
-                                {indexState.status === "error" ? (
-                                  <p className="px-2 py-1.5 text-xs text-destructive">{t("calc.indexError")}</p>
-                                ) : null}
-                              </div>
-                            ) : null}
-                          </div>
+                          <ModelCompareCombobox
+                            items={compareMatches}
+                            query={compareQuery}
+                            onQueryChange={setCompareQuery}
+                            open={compareOpen}
+                            onOpenChange={setCompareOpen}
+                            onSelect={(model) => {
+                              addCompare(keyOf(model));
+                              setCompareOpen(false);
+                            }}
+                            onSearchRequested={() => setPickerRequested(true)}
+                            loading={indexState.status === "loading" && compareMatches.length === 0}
+                            error={indexState.status === "error" ? indexState.error : null}
+                            onRetry={indexState.retry}
+                            inputRef={compareInputRef}
+                          />
                         }
                       />
                     </CardContent>

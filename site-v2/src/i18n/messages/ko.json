@@ -439,5 +439,11 @@
   "icons.viewMatrix": "정적 매트릭스",
   "icons.actualSize": "실제 크기",
   "icons.quickDownloads": "빠른 다운로드",
-  "calc.compareAddOption": "{name}을(를) 비교에 추가"
+  "calc.compareAddOption": "{name}을(를) 비교에 추가",
+  "calc.clearQuery": "검색 지우기",
+  "icons.backgroundShape": "배경 모양",
+  "icons.shapeSquare": "정사각형",
+  "icons.shapeSuperellipse": "슈퍼타원",
+  "icons.cornerRadius": "모서리 둥글기",
+  "icons.cornerRadiusAria": "모서리 둥글기 조정"
 }

@@ -443,5 +443,11 @@
   "icons.viewMatrix": "Matriz estática",
   "icons.actualSize": "Tamaño real",
   "icons.quickDownloads": "Descargas rápidas",
-  "calc.compareAddOption": "Añadir {name} a la comparación"
+  "calc.compareAddOption": "Añadir {name} a la comparación",
+  "calc.clearQuery": "Borrar búsqueda",
+  "icons.backgroundShape": "Forma del fondo",
+  "icons.shapeSquare": "Cuadrado",
+  "icons.shapeSuperellipse": "Superelipse",
+  "icons.cornerRadius": "Radio de esquinas",
+  "icons.cornerRadiusAria": "Ajustar el radio de esquinas"
 }

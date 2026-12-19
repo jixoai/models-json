@@ -269,22 +269,6 @@
     font-feature-settings: "tnum";
   }
 
-  .monogram {
-    display: inline-flex;
-    width: 2.25rem;
-    height: 2.25rem;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: color-mix(in oklch, var(--secondary) 70%, transparent);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-
   .model-icon {
     display: inline-flex;
     flex: none;
