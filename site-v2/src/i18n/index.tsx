@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { isHydrating } from "@/lib/hydration";
 import localesData from "./locales.json";
 import en from "./messages/en.json";
 import zhCN from "./messages/zh-CN.json";
@@ -97,6 +98,7 @@ export function translate(
 }
 
 function initialLocale(search: string): string {
+  if (typeof window === "undefined") return DEFAULT_LOCALE;
   const param = new URLSearchParams(search).get("lang");
   if (isLocaleCode(param)) return param;
   try {
@@ -121,12 +123,27 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [locale, setLocaleState] = useState(() => initialLocale(location.search));
+  const hydrationPendingRef = useRef(isHydrating());
+  const suppressUrlSyncRef = useRef(false);
+  const [locale, setLocaleState] = useState(() =>
+    isHydrating() ? DEFAULT_LOCALE : initialLocale(location.search),
+  );
   const localeRef = useRef(locale);
   localeRef.current = locale;
 
   // External links/back-forward with an explicit lang parameter update state.
+  // During hydration the static HTML is English, so sync the real locale
+  // (URL/storage) in this effect and let the second render update the DOM.
   useEffect(() => {
+    if (hydrationPendingRef.current) {
+      hydrationPendingRef.current = false;
+      const desired = initialLocale(location.search);
+      if (desired !== localeRef.current) {
+        suppressUrlSyncRef.current = true;
+        setLocaleState(desired);
+      }
+      return;
+    }
     const param = new URLSearchParams(location.search).get("lang");
     if (param && isLocaleCode(param) && param !== localeRef.current) {
       setLocaleState(param);
@@ -142,6 +159,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // locale: English is unprefixed, every other locale keeps `lang=` on every
   // internal navigation, and `?lang=en` canonicalizes to the bare URL.
   useEffect(() => {
+    if (suppressUrlSyncRef.current) {
+      suppressUrlSyncRef.current = false;
+      return;
+    }
     const meta = localeMeta(locale);
     document.documentElement.lang = locale;
     document.documentElement.dir = meta.dir === "rtl" ? "rtl" : "ltr";

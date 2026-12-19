@@ -89,7 +89,7 @@ export function siteDataPlugin(): Plugin {
       });
     },
     async closeBundle() {
-      if (!config || config.command !== "build") return;
+      if (!config || config.command !== "build" || config.build.ssr) return;
       const data = await loadSiteData();
       const outDir = path.resolve(SITE_ROOT, config.build.outDir);
       await mkdir(path.join(outDir, "site-data", "models"), { recursive: true });

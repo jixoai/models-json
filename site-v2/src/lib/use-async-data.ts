@@ -9,13 +9,26 @@ export interface AsyncState<T> {
 export function useAsyncData<T>(
   loader: () => Promise<T>,
   deps: ReadonlyArray<unknown>,
+  initialData?: T,
 ): AsyncState<T> & { retry: () => void } {
-  const [state, setState] = useState<AsyncState<T>>({ status: "loading", data: null, error: null });
+  const initialKeyRef = useRef<string | null>(
+    initialData !== undefined ? JSON.stringify(deps) : null,
+  );
+  const [state, setState] = useState<AsyncState<T>>(() =>
+    initialData !== undefined
+      ? { status: "success", data: initialData, error: null }
+      : { status: "loading", data: null, error: null },
+  );
   const [nonce, setNonce] = useState(0);
   const loaderRef = useRef(loader);
   loaderRef.current = loader;
 
   useEffect(() => {
+    const key = JSON.stringify(deps);
+    if (initialKeyRef.current === key && nonce === 0) {
+      return undefined;
+    }
+    initialKeyRef.current = null;
     let active = true;
     setState({ status: "loading", data: null, error: null });
     loaderRef.current().then(

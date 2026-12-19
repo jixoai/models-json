@@ -100,8 +100,12 @@ export function SearchTrigger({
   const { t } = useI18n();
   const { openSearch, registerTrigger } = useSearch();
   const ref = useRef<HTMLInputElement>(null);
-  const isApple = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+  const [isApple, setIsApple] = useState(false);
   const hero = variant === "hero";
+
+  useEffect(() => {
+    setIsApple(typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform));
+  }, []);
 
   useEffect(() => {
     if (ref.current) return registerTrigger(ref.current);

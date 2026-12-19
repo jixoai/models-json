@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { isHydrating } from "@/lib/hydration";
 
 export type Theme = "light" | "dark";
 export const THEME_STORAGE_KEY = "models-json.site-v2.theme";
@@ -10,6 +11,7 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function initialTheme(): Theme {
+  if (typeof window === "undefined") return "light";
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
@@ -23,9 +25,18 @@ export function initialTheme(): Theme {
 }
 
 export function useTheme(): { theme: Theme; toggle: () => void } {
-  const [theme, setTheme] = useState<Theme>(() => initialTheme());
+  const hydrationRef = useRef(isHydrating());
+  const [theme, setTheme] = useState<Theme>(() => (isHydrating() ? "light" : initialTheme()));
 
   useEffect(() => {
+    if (hydrationRef.current) {
+      hydrationRef.current = false;
+      const actual = initialTheme();
+      if (actual !== theme) {
+        setTheme(actual);
+        return;
+      }
+    }
     applyTheme(theme);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);

@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   assertNoInlineScript,
+  assertPrerenderedRoot,
   checkDataBudgets,
   modelShellPath,
   parseAssetReferences,
@@ -93,6 +94,11 @@ async function main() {
     if (!html.includes('id="root"')) throw new Error("missing #root in " + route.page);
     assertCanonical(html, route.canonical, route.page);
     assertNoInlineScript(html, route.page);
+  }
+  const homeHtml = await readFile(path.join(dir, "index.html"), "utf8");
+  assertPrerenderedRoot(homeHtml, "index.html");
+  if (!homeHtml.includes('class="site-header"')) {
+    throw new Error("index.html is missing the prerendered app header");
   }
   const notFound = await readFile(path.join(dir, "404.html"), "utf8");
   if (!notFound.includes('<meta name="robots" content="noindex" />')) {
@@ -191,6 +197,10 @@ async function main() {
     if (!(await pathExists(file))) throw new Error("missing deep-link shell " + link.url);
     const html = await readFile(file, "utf8");
     if (!html.includes('id="root"')) throw new Error("missing #root in " + link.url);
+    assertPrerenderedRoot(html, link.url);
+    if (!html.includes('class="site-header"')) {
+      throw new Error("missing prerendered app header in " + link.url);
+    }
     assertCanonical(html, SITE_ORIGIN + "/" + link.url, link.url);
     if (!/<meta http-equiv="Content-Security-Policy"/.test(html)) {
       throw new Error("missing CSP meta in " + link.url);
@@ -262,6 +272,7 @@ async function main() {
         models,
         htmlShells: htmlCount,
         detailShells: detailCount,
+        prerendered: { home: true, models: detailCount },
         routes: ROUTES.map((route) => route.page),
         deepLinks: DEEP_LINKS.map((link) => link.url),
         releaseBundle,

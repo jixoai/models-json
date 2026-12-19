@@ -130,7 +130,7 @@ export function localizedAlternates(canonical) {
 
 export function renderShell(
   template,
-  { title, description, canonical, noindex = false, alternates = false, xDefault = null },
+  { title, description, canonical, noindex = false, alternates = false, xDefault = null, body = "" },
 ) {
   let html = template;
   const safeTitle = escapeHtml(title);
@@ -174,6 +174,13 @@ export function renderShell(
   if (!html.includes("<title>" + safeTitle + "</title>")) {
     throw new Error("shell title was not replaced: " + title);
   }
+  if (body) {
+    const marker = '<div id="root"></div>';
+    if (!html.includes(marker)) {
+      throw new Error("shell template is missing an empty #root mount for " + title);
+    }
+    html = html.replace(marker, () => '<div id="root">' + body + "</div>");
+  }
   return html;
 }
 
@@ -187,6 +194,12 @@ export function parseAssetReferences(html) {
 export function assertNoInlineScript(html, label) {
   if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
     throw new Error("inline script in " + label);
+  }
+}
+
+export function assertPrerenderedRoot(html, label) {
+  if (html.includes('<div id="root"></div>') || !/<div id="root"><[a-z]/i.test(html)) {
+    throw new Error("missing prerendered content in #root for " + label);
   }
 }
 
@@ -219,6 +232,37 @@ async function copyBuilt(clientDir, outDir) {
   await cp(clientDir, outDir, { recursive: true });
 }
 
+async function loadServerRender() {
+  const entry = path.join(SITE_V2_DIR, "dist-ssr", "entry-server.js");
+  if (!(await pathExists(entry))) {
+    throw new Error(
+      "site-v2 SSR entry is missing (" + entry + "); run `pnpm --prefix site-v2 build` first",
+    );
+  }
+  // Hide the runtime-only import from Vite's static analyzer: tests import
+  // helpers from this script before the SSR bundle exists.
+  const importModule = new Function("specifier", "return import(specifier)");
+  const module = await importModule(pathToFileURL(entry).href);
+  if (typeof module.render !== "function") {
+    throw new Error("site-v2 SSR entry does not export render(): " + entry);
+  }
+  return module.render;
+}
+
+function modelKey(provider, id) {
+  return provider + "\u0000" + id;
+}
+
+function indexModelDetails(chunks) {
+  const details = new Map();
+  for (const chunk of chunks) {
+    for (const model of chunk.models || []) {
+      details.set(modelKey(model.provider, model.id), model);
+    }
+  }
+  return details;
+}
+
 export async function writeHostingFiles(outDir) {
   const cname = (await readFile(CNAME_SOURCE, "utf8")).trim();
   if (cname !== CUSTOM_DOMAIN) {
@@ -245,22 +289,53 @@ async function writeSiteData(outDir, creatorCatalog) {
   return { data, meta: data.meta, searchNamesText: searchNamesText(data.searchIndex) };
 }
 
+function renderPrerenderBody(render, url, data, label) {
+  const body = render(url, data);
+  if (typeof body !== "string" || !body.trim()) {
+    throw new Error("empty prerender body for " + label);
+  }
+  if (/<script\b/i.test(body)) {
+    throw new Error("prerender body must not contain scripts: " + label);
+  }
+  return body;
+}
+
 async function writeShells(outDir, template, searchRows, options) {
+  const { render, meta, details } = options;
+  let prerendered = 0;
   for (const route of ROUTES) {
+    const body =
+      route.rel === "index.html"
+        ? renderPrerenderBody(render, "/", { meta }, route.rel)
+        : "";
+    if (body) prerendered += 1;
     const html = renderShell(template, {
       ...route,
       alternates: route.alternates === true,
       xDefault: route.noindex ? null : route.canonical,
+      body,
     });
     const target = path.join(outDir, route.rel);
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, html, "utf8");
   }
 
-  if (!options.detailShells) return 0;
+  if (!options.detailShells) return { detailShells: 0, prerendered };
   let count = 0;
   for (const model of searchRows) {
     const rel = modelShellPath(model.provider, model.id);
+    const canonical = SITE_ORIGIN + "/" + rel.replace(/index\.html$/, "");
+    const detail = details?.get(modelKey(model.provider, model.id));
+    if (!detail) {
+      throw new Error("missing detail payload for prerender: " + model.provider + "/" + model.id);
+    }
+    const body = renderPrerenderBody(
+      render,
+      "/" + rel.replace(/index\.html$/, ""),
+      { meta, model: detail },
+      rel,
+    );
+    prerendered += 1;
     const html = renderShell(template, {
       title: model.displayName + " — JixoAI Models",
       description:
@@ -270,15 +345,16 @@ async function writeShells(outDir, template, searchRows, options) {
         "/" +
         model.id +
         ". Context window, capabilities and published prices.",
-      canonical: SITE_ORIGIN + "/" + rel.replace(/index\.html$/, ""),
-      xDefault: SITE_ORIGIN + "/" + rel.replace(/index\.html$/, ""),
+      canonical,
+      xDefault: canonical,
+      body,
     });
     const target = path.join(outDir, rel);
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, html, "utf8");
     count += 1;
   }
-  return count;
+  return { detailShells: count, prerendered };
 }
 
 function xmlEscape(value) {
@@ -481,6 +557,7 @@ export async function buildSiteV2({
   if (resolvedOut === ROOT) throw new Error("refusing to build over the repository root");
 
   if (!skipBuild) await runSiteBuild();
+  const render = await loadServerRender();
   const clientDir = path.join(SITE_V2_DIR, "dist");
   const template = await readFile(path.join(clientDir, "index.html"), "utf8");
   const creatorCatalog = JSON.parse(await readFile(creatorCatalogPath, "utf8"));
@@ -492,7 +569,14 @@ export async function buildSiteV2({
 
   const { data, meta } = await writeSiteData(resolvedOut, creatorCatalog);
   const searchIndex = data.searchIndex;
-  const detailShellCount = await writeShells(resolvedOut, template, searchIndex.models, { detailShells });
+  const details = indexModelDetails(data.chunks);
+  const shells = await writeShells(resolvedOut, template, searchIndex.models, {
+    detailShells,
+    render,
+    meta,
+    details,
+  });
+  const detailShellCount = shells.detailShells;
   const modelUrls = searchIndex.models.map(
     (model) => SITE_ORIGIN + "/" + modelShellPath(model.provider, model.id).replace(/index\.html$/, ""),
   );
@@ -503,6 +587,9 @@ export async function buildSiteV2({
     const label = path.relative(resolvedOut, file);
     const html = await readFile(file, "utf8");
     await validateShell(html, label, resolvedOut);
+    if (label === "index.html" || (label.startsWith("models/") && label !== "models/index.html")) {
+      assertPrerenderedRoot(html, label);
+    }
   }
   if (detailShells && detailShellCount !== searchIndex.models.length) {
     throw new Error("detail shell count " + detailShellCount + " != " + searchIndex.models.length);
@@ -517,6 +604,7 @@ export async function buildSiteV2({
     outDir: resolvedOut,
     htmlShells: htmlFiles.length,
     detailShells: detailShellCount,
+    prerendered: shells.prerendered,
     models: searchIndex.count,
     payloads: data.payloads,
     bundles,
@@ -556,6 +644,7 @@ async function main() {
         outDir: path.relative(ROOT, result.outDir),
         htmlShells: result.htmlShells,
         detailShells: result.detailShells,
+        prerendered: result.prerendered,
         models: result.models,
         cname: result.cname,
         hostingFiles: result.hostingFiles,
