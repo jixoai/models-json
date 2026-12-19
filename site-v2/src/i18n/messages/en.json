@@ -441,5 +441,11 @@
   "icons.viewMatrix": "Static matrix",
   "icons.actualSize": "Actual size",
   "icons.quickDownloads": "Quick downloads",
-  "calc.compareAddOption": "Add {name} to comparison"
+  "calc.compareAddOption": "Add {name} to comparison",
+  "calc.clearQuery": "Clear search",
+  "icons.backgroundShape": "Background shape",
+  "icons.shapeSquare": "Square",
+  "icons.shapeSuperellipse": "Superellipse",
+  "icons.cornerRadius": "Corner radius",
+  "icons.cornerRadiusAria": "Adjust corner radius"
 }

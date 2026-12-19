@@ -1,6 +1,6 @@
-import { ArrowRightLeftIcon, PlusIcon, XIcon } from "lucide-react";
+import { ArrowRightLeftIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { ModelIcon } from "@/components/model-icon";
+import { ModelIdentity } from "@/components/model-identity";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { SearchIndexRow } from "@/data/types";
@@ -141,10 +141,18 @@ export function ModelComparison({
             return (
               <li
                 key={modelKey(entry.model)}
+                data-active={entry.active ? "true" : undefined}
+                title={entry.active ? undefined : t("calc.comparePromote", { name: entry.model.displayName })}
+                onClick={(event) => {
+                  if (entry.active) return;
+                  const target = event.target as HTMLElement | null;
+                  if (target?.closest("button, a, input, select, textarea")) return;
+                  onPromote(entry.model);
+                }}
                 className={
-                  "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 xl:grid xl:items-center xl:gap-3 xl:py-2 " +
+                  "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 transition-colors xl:grid xl:items-center xl:gap-3 xl:py-2 " +
                   XL_GRID +
-                  (entry.active ? " bg-brand-muted/25" : "")
+                  (entry.active ? " bg-brand-muted/25" : " cursor-pointer hover:bg-muted/25")
                 }
               >
                 <div className="flex min-w-0 flex-1 items-start gap-2 xl:items-center">
@@ -154,18 +162,14 @@ export function ModelComparison({
                     aria-hidden="true"
                     data-series-color={index}
                   />
-                  <ModelIcon
-                    vendorId={entry.model.provider}
-                    name={entry.model.provider}
-                    size={24}
-                    decorative
-                    className="shrink-0"
-                  />
                   <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                      <span className="break-words text-sm font-medium xl:truncate">
-                        {entry.model.displayName}
-                      </span>
+                    <ModelIdentity
+                      model={entry.model}
+                      size={24}
+                      className="min-w-0"
+                      nameClassName="flex-wrap"
+                      meta={entry.model.provider + "/" + entry.model.id}
+                    >
                       {entry.active ? (
                         <Badge className="h-5 shrink-0 bg-brand px-1.5 text-[0.55rem] text-brand-foreground">
                           {t("calc.compareActive")}
@@ -176,10 +180,7 @@ export function ModelComparison({
                           {t("calc.compareLowest")}
                         </Badge>
                       ) : null}
-                    </div>
-                    <p className="truncate font-mono text-[0.62rem] text-muted-foreground">
-                      {entry.model.provider}/{entry.model.id}
-                    </p>
+                    </ModelIdentity>
                     <p className="mt-1 text-[0.62rem] leading-relaxed text-muted-foreground xl:hidden">
                       {t("calc.inputCost")} {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
                       {" · "}
@@ -270,11 +271,10 @@ export function ModelComparison({
                 type="button"
                 size="sm"
                 variant="outline"
-                className="h-7 rounded-full bg-background/55 px-2.5 text-[0.7rem]"
+                className="h-8 rounded-full bg-background/55 px-2.5 text-[0.7rem]"
                 onClick={() => onAdd(key)}
               >
-                <PlusIcon aria-hidden="true" />
-                {suggestion.displayName}
+                <ModelIdentity model={suggestion} size={20} nameClassName="text-[0.7rem]" />
               </Button>
             );
           })}

@@ -2,6 +2,7 @@ import { AlertTriangleIcon, ExternalLinkIcon, ScaleIcon } from "lucide-react";
 import { useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { ModelIcon } from "@/components/model-icon";
+import { ModelIdentity } from "@/components/model-identity";
 import { PriceExplorer } from "@/components/price-explorer";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -88,7 +89,9 @@ export function ModelPage() {
           <li aria-hidden="true">/</li>
           <li className="truncate font-mono text-xs">{model.provider}</li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" className="truncate text-foreground">{model.displayName}</li>
+          <li aria-current="page" className="min-w-0 text-foreground">
+            <ModelIdentity model={model} size={16} />
+          </li>
         </ol>
       </nav>
 

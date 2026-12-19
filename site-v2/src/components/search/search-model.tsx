@@ -18,6 +18,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@ui-sdk/react/dialog";
+import { ModelIdentity } from "@/components/model-identity";
 import { loadSearchNames } from "@/data/catalog";
 import type { NameRow } from "@/data/types";
 import { useI18n } from "@/i18n";
@@ -30,13 +31,6 @@ type LoadState =
   | { status: "idle" | "loading"; models: NameRow[]; error: null }
   | { status: "success"; models: NameRow[]; error: null }
   | { status: "error"; models: NameRow[]; error: Error };
-
-function monogram(model: NameRow): string {
-  const name = model.displayName.trim();
-  const parts = name.split(/[\s._-]+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return name.slice(0, 2).toUpperCase();
-}
 
 export function SearchModel({
   open,
@@ -215,13 +209,13 @@ export function SearchModel({
                     const key = model.provider + "/" + model.id;
                     return (
                       <CommandItem key={key} value={key}>
-                        <span className="monogram" aria-hidden="true">{monogram(model)}</span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium">{model.displayName}</span>
-                          <span className="block truncate text-xs text-muted-foreground">
-                            {model.provider}/{model.id} · {model.kind}
-                          </span>
-                        </span>
+                        <ModelIdentity
+                          model={model}
+                          size={32}
+                          className="min-w-0 flex-1"
+                          nameClassName="text-sm font-medium"
+                          meta={model.provider + "/" + model.id + " · " + model.kind}
+                        />
                         <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                       </CommandItem>
                     );

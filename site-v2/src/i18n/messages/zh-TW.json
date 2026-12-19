@@ -439,5 +439,11 @@
   "icons.viewMatrix": "靜態矩陣",
   "icons.actualSize": "實際尺寸",
   "icons.quickDownloads": "快速下載",
-  "calc.compareAddOption": "將 {name} 加入比較"
+  "calc.compareAddOption": "將 {name} 加入比較",
+  "calc.clearQuery": "清除搜尋",
+  "icons.backgroundShape": "背景形狀",
+  "icons.shapeSquare": "方形",
+  "icons.shapeSuperellipse": "超橢圓",
+  "icons.cornerRadius": "圓角量",
+  "icons.cornerRadiusAria": "調整圓角量"
 }

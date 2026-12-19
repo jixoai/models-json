@@ -445,5 +445,11 @@
   "icons.viewMatrix": "Статическая матрица",
   "icons.actualSize": "Реальный размер",
   "icons.quickDownloads": "Быстрая загрузка",
-  "calc.compareAddOption": "Добавить {name} в сравнение"
+  "calc.compareAddOption": "Добавить {name} в сравнение",
+  "calc.clearQuery": "Очистить поиск",
+  "icons.backgroundShape": "Форма фона",
+  "icons.shapeSquare": "Квадрат",
+  "icons.shapeSuperellipse": "Суперэллипс",
+  "icons.cornerRadius": "Скругление углов",
+  "icons.cornerRadiusAria": "Настроить скругление углов"
 }

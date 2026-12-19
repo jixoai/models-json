@@ -449,5 +449,11 @@
   "icons.viewMatrix": "المصفوفة الثابتة",
   "icons.actualSize": "الحجم الفعلي",
   "icons.quickDownloads": "تنزيلات سريعة",
-  "calc.compareAddOption": "إضافة {name} إلى المقارنة"
+  "calc.compareAddOption": "إضافة {name} إلى المقارنة",
+  "calc.clearQuery": "مسح البحث",
+  "icons.backgroundShape": "شكل الخلفية",
+  "icons.shapeSquare": "مربع",
+  "icons.shapeSuperellipse": "قطع ناقص فائق",
+  "icons.cornerRadius": "نصف قطر الزوايا",
+  "icons.cornerRadiusAria": "ضبط نصف قطر الزوايا"
 }

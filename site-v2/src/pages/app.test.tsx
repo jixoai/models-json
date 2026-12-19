@@ -283,8 +283,9 @@ describe("site routes", () => {
 
   it("renders creator brand marks with a picture srcset and a neutral fallback", async () => {
     const first = renderApp("/models/deepseek/deepseek-flash/");
-    await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
-    const picture = document.querySelector("picture.model-icon");
+    const heading = await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
+    const mainCard = heading.closest('[data-slot="card"]') as HTMLElement;
+    const picture = mainCard.querySelector("picture.model-icon");
     expect(picture).not.toBeNull();
     const img = picture?.querySelector("img");
     expect(img).toHaveAttribute("src", expect.stringContaining("/icons/deepseek/e93b1cf3/"));
@@ -297,11 +298,14 @@ describe("site routes", () => {
     expect(picture?.querySelector('source[type="image/webp"]')?.getAttribute("srcset")).toContain(
       "/icons/deepseek/e93b1cf3/48.webp 48w",
     );
+    // The breadcrumb also carries the model mark, not just the hero heading.
+    expect(document.querySelector('nav[aria-label="Breadcrumb"] picture.model-icon')).not.toBeNull();
     first.unmount();
 
     renderApp("/models/example/unpriced-model/");
-    await screen.findByRole("heading", { level: 1, name: "Unpriced Model" });
-    const fallback = document.querySelector(".model-icon-fallback");
+    const unpricedHeading = await screen.findByRole("heading", { level: 1, name: "Unpriced Model" });
+    const unpricedCard = unpricedHeading.closest('[data-slot="card"]') as HTMLElement;
+    const fallback = unpricedCard.querySelector(".model-icon-fallback");
     expect(fallback).not.toBeNull();
     expect(fallback?.textContent?.toLowerCase()).toBe("e");
     expect(fallback).toHaveAttribute("aria-hidden", "true");
@@ -367,6 +371,50 @@ describe("site routes", () => {
     expect(screen.getByLabelText("Custom")).toHaveAttribute("type", "color");
   });
 
+  it("supports superellipse backgrounds with corner radius and lets >100% foreground overflow", async () => {
+    const user = userEvent.setup();
+    renderApp("/icons/?icon=deepseek");
+    await screen.findByRole("heading", { level: 1, name: "Brand icon service" });
+    await screen.findByRole("img", { name: "DeepSeek logo" });
+
+    await user.click(screen.getByRole("button", { name: "White" }));
+    const squarePath = document
+      .querySelector('[data-slot="icon-background-shape"] path')
+      ?.getAttribute("d");
+    expect(squarePath).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "Superellipse" }));
+    expect(screen.getByRole("button", { name: "Superellipse" })).toHaveAttribute("aria-pressed", "true");
+    const circleShape = document.querySelector(
+      '[data-slot="icon-background-shape"][data-shape="superellipse"] path',
+    );
+    const initialSuperellipsePath = circleShape?.getAttribute("d");
+    expect(initialSuperellipsePath).not.toBe(squarePath);
+
+    const radius = screen.getByLabelText("Corner radius");
+    expect(radius).toHaveValue(30);
+    fireEvent.change(radius, { target: { value: "45" } });
+    expect(radius).toHaveValue(45);
+    expect(screen.getByText("45%")).toBeInTheDocument();
+    const wideRadiusPath = document
+      .querySelector('[data-slot="icon-background-shape"] path')
+      ?.getAttribute("d");
+    expect(wideRadiusPath).not.toBe(initialSuperellipsePath);
+
+    const scale = screen.getByLabelText("Foreground scale (%)");
+    fireEvent.change(scale, { target: { value: "150" } });
+    expect(scale).toHaveValue(150);
+    const preview = screen.getByRole("img", { name: "DeepSeek logo" });
+    expect(preview.getAttribute("style")).toContain("width: 150%");
+    expect(preview.getAttribute("style")).toContain("height: 150%");
+    expect(preview).toHaveClass("max-w-none", "max-h-none", "shrink-0");
+    for (const mini of document.querySelectorAll<HTMLImageElement>(
+      '[data-slot="icon-background-shape"] ~ img',
+    )) {
+      expect(mini).toHaveClass("max-w-none");
+    }
+  });
+
   it("keeps baseline and tier pricing tables in one scroll container on a tiered model", async () => {
     renderApp("/models/minimax/MiniMax-M3/");
     expect(await screen.findByRole("heading", { level: 1, name: "MiniMax-M3" })).toBeInTheDocument();
@@ -406,8 +454,9 @@ describe("site routes", () => {
     expect((await screen.findAllByText("Total per step")).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("$0.0036")).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Single-step cost curve/ })).toBeInTheDocument();
-    openCalculatorLibrary();
+    const library = openCalculatorLibrary();
     expect(await screen.findByText("Selected: deepseek/deepseek-flash")).toBeInTheDocument();
+    expect(library.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/deepseek/");
   });
 
   it("keeps the calculator Tier boundaries table in one scroll container", async () => {
@@ -453,6 +502,9 @@ describe("site routes", () => {
     });
     const option = optionText.closest('[data-slot="command-item"]');
     expect(option).not.toBeNull();
+    expect(option?.querySelector('picture.model-icon img')?.getAttribute("src")).toContain(
+      "/icons/minimax/",
+    );
     await user.click(option as HTMLElement);
 
     await waitFor(() => {
@@ -658,24 +710,62 @@ describe("redesigned surfaces", () => {
     await waitFor(() => expect(router.state.location.search).toContain("unit=steps"));
   });
 
-  it("adds models to the comparison queue and renders side-by-side totals", async () => {
+  it("adds models to the comparison queue with a proper combobox and side-by-side totals", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
     await screen.findAllByText("Total per step");
     const comparison = screen.getByRole("region", { name: "Model comparison" });
-    const add = within(comparison).getByLabelText("Add model to comparison");
+    const add = within(comparison).getByRole("combobox", { name: "Add model to comparison" });
+    expect(add).toHaveAttribute("aria-expanded", "false");
     await user.click(add);
+    expect(add).toHaveAttribute("aria-expanded", "true");
+    const featuredOption = await screen.findByRole("option", {
+      name: "Add MiniMax-M3 to comparison",
+    });
+    expect(featuredOption.querySelector("picture.model-icon")).not.toBeNull();
     await user.type(add, "MiniMax");
-    await user.click(await within(comparison).findByRole("button", { name: "Add MiniMax-M3 to comparison" }));
+    const option = await screen.findByRole("option", { name: "Add MiniMax-M3 to comparison" });
+    expect(option.querySelector('picture.model-icon img')?.getAttribute("src")).toContain(
+      "/icons/minimax/",
+    );
+    await user.click(option);
 
     await waitFor(() =>
       expect(router.state.location.search).toContain("cmp=minimax%2FMiniMax-M3"),
     );
-    expect(within(comparison).getByText("MiniMax-M3")).toBeInTheDocument();
+    expect(add).toHaveValue("");
+    expect(screen.queryByRole("option", { name: "Add MiniMax-M3 to comparison" })).not.toBeInTheDocument();
+    const row = within(comparison).getByText("MiniMax-M3").closest("li") as HTMLElement;
+    expect(row.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/minimax/");
     expect(within(comparison).getByText("Lowest")).toBeInTheDocument();
     expect(within(comparison).getAllByText("Current").length).toBeGreaterThan(0);
     expect(within(comparison).getByRole("button", { name: "Remove MiniMax-M3 from comparison" })).toBeInTheDocument();
     expect(within(comparison).getByRole("button", { name: "Use MiniMax-M3 as current model" })).toBeInTheDocument();
+  });
+
+  it("switches the current model by clicking a comparison row and shows its icon in Effective prices", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
+    await screen.findAllByText("Total per step");
+    const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
+    expect(effective.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/deepseek/");
+    expect(within(effective).getByText("DeepSeek V4.1 Flash")).toBeInTheDocument();
+
+    const comparison = screen.getByRole("region", { name: "Model comparison" });
+    const row = within(comparison).getByText("MiniMax-M3").closest("li") as HTMLElement;
+    await user.click(row);
+
+    await waitFor(() =>
+      expect(router.state.location.search).toContain("model=minimax%2FMiniMax-M3"),
+    );
+    await waitFor(() => {
+      expect(router.state.location.search).not.toContain("cmp=");
+    });
+    await waitFor(() => {
+      const card = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
+      expect(within(card).getByText("MiniMax-M3")).toBeInTheDocument();
+      expect(card.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/minimax/");
+    });
   });
 
   it("draws every compared model as a distinct colored curve with a matching legend", async () => {
@@ -698,7 +788,10 @@ describe("redesigned surfaces", () => {
     expect(markers.map((marker) => marker.style.backgroundColor)).toEqual(
       expect.arrayContaining(["var(--brand)", "var(--comparison-1)", "var(--comparison-2)"]),
     );
+    expect(comparison.querySelectorAll("picture.model-icon").length).toBeGreaterThanOrEqual(3);
     expect(screen.getAllByText("DeepSeek V4.1 Flash").length).toBeGreaterThan(0);
+    const curveCard = chart.closest('[data-slot="card"]') as HTMLElement;
+    expect(curveCard.querySelectorAll("picture.model-icon").length).toBeGreaterThanOrEqual(4);
   });
 });
 
