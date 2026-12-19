@@ -13,6 +13,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useI18n } from "@/i18n";
@@ -103,6 +105,26 @@ function webSelection(): Set<string> {
 
 const MATRIX_FORMATS = ["svg", "png", "webp", "avif", "avif-q60"] as const;
 
+type CustomBackground = "transparent" | "white" | "dark" | "custom";
+
+function backgroundFill(mode: CustomBackground, customColor: string): string | null {
+  if (mode === "transparent") return null;
+  if (mode === "white") return "#ffffff";
+  if (mode === "dark") return "#111113";
+  return /^#[0-9a-f]{6}$/i.test(customColor) ? customColor : "#ffffff";
+}
+
+function isDarkHex(color: string): boolean {
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
+  if (!match) return false;
+  const [r, g, b] = [match[1], match[2], match[3]].map((part) => Number.parseInt(part, 16));
+  return (r * 299 + g * 587 + b * 114) / 1000 < 128;
+}
+
+function iconVectorPath(icon: IconManifestIndexEntry): string {
+  return "/icons/" + icon.iconName + "/" + icon.sourceHash + "/vector.svg";
+}
+
 export function IconsPage() {
   const { t } = useI18n();
   usePageMeta(t("icons.metaTitle"), t("icons.metaDescription"));
@@ -140,9 +162,12 @@ export function IconsPage() {
   const [copyFallback, setCopyFallback] = useState<string | null>(null);
   const [previewInk, setPreviewInk] = useState<"light" | "dark">("light");
   const [previewSize, setPreviewSize] = useState(128);
-  const [customSize, setCustomSize] = useState(64);
+  const [customSize, setCustomSize] = useState(128);
   const [customFormat, setCustomFormat] = useState("png");
   const [customQuality, setCustomQuality] = useState("0.85");
+  const [customBackground, setCustomBackground] = useState<CustomBackground>("transparent");
+  const [customBgColor, setCustomBgColor] = useState("#ffffff");
+  const [customScale, setCustomScale] = useState(100);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<{ active: boolean; anchor: { row: number; col: number } | null }>({
     active: false,
@@ -199,7 +224,8 @@ export function IconsPage() {
     if (text !== params.toString()) setParams(next, { replace: true });
   }, [detail, selection, params, setParams]);
 
-  // Draw the custom-size canvas whenever the source, target size or ink mode changes.
+  // Draw the custom-size canvas whenever the source, size, background, scale
+  // or mono ink changes.
   useEffect(() => {
     if (!detail) return;
     const svgVariant = detail.variants.find((variant) => variant.format === "svg");
@@ -215,16 +241,51 @@ export function IconsPage() {
       canvas.height = customSize;
       const context = canvas.getContext("2d");
       if (!context) return;
+      const fill = backgroundFill(customBackground, customBgColor);
       context.clearRect(0, 0, customSize, customSize);
+      if (fill) {
+        context.fillStyle = fill;
+        context.fillRect(0, 0, customSize, customSize);
+      }
+      const drawSize = (customSize * customScale) / 100;
+      const offset = (customSize - drawSize) / 2;
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = "high";
-      context.drawImage(image, 0, 0, customSize, customSize);
+      if (detail.ink === "mono") {
+        const inkCanvas = document.createElement("canvas");
+        inkCanvas.width = customSize;
+        inkCanvas.height = customSize;
+        const inkContext = inkCanvas.getContext("2d");
+        if (!inkContext) return;
+        inkContext.imageSmoothingEnabled = true;
+        inkContext.imageSmoothingQuality = "high";
+        inkContext.drawImage(image, offset, offset, drawSize, drawSize);
+        inkContext.globalCompositeOperation = "source-in";
+        inkContext.fillStyle = previewInk === "dark" ? "#fafafa" : "#18181b";
+        inkContext.fillRect(0, 0, customSize, customSize);
+        context.drawImage(inkCanvas, 0, 0);
+      } else {
+        context.drawImage(image, offset, offset, drawSize, drawSize);
+      }
     };
     image.src = source;
     return () => {
       cancelled = true;
     };
-  }, [detail, customSize]);
+  }, [detail, customSize, customBackground, customBgColor, customScale, previewInk]);
+
+  function chooseBackground(mode: CustomBackground): void {
+    setCustomBackground(mode);
+    if (detail?.ink !== "mono") return;
+    if (mode === "dark") setPreviewInk("dark");
+    else if (mode === "white") setPreviewInk("light");
+  }
+
+  function chooseCustomBackground(color: string): void {
+    setCustomBgColor(color);
+    setCustomBackground("custom");
+    if (detail?.ink === "mono") setPreviewInk(isDarkHex(color) ? "dark" : "light");
+  }
 
   const selectedVariants = useMemo(
     () =>
@@ -503,7 +564,7 @@ export function IconsPage() {
 
   return (
     <div className="app-shell">
-      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/60 px-4 py-3">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/60 bg-background/40 px-4 py-3">
         <div className="min-w-0">
           <p className="section-label">{t("icons.label")}</p>
           <h1 className="mt-0.5 text-xl font-semibold tracking-tight md:text-2xl">{t("icons.title")}</h1>
@@ -513,7 +574,7 @@ export function IconsPage() {
         </p>
         <details className="ms-auto w-full max-w-xl text-xs text-muted-foreground sm:w-auto">
           <summary className="cursor-pointer select-none font-medium text-foreground">{t("icons.noticeTitle")}</summary>
-          <div className="mt-2 rounded-lg border border-border/70 bg-card/70 p-2.5 leading-relaxed">
+          <div className="mt-2 rounded-xl border border-border/70 bg-card/70 p-3 leading-relaxed">
             {manifest.trademarkNotice}{" "}
             <a className="underline" href={manifest.license}>
               {manifest.license}
@@ -543,23 +604,23 @@ export function IconsPage() {
       ) : null}
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <aside className="flex max-h-48 shrink-0 flex-col border-b border-border/60 lg:max-h-none lg:w-60 lg:border-b-0 lg:border-e">
-          <div className="shrink-0 p-2.5">
+        <aside className="flex h-48 min-h-0 shrink-0 flex-col border-b border-border/60 bg-background/30 lg:h-auto lg:w-64 lg:border-b-0 lg:border-e">
+          <div className="shrink-0 p-3">
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute inset-y-2.5 start-2.5 size-4 text-muted-foreground" aria-hidden="true" />
+              <SearchIcon className="pointer-events-none absolute inset-y-3 start-3 size-4 text-muted-foreground" aria-hidden="true" />
               <Input
                 type="search"
                 aria-label={t("icons.filterLabel")}
                 placeholder={t("icons.filterPlaceholder")}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="h-10 ps-8"
+                className="h-10 ps-9"
               />
             </div>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2.5">
+          <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-1 px-2 pb-3">
             {filteredIcons.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t("icons.noMatches", { query: query.trim() })}</p>
+              <p className="px-1 py-2 text-sm text-muted-foreground">{t("icons.noMatches", { query: query.trim() })}</p>
             ) : (
               <ul className="space-y-1">
                 {filteredIcons.map((icon) => (
@@ -573,346 +634,463 @@ export function IconsPage() {
                       }}
                       aria-current={icon.iconName === selectedName ? "true" : undefined}
                       className={
-                        "flex min-h-10 w-full items-center gap-2 rounded-lg border px-2.5 py-1.5 text-start text-sm transition-colors " +
+                        "flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-start text-sm transition-colors " +
                         (icon.iconName === selectedName
-                          ? "border-brand bg-muted/60 text-foreground"
+                          ? "border-brand bg-muted/70 text-foreground shadow-[inset_0_1px_0_var(--glass-inner)]"
                           : "border-transparent text-muted-foreground hover:bg-muted/40 hover:text-foreground")
                       }
                     >
-                      <span className="font-mono text-xs">{icon.iconName}</span>
-                      <span className="truncate text-xs text-muted-foreground">{icon.displayName}</span>
-                      <Badge variant="outline" className="ms-auto text-[0.625rem] uppercase">{icon.ink}</Badge>
+                      {icon.ink === "mono" ? (
+                        <span
+                          className="model-icon-mask size-5 shrink-0"
+                          aria-hidden="true"
+                          style={{
+                            WebkitMaskImage: "url(" + iconVectorPath(icon) + ")",
+                            maskImage: "url(" + iconVectorPath(icon) + ")",
+                          }}
+                        />
+                      ) : (
+                        <img
+                          src={iconVectorPath(icon)}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="size-5 shrink-0 object-contain"
+                        />
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-mono text-xs">{icon.iconName}</span>
+                        <span className="block truncate text-[0.65rem] text-muted-foreground">{icon.displayName}</span>
+                      </span>
+                      <Badge variant="outline" className="text-[0.6rem] uppercase">{icon.ink}</Badge>
                     </button>
                   </li>
                 ))}
               </ul>
             )}
-          </div>
+          </ScrollArea>
         </aside>
 
-        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-3 lg:p-4">
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] xl:items-start">
-
-          {detailState.status === "loading" && !detail ? (
-            <LoadingPanel label={t("icons.loadingDetail")} rows={2} />
-          ) : detailState.status === "error" ? (
-            <ErrorPanel
-              title={t("icons.iconLoadError")}
-              error={detailState.error ?? new Error("Unknown icon error")}
-              onRetry={detailState.retry}
-            />
-          ) : detail ? (
-            <>
-              <Card className="xl:sticky xl:top-0 xl:row-span-2">
-                <CardHeader>
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <CardTitle className="font-mono text-base">{detail.iconName}</CardTitle>
-                      <CardDescription>
-                        {detail.displayName} · {detail.kind} · {detail.ink} mark · viewBox {detail.viewBox} · source{" "}
-                        {detail.sourceHash}
-                      </CardDescription>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      {[32, 64, 128, 256].map((size) => (
-                        <Button
-                          key={size}
-                          type="button"
-                          size="sm"
-                          variant={previewSize === size ? "default" : "outline"}
-                          onClick={() => setPreviewSize(size)}
-                        >
-                          {size}px
-                        </Button>
-                      ))}
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-4">
-                    <div
-                      className="checkerboard flex min-h-36 min-w-36 items-center justify-center rounded-lg border border-border p-4"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(45deg, var(--muted) 25%, transparent 25%), linear-gradient(-45deg, var(--muted) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--muted) 75%), linear-gradient(-45deg, transparent 75%, var(--muted) 75%)",
-                        backgroundSize: "16px 16px",
-                        backgroundPosition: "0 0, 0 8px, 8px -8px, -8px 0px",
-                      }}
-                    >
-                      {detail.ink === "mono" ? (
-                        <span
-                          className="model-icon-mask"
-                          role="img"
-                          aria-label={t("icons.logoAria", { name: detail.displayName })}
-                          style={{
-                            width: previewSize,
-                            height: previewSize,
-                            color: previewInk === "dark" ? "#fafafa" : "#18181b",
-                            WebkitMaskImage: "url(" + (svgVariant?.stablePath ?? "") + ")",
-                            maskImage: "url(" + (svgVariant?.stablePath ?? "") + ")",
-                          }}
-                        />
-                      ) : (
-                        <img
-                          src={previewSource}
-                          width={previewSize}
-                          height={previewSize}
-                          alt={t("icons.logoAria", { name: detail.displayName })}
-                          style={{ display: "block", objectFit: "contain" }}
-                        />
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1 space-y-2 text-sm">
-                      <p className="text-muted-foreground">{detail.attribution.trademark}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {detail.attribution.license} · {detail.attribution.copyright} · Source{" "}
-                        <span className="font-mono">{detail.attribution.sourceUrl}</span>
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {detail.ink === "mono" ? (
+        <ScrollArea className="min-w-0 flex-1" contentClassName="p-3 lg:p-4">
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] xl:items-start">
+            {detailState.status === "loading" && !detail ? (
+              <LoadingPanel label={t("icons.loadingDetail")} rows={2} />
+            ) : detailState.status === "error" ? (
+              <ErrorPanel
+                title={t("icons.iconLoadError")}
+                error={detailState.error ?? new Error("Unknown icon error")}
+                onRetry={detailState.retry}
+              />
+            ) : detail ? (
+              <>
+                <Card className="xl:sticky xl:top-0">
+                  <CardHeader>
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <CardTitle className="font-mono text-base">{detail.iconName}</CardTitle>
+                        <CardDescription>
+                          {detail.displayName} · {detail.kind} · {detail.ink} mark · viewBox {detail.viewBox} · source{" "}
+                          {detail.sourceHash}
+                        </CardDescription>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {[32, 64, 128, 192].map((size) => (
                           <Button
+                            key={size}
                             type="button"
                             size="sm"
-                            variant="outline"
-                            onClick={() => setPreviewInk(previewInk === "light" ? "dark" : "light")}
+                            variant={previewSize === size ? "default" : "outline"}
+                            onClick={() => setPreviewSize(size)}
                           >
-                            {t("icons.previewInk", { ink: previewInk })}
+                            {size}px
                           </Button>
-                        ) : null}
-                        <a
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input px-2.5 text-sm hover:bg-muted/50"
-                          href={svgVariant?.stablePath}
-                          download={detail.iconName + "-vector.svg"}
-                        >
-                          <DownloadIcon className="size-3.5" aria-hidden="true" />
-                          {t("icons.downloadSvg")}
-                        </a>
-                        {png128 ? (
-                          <a
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input px-2.5 text-sm hover:bg-muted/50"
-                            href={png128.stablePath}
-                            download={detail.iconName + "-" + png128.size + ".png"}
-                          >
-                            <DownloadIcon className="size-3.5" aria-hidden="true" />
-                            {t("icons.downloadPng", { size: png128.size ?? 512 })}
-                          </a>
-                        ) : null}
-                        <Button type="button" size="sm" variant="outline" onClick={() => void copySvg()}>
-                          <ClipboardIcon aria-hidden="true" />
-                          {t("icons.copySvg")}
-                        </Button>
-                        <Button type="button" size="sm" variant="outline" onClick={() => void copyPng()}>
-                          <ClipboardIcon aria-hidden="true" />
-                          {t("icons.copyPng")}
-                        </Button>
+                        ))}
                       </div>
                     </div>
-                  </div>
-                  {copyFallback ? (
-                    <div className="space-y-1">
-                      <p className="text-xs text-muted-foreground">{t("icons.svgSourceLabel")}</p>
-                      <textarea
-                        readOnly
-                        aria-label={t("icons.svgSourceAria")}
-                        value={copyFallback}
-                        rows={4}
-                        className="w-full rounded-lg border border-border bg-muted/30 p-2 font-mono text-xs"
-                        onFocus={(event) => event.currentTarget.select()}
-                      />
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex flex-col items-center gap-4">
+                      <div className="checkerboard flex h-56 w-56 max-w-full shrink-0 items-center justify-center rounded-2xl border border-border p-4">
+                        {detail.ink === "mono" ? (
+                          <span
+                            className="model-icon-mask max-h-full max-w-full"
+                            role="img"
+                            aria-label={t("icons.logoAria", { name: detail.displayName })}
+                            style={{
+                              width: previewSize,
+                              height: previewSize,
+                              color: previewInk === "dark" ? "#fafafa" : "#18181b",
+                              WebkitMaskImage: "url(" + (svgVariant?.stablePath ?? "") + ")",
+                              maskImage: "url(" + (svgVariant?.stablePath ?? "") + ")",
+                            }}
+                          />
+                        ) : (
+                          <img
+                            src={previewSource}
+                            width={previewSize}
+                            height={previewSize}
+                            alt={t("icons.logoAria", { name: detail.displayName })}
+                            className="max-h-full max-w-full object-contain"
+                            style={{ display: "block", width: previewSize, height: previewSize }}
+                          />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-2.5 text-sm">
+                        <p className="text-muted-foreground">{detail.attribution.trademark}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {detail.attribution.license} · {detail.attribution.copyright} · Source{" "}
+                          <span className="font-mono">{detail.attribution.sourceUrl}</span>
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {detail.ink === "mono" ? (
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() => setPreviewInk(previewInk === "light" ? "dark" : "light")}
+                            >
+                              {t("icons.previewInk", { ink: previewInk })}
+                            </Button>
+                          ) : null}
+                          <a
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input bg-background px-2.5 text-sm hover:bg-muted/50"
+                            href={svgVariant?.stablePath}
+                            download={detail.iconName + "-vector.svg"}
+                          >
+                            <DownloadIcon className="size-3.5" aria-hidden="true" />
+                            {t("icons.downloadSvg")}
+                          </a>
+                          {png128 ? (
+                            <a
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input bg-background px-2.5 text-sm hover:bg-muted/50"
+                              href={png128.stablePath}
+                              download={detail.iconName + "-" + png128.size + ".png"}
+                            >
+                              <DownloadIcon className="size-3.5" aria-hidden="true" />
+                              {t("icons.downloadPng", { size: png128.size ?? 512 })}
+                            </a>
+                          ) : null}
+                          <Button type="button" size="sm" variant="outline" onClick={() => void copySvg()}>
+                            <ClipboardIcon aria-hidden="true" />
+                            {t("icons.copySvg")}
+                          </Button>
+                          <Button type="button" size="sm" variant="outline" onClick={() => void copyPng()}>
+                            <ClipboardIcon aria-hidden="true" />
+                            {t("icons.copyPng")}
+                          </Button>
+                        </div>
+                      </div>
                     </div>
-                  ) : null}
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <CheckIcon className="size-3.5" aria-hidden="true" />
-                    {t("icons.staticFiles", {
-                      variants: detail.variants.length,
-                      sizes: manifest.sizes.join(", "),
-                      formats: manifest.formats.join(", "),
-                    })}
-                  </div>
-                </CardContent>
-              </Card>
+                    {copyFallback ? (
+                      <div className="space-y-1">
+                        <p className="text-xs text-muted-foreground">{t("icons.svgSourceLabel")}</p>
+                        <textarea
+                          readOnly
+                          aria-label={t("icons.svgSourceAria")}
+                          value={copyFallback}
+                          rows={4}
+                          className="w-full rounded-lg border border-border bg-muted/30 p-2 font-mono text-xs"
+                          onFocus={(event) => event.currentTarget.select()}
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <CheckIcon className="size-3.5" aria-hidden="true" />
+                      {t("icons.staticFiles", {
+                        variants: detail.variants.length,
+                        sizes: manifest.sizes.join(", "),
+                        formats: manifest.formats.join(", "),
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">{t("icons.matrixTitle")}</CardTitle>
-                  <CardDescription>{t("icons.matrixDesc")}</CardDescription>
-                </CardHeader>
-                <CardContent className="min-w-0 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("web")}>{t("icons.webSet")}</Button>
-                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("favicon")}>{t("icons.faviconSet")}</Button>
-                    <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("full")}>{t("icons.fullSet")}</Button>
-                    <Button type="button" size="sm" variant="ghost" onClick={() => applyPreset("clear")}>{t("icons.clear")}</Button>
-                    <p className="ms-auto text-sm text-muted-foreground" role="status" aria-live="polite">
-                      {t("icons.selected", { count: selectedVariants.length, bytes: totalBytes })}
-                    </p>
-                  </div>
-                  <div className="overflow-x-auto rounded-lg border border-border">
-                    <Table className="icon-matrix-table">
-                      <TableCaption>
-                        {t("icons.matrixCaption", { name: detail.displayName })}
-                      </TableCaption>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead scope="col" className="text-start">{t("icons.formatColumn")}</TableHead>
-                          {ICON_SIZES.map((size) => (
-                            <TableHead key={size} scope="col">
-                              <button
-                                type="button"
-                                className="min-h-11 px-1 text-xs underline-offset-2 hover:underline"
-                                onClick={() => toggleSizeColumn(size)}
+                <div className="min-w-0 space-y-4">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base">{t("icons.customTitle")}</CardTitle>
+                      <CardDescription>{t("icons.customDesc")}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:items-start">
+                        <div className="space-y-2">
+                          <div className="checkerboard flex aspect-square w-full items-center justify-center rounded-2xl border border-border p-3">
+                            <canvas
+                              ref={canvasRef}
+                              width={customSize}
+                              height={customSize}
+                              aria-label={t("icons.customCanvasAria", { size: customSize })}
+                              className="h-36 w-36 max-w-full rounded-xl object-contain"
+                            />
+                          </div>
+                          <p className="text-xs leading-relaxed text-muted-foreground">{t("icons.customNote")}</p>
+                        </div>
+
+                        <div className="min-w-0 space-y-4">
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            <div className="space-y-1.5">
+                              <Label htmlFor="icon-custom-size">{t("icons.customSize")}</Label>
+                              <Input
+                                id="icon-custom-size"
+                                type="number"
+                                min={16}
+                                max={1024}
+                                aria-label={t("icons.customSize")}
+                                value={customSize}
+                                onChange={(event) =>
+                                  setCustomSize(
+                                    Math.max(16, Math.min(1024, Math.round(Number(event.target.value) || 128))),
+                                  )
+                                }
+                              />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label htmlFor="icon-custom-format">{t("icons.customFormat")}</Label>
+                              <Select
+                                items={[
+                                  { value: "png", label: "PNG" },
+                                  { value: "webp", label: "WebP" },
+                                  { value: "avif", label: t("icons.avifIfSupported") },
+                                ]}
+                                value={customFormat}
+                                onValueChange={(value) => setCustomFormat(value || "png")}
                               >
-                                {size}px
-                              </button>
-                            </TableHead>
-                          ))}
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {MATRIX_FORMATS.map((format, row) => {
-                          const rowLabel = format === "avif-q60" ? "AVIF q60" : format.toUpperCase();
-                          return (
-                            <TableRow key={format}>
-                              <TableHead scope="row" className="text-start">
-                                <button
-                                  type="button"
-                                  className="min-h-11 px-1 font-medium underline-offset-2 hover:underline"
-                                  onClick={() => toggleFormatRow(format)}
-                                >
-                                  {rowLabel}
-                                </button>
-                              </TableHead>
-                              {ICON_SIZES.map((size, col) => {
-                                const key = variantKey(format, size);
-                                const pressed = selection.has(key);
-                                const rangeClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-                                  if (event.shiftKey && dragRef.current.anchor) {
-                                    selectRange(row, col, dragRef.current.anchor);
-                                    return;
-                                  }
-                                  if (format === "svg") toggleKey("svg");
-                                  else toggleKey(format + ":" + size);
-                                  dragRef.current.anchor = { row, col };
-                                };
-                                return (
-                                  <TableCell key={size}>
+                                <SelectTrigger id="icon-custom-format" aria-label={t("icons.customFormat")} className="w-full">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="png">PNG</SelectItem>
+                                  <SelectItem value="webp">WebP</SelectItem>
+                                  <SelectItem value="avif">{t("icons.avifIfSupported")}</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <Label>{t("icons.customBackground")}</Label>
+                            <div className="flex flex-wrap gap-2">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant={customBackground === "transparent" ? "default" : "outline"}
+                                aria-pressed={customBackground === "transparent"}
+                                onClick={() => chooseBackground("transparent")}
+                              >
+                                <span className="checkerboard size-3.5 rounded-[4px] border border-border" aria-hidden="true" />
+                                {t("icons.bgTransparent")}
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant={customBackground === "white" ? "default" : "outline"}
+                                aria-pressed={customBackground === "white"}
+                                onClick={() => chooseBackground("white")}
+                              >
+                                <span className="size-3.5 rounded-[4px] border border-border bg-white" aria-hidden="true" />
+                                {t("icons.bgWhite")}
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant={customBackground === "dark" ? "default" : "outline"}
+                                aria-pressed={customBackground === "dark"}
+                                onClick={() => chooseBackground("dark")}
+                              >
+                                <span className="size-3.5 rounded-[4px] border border-border bg-[#111113]" aria-hidden="true" />
+                                {t("icons.bgDark")}
+                              </Button>
+                              <label
+                                className={
+                                  "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-[0.8rem] font-medium transition-colors " +
+                                  (customBackground === "custom"
+                                    ? "border-primary bg-primary text-primary-foreground"
+                                    : "border-border bg-background hover:bg-muted")
+                                }
+                                onClick={() => chooseBackground("custom")}
+                              >
+                                <input
+                                  type="color"
+                                  aria-label={t("icons.bgCustom")}
+                                  value={customBgColor}
+                                  onChange={(event) => chooseCustomBackground(event.target.value)}
+                                  className="size-4 cursor-pointer rounded border-0 bg-transparent p-0"
+                                />
+                                {t("icons.bgCustom")}
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <Label htmlFor="icon-custom-scale">{t("icons.foregroundScale")}</Label>
+                              <span className="price-figure text-xs text-muted-foreground">{customScale}%</span>
+                            </div>
+                            <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-3">
+                              <input
+                                type="range"
+                                aria-label={t("icons.foregroundScaleAria")}
+                                min={10}
+                                max={200}
+                                step={1}
+                                value={customScale}
+                                onChange={(event) => setCustomScale(Number(event.target.value))}
+                                className="range-input h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-[var(--brand)]"
+                              />
+                              <Input
+                                id="icon-custom-scale"
+                                type="number"
+                                min={10}
+                                max={200}
+                                step={1}
+                                value={customScale}
+                                onChange={(event) =>
+                                  setCustomScale(Math.max(10, Math.min(200, Math.round(Number(event.target.value) || 100))))
+                                }
+                                className="price-figure text-end"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid gap-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-end">
+                            <div className="space-y-1.5">
+                              <Label htmlFor="icon-custom-quality">{t("icons.customQuality")}</Label>
+                              <Input
+                                id="icon-custom-quality"
+                                type="number"
+                                min={0.1}
+                                max={1}
+                                step={0.05}
+                                aria-label={t("icons.customQuality")}
+                                value={customQuality}
+                                onChange={(event) =>
+                                  setCustomQuality(String(Math.max(0.1, Math.min(1, Number(event.target.value) || 0.85))))
+                                }
+                              />
+                            </div>
+                            <Button type="button" onClick={downloadCustomRender} className="w-full">
+                              <DownloadIcon aria-hidden="true" />
+                              {t("icons.downloadRerender")}
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-base">{t("icons.matrixTitle")}</CardTitle>
+                      <CardDescription>{t("icons.matrixDesc")}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="min-w-0 space-y-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("web")}>{t("icons.webSet")}</Button>
+                        <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("favicon")}>{t("icons.faviconSet")}</Button>
+                        <Button type="button" size="sm" variant="outline" onClick={() => applyPreset("full")}>{t("icons.fullSet")}</Button>
+                        <Button type="button" size="sm" variant="ghost" onClick={() => applyPreset("clear")}>{t("icons.clear")}</Button>
+                        <p className="ms-auto text-sm text-muted-foreground" role="status" aria-live="polite">
+                          {t("icons.selected", { count: selectedVariants.length, bytes: totalBytes })}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-border bg-background/30 p-1">
+                        <Table className="icon-matrix-table">
+                          <TableCaption>
+                            {t("icons.matrixCaption", { name: detail.displayName })}
+                          </TableCaption>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead scope="col" className="text-start">{t("icons.formatColumn")}</TableHead>
+                              {ICON_SIZES.map((size) => (
+                                <TableHead key={size} scope="col">
+                                  <button
+                                    type="button"
+                                    className="min-h-11 px-1 text-xs underline-offset-2 hover:underline"
+                                    onClick={() => toggleSizeColumn(size)}
+                                  >
+                                    {size}px
+                                  </button>
+                                </TableHead>
+                              ))}
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {MATRIX_FORMATS.map((format, row) => {
+                              const rowLabel = format === "avif-q60" ? "AVIF q60" : format.toUpperCase();
+                              return (
+                                <TableRow key={format}>
+                                  <TableHead scope="row" className="text-start">
                                     <button
                                       type="button"
-                                      className="icon-cell"
-                                      aria-label={rowLabel + " " + size + " px"}
-                                      aria-pressed={pressed}
-                                      onMouseDown={(event) => {
-                                        if (event.shiftKey) return;
-                                        dragRef.current = { active: true, anchor: { row, col } };
-                                      }}
-                                      onMouseEnter={() => {
-                                        const drag = dragRef.current;
-                                        if (!drag.active || !drag.anchor) return;
-                                        selectRange(row, col, drag.anchor);
-                                      }}
-                                      onMouseUp={() => {
-                                        if (dragRef.current.active && dragRef.current.anchor) {
-                                          selectRange(row, col, dragRef.current.anchor);
-                                        }
-                                        dragRef.current.active = false;
-                                      }}
-                                      onClick={rangeClick}
+                                      className="min-h-11 px-1 font-medium underline-offset-2 hover:underline"
+                                      onClick={() => toggleFormatRow(format)}
                                     >
-                                      {pressed ? "✓" : format === "svg" ? "SVG" : "·"}
+                                      {rowLabel}
                                     </button>
-                                  </TableCell>
-                                );
-                              })}
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Button type="button" onClick={() => void downloadSelectionZip()} disabled={selectedVariants.length === 0}>
-                      <DownloadIcon aria-hidden="true" />
-                      {t("icons.downloadZip", { files: selectedVariants.length })}
-                    </Button>
-                    <p className="text-xs text-muted-foreground">{t("icons.zipNote")}</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">{t("icons.customTitle")}</CardTitle>
-                  <CardDescription>{t("icons.customDesc")}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid gap-3 sm:grid-cols-[8rem_9rem_10rem_auto] sm:items-end">
-                    <label className="space-y-1 text-sm">
-                      <span className="text-xs text-muted-foreground">{t("icons.customSize")}</span>
-                      <Input
-                        type="number"
-                        min={16}
-                        max={1024}
-                        aria-label={t("icons.customSize")}
-                        value={customSize}
-                        onChange={(event) => setCustomSize(Math.max(16, Math.min(1024, Math.round(Number(event.target.value) || 64))))}
-                      />
-                    </label>
-                    <div className="space-y-1 text-sm">
-                      <span className="text-xs text-muted-foreground">{t("icons.customFormat")}</span>
-                      <Select
-                        items={[
-                          { value: "png", label: "PNG" },
-                          { value: "webp", label: "WebP" },
-                          { value: "avif", label: t("icons.avifIfSupported") },
-                        ]}
-                        value={customFormat}
-                        onValueChange={(value) => setCustomFormat(value || "png")}
-                      >
-                        <SelectTrigger aria-label={t("icons.customFormat")} className="w-full">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="png">PNG</SelectItem>
-                          <SelectItem value="webp">WebP</SelectItem>
-                          <SelectItem value="avif">{t("icons.avifIfSupported")}</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <label className="space-y-1 text-sm">
-                      <span className="text-xs text-muted-foreground">{t("icons.customQuality")}</span>
-                      <Input
-                        type="number"
-                        min={0.1}
-                        max={1}
-                        step={0.05}
-                        aria-label={t("icons.customQuality")}
-                        value={customQuality}
-                        onChange={(event) => setCustomQuality(String(Math.max(0.1, Math.min(1, Number(event.target.value) || 0.85))))}
-                      />
-                    </label>
-                    <Button type="button" onClick={downloadCustomRender}>
-                      <DownloadIcon aria-hidden="true" />
-                      {t("icons.downloadRerender")}
-                    </Button>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <canvas
-                      ref={canvasRef}
-                      width={customSize}
-                      height={customSize}
-                      aria-label={t("icons.customCanvasAria", { size: customSize })}
-                      className="max-h-64 max-w-64 rounded-lg border border-border bg-muted/20"
-                    />
-                    <p className="max-w-md text-xs text-muted-foreground">{t("icons.customNote")}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t("icons.selectPrompt")}</p>
-          )}
+                                  </TableHead>
+                                  {ICON_SIZES.map((size, col) => {
+                                    const key = variantKey(format, size);
+                                    const pressed = selection.has(key);
+                                    const rangeClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+                                      if (event.shiftKey && dragRef.current.anchor) {
+                                        selectRange(row, col, dragRef.current.anchor);
+                                        return;
+                                      }
+                                      if (format === "svg") toggleKey("svg");
+                                      else toggleKey(format + ":" + size);
+                                      dragRef.current.anchor = { row, col };
+                                    };
+                                    return (
+                                      <TableCell key={size}>
+                                        <button
+                                          type="button"
+                                          className="icon-cell"
+                                          aria-label={rowLabel + " " + size + " px"}
+                                          aria-pressed={pressed}
+                                          onMouseDown={(event) => {
+                                            if (event.shiftKey) return;
+                                            dragRef.current = { active: true, anchor: { row, col } };
+                                          }}
+                                          onMouseEnter={() => {
+                                            const drag = dragRef.current;
+                                            if (!drag.active || !drag.anchor) return;
+                                            selectRange(row, col, drag.anchor);
+                                          }}
+                                          onMouseUp={() => {
+                                            if (dragRef.current.active && dragRef.current.anchor) {
+                                              selectRange(row, col, dragRef.current.anchor);
+                                            }
+                                            dragRef.current.active = false;
+                                          }}
+                                          onClick={rangeClick}
+                                        >
+                                          {pressed ? "✓" : format === "svg" ? "SVG" : "·"}
+                                        </button>
+                                      </TableCell>
+                                    );
+                                  })}
+                                </TableRow>
+                              );
+                            })}
+                          </TableBody>
+                        </Table>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button type="button" onClick={() => void downloadSelectionZip()} disabled={selectedVariants.length === 0}>
+                          <DownloadIcon aria-hidden="true" />
+                          {t("icons.downloadZip", { files: selectedVariants.length })}
+                        </Button>
+                        <p className="text-xs text-muted-foreground">{t("icons.zipNote")}</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">{t("icons.selectPrompt")}</p>
+            )}
           </div>
-        </div>
+        </ScrollArea>
       </div>
     </div>
   );

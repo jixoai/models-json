@@ -131,13 +131,16 @@ async function readCardTables(page, cardTitle, lastHeader) {
           (node) => node.textContent?.trim() === header,
         );
         const containerRect = container.getBoundingClientRect();
+        const viewport = container.querySelector('[data-slot="scroll-area-viewport"]');
+        const scroller = viewport || container;
         return {
-          clientWidth: container.clientWidth,
-          scrollWidth: container.scrollWidth,
-          scrollLeft: container.scrollLeft,
+          clientWidth: scroller.clientWidth,
+          scrollWidth: scroller.scrollWidth,
+          scrollLeft: scroller.scrollLeft,
           lastHeaderRight: lastHeaderNode ? lastHeaderNode.getBoundingClientRect().right : null,
           containerRight: containerRect.right,
           nestedScrollWrapper: Boolean(container.closest(".table-scroll")),
+          hasScrollArea: Boolean(container.querySelector('[data-slot="scroll-area"]')),
         };
       });
       return {
@@ -160,7 +163,8 @@ async function scrollCardTables(page, cardTitle, toEnd) {
         ),
       );
       for (const container of card?.querySelectorAll('[data-slot="table-container"]') || []) {
-        container.scrollLeft = end ? container.scrollWidth : 0;
+        const scroller = container.querySelector('[data-slot="scroll-area-viewport"]') || container;
+        scroller.scrollLeft = end ? scroller.scrollWidth : 0;
       }
     },
     { cardTitle, toEnd },
@@ -237,7 +241,10 @@ async function measureTableCase(page, tableCase, width, pushCheck) {
 
   start.tables.forEach((table, index) => {
     const label = tableCase.label + " table " + (index + 1);
-    pushCheck(label + ": single scroll container", !table.nestedScrollWrapper);
+    pushCheck(
+      label + ": single ScrollArea scroll container",
+      !table.nestedScrollWrapper && table.hasScrollArea,
+    );
     pushCheck(
       label + (width < 1280 ? ": overflows its container" : ": fits at 1280"),
       width < 1280 ? table.scrollWidth > table.clientWidth : table.scrollWidth <= table.clientWidth + 1,

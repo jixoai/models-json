@@ -112,6 +112,8 @@ export interface ShareUrlState {
   contextK: number;
   hitRatePct: number;
   outPerTurnK: number;
+  outUnit?: "k" | "steps";
+  compare?: string[];
   displayCurrency: string;
   fxRate: number;
   mode: PricingMode;
@@ -610,10 +612,16 @@ export function calculatorSearchParams(state: ShareUrlState): URLSearchParams {
   params.set("ctx", String(state.contextK));
   params.set("hit", String(state.hitRatePct));
   params.set("out", String(state.outPerTurnK));
+  if (state.outUnit === "steps") params.set("unit", "steps");
   params.set("cur", state.displayCurrency);
   params.set("fx", String(state.fxRate));
   params.set("mode", state.mode);
   if (state.timeTierId) params.set("tt", state.timeTierId);
+  if (state.compare) {
+    for (const key of state.compare) {
+      if (key) params.append("cmp", key);
+    }
+  }
   return params;
 }
 

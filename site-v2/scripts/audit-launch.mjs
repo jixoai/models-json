@@ -30,7 +30,7 @@ const ROUTES = [
   {
     key: "calculator",
     path: "/calculator/?model=deepseek%2Fdeepseek-flash",
-    ready: () => document.body.innerText.includes("Total per turn"),
+    ready: () => document.body.innerText.includes("Total per step"),
   },
   {
     key: "icons",

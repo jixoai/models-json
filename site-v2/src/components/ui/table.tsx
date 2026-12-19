@@ -2,18 +2,29 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { ScrollArea } from "@/components/ui/scroll-area"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function Table({
+  className,
+  containerClassName,
+  ...props
+}: React.ComponentProps<"table"> & { containerClassName?: string }) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      className={cn("relative w-full min-w-0", containerClassName)}
     >
-      <table
-        data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
-        {...props}
-      />
+      <ScrollArea
+        orientation="horizontal"
+        className="w-full"
+        contentClassName="w-max min-w-full"
+      >
+        <table
+          data-slot="table"
+          className={cn("w-full caption-bottom text-sm", className)}
+          {...props}
+        />
+      </ScrollArea>
     </div>
   )
 }

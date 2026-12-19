@@ -35,7 +35,7 @@ const ROUTES = [
   {
     name: "calculator",
     path: "/calculator/?model=deepseek%2Fdeepseek-flash",
-    ready: () => document.body.innerText.includes("Total per turn"),
+    ready: () => document.body.innerText.includes("Total per step"),
   },
 ];
 
@@ -549,7 +549,7 @@ async function measure(browser) {
   await page.waitForTimeout(300);
   out.p2_4 = await page.evaluate(() => {
     const labels = [...document.querySelectorAll("p")].filter(
-      (element) => element.textContent === "Total per turn",
+      (element) => element.textContent === "Total per step",
     );
     const visible = labels.find((element) => element.getBoundingClientRect().height > 0);
     return { top: visible?.getBoundingClientRect().top ?? null };
@@ -799,8 +799,8 @@ async function main() {
     {
       id: "P2-4",
       title: "Calculator mobile result position",
-      before: "Total per turn top 1186px at 390x844.",
-      after: "Total per turn top " + (measured.p2_4.top === null ? "missing" : measured.p2_4.top.toFixed(1) + "px") + ".",
+      before: "Total per step top 1186px at 390x844.",
+      after: "Total per step top " + (measured.p2_4.top === null ? "missing" : measured.p2_4.top.toFixed(1) + "px") + ".",
       pass: measured.p2_4.top !== null && measured.p2_4.top < 844,
     },
     {

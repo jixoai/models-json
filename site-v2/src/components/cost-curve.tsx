@@ -50,7 +50,7 @@ export function CostCurve({
       viewBox={"0 0 " + width + " " + height}
       role="img"
       aria-label={
-        "Single-turn cost curve from 0 to " +
+        "Single-step cost curve from 0 to " +
         formatTokens(maxContextK * 1000) +
         " context tokens in " +
         currency

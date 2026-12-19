@@ -484,6 +484,29 @@ describe("cfg= share links", () => {
     expect(calculatorSyncParams(state, "https://models.jixoai.com")?.get("tt")).toBe("peak");
   });
 
+  it("round-trips comparison models and the steps/M output unit in share params", () => {
+    const state: ShareUrlState = {
+      model: "deepseek/deepseek-flash",
+      cfg: null,
+      contextK: 200,
+      hitRatePct: 98.4,
+      outPerTurnK: 4,
+      outUnit: "steps",
+      compare: ["minimax/MiniMax-M3", "abacus/MiniMaxAI/MiniMax-M3"],
+      displayCurrency: "USD",
+      fxRate: 7.2,
+      mode: "auto",
+    };
+    const params = calculatorSearchParams(state);
+    expect(params.get("unit")).toBe("steps");
+    expect(params.getAll("cmp")).toEqual(["minimax/MiniMax-M3", "abacus/MiniMaxAI/MiniMax-M3"]);
+    expect(params.get("hit")).toBe("98.4");
+    const sync = calculatorSyncParams(state, "https://models.jixoai.com");
+    expect(sync?.get("unit")).toBe("steps");
+    expect(sync?.getAll("cmp")).toEqual(["minimax/MiniMax-M3", "abacus/MiniMaxAI/MiniMax-M3"]);
+    expect(calculatorSyncParams({ ...state, outUnit: "k", compare: [] }, "https://models.jixoai.com")?.get("unit")).toBeNull();
+  });
+
   it("drops cfg when the internal sync URL would exceed its budgets", () => {
     const model = makeModel({ id: "sync-model", displayName: "Sync model" });
     const cfg = encodeShareConfig(model);
