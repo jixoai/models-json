@@ -1,7 +1,9 @@
 import {
   AlertTriangleIcon,
+  ChevronDownIcon,
   CopyIcon,
   DownloadIcon,
+  LayersIcon,
   PlusIcon,
   RefreshCwIcon,
   SaveIcon,
@@ -14,7 +16,8 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
-import { ModelComparison } from "@/components/model-comparison";
+import { ModelComparison, comparisonColor, optionsForModel } from "@/components/model-comparison";
+import { ModelIcon } from "@/components/model-icon";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -475,8 +478,10 @@ export function ComparatorPage() {
     );
     // The selection key is the model identity; price edits must not reset
     // the inputs. The refs make the URL-provided values apply only once.
+    // Include activeModel so a catalog model loaded after the key arrives
+    // initializes its default time tier instead of leaving the selector blank.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeSelectionKey]);
+  }, [activeSelectionKey, activeModel]);
 
   useEffect(() => {
     if (!activeModel) return;
@@ -497,6 +502,19 @@ export function ComparatorPage() {
     [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
   );
   const result = activeModel ? calcModelCost(activeModel, options) : null;
+  const curveSeries = useMemo(
+    () =>
+      activeModel
+        ? [activeModel, ...peerModels].map((model, index) => ({
+            model,
+            label: model.displayName,
+            options: optionsForModel(model, options),
+            color: comparisonColor(index),
+            active: index === 0,
+          }))
+        : [],
+    [activeModel, peerModels, options],
+  );
   const rows = activeModel && result ? tierBoundaryRows(activeModel, options) : [];
   const maxK = maxContextK(activeModel);
   const contextExceedsMax = Boolean(maxK && options.contextK > maxK);
@@ -535,15 +553,6 @@ export function ComparatorPage() {
     });
     return searchNames(catalogRows, query, 5).map((entry) => entry.model);
   }, [compareQuery, indexState.data, modelKey, compareKeys]);
-
-  const compareLabelByKey = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const model of peerModels) map.set(keyOf(model), model.displayName);
-    for (const model of indexState.data?.models || []) map.set(keyOf(model), model.displayName);
-    for (const model of metaState.data?.featured || []) map.set(keyOf(model), model.displayName);
-    for (const model of importedRows) map.set(keyOf(model), model.displayName);
-    return map;
-  }, [peerModels, indexState.data, metaState.data, importedRows]);
 
   const compareSuggestions = useMemo(() => {
     const featured = metaState.data?.featured || [];
@@ -963,435 +972,772 @@ export function ComparatorPage() {
   }
 
   const [mobileTab, setMobileTab] = useState<"inputs" | "results">("results");
-  const [modelPanelOpen, setModelPanelOpen] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const compareInputRef = useRef<HTMLInputElement>(null);
 
   const modeOptions = modeOptionsFor(activeModel, t);
   const timeTierOptions = timeTierOptionsFor(activeModel, t);
 
   return (
-    <div className="app-shell">
-      <div className="flex shrink-0 items-center gap-3 border-b border-border/60 px-3 py-2.5 lg:px-4">
-        <div className="min-w-0 flex-1">
-          <p className="section-label">{t("calc.calculator")}</p>
-          <h1 className="mt-0.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:text-xl">
-            <ScaleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-            {t("calc.title")}
-          </h1>
+    <div className="app-shell relative">
+      <header className="flex shrink-0 items-center gap-3 border-b border-border/60 bg-background/65 px-3 py-2.5 backdrop-blur lg:px-5">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div className="min-w-0">
+            <p className="section-label">{t("calc.calculator")}</p>
+            <h1 className="mt-0.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:text-xl">
+              <ScaleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+              {t("calc.title")}
+            </h1>
+          </div>
         </div>
-        <p className="hidden max-w-md truncate text-xs text-muted-foreground xl:block">{t("calc.description")}</p>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="max-w-44 shrink-0 lg:hidden"
-          onClick={() => setModelPanelOpen(true)}
-        >
-          <SearchIcon aria-hidden="true" />
-          <span className="truncate">{activeModel ? activeModel.displayName : t("calc.model")}</span>
-        </Button>
-      </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="h-9 px-2.5"
+            onClick={() => void copyShareUrl()}
+            disabled={!shareState}
+            aria-label={t("calc.copyShare")}
+            title={t("calc.copyShare")}
+          >
+            <CopyIcon aria-hidden="true" />
+            <span className="hidden md:inline">{t("calc.copyShare")}</span>
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="h-9"
+            onClick={() => setLibraryOpen(true)}
+            aria-label={t("calc.library")}
+            title={t("calc.library")}
+          >
+            <LayersIcon aria-hidden="true" />
+            <span className="hidden md:inline">{t("calc.library")}</span>
+          </Button>
+        </div>
+      </header>
 
-      <div className="relative flex min-h-0 flex-1">
-        <aside
-          className={
-            "min-h-0 shrink-0 flex-col border-e border-border/60 bg-background lg:flex lg:w-[17rem] " +
-            (modelPanelOpen ? "absolute inset-0 z-30 flex w-full" : "hidden")
-          }
-        >
-          <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-3 py-2 lg:hidden">
-            <span className="text-sm font-medium">{t("calc.model")}</span>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setModelPanelOpen(false)}>
-              <XIcon aria-hidden="true" />
-              {t("calc.dismiss")}
-            </Button>
-          </div>
-          <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-3 p-3">
-      {storageNotice ? (
-        <Alert variant="destructive">
-          <AlertTriangleIcon aria-hidden="true" />
-          <AlertTitle>{t("calc.storedTitle")}</AlertTitle>
-          <AlertDescription>
-            <p>{storageNotice}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  clearStoredCustomModels();
-                  customModelsRef.current = [];
-                  setCustomModels([]);
-                  setCustomDraft(null);
-                  setStorageNotice(null);
-                }}
-              >
-                {t("calc.resetStored")}
-              </Button>
-              <Button type="button" size="sm" variant="ghost" onClick={() => setStorageNotice(null)}>
-                {t("calc.dismiss")}
-              </Button>
-            </div>
-          </AlertDescription>
-        </Alert>
-      ) : null}
-
-      {cfgErrorNotice ? (
-        <Alert>
-          <AlertTriangleIcon aria-hidden="true" />
-          <AlertTitle>{t("calc.sharedTitle")}</AlertTitle>
-          <AlertDescription>
-            {localizeCfgError(cfgErrorNotice, t)} {t("calc.sharedStillOpens")}
-          </AlertDescription>
-        </Alert>
-      ) : null}
-      {cfgParam && isCustomKey && !activeCustom && !cfgDecoded?.error ? (
-        <Alert>
-          <AlertTriangleIcon aria-hidden="true" />
-          <AlertTitle>{t("calc.sharedTitle")}</AlertTitle>
-          <AlertDescription>{t("calc.sharedNoUsableModel")}</AlertDescription>
-        </Alert>
-      ) : null}
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("calc.model")}</CardTitle>
-          <CardDescription>{t("calc.modelDesc")}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="relative max-w-xl">
-            <SearchIcon className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" aria-hidden="true" />
-            <Input
-              type="search"
-              aria-label={t("calc.searchLabel")}
-              placeholder={t("calc.searchPlaceholder")}
-              value={pickerQuery}
-              onFocus={() => setPickerRequested(true)}
-              onChange={(event) => {
-                setPickerRequested(true);
-                setPickerQuery(event.target.value);
-              }}
-              className="ps-8"
-            />
-          </div>
-          {pickerRequested && indexState.status === "loading" ? (
-            <p role="status" className="text-sm text-muted-foreground">{t("calc.loadingIndex")}</p>
-          ) : null}
-          {indexState.status === "error" ? (
-            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <span>{t("calc.indexError")}</span>
-              <Button variant="outline" size="sm" onClick={indexState.retry}>
-                <RefreshCwIcon aria-hidden="true" />
-                {t("common.retry")}
-              </Button>
-            </div>
-          ) : null}
-          {(pickerRequested || pickerQuery.trim()) && matches.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {matches.map((entry) => {
-                const key = keyOf(entry);
-                const selectedKey = importedKeys.has(key) ? "custom:" + entry.id : key;
-                return (
+      {storageNotice || cfgErrorNotice || (cfgParam && isCustomKey && !activeCustom && !cfgDecoded?.error) || status ? (
+        <div className="pointer-events-none absolute inset-x-0 top-3 z-50 mx-auto flex max-w-xl flex-col gap-2 px-3">
+          {storageNotice ? (
+            <Alert variant="destructive" className="pointer-events-auto bg-popover shadow-lg">
+              <AlertTriangleIcon aria-hidden="true" />
+              <AlertTitle>{t("calc.storedTitle")}</AlertTitle>
+              <AlertDescription>
+                <p>{storageNotice}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
                   <Button
-                    key={key}
                     type="button"
                     size="sm"
-                    variant={selectedKey === modelKey ? "default" : "outline"}
-                    onClick={() => selectCatalogRow(entry)}
+                    variant="outline"
+                    onClick={() => {
+                      clearStoredCustomModels();
+                      customModelsRef.current = [];
+                      setCustomModels([]);
+                      setCustomDraft(null);
+                      setStorageNotice(null);
+                    }}
                   >
-                    {entry.displayName}
-                    {importedKeys.has(key) ? <Badge variant="secondary">{t("calc.importedBadge")}</Badge> : null}
+                    {t("calc.resetStored")}
                   </Button>
-                );
-              })}
-            </div>
-          ) : pickerQuery.trim() && pickerRequested && indexState.status === "success" ? (
-            <p className="text-sm text-muted-foreground">{t("calc.noMatches", { query: pickerQuery.trim() })}</p>
-          ) : null}
-          {modelKey ? (
-            <p className="font-mono text-xs text-muted-foreground">{t("calc.selected", { key: modelKey })}</p>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t("calc.chooseModel")}</p>
-          )}
-          {activeModel ? (
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <strong>{activeModel.displayName}</strong>
-              <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{activeModel.kind}</Badge>
-              <span className="text-muted-foreground">{activeModel.sourceLabel}</span>
-              <span className="text-muted-foreground">{t("calc.pricesSuffix", { currency: activeModel.currency })}</span>
-            </div>
-          ) : null}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("calc.compareQueueTitle")}</CardTitle>
-          <CardDescription>{t("calc.compareQueueDesc")}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <ul className="space-y-1.5">
-            {modelKey ? (
-              <li className="flex items-center gap-2 rounded-lg border border-brand/50 bg-brand-muted/40 px-2.5 py-1.5">
-                <Badge className="shrink-0 bg-brand text-[0.6rem] text-brand-foreground">{t("calc.compareActive")}</Badge>
-                <span className="min-w-0 flex-1 truncate text-sm">{activeModel?.displayName ?? modelKey}</span>
-              </li>
-            ) : null}
-            {peerKeys.map((key) => {
-              const name = compareLabelByKey.get(key) ?? key;
-              return (
-                <li key={key} className="flex items-center gap-2 rounded-lg border border-border/70 px-2.5 py-1.5">
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm">{name}</span>
-                    <span className="block truncate font-mono text-[0.6rem] text-muted-foreground">{key}</span>
-                  </span>
-                  <Button
-                    type="button"
-                    size="icon-xs"
-                    variant="ghost"
-                    aria-label={t("calc.compareRemove", { name })}
-                    onClick={() => removeCompare(key)}
-                  >
-                    <XIcon aria-hidden="true" />
+                  <Button type="button" size="sm" variant="ghost" onClick={() => setStorageNotice(null)}>
+                    {t("calc.dismiss")}
                   </Button>
-                </li>
-              );
-            })}
-          </ul>
-          {peerKeys.length < 3 ? (
-            <div className="space-y-2">
-              <InputGroup>
-                <InputGroupAddon>
-                  <SearchIcon aria-hidden="true" />
-                </InputGroupAddon>
-                <InputGroupInput
-                  type="search"
-                  aria-label={t("calc.compareAddSearch")}
-                  placeholder={t("calc.compareAddPlaceholder")}
-                  value={compareQuery}
-                  onFocus={() => setPickerRequested(true)}
-                  onChange={(event) => {
-                    setPickerRequested(true);
-                    setCompareQuery(event.target.value);
-                  }}
-                />
-              </InputGroup>
-              {compareQuery.trim() && indexState.status === "loading" ? (
-                <p role="status" className="text-xs text-muted-foreground">{t("calc.loadingIndex")}</p>
-              ) : null}
-              {compareMatches.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {compareMatches.map((entry) => {
-                    const key = keyOf(entry);
-                    return (
-                      <Button key={key} type="button" size="sm" variant="outline" onClick={() => addCompare(key)}>
-                        <PlusIcon aria-hidden="true" />
-                        {entry.displayName}
-                      </Button>
-                    );
-                  })}
                 </div>
-              ) : compareQuery.trim() && indexState.status === "success" ? (
-                <p className="text-xs text-muted-foreground">{t("calc.compareNoMatches", { query: compareQuery.trim() })}</p>
-              ) : null}
-            </div>
-          ) : (
-            <p className="text-xs text-muted-foreground">{t("calc.compareMax")}</p>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("calc.customModels")}</CardTitle>
-          <CardDescription>{t("calc.customModelsDesc")}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" onClick={createCustom}>
-              <PlusIcon aria-hidden="true" />
-              {t("calc.newCustom")}
-            </Button>
-            <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
-              <UploadIcon aria-hidden="true" />
-              {t("calc.importJson")}
-            </Button>
-            <Button type="button" variant="outline" onClick={exportCustomSet}>
-              <DownloadIcon aria-hidden="true" />
-              {t("calc.exportSet")}
-            </Button>
-            <Button type="button" variant="outline" onClick={exportActiveModel} disabled={!activeCustom}>
-              <DownloadIcon aria-hidden="true" />
-              {t("calc.exportModel")}
-            </Button>
-            <Button type="button" onClick={copyShareUrl} disabled={!shareState}>
-              <CopyIcon aria-hidden="true" />
-              {t("calc.copyShare")}
-            </Button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json,application/json"
-              aria-label={t("calc.importFileAria")}
-              className="sr-only"
-              onChange={(event) => {
-                const file = event.target.files?.[0] ?? null;
-                event.target.value = "";
-                void handleFile(file);
-              }}
-            />
-          </div>
-
+              </AlertDescription>
+            </Alert>
+          ) : null}
+          {cfgErrorNotice ? (
+            <Alert className="pointer-events-auto bg-popover shadow-lg">
+              <AlertTriangleIcon aria-hidden="true" />
+              <AlertTitle>{t("calc.sharedTitle")}</AlertTitle>
+              <AlertDescription>
+                {localizeCfgError(cfgErrorNotice, t)} {t("calc.sharedStillOpens")}
+              </AlertDescription>
+            </Alert>
+          ) : null}
+          {cfgParam && isCustomKey && !activeCustom && !cfgDecoded?.error ? (
+            <Alert className="pointer-events-auto bg-popover shadow-lg">
+              <AlertTriangleIcon aria-hidden="true" />
+              <AlertTitle>{t("calc.sharedTitle")}</AlertTitle>
+              <AlertDescription>{t("calc.sharedNoUsableModel")}</AlertDescription>
+            </Alert>
+          ) : null}
           {status ? (
             status.kind === "error" || status.kind === "warning" ? (
-              <Alert variant={status.kind === "error" ? "destructive" : "default"}>
+              <Alert
+                variant={status.kind === "error" ? "destructive" : "default"}
+                className="pointer-events-auto bg-popover shadow-lg"
+              >
                 <AlertTriangleIcon aria-hidden="true" />
-                <AlertTitle>{status.kind === "error" ? t("calc.statusErrorTitle") : t("calc.statusNoticeTitle")}</AlertTitle>
+                <AlertTitle>
+                  {status.kind === "error" ? t("calc.statusErrorTitle") : t("calc.statusNoticeTitle")}
+                </AlertTitle>
                 <AlertDescription>
                   <ul className="list-inside list-disc">
-                    {status.messages.map((message) => <li key={message}>{message}</li>)}
+                    {status.messages.map((message) => (
+                      <li key={message}>{message}</li>
+                    ))}
                   </ul>
                 </AlertDescription>
               </Alert>
             ) : (
-              <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+              <div
+                role="status"
+                aria-live="polite"
+                className="pointer-events-auto mx-auto rounded-full border border-border/70 bg-popover/95 px-3.5 py-1.5 text-xs text-muted-foreground shadow-lg backdrop-blur"
+              >
                 {status.messages.join(" ")}
-              </p>
+              </div>
             )
           ) : null}
+        </div>
+      ) : null}
 
-          <details className="rounded-lg border border-border/70 p-3">
-            <summary className="cursor-pointer text-sm font-medium">{t("calc.pasteSummary")}</summary>
-            <div className="mt-3 space-y-2">
-              <Textarea
-                aria-label={t("calc.pasteSummary")}
-                placeholder='{"models":[...]} or a single model object'
-                value={importText}
-                onChange={(event) => setImportText(event.target.value)}
-                rows={5}
-              />
-              <Button type="button" variant="outline" onClick={() => applyImport(importText)}>
-                {t("calc.importPasted")}
-              </Button>
-            </div>
-          </details>
+      <div className="relative flex min-h-0 flex-1">
+        {libraryOpen ? (
+          <>
+            <div
+              className="absolute inset-0 z-30 bg-background/55 backdrop-blur-[2px]"
+              onClick={() => setLibraryOpen(false)}
+              aria-hidden="true"
+            />
+            <aside
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("calc.library")}
+              className="absolute inset-y-0 start-0 z-40 flex w-full max-w-[24rem] flex-col border-e border-border/70 bg-background shadow-2xl"
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="section-label">{t("calc.library")}</p>
+                  <p className="mt-0.5 truncate text-sm font-semibold">
+                    {activeModel ? activeModel.displayName : t("calc.model")}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setLibraryOpen(false)}
+                  aria-label={t("calc.dismiss")}
+                  title={t("calc.dismiss")}
+                >
+                  <XIcon aria-hidden="true" />
+                </Button>
+              </div>
+              <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-3 p-3">
+                <Card className="border-border/60 bg-card/75 shadow-none">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm">{t("calc.model")}</CardTitle>
+                    <CardDescription className="text-xs">{t("calc.modelDesc")}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="relative">
+                      <SearchIcon
+                        className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <Input
+                        type="search"
+                        aria-label={t("calc.searchLabel")}
+                        placeholder={t("calc.searchPlaceholder")}
+                        value={pickerQuery}
+                        onFocus={() => setPickerRequested(true)}
+                        onChange={(event) => {
+                          setPickerRequested(true);
+                          setPickerQuery(event.target.value);
+                        }}
+                        className="h-9 ps-8"
+                      />
+                    </div>
+                    {pickerRequested && indexState.status === "loading" ? (
+                      <p role="status" className="text-xs text-muted-foreground">{t("calc.loadingIndex")}</p>
+                    ) : null}
+                    {indexState.status === "error" ? (
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span>{t("calc.indexError")}</span>
+                        <Button variant="outline" size="sm" onClick={indexState.retry}>
+                          <RefreshCwIcon aria-hidden="true" />
+                          {t("common.retry")}
+                        </Button>
+                      </div>
+                    ) : null}
+                    {(pickerRequested || pickerQuery.trim()) && matches.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {matches.map((entry) => {
+                          const key = keyOf(entry);
+                          const selectedKey = importedKeys.has(key) ? "custom:" + entry.id : key;
+                          return (
+                            <Button
+                              key={key}
+                              type="button"
+                              size="sm"
+                              variant={selectedKey === modelKey ? "default" : "outline"}
+                              onClick={() => selectCatalogRow(entry)}
+                            >
+                              {entry.displayName}
+                              {importedKeys.has(key) ? (
+                                <Badge variant="secondary">{t("calc.importedBadge")}</Badge>
+                              ) : null}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                    ) : pickerQuery.trim() && pickerRequested && indexState.status === "success" ? (
+                      <p className="text-xs text-muted-foreground">
+                        {t("calc.noMatches", { query: pickerQuery.trim() })}
+                      </p>
+                    ) : null}
+                    {modelKey ? (
+                      <p className="truncate font-mono text-[0.65rem] text-muted-foreground">
+                        {t("calc.selected", { key: modelKey })}
+                      </p>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">{t("calc.chooseModel")}</p>
+                    )}
+                    {activeModel ? (
+                      <div className="space-y-2.5 rounded-xl border border-border/60 bg-background/40 p-3">
+                        <div className="flex min-w-0 items-start gap-2">
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-medium">{activeModel.displayName}</p>
+                            <p className="mt-0.5 truncate font-mono text-[0.65rem] text-muted-foreground">
+                              {activeModel.provider}/{activeModel.id} · {activeModel.sourceLabel}
+                            </p>
+                          </div>
+                          <Badge variant="outline" className="shrink-0 text-[0.6rem] uppercase tracking-wide">
+                            {activeModel.kind}
+                          </Badge>
+                        </div>
+                        {!isCustomKey ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Button type="button" size="sm" variant="outline" onClick={cloneActive}>
+                              <PlusIcon aria-hidden="true" />
+                              {t("calc.clone")}
+                            </Button>
+                            <Link
+                              className={buttonVariants({ variant: "ghost", size: "sm" })}
+                              to={modelPath(activeModel.provider, activeModel.id)}
+                            >
+                              {t("calc.openModelPage")}
+                            </Link>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                    {!isCustomKey && activeModel ? (
+                      <details className="rounded-xl border border-border/60 bg-background/30 p-3">
+                        <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
+                          {t("calc.catalogPrices")}
+                        </summary>
+                        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                          <ReadOnlyFact
+                            label={timeTiers.length > 0 ? t("calc.offPeakInput") : t("calc.inputPerM")}
+                            value={formatCurrency(activeModel.input, activeModel.currency)}
+                          />
+                          <ReadOnlyFact
+                            label={timeTiers.length > 0 ? t("calc.offPeakOutput") : t("calc.outputPerM")}
+                            value={formatCurrency(activeModel.output, activeModel.currency)}
+                          />
+                          <ReadOnlyFact
+                            label={t("calc.cacheReadPerM")}
+                            value={formatCurrency(activeModel.cacheRead, activeModel.currency)}
+                          />
+                          <ReadOnlyFact
+                            label={t("calc.cacheWritePerM")}
+                            value={formatCurrency(activeModel.cacheWrite, activeModel.currency)}
+                          />
+                          <ReadOnlyFact label={t("calc.currencyLabel")} value={activeModel.currency} />
+                          <ReadOnlyFact
+                            label={t("calc.maxContextFact")}
+                            value={maxK ? formatTokens(maxK * 1000) + " " + t("model.tokensUnit") : "—"}
+                          />
+                          {timeTiers.map((tier) => (
+                            <ReadOnlyFact
+                              key={tier.id}
+                              label={
+                                (tier.id === "off-peak"
+                                  ? t("model.offPeak")
+                                  : tier.id === "peak"
+                                    ? t("model.peak")
+                                    : tier.id) +
+                                (tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
+                                " " +
+                                t("calc.inputOutputSuffix")
+                              }
+                              value={
+                                formatCurrency(tier.input, activeModel.currency) +
+                                " / " +
+                                formatCurrency(tier.output, activeModel.currency)
+                              }
+                            />
+                          ))}
+                        </div>
+                        {timeTiers.length > 0 ? (
+                          <div className="mt-2 space-y-0.5 text-[0.65rem] text-muted-foreground">
+                            {timeTiers.map((tier) => (
+                              <p key={tier.id}>
+                                {tier.id === "off-peak"
+                                  ? t("model.offPeak")
+                                  : tier.id === "peak"
+                                    ? t("model.peak")
+                                    : tier.id}
+                                {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
+                                  " " +
+                                  t("calc.window") +
+                                  ": " +
+                                  formatTimeTierWindow(tier.window)}
+                              </p>
+                            ))}
+                          </div>
+                        ) : null}
+                        <p className="mt-2 text-[0.65rem] text-muted-foreground">{t("calc.catalogPricesDesc")}</p>
+                      </details>
+                    ) : null}
+                  </CardContent>
+                </Card>
 
-          {importedRows.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <span>{t("calc.importedCatalog", { count: importedRows.length })}</span>
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  setImportedEntries([]);
-                  setImportedRows([]);
-                }}
-              >
-                {t("calc.clearImported")}
-              </Button>
-            </div>
-          ) : null}
+                {isCustomKey && activeCustom ? (
+                  <Card className="border-border/60 bg-card/75 shadow-none">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm">{t("calc.customPrices")}</CardTitle>
+                      <CardDescription className="text-xs">{t("calc.editsSave")}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <Field label={t("calc.displayName")} htmlFor="custom-display-name">
+                          <Input
+                            key={"custom-name-" + (activeCustom?.id ?? "") + "-" + (activeCustom?.sourceLabel ?? "")}
+                            id="custom-display-name"
+                            defaultValue={activeCustom?.displayName ?? ""}
+                            onChange={(event) => applyCustomPatch({ displayName: event.target.value })}
+                          />
+                        </Field>
+                        <Field label={t("browse.groupProvider")} htmlFor="custom-provider">
+                          <Input
+                            key={"custom-provider-" + (activeCustom?.id ?? "")}
+                            id="custom-provider"
+                            defaultValue={activeCustom?.provider ?? ""}
+                            onChange={(event) =>
+                              applyCustomPatch({ provider: event.target.value.trim() || "custom" })
+                            }
+                          />
+                        </Field>
+                        <Field label={t("calc.currencyLabel")} htmlFor="custom-currency">
+                          <Select
+                            items={currencyOptions}
+                            value={activeCustom?.currency ?? "USD"}
+                            onValueChange={(value) => applyCustomPatch({ currency: value || "USD" })}
+                          >
+                            <SelectTrigger
+                              id="custom-currency"
+                              aria-label={t("calc.customCurrencyAria")}
+                              className="w-full"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {currencyOptions.map((option) => (
+                                <SelectItem key={option.value} value={option.value}>
+                                  {option.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </Field>
+                        <Field label={t("calc.maxContext")} htmlFor="custom-max-context">
+                          <Input
+                            id="custom-max-context"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={
+                              activeCustom?.maxContextTokens
+                                ? editableNumber(activeCustom.maxContextTokens / 1000)
+                                : ""
+                            }
+                            onChange={(event) => {
+                              const value = numberOrNull(event.target.value);
+                              applyCustomPatch({ maxContextTokens: value === null ? null : value * 1000 });
+                            }}
+                          />
+                        </Field>
+                      </div>
 
-          {customModels.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("calc.noCustom")}</p>
-          ) : (
-            <ul className="space-y-2">
-              {customModels.map((model) => {
-                const active = isCustomKey && activeCustom?.key === model.key;
-                return (
-                  <li key={model.key} className="flex flex-wrap items-center gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={active ? "default" : "outline"}
-                      onClick={() => selectStoredCustom(model)}
-                    >
-                      {model.displayName}
-                      <span className="font-mono text-[0.65rem] opacity-70">{model.provider}/{model.id}</span>
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="ghost"
-                      aria-label={t("calc.removeAria", { name: model.displayName })}
-                      onClick={() => removeStoredCustom(model)}
-                    >
-                      <Trash2Icon aria-hidden="true" />
-                      {t("calc.remove")}
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+                      <div>
+                        <h3 className="text-xs font-medium text-muted-foreground">{t("calc.basePrices")}</h3>
+                        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                          <Field label={t("calc.inputUncached")} htmlFor="custom-input">
+                            <Input
+                              id="custom-input"
+                              type="number"
+                              min="0"
+                              step="0.0001"
+                              value={editableNumber(activeCustom?.input)}
+                              onChange={(event) => applyCustomPatch({ input: numberOrNull(event.target.value) })}
+                            />
+                          </Field>
+                          <Field label={t("calc.output")} htmlFor="custom-output">
+                            <Input
+                              id="custom-output"
+                              type="number"
+                              min="0"
+                              step="0.0001"
+                              value={editableNumber(activeCustom?.output)}
+                              onChange={(event) => applyCustomPatch({ output: numberOrNull(event.target.value) })}
+                            />
+                          </Field>
+                          <Field label={t("calc.cacheRead")} htmlFor="custom-cache-read">
+                            <Input
+                              id="custom-cache-read"
+                              type="number"
+                              min="0"
+                              step="0.0001"
+                              value={editableNumber(activeCustom?.cacheRead)}
+                              onChange={(event) =>
+                                applyCustomPatch({ cacheRead: numberOrNull(event.target.value) })
+                              }
+                            />
+                          </Field>
+                          <Field label={t("calc.cacheWrite")} htmlFor="custom-cache-write">
+                            <Input
+                              id="custom-cache-write"
+                              type="number"
+                              min="0"
+                              step="0.0001"
+                              value={editableNumber(activeCustom?.cacheWrite)}
+                              onChange={(event) =>
+                                applyCustomPatch({ cacheWrite: numberOrNull(event.target.value) })
+                              }
+                            />
+                          </Field>
+                        </div>
+                      </div>
 
-          {activeCustom && !storedCustom ? (
-            <Button type="button" variant="outline" onClick={saveAsCustom}>
-              <SaveIcon aria-hidden="true" />
-              {t("calc.saveThis")}
-            </Button>
-          ) : null}
+                      <div>
+                        <h3 className="text-xs font-medium text-muted-foreground">
+                          {t("calc.longContext")}{" "}
+                          <span className="font-normal">{t("calc.longContextHint")}</span>
+                        </h3>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <Checkbox
+                            id="multiplier-enabled"
+                            checked={Boolean(activeCustom?.multiplier.enabled)}
+                            onCheckedChange={(checked) =>
+                              applyCustomPatch({ multiplier: { enabled: checked === true } })
+                            }
+                          />
+                          <Label htmlFor="multiplier-enabled" className="text-xs">
+                            {t("calc.applyMultiplier")}
+                          </Label>
+                        </div>
+                        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                          <Field label={t("calc.thresholdK")} htmlFor="multiplier-threshold">
+                            <DraftNumberInput
+                              id="multiplier-threshold"
+                              min="1"
+                              step="0.0001"
+                              value={editableNumber((activeCustom?.multiplier.thresholdTokens ?? 272_000) / 1000)}
+                              onCommit={(text) =>
+                                applyCustomPatch({
+                                  multiplier: {
+                                    thresholdTokens: Math.max(1, numberOr(text, 272)) * 1000,
+                                  },
+                                })
+                              }
+                            />
+                          </Field>
+                          <Field label={t("calc.inputMultiplier")} htmlFor="multiplier-input">
+                            <DraftNumberInput
+                              id="multiplier-input"
+                              min="1"
+                              step="0.1"
+                              value={editableNumber(activeCustom?.multiplier.inputMultiplier)}
+                              onCommit={(text) =>
+                                applyCustomPatch({
+                                  multiplier: { inputMultiplier: normalizeMultiplierInput(text) },
+                                })
+                              }
+                            />
+                          </Field>
+                          <Field label={t("calc.outputMultiplier")} htmlFor="multiplier-output">
+                            <DraftNumberInput
+                              id="multiplier-output"
+                              min="1"
+                              step="0.1"
+                              value={editableNumber(activeCustom?.multiplier.outputMultiplier)}
+                              onCommit={(text) =>
+                                applyCustomPatch({
+                                  multiplier: { outputMultiplier: normalizeMultiplierInput(text) },
+                                })
+                              }
+                            />
+                          </Field>
+                        </div>
+                      </div>
 
-          {share ? (
-            <div className="space-y-2">
-              <Label htmlFor="share-url">{t("calc.shareUrl")}</Label>
-              <Input id="share-url" aria-label={t("calc.shareUrl")} readOnly value={share.url} onFocus={(event) => event.target.select()} />
-              <p className={share.withinBudget ? "text-xs text-muted-foreground" : "text-xs text-destructive"}>
-                {t("calc.urlLength", { length: share.length, max: MAX_SHARE_URL_LENGTH })}
-              </p>
-              {share.withinBudget ? null : (
-                <p className="text-sm text-destructive">{share.error}</p>
-              )}
-            </div>
-          ) : null}
-        </CardContent>
-      </Card>
+                      <div>
+                        <h3 className="text-xs font-medium text-muted-foreground">
+                          {t("calc.tiersTitle")}{" "}
+                          <span className="font-normal">{t("calc.tiersHint")}</span>
+                        </h3>
+                        <div className="mt-2 space-y-2.5">
+                          {activeCustom?.tiers.length ? null : (
+                            <p className="text-xs text-muted-foreground">{t("calc.noTiersYet")}</p>
+                          )}
+                          {activeCustom?.tiers.map((tier, index) => (
+                            <div
+                              key={index}
+                              className="grid gap-2.5 rounded-xl border border-border/70 p-2.5 sm:grid-cols-2"
+                            >
+                              <Field label={t("calc.minContextK")} htmlFor={"tier-" + index + "-min"}>
+                                <DraftNumberInput
+                                  id={"tier-" + index + "-min"}
+                                  min="0"
+                                  step="1"
+                                  value={editableNumber(tier.minContextTokens / 1000)}
+                                  onCommit={(text) => {
+                                    const value = numberOrNull(text);
+                                    if (value !== null) {
+                                      updateTier(index, { minContextTokens: Math.round(value * 1000) });
+                                    }
+                                  }}
+                                />
+                              </Field>
+                              <Field label={t("calc.inputPerM")} htmlFor={"tier-" + index + "-input"}>
+                                <Input
+                                  id={"tier-" + index + "-input"}
+                                  type="number"
+                                  min="0"
+                                  step="0.0001"
+                                  value={editableNumber(tier.input)}
+                                  onChange={(event) =>
+                                    updateTier(index, { input: numberOrNull(event.target.value) })
+                                  }
+                                />
+                              </Field>
+                              <Field label={t("calc.outputPerM")} htmlFor={"tier-" + index + "-output"}>
+                                <Input
+                                  id={"tier-" + index + "-output"}
+                                  type="number"
+                                  min="0"
+                                  step="0.0001"
+                                  value={editableNumber(tier.output)}
+                                  onChange={(event) =>
+                                    updateTier(index, { output: numberOrNull(event.target.value) })
+                                  }
+                                />
+                              </Field>
+                              <Field label={t("calc.cacheRead")} htmlFor={"tier-" + index + "-cache-read"}>
+                                <Input
+                                  id={"tier-" + index + "-cache-read"}
+                                  type="number"
+                                  min="0"
+                                  step="0.0001"
+                                  value={editableNumber(tier.cacheRead)}
+                                  onChange={(event) =>
+                                    updateTier(index, { cacheRead: numberOrNull(event.target.value) })
+                                  }
+                                />
+                              </Field>
+                              <Field label={t("calc.cacheWrite")} htmlFor={"tier-" + index + "-cache-write"}>
+                                <Input
+                                  id={"tier-" + index + "-cache-write"}
+                                  type="number"
+                                  min="0"
+                                  step="0.0001"
+                                  value={editableNumber(tier.cacheWrite)}
+                                  onChange={(event) =>
+                                    updateTier(index, { cacheWrite: numberOrNull(event.target.value) })
+                                  }
+                                />
+                              </Field>
+                              <div className="flex items-end sm:col-span-2">
+                                <Button type="button" size="sm" variant="ghost" onClick={() => removeTier(index)}>
+                                  <Trash2Icon aria-hidden="true" />
+                                  {t("calc.removeTier")}
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="mt-2.5 flex flex-wrap gap-2">
+                          <Button type="button" size="sm" variant="outline" onClick={addTier}>
+                            <PlusIcon aria-hidden="true" />
+                            {t("calc.addTier")}
+                          </Button>
+                          <Button type="button" size="sm" variant="ghost" onClick={deleteActiveCustom}>
+                            <Trash2Icon aria-hidden="true" />
+                            {t("calc.deleteCustom")}
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ) : null}
 
-          </ScrollArea>
-        </aside>
+                <Card className="border-border/60 bg-card/75 shadow-none">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm">{t("calc.customModels")}</CardTitle>
+                    <CardDescription className="text-xs">{t("calc.customModelsDesc")}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      <Button type="button" size="sm" onClick={createCustom}>
+                        <PlusIcon aria-hidden="true" />
+                        {t("calc.newCustom")}
+                      </Button>
+                      <Button type="button" size="sm" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                        <UploadIcon aria-hidden="true" />
+                        {t("calc.importJson")}
+                      </Button>
+                      <Button type="button" size="sm" variant="outline" onClick={exportCustomSet}>
+                        <DownloadIcon aria-hidden="true" />
+                        {t("calc.exportSet")}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={exportActiveModel}
+                        disabled={!activeCustom}
+                      >
+                        <DownloadIcon aria-hidden="true" />
+                        {t("calc.exportModel")}
+                      </Button>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept=".json,application/json"
+                        aria-label={t("calc.importFileAria")}
+                        className="sr-only"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0] ?? null;
+                          event.target.value = "";
+                          void handleFile(file);
+                        }}
+                      />
+                    </div>
+
+                    <details className="rounded-xl border border-border/60 bg-background/30 p-3">
+                      <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
+                        {t("calc.pasteSummary")}
+                      </summary>
+                      <div className="mt-3 space-y-2">
+                        <Textarea
+                          aria-label={t("calc.pasteSummary")}
+                          placeholder='{"models":[...]} or a single model object'
+                          value={importText}
+                          onChange={(event) => setImportText(event.target.value)}
+                          rows={5}
+                        />
+                        <Button type="button" size="sm" variant="outline" onClick={() => applyImport(importText)}>
+                          {t("calc.importPasted")}
+                        </Button>
+                      </div>
+                    </details>
+
+                    {importedRows.length > 0 ? (
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span>{t("calc.importedCatalog", { count: importedRows.length })}</span>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setImportedEntries([]);
+                            setImportedRows([]);
+                          }}
+                        >
+                          {t("calc.clearImported")}
+                        </Button>
+                      </div>
+                    ) : null}
+
+                    {customModels.length === 0 ? (
+                      <p className="text-xs text-muted-foreground">{t("calc.noCustom")}</p>
+                    ) : (
+                      <ul className="space-y-1.5">
+                        {customModels.map((model) => {
+                          const active = isCustomKey && activeCustom?.key === model.key;
+                          return (
+                            <li key={model.key} className="flex flex-wrap items-center gap-1.5">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant={active ? "default" : "outline"}
+                                className="min-w-0 max-w-full justify-start"
+                                onClick={() => selectStoredCustom(model)}
+                              >
+                                <span className="truncate">{model.displayName}</span>
+                                <span className="font-mono text-[0.6rem] opacity-70">
+                                  {model.provider}/{model.id}
+                                </span>
+                              </Button>
+                              <Button
+                                type="button"
+                                size="icon-xs"
+                                variant="ghost"
+                                aria-label={t("calc.removeAria", { name: model.displayName })}
+                                title={t("calc.removeAria", { name: model.displayName })}
+                                onClick={() => removeStoredCustom(model)}
+                              >
+                                <Trash2Icon aria-hidden="true" />
+                              </Button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+
+                    {activeCustom && !storedCustom ? (
+                      <Button type="button" size="sm" variant="outline" onClick={saveAsCustom}>
+                        <SaveIcon aria-hidden="true" />
+                        {t("calc.saveThis")}
+                      </Button>
+                    ) : null}
+
+                    {share ? (
+                      <div className="space-y-1.5">
+                        <Label htmlFor="share-url" className="text-xs">{t("calc.shareUrl")}</Label>
+                        <Input
+                          id="share-url"
+                          aria-label={t("calc.shareUrl")}
+                          readOnly
+                          value={share.url}
+                          onFocus={(event) => event.target.select()}
+                          className="font-mono text-xs"
+                        />
+                        <p
+                          className={
+                            share.withinBudget
+                              ? "text-[0.65rem] text-muted-foreground"
+                              : "text-[0.65rem] text-destructive"
+                          }
+                        >
+                          {t("calc.urlLength", { length: share.length, max: MAX_SHARE_URL_LENGTH })}
+                        </p>
+                        {share.withinBudget ? null : (
+                          <p className="text-xs text-destructive">{share.error}</p>
+                        )}
+                      </div>
+                    ) : null}
+                  </CardContent>
+                </Card>
+              </ScrollArea>
+            </aside>
+          </>
+        ) : null}
 
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           {activeModel && result ? (
             <>
-              <div className="shrink-0 border-b border-border/60 bg-card/45 px-3 py-2.5 lg:px-4">
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs text-muted-foreground">{t("calc.totalPerTurn")}</p>
-                    <p className="price-figure text-2xl font-semibold leading-tight">
-                      {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
-                    </p>
-                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                      <span className="font-mono">{activeModel.provider}/{activeModel.id}</span>
-                      {" · "}
-                      {t("calc.pricesSuffix", { currency: activeModel.currency })}
-                      {" · "}
-                      {appliedTierLabel(result, t)}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-                    <div>
-                      <p className="text-[0.6875rem] text-muted-foreground">{t("calc.inputCost")}</p>
-                      <p className="price-figure text-sm font-medium">
-                        {formatCurrency(result.metrics.inputCost, result.displayCurrency)}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[0.6875rem] text-muted-foreground">{t("calc.outputCost")}</p>
-                      <p className="price-figure text-sm font-medium">
-                        {formatCurrency(result.metrics.outputCost, result.displayCurrency)}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[0.6875rem] text-muted-foreground">{t("calc.mixedInput")}</p>
-                      <p className="price-figure text-sm font-medium">
-                        {formatCurrency(result.metrics.mixedInputPricePer1M, result.displayCurrency)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-1 border-b border-border/60 px-3 py-1.5 lg:hidden" role="tablist">
+              <div
+                className="flex shrink-0 items-center gap-1 border-b border-border/60 bg-background/40 px-3 py-1.5 lg:hidden"
+                role="tablist"
+              >
                 <button
                   type="button"
                   role="tab"
@@ -1418,592 +1764,547 @@ export function ComparatorPage() {
                 </button>
               </div>
 
-              <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] lg:grid-cols-[19rem_minmax(0,1fr)]">
-                <div
-                  className={
-                    "min-h-0 min-w-0 lg:block lg:border-e lg:border-border/60 " +
-                    (mobileTab === "inputs" ? "block" : "hidden")
-                  }
-                >
-                  <ScrollArea className="h-full" contentClassName="space-y-3 p-3">
-                  {warnings.length > 0 ? (
-                    <Alert>
-                      <AlertTriangleIcon aria-hidden="true" />
-                      <AlertTitle>{t("calc.statusNoticeTitle")}</AlertTitle>
-                      <AlertDescription>
-                        <ul className="list-inside list-disc space-y-1">
-                          {warnings.map((warning) => <li key={warning}>{warning}</li>)}
-                        </ul>
-                      </AlertDescription>
-                    </Alert>
-                  ) : null}
-          <Card>
-            <CardHeader>
-              <CardTitle>{activeModel.displayName}</CardTitle>
-              <CardDescription className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs">{activeModel.provider}/{activeModel.id}</span>
-                <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{activeModel.kind}</Badge>
-                <span>{activeModel.currency} prices · {appliedTierLabel(result, t)}</span>
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-3">
-              <Field label={t("calc.contextK")} htmlFor="context-k">
-                <Input id="context-k" type="number" min="0" step="1" value={contextK} onChange={(event) => setContextK(event.target.value)} />
-              </Field>
-              <Field label={t("calc.hitRate")} htmlFor="hit-rate">
-                <Input id="hit-rate" type="number" min="0" max="100" step="0.1" value={hitRatePct} onChange={(event) => setHitRatePct(event.target.value)} />
-              </Field>
-              <div className="col-span-2 space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Label htmlFor="out-per-turn">{t("calc.outPerStep")}</Label>
-                  <div
-                    role="group"
-                    aria-label={t("calc.outputUnitLabel")}
-                    className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5"
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={outUnit === "k"}
-                      onClick={() => setOutUnit("k")}
-                      className={
-                        "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
-                        (outUnit === "k"
-                          ? "bg-card text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground")
-                      }
-                    >
-                      {t("calc.unitPerStep")}
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={outUnit === "steps"}
-                      onClick={() => setOutUnit("steps")}
-                      className={
-                        "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
-                        (outUnit === "steps"
-                          ? "bg-card text-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground")
-                      }
-                    >
-                      {t("calc.unitStepsPerM")}
-                    </button>
-                  </div>
-                </div>
-                <Input
-                  id="out-per-turn"
-                  type="number"
-                  min="0"
-                  step={outUnit === "steps" ? "1" : "0.5"}
-                  value={
-                    outUnit === "steps"
-                      ? (() => {
-                          const k = numberValue(outPerTurnK, 0);
-                          return k > 0 ? String(Number((1000 / k).toPrecision(6))) : "0";
-                        })()
-                      : outPerTurnK
-                  }
-                  onChange={(event) => {
-                    const raw = event.target.value;
-                    if (outUnit === "steps") {
-                      const steps = Number(raw);
-                      setOutPerTurnK(Number.isFinite(steps) && steps > 0 ? String(1000 / steps) : "0");
-                    } else {
-                      setOutPerTurnK(raw);
-                    }
-                  }}
-                />
-              </div>
-              <Field label={t("calc.displayCurrency")} htmlFor="currency">
-                <Select items={currencyOptions} value={displayCurrency} onValueChange={(value) => setDisplayCurrency(value || "USD")}>
-                  <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {currencyOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-              <Field label={t("model.fxRate")} htmlFor="fx-rate">
-                <Input id="fx-rate" type="number" min="0.0001" step="0.01" value={fxRate} onChange={(event) => setFxRate(event.target.value)} disabled={displayCurrency !== "CNY"} />
-              </Field>
-              <Field label={t("calc.pricingMode")} htmlFor="pricing-mode">
-                <Select items={modeOptions} value={mode} onValueChange={(value) => setMode((value || "auto") as PricingMode)}>
-                  <SelectTrigger id="pricing-mode" aria-label={t("calc.pricingMode")} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {modeOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-              {timeTierOptions.length > 0 ? (
-                <Field label={t("calc.timeOfDay")} htmlFor="time-tier">
-                  <Select
-                    items={timeTierOptions}
-                    value={timeTierId}
-                    onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
-                  >
-                    <SelectTrigger id="time-tier" aria-label={t("calc.timeOfDay")} className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {timeTierOptions.map((option) => (
-                        <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-              ) : null}
-            </CardContent>
-          </Card>
-
-          {isCustomKey ? (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("calc.customPrices")}</CardTitle>
-                <CardDescription>{t("calc.editsSave")}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-5">
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <Field label={t("calc.displayName")} htmlFor="custom-display-name">
-                    <Input
-                      key={"custom-name-" + (activeCustom?.id ?? "") + "-" + (activeCustom?.sourceLabel ?? "")}
-                      id="custom-display-name"
-                      defaultValue={activeCustom?.displayName ?? ""}
-                      onChange={(event) => applyCustomPatch({ displayName: event.target.value })}
-                    />
-                  </Field>
-                  <Field label={t("browse.groupProvider")} htmlFor="custom-provider">
-                    <Input
-                      key={"custom-provider-" + (activeCustom?.id ?? "")}
-                      id="custom-provider"
-                      defaultValue={activeCustom?.provider ?? ""}
-                      onChange={(event) => applyCustomPatch({ provider: event.target.value.trim() || "custom" })}
-                    />
-                  </Field>
-                  <Field label={t("calc.currencyLabel")} htmlFor="custom-currency">
-                    <Select
-                      items={currencyOptions}
-                      value={activeCustom?.currency ?? "USD"}
-                      onValueChange={(value) => applyCustomPatch({ currency: value || "USD" })}
-                    >
-                      <SelectTrigger id="custom-currency" aria-label={t("calc.customCurrencyAria")} className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {currencyOptions.map((option) => (
-                          <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                  <Field label={t("calc.maxContext")} htmlFor="custom-max-context">
-                    <Input
-                      id="custom-max-context"
-                      type="number"
-                      min="0"
-                      step="1"
-                      value={activeCustom?.maxContextTokens ? editableNumber(activeCustom.maxContextTokens / 1000) : ""}
-                      onChange={(event) => {
-                        const value = numberOrNull(event.target.value);
-                        applyCustomPatch({ maxContextTokens: value === null ? null : value * 1000 });
-                      }}
-                    />
-                  </Field>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-medium">{t("calc.basePrices")}</h3>
-                  <div className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    <Field label={t("calc.inputUncached")} htmlFor="custom-input">
+              <div
+                className={
+                  "shrink-0 border-b border-border/60 bg-card/30 " +
+                  (mobileTab === "inputs" ? "block" : "hidden lg:block")
+                }
+              >
+                <div className="mx-auto max-w-[1500px] px-4 py-2">
+                  <div className="grid grid-cols-2 gap-x-2.5 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="context-k"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.contextK")}
+                      </Label>
                       <Input
-                        id="custom-input"
+                        id="context-k"
                         type="number"
                         min="0"
-                        step="0.0001"
-                        value={editableNumber(activeCustom?.input)}
-                        onChange={(event) => applyCustomPatch({ input: numberOrNull(event.target.value) })}
+                        step="1"
+                        value={contextK}
+                        onChange={(event) => setContextK(event.target.value)}
+                        className="price-figure h-8 w-16 shrink-0 px-2"
                       />
-                    </Field>
-                    <Field label={t("calc.output")} htmlFor="custom-output">
+                    </div>
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="hit-rate"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.hitRate")}
+                      </Label>
                       <Input
-                        id="custom-output"
+                        id="hit-rate"
                         type="number"
                         min="0"
-                        step="0.0001"
-                        value={editableNumber(activeCustom?.output)}
-                        onChange={(event) => applyCustomPatch({ output: numberOrNull(event.target.value) })}
-                      />
-                    </Field>
-                    <Field label={t("calc.cacheRead")} htmlFor="custom-cache-read">
-                      <Input
-                        id="custom-cache-read"
-                        type="number"
-                        min="0"
-                        step="0.0001"
-                        value={editableNumber(activeCustom?.cacheRead)}
-                        onChange={(event) => applyCustomPatch({ cacheRead: numberOrNull(event.target.value) })}
-                      />
-                    </Field>
-                    <Field label={t("calc.cacheWrite")} htmlFor="custom-cache-write">
-                      <Input
-                        id="custom-cache-write"
-                        type="number"
-                        min="0"
-                        step="0.0001"
-                        value={editableNumber(activeCustom?.cacheWrite)}
-                        onChange={(event) => applyCustomPatch({ cacheWrite: numberOrNull(event.target.value) })}
-                      />
-                    </Field>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-medium">
-                    {t("calc.longContext")}{" "}
-                    <span className="font-normal text-muted-foreground">{t("calc.longContextHint")}</span>
-                  </h3>
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <Checkbox
-                      id="multiplier-enabled"
-                      checked={Boolean(activeCustom?.multiplier.enabled)}
-                      onCheckedChange={(checked) =>
-                        applyCustomPatch({ multiplier: { enabled: checked === true } })
-                      }
-                    />
-                    <Label htmlFor="multiplier-enabled">{t("calc.applyMultiplier")}</Label>
-                  </div>
-                  <div className="mt-3 grid gap-4 sm:grid-cols-3">
-                    <Field label={t("calc.thresholdK")} htmlFor="multiplier-threshold">
-                      <DraftNumberInput
-                        id="multiplier-threshold"
-                        min="1"
-                        step="0.0001"
-                        value={editableNumber((activeCustom?.multiplier.thresholdTokens ?? 272_000) / 1000)}
-                        onCommit={(text) =>
-                          applyCustomPatch({
-                            multiplier: {
-                              thresholdTokens: Math.max(1, numberOr(text, 272)) * 1000,
-                            },
-                          })
-                        }
-                      />
-                    </Field>
-                    <Field label={t("calc.inputMultiplier")} htmlFor="multiplier-input">
-                      <DraftNumberInput
-                        id="multiplier-input"
-                        min="1"
+                        max="100"
                         step="0.1"
-                        value={editableNumber(activeCustom?.multiplier.inputMultiplier)}
-                        onCommit={(text) =>
-                          applyCustomPatch({
-                            multiplier: { inputMultiplier: normalizeMultiplierInput(text) },
-                          })
-                        }
+                        value={hitRatePct}
+                        onChange={(event) => setHitRatePct(event.target.value)}
+                        className="price-figure h-8 w-16 shrink-0 px-2"
                       />
-                    </Field>
-                    <Field label={t("calc.outputMultiplier")} htmlFor="multiplier-output">
-                      <DraftNumberInput
-                        id="multiplier-output"
-                        min="1"
-                        step="0.1"
-                        value={editableNumber(activeCustom?.multiplier.outputMultiplier)}
-                        onCommit={(text) =>
-                          applyCustomPatch({
-                            multiplier: { outputMultiplier: normalizeMultiplierInput(text) },
-                          })
-                        }
-                      />
-                    </Field>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-sm font-medium">
-                    {t("calc.tiersTitle")}{" "}
-                    <span className="font-normal text-muted-foreground">{t("calc.tiersHint")}</span>
-                  </h3>
-                  <div className="mt-2 space-y-3">
-                    {activeCustom?.tiers.length ? null : (
-                      <p className="text-sm text-muted-foreground">{t("calc.noTiersYet")}</p>
-                    )}
-                    {activeCustom?.tiers.map((tier, index) => (
-                      <div key={index} className="grid gap-3 rounded-lg border border-border/70 p-3 sm:grid-cols-2 lg:grid-cols-6">
-                        <Field label={t("calc.minContextK")} htmlFor={"tier-" + index + "-min"}>
-                          <DraftNumberInput
-                            id={"tier-" + index + "-min"}
-                            min="0"
-                            step="1"
-                            value={editableNumber(tier.minContextTokens / 1000)}
-                            onCommit={(text) => {
-                              const value = numberOrNull(text);
-                              if (value !== null) {
-                                updateTier(index, { minContextTokens: Math.round(value * 1000) });
-                              }
-                            }}
-                          />
-                        </Field>
-                        <Field label={t("calc.inputPerM")} htmlFor={"tier-" + index + "-input"}>
-                          <Input
-                            id={"tier-" + index + "-input"}
-                            type="number"
-                            min="0"
-                            step="0.0001"
-                            value={editableNumber(tier.input)}
-                            onChange={(event) => updateTier(index, { input: numberOrNull(event.target.value) })}
-                          />
-                        </Field>
-                        <Field label={t("calc.outputPerM")} htmlFor={"tier-" + index + "-output"}>
-                          <Input
-                            id={"tier-" + index + "-output"}
-                            type="number"
-                            min="0"
-                            step="0.0001"
-                            value={editableNumber(tier.output)}
-                            onChange={(event) => updateTier(index, { output: numberOrNull(event.target.value) })}
-                          />
-                        </Field>
-                        <Field label={t("calc.cacheRead")} htmlFor={"tier-" + index + "-cache-read"}>
-                          <Input
-                            id={"tier-" + index + "-cache-read"}
-                            type="number"
-                            min="0"
-                            step="0.0001"
-                            value={editableNumber(tier.cacheRead)}
-                            onChange={(event) => updateTier(index, { cacheRead: numberOrNull(event.target.value) })}
-                          />
-                        </Field>
-                        <Field label={t("calc.cacheWrite")} htmlFor={"tier-" + index + "-cache-write"}>
-                          <Input
-                            id={"tier-" + index + "-cache-write"}
-                            type="number"
-                            min="0"
-                            step="0.0001"
-                            value={editableNumber(tier.cacheWrite)}
-                            onChange={(event) => updateTier(index, { cacheWrite: numberOrNull(event.target.value) })}
-                          />
-                        </Field>
-                        <div className="flex items-end">
-                          <Button type="button" size="sm" variant="ghost" onClick={() => removeTier(index)}>
-                            <Trash2Icon aria-hidden="true" />
-                            {t("calc.removeTier")}
-                          </Button>
-                        </div>
+                    </div>
+                    <div className="col-span-2 flex flex-wrap items-center gap-1.5 sm:col-auto sm:flex-nowrap">
+                      <Label
+                        htmlFor="out-per-turn"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.outPerStep")}
+                      </Label>
+                      <div
+                        role="group"
+                        aria-label={t("calc.outputUnitLabel")}
+                        className="inline-flex rounded-lg border border-border bg-muted/35 p-0.5"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={outUnit === "k"}
+                          onClick={() => setOutUnit("k")}
+                          className={
+                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            (outUnit === "k"
+                              ? "bg-card text-foreground shadow-sm"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          {t("calc.unitPerStep")}
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={outUnit === "steps"}
+                          onClick={() => setOutUnit("steps")}
+                          className={
+                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            (outUnit === "steps"
+                              ? "bg-card text-foreground shadow-sm"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          {t("calc.unitStepsPerM")}
+                        </button>
                       </div>
-                    ))}
+                      <Input
+                        id="out-per-turn"
+                        type="number"
+                        min="0"
+                        step={outUnit === "steps" ? "1" : "0.5"}
+                        value={
+                          outUnit === "steps"
+                            ? (() => {
+                                const k = numberValue(outPerTurnK, 0);
+                                return k > 0 ? String(Number((1000 / k).toPrecision(6))) : "0";
+                              })()
+                            : outPerTurnK
+                        }
+                        onChange={(event) => {
+                          const raw = event.target.value;
+                          if (outUnit === "steps") {
+                            const steps = Number(raw);
+                            setOutPerTurnK(Number.isFinite(steps) && steps > 0 ? String(1000 / steps) : "0");
+                          } else {
+                            setOutPerTurnK(raw);
+                          }
+                        }}
+                        className="price-figure h-8 w-16 shrink-0 px-2"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="currency"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.displayCurrency")}
+                      </Label>
+                      <Select
+                        items={currencyOptions}
+                        value={displayCurrency}
+                        onValueChange={(value) => setDisplayCurrency(value || "USD")}
+                      >
+                        <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-8 w-[4.5rem]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {currencyOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    {displayCurrency === "CNY" ? (
+                      <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                        <Label
+                          htmlFor="fx-rate"
+                          className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        >
+                          {t("model.fxRate")}
+                        </Label>
+                        <Input
+                          id="fx-rate"
+                          type="number"
+                          min="0.0001"
+                          step="0.01"
+                          value={fxRate}
+                          onChange={(event) => setFxRate(event.target.value)}
+                          className="price-figure h-8 w-16 shrink-0 px-2"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-auto sm:ms-auto sm:flex-nowrap">
+                      <div className="flex items-center gap-1.5">
+                        <Label
+                          htmlFor="pricing-mode"
+                          className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        >
+                          {t("calc.pricingMode")}
+                        </Label>
+                        <Select
+                          items={modeOptions}
+                          value={mode}
+                          onValueChange={(value) => setMode((value || "auto") as PricingMode)}
+                        >
+                          <SelectTrigger
+                            id="pricing-mode"
+                            aria-label={t("calc.pricingMode")}
+                            className="h-8 w-24"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {modeOptions.map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      {timeTierOptions.length > 0 ? (
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor="time-tier"
+                            className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                          >
+                            {t("calc.timeOfDay")}
+                          </Label>
+                          <Select
+                            items={timeTierOptions}
+                            value={timeTierId}
+                            onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
+                          >
+                            <SelectTrigger
+                              id="time-tier"
+                              aria-label={t("calc.timeOfDay")}
+                              className="h-8 w-40"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {timeTierOptions.map((option) => (
+                                <SelectItem key={option.value} value={option.value}>
+                                  {option.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button type="button" size="sm" variant="outline" onClick={addTier}>
-                      <PlusIcon aria-hidden="true" />
-                      {t("calc.addTier")}
-                    </Button>
-                    <Button type="button" size="sm" variant="ghost" onClick={deleteActiveCustom}>
-                      <Trash2Icon aria-hidden="true" />
-                      {t("calc.deleteCustom")}
-                    </Button>
+                </div>
+              </div>
+
+              <div className={"min-h-0 flex-1 " + (mobileTab === "results" ? "block" : "hidden lg:block")}>
+                <ScrollArea className="h-full" contentClassName="mx-auto max-w-[1500px] space-y-3 p-4">
+                  {warnings.length > 0 ? (
+                    <details className="group rounded-xl border border-border/60 bg-muted/25 text-xs leading-relaxed text-muted-foreground">
+                      <summary className="flex cursor-pointer list-none items-start gap-2 px-3 py-2 [&::-webkit-details-marker]:hidden">
+                        <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                        <span className="line-clamp-1 min-w-0 flex-1 text-foreground/75 group-open:line-clamp-none">
+                          {warnings[0]}
+                        </span>
+                        <ChevronDownIcon
+                          className="mt-0.5 size-3.5 shrink-0 transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      {warnings.length > 1 ? (
+                        <div className="space-y-1 border-t border-border/50 px-3 py-2 ps-8">
+                          {warnings.slice(1).map((warning) => (
+                            <p key={warning}>{warning}</p>
+                          ))}
+                        </div>
+                      ) : null}
+                    </details>
+                  ) : null}
+
+                  <div className="grid gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+                    <Card className="flex min-w-0 flex-col border-border/60 bg-card/60 shadow-none">
+                      <CardHeader className="pb-1">
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <CardTitle className="text-sm">{t("calc.costCurve")}</CardTitle>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-7 max-w-full rounded-lg px-2 text-xs font-normal"
+                              onClick={() => setLibraryOpen(true)}
+                              title={t("calc.model")}
+                              aria-label={t("calc.model") + ": " + activeModel.displayName}
+                            >
+                              <ModelIcon
+                                vendorId={activeModel.provider}
+                                name={activeModel.provider}
+                                size={20}
+                                decorative
+                                className="shrink-0"
+                              />
+                              <span className="truncate">{activeModel.displayName}</span>
+                              <ChevronDownIcon
+                                className="size-3.5 shrink-0 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                            </Button>
+                          </div>
+                          <CardDescription className="text-xs">{t("calc.curveDesc")}</CardDescription>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="min-w-0 flex-1 space-y-2 pt-1">
+                        <CostCurve
+                          model={activeModel}
+                          options={options}
+                          currentContextK={result.contextK}
+                          currentCost={result.metrics.totalCost}
+                          series={curveSeries}
+                        />
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/50 pt-2 text-[0.65rem] text-muted-foreground">
+                          <span>
+                            {t("calc.context")}: {formatTokens(result.contextK * 1000)} {t("model.tokensUnit")}
+                          </span>
+                          <span className="min-w-0 truncate" title={appliedTierLabel(result, t)}>
+                            {t("calc.appliedTier")}: {appliedTierLabel(result, t)}
+                          </span>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="min-w-0 border-border/60 bg-card/60 shadow-none">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
+                            <CardDescription className="mt-0.5 text-xs">
+                              {t("calc.effectivePricesDesc")}
+                            </CardDescription>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className="shrink-0 text-[0.6rem] uppercase tracking-wide"
+                          >
+                            {activeModel.kind}
+                          </Badge>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="flex flex-wrap items-end justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2">
+                          <div className="min-w-0">
+                            <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                              {t("calc.totalPerTurn")}
+                            </p>
+                            <p className="price-figure mt-0.5 text-2xl font-semibold leading-tight tracking-tight">
+                              {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
+                            </p>
+                          </div>
+                          <p
+                            className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
+                            title={appliedTierLabel(result, t)}
+                          >
+                            {appliedTierLabel(result, t)}
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          {[
+                            [t("calc.inputCost"), formatCurrency(result.metrics.inputCost, result.displayCurrency)],
+                            [t("calc.outputCost"), formatCurrency(result.metrics.outputCost, result.displayCurrency)],
+                            [t("calc.cacheHit"), formatCurrency(result.money.hit, result.displayCurrency)],
+                            [t("calc.inputMiss"), formatCurrency(result.money.miss, result.displayCurrency)],
+                            [t("calc.output"), formatCurrency(result.money.out, result.displayCurrency)],
+                            [t("calc.per1mEquivalent"), formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)],
+                            [t("calc.effectiveHitRate"), (result.metrics.hitRate * 100).toFixed(0) + "%"],
+                            [
+                              t("calc.maxContextFact"),
+                              activeModel.maxContextTokens
+                                ? formatTokens(activeModel.maxContextTokens) + " " + t("model.tokensUnit")
+                                : "—",
+                            ],
+                          ].map(([label, value]) => (
+                            <div
+                              key={label}
+                              className="min-w-0 rounded-lg border border-border/60 bg-background/35 px-2.5 py-1.5"
+                            >
+                              <p className="truncate text-[0.62rem] text-muted-foreground">{label}</p>
+                              <p className="price-figure mt-0.5 truncate text-xs font-medium" title={value}>
+                                {value}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ) : (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("calc.catalogPrices")}</CardTitle>
-                <CardDescription>{t("calc.catalogPricesDesc")}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <ReadOnlyFact
-                    label={timeTiers.length > 0 ? t("calc.offPeakInput") : t("calc.inputPerM")}
-                    value={formatCurrency(activeModel.input, activeModel.currency)}
-                  />
-                  <ReadOnlyFact
-                    label={timeTiers.length > 0 ? t("calc.offPeakOutput") : t("calc.outputPerM")}
-                    value={formatCurrency(activeModel.output, activeModel.currency)}
-                  />
-                  <ReadOnlyFact label={t("calc.cacheReadPerM")} value={formatCurrency(activeModel.cacheRead, activeModel.currency)} />
-                  <ReadOnlyFact label={t("calc.cacheWritePerM")} value={formatCurrency(activeModel.cacheWrite, activeModel.currency)} />
-                  <ReadOnlyFact label={t("calc.currencyLabel")} value={activeModel.currency} />
-                  <ReadOnlyFact label={t("calc.maxContextFact")} value={maxK ? formatTokens(maxK * 1000) + " " + t("model.tokensUnit") : "—"} />
-                  {timeTiers.map((tier) => (
-                    <ReadOnlyFact
-                      key={tier.id}
-                      label={
-                        (tier.id === "off-peak"
-                          ? t("model.offPeak")
-                          : tier.id === "peak"
-                            ? t("model.peak")
-                            : tier.id) +
-                        (tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
-                        " " +
-                        t("calc.inputOutputSuffix")
-                      }
-                      value={
-                        formatCurrency(tier.input, activeModel.currency) +
-                        " / " +
-                        formatCurrency(tier.output, activeModel.currency)
-                      }
-                    />
-                  ))}
-                </div>
-                {timeTiers.length > 0 ? (
-                  <div className="space-y-1 text-sm text-muted-foreground">
-                    {timeTiers.map((tier) => (
-                      <p key={tier.id}>
-                        {tier.id === "off-peak"
-                          ? t("model.offPeak")
-                          : tier.id === "peak"
-                            ? t("model.peak")
-                            : tier.id}
-                        {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
-                          " " +
-                          t("calc.window") +
-                          ": " +
-                          formatTimeTierWindow(tier.window)}
-                      </p>
-                    ))}
-                    <p>{t("calc.fullModelSourceNote")}</p>
-                  </div>
-                ) : null}
-                <div className="flex flex-wrap gap-2">
-                  <Button type="button" onClick={cloneActive}>
-                    <PlusIcon aria-hidden="true" />
-                    {t("calc.clone")}
-                  </Button>
-                  <Link
-                    className={buttonVariants({ variant: "outline" })}
-                    to={modelPath(activeModel.provider, activeModel.id)}
-                  >
-                    {t("calc.openModelPage")}
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          )}
 
-                  </ScrollArea>
-                </div>
-                <div
-                  className={
-                    "min-h-0 min-w-0 lg:block " +
-                    (mobileTab === "results" ? "block" : "hidden")
-                  }
-                >
-                  <ScrollArea className="h-full" contentClassName="space-y-3 p-3">
-          <ModelComparison
-            activeModel={activeModel}
-            peers={peerModels}
-            loading={peerModelsState.status === "loading" && peerKeys.length > 0}
-            options={options}
-            suggestions={compareSuggestions}
-            onAdd={addCompare}
-            onRemove={removeCompare}
-            onPromote={promoteModel}
-          />
+                  <Card className="border-border/60 bg-card/60 shadow-none">
+                    <CardContent className="p-3 sm:p-4">
+                      <ModelComparison
+                        activeModel={activeModel}
+                        peers={peerModels}
+                        loading={peerModelsState.status === "loading" && peerKeys.length > 0}
+                        options={options}
+                        suggestions={compareSuggestions}
+                        onAdd={addCompare}
+                        onRemove={removeCompare}
+                        onPromote={promoteModel}
+                        onFocusAdd={() => compareInputRef.current?.focus()}
+                        addControl={
+                          <div className="relative">
+                            <InputGroup className="h-9 rounded-xl bg-background/85">
+                              <InputGroupAddon>
+                                <SearchIcon aria-hidden="true" />
+                              </InputGroupAddon>
+                              <InputGroupInput
+                                ref={compareInputRef}
+                                type="search"
+                                aria-label={t("calc.compareAddSearch")}
+                                placeholder={t("calc.compareAddPlaceholder")}
+                                value={compareQuery}
+                                onFocus={() => setPickerRequested(true)}
+                                onChange={(event) => {
+                                  setPickerRequested(true);
+                                  setCompareQuery(event.target.value);
+                                }}
+                              />
+                            </InputGroup>
+                            {compareQuery.trim() ? (
+                              <div className="absolute inset-x-0 top-full z-20 mt-1.5 rounded-xl border border-border/80 bg-popover p-1.5 shadow-xl">
+                                {indexState.status === "loading" ? (
+                                  <p role="status" className="px-2 py-1.5 text-xs text-muted-foreground">
+                                    {t("calc.loadingIndex")}
+                                  </p>
+                                ) : null}
+                                {compareMatches.length > 0 ? (
+                                  <ScrollArea className="max-h-60" contentClassName="space-y-0.5">
+                                    {compareMatches.map((entry) => {
+                                      const key = keyOf(entry);
+                                      return (
+                                        <button
+                                          key={key}
+                                          type="button"
+                                          aria-label={t("calc.compareAddOption", { name: entry.displayName })}
+                                          onClick={() => addCompare(key)}
+                                          className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm transition-colors hover:bg-muted/60"
+                                        >
+                                          <PlusIcon
+                                            className="size-3.5 shrink-0 text-muted-foreground"
+                                            aria-hidden="true"
+                                          />
+                                          <span className="min-w-0 flex-1 truncate">{entry.displayName}</span>
+                                          <span
+                                            className="shrink-0 font-mono text-[0.6rem] text-muted-foreground"
+                                            aria-hidden="true"
+                                          >
+                                            {entry.kind}
+                                          </span>
+                                        </button>
+                                      );
+                                    })}
+                                  </ScrollArea>
+                                ) : null}
+                                {compareQuery.trim() &&
+                                indexState.status === "success" &&
+                                compareMatches.length === 0 ? (
+                                  <p className="px-2 py-1.5 text-xs text-muted-foreground">
+                                    {t("calc.compareNoMatches", { query: compareQuery.trim() })}
+                                  </p>
+                                ) : null}
+                                {indexState.status === "error" ? (
+                                  <p className="px-2 py-1.5 text-xs text-destructive">{t("calc.indexError")}</p>
+                                ) : null}
+                              </div>
+                            ) : null}
+                          </div>
+                        }
+                      />
+                    </CardContent>
+                  </Card>
 
-          <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("calc.costCurve")}</CardTitle>
-                <CardDescription>{t("calc.curveDesc")}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <CostCurve
-                  model={activeModel}
-                  options={options}
-                  currentContextK={result.contextK}
-                  currentCost={result.metrics.totalCost}
-                />
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("calc.effectivePrices")}</CardTitle>
-                <CardDescription>{t("calc.effectivePricesDesc")}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3 text-sm">
-                <Row label={t("calc.cacheHit")} value={formatCurrency(result.money.hit, result.displayCurrency)} />
-                <Row label={t("calc.inputMiss")} value={formatCurrency(result.money.miss, result.displayCurrency)} />
-                <Row label={t("calc.output")} value={formatCurrency(result.money.out, result.displayCurrency)} />
-                <Row label={t("calc.appliedTier")} value={appliedTierLabel(result, t)} />
-                <Row label={t("calc.per1mEquivalent")} value={formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)} />
-                <Row label={t("calc.effectiveHitRate")} value={(result.metrics.hitRate * 100).toFixed(0) + "%"} />
-              </CardContent>
-            </Card>
-          </div>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("calc.tierBoundaries")}</CardTitle>
-              <CardDescription>{t("calc.tierBoundariesDesc")}</CardDescription>
-            </CardHeader>
-            <CardContent className="min-w-0">
-              <Table>
-                <TableCaption>{t("calc.tierBoundariesCaption")}</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>{t("calc.boundary")}</TableHead>
-                    <TableHead className="text-end">{t("calc.context")}</TableHead>
-                    <TableHead className="text-end">{t("calc.inputPerM")}</TableHead>
-                    <TableHead className="text-end">{t("calc.outputPerM")}</TableHead>
-                    <TableHead className="text-end">{t("calc.cacheHitPerM")}</TableHead>
-                    <TableHead className="text-end">{t("calc.total")}</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {rows.map((row) => (
-                    <TableRow key={row.label + row.contextK}>
-                      <TableCell>{boundaryLabel(row.label, t)}</TableCell>
-                      <TableCell className="text-end">{formatTokens(row.contextK * 1000)} {t("model.tokensUnit")}</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(row.prices.miss, row.displayCurrency)}</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(row.prices.out, row.displayCurrency)}</TableCell>
-                      <TableCell className="price-figure text-end">{formatCurrency(row.prices.hit, row.displayCurrency)}</TableCell>
-                      <TableCell className="price-figure text-end font-medium">{formatCurrency(row.metrics.totalCost, row.displayCurrency)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-                  </ScrollArea>
-                </div>
+                  <Card className="border-border/60 bg-card/60 shadow-none">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm">{t("calc.tierBoundaries")}</CardTitle>
+                      <CardDescription className="text-xs">{t("calc.tierBoundariesDesc")}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="min-w-0">
+                      <Table>
+                        <TableCaption>{t("calc.tierBoundariesCaption")}</TableCaption>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>{t("calc.boundary")}</TableHead>
+                            <TableHead className="text-end">{t("calc.context")}</TableHead>
+                            <TableHead className="text-end">{t("calc.inputPerM")}</TableHead>
+                            <TableHead className="text-end">{t("calc.outputPerM")}</TableHead>
+                            <TableHead className="text-end">{t("calc.cacheHitPerM")}</TableHead>
+                            <TableHead className="text-end">{t("calc.total")}</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {rows.map((row) => (
+                            <TableRow key={row.label + row.contextK}>
+                              <TableCell>{boundaryLabel(row.label, t)}</TableCell>
+                              <TableCell className="text-end">
+                                {formatTokens(row.contextK * 1000)} {t("model.tokensUnit")}
+                              </TableCell>
+                              <TableCell className="price-figure text-end">
+                                {formatCurrency(row.prices.miss, row.displayCurrency)}
+                              </TableCell>
+                              <TableCell className="price-figure text-end">
+                                {formatCurrency(row.prices.out, row.displayCurrency)}
+                              </TableCell>
+                              <TableCell className="price-figure text-end">
+                                {formatCurrency(row.prices.hit, row.displayCurrency)}
+                              </TableCell>
+                              <TableCell className="price-figure text-end font-medium">
+                                {formatCurrency(row.metrics.totalCost, row.displayCurrency)}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </CardContent>
+                  </Card>
+                </ScrollArea>
               </div>
             </>
           ) : (
-            <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-4 p-4">
-      {modelState.status === "loading" && !isCustomKey ? (
-        <LoadingPanel label={t("calc.loadingModel")} rows={2} />
-      ) : null}
-      {modelState.status === "error" && !isCustomKey ? (
-        <ErrorPanel title={t("calc.modelLoadError")} error={modelState.error ?? new Error("Unknown error")} onRetry={modelState.retry} />
-      ) : null}
-
-      {modelState.status === "success" && !isCustomKey && modelKey && !modelState.data ? (
-        <EmptyPanel title={t("model.notFound")} action={<Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>}>
-          {t("calc.noCatalogEntry", { key: modelKey })}
-        </EmptyPanel>
-      ) : null}
-
-      {isCustomKey && !activeCustom ? (
-        <EmptyPanel
-          title={t("calc.customNotFound")}
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <Button type="button" onClick={createCustom}>{t("calc.newCustom")}</Button>
-              <Link className={buttonVariants({ variant: "outline" })} to="/models/">{t("common.browseModels")}</Link>
+            <div className="min-h-0 flex-1">
+              <ScrollArea className="h-full" contentClassName="mx-auto max-w-[1500px] space-y-4 p-4">
+                {modelState.status === "loading" && !isCustomKey ? (
+                  <LoadingPanel label={t("calc.loadingModel")} rows={2} />
+                ) : null}
+                {modelState.status === "error" && !isCustomKey ? (
+                  <ErrorPanel
+                    title={t("calc.modelLoadError")}
+                    error={modelState.error ?? new Error("Unknown error")}
+                    onRetry={modelState.retry}
+                  />
+                ) : null}
+                {modelState.status === "success" && !isCustomKey && modelKey && !modelState.data ? (
+                  <EmptyPanel
+                    title={t("model.notFound")}
+                    action={
+                      <Link className={buttonVariants({ variant: "outline" })} to="/models/">
+                        {t("common.browseModels")}
+                      </Link>
+                    }
+                  >
+                    {t("calc.noCatalogEntry", { key: modelKey })}
+                  </EmptyPanel>
+                ) : null}
+                {isCustomKey && !activeCustom ? (
+                  <EmptyPanel
+                    title={t("calc.customNotFound")}
+                    action={
+                      <div className="flex flex-wrap justify-center gap-2">
+                        <Button type="button" onClick={createCustom}>
+                          {t("calc.newCustom")}
+                        </Button>
+                        <Link className={buttonVariants({ variant: "outline" })} to="/models/">
+                          {t("common.browseModels")}
+                        </Link>
+                      </div>
+                    }
+                  >
+                    {t("calc.customNotFoundBody", { id: customId || t("calc.thisLink") })}
+                  </EmptyPanel>
+                ) : null}
+                {!libraryOpen && !activeModel && !isCustomKey && !modelKey ? (
+                  <EmptyPanel
+                    title={t("calc.chooseModel")}
+                    action={
+                      <Button type="button" onClick={() => setLibraryOpen(true)}>
+                        <LayersIcon aria-hidden="true" />
+                        {t("calc.library")}
+                      </Button>
+                    }
+                  >
+                    {t("calc.modelDesc")}
+                  </EmptyPanel>
+                ) : null}
+              </ScrollArea>
             </div>
-          }
-        >
-          {t("calc.customNotFoundBody", { id: customId || t("calc.thisLink") })}
-        </EmptyPanel>
-      ) : null}
-
-            </ScrollArea>
           )}
         </section>
       </div>
@@ -2022,7 +2323,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={htmlFor}>{label}</Label>
+      <Label htmlFor={htmlFor} className="text-xs text-muted-foreground">{label}</Label>
       {children}
     </div>
   );
@@ -2030,9 +2331,9 @@ function Field({
 
 function ReadOnlyFact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border/70 px-3 py-2">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="price-figure mt-0.5 font-medium">{value}</p>
+    <div className="rounded-lg border border-border/60 bg-background/40 px-3 py-2">
+      <p className="text-[0.65rem] text-muted-foreground">{label}</p>
+      <p className="price-figure mt-0.5 text-xs font-medium">{value}</p>
     </div>
   );
 }
@@ -2079,14 +2380,5 @@ function DraftNumberInput({
         onCommit(event.target.value);
       }}
     />
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-2 last:border-0 last:pb-0">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="price-figure text-end font-medium">{value}</span>
-    </div>
   );
 }
