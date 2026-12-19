@@ -1,10 +1,8 @@
 import { ArrowRightLeftIcon, PlusIcon, XIcon } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ModelIcon } from "@/components/model-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import type { SearchIndexRow } from "@/data/types";
 import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens } from "@/lib/format";
@@ -67,18 +65,22 @@ export function ModelComparison({
   loading,
   options,
   suggestions,
+  addControl,
   onAdd,
   onRemove,
   onPromote,
+  onFocusAdd,
 }: {
   activeModel: NormalizedModel;
   peers: NormalizedModel[];
   loading: boolean;
   options: CostOptions;
   suggestions: SearchIndexRow[];
+  addControl?: ReactNode;
   onAdd: (key: string) => void;
   onRemove: (key: string) => void;
   onPromote: (model: NormalizedModel) => void;
+  onFocusAdd?: () => void;
 }) {
   const { t } = useI18n();
   const entries: CompareEntry[] = [activeModel, ...peers].map((model, index) => ({
@@ -86,221 +88,199 @@ export function ModelComparison({
     result: calcModelCost(model, optionsForModel(model, options)),
     active: index === 0,
   }));
-  const lowestTotal = Math.min(...entries.map((entry) => entry.result.metrics.totalCost));
-  const columns = entries.length;
-
-  const metrics: Array<{
-    key: string;
-    label: string;
-    render: (entry: CompareEntry) => ReactNode;
-  }> = [
-    {
-      key: "total",
-      label: t("calc.totalPerTurn"),
-      render: (entry) => {
-        const lowest = entry.result.metrics.totalCost <= lowestTotal + 1e-12;
-        return (
-          <div className="flex flex-wrap items-center justify-end gap-1.5">
-            <span className="price-figure text-base font-semibold">
-              {formatCurrency(entry.result.metrics.totalCost, entry.result.displayCurrency)}
-            </span>
-            {lowest ? (
-              <Badge variant="secondary" className="text-[0.6rem]">
-                {t("calc.compareLowest")}
-              </Badge>
-            ) : null}
-          </div>
-        );
-      },
-    },
-    {
-      key: "input",
-      label: t("calc.inputCost"),
-      render: (entry) => formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency),
-    },
-    {
-      key: "output",
-      label: t("calc.outputCost"),
-      render: (entry) => formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency),
-    },
-    {
-      key: "mixed",
-      label: t("calc.mixedInput"),
-      render: (entry) => formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency),
-    },
-    {
-      key: "input1m",
-      label: t("calc.inputPerM"),
-      render: (entry) => formatCurrency(entry.result.money.miss, entry.result.displayCurrency),
-    },
-    {
-      key: "output1m",
-      label: t("calc.outputPerM"),
-      render: (entry) => formatCurrency(entry.result.money.out, entry.result.displayCurrency),
-    },
-    {
-      key: "cacheHit1m",
-      label: t("calc.cacheHitPerM"),
-      render: (entry) => formatCurrency(entry.result.money.hit, entry.result.displayCurrency),
-    },
-    {
-      key: "tier",
-      label: t("calc.appliedTier"),
-      render: (entry) => <span className="text-xs text-muted-foreground">{appliedTierLabel(entry.result, t)}</span>,
-    },
-    {
-      key: "maxContext",
-      label: t("calc.maxContextFact"),
-      render: (entry) =>
-        entry.model.maxContextTokens
-          ? formatTokens(entry.model.maxContextTokens) + " " + t("model.tokensUnit")
-          : "—",
-    },
-  ];
+  const totals = entries.map((entry) => entry.result.metrics.totalCost);
+  const lowestTotal = Math.min(...totals);
+  const highestTotal = Math.max(...totals);
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <CardTitle>{t("calc.compareTitle")}</CardTitle>
-            <CardDescription>{t("calc.compareDesc")}</CardDescription>
+    <section className="space-y-3" aria-label={t("calc.compareTitle")}>
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-base font-semibold tracking-tight">{t("calc.compareTitle")}</h2>
+            <Badge variant="outline" className="price-figure text-[0.65rem] font-normal text-muted-foreground">
+              {entries.length} / 4
+            </Badge>
           </div>
-          <Badge variant="outline" className="price-figure shrink-0">
-            {columns} / 4
-          </Badge>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t("calc.compareDesc")}</p>
+          {loading ? (
+            <p role="status" className="mt-1 text-xs text-muted-foreground">
+              {t("calc.compareLoading")}
+            </p>
+          ) : null}
         </div>
-        {loading ? (
-          <p role="status" className="text-xs text-muted-foreground">
-            {t("calc.compareLoading")}
-          </p>
-        ) : null}
-      </CardHeader>
-      <CardContent className="min-w-0 space-y-4">
-        <ScrollArea
-          orientation="horizontal"
-          className="w-full rounded-xl border border-border bg-background/30"
-          contentClassName="min-w-full"
-        >
-          <div
-            className="grid w-full"
-            style={{
-              gridTemplateColumns: "8.5rem repeat(" + columns + ", minmax(10.5rem, 1fr))",
-              minWidth: 8.5 + columns * 10.5 + "rem",
-            }}
-          >
-            <div className="sticky inset-inline-start-0 z-10 flex items-end border-b border-border/70 bg-card/95 px-3 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground backdrop-blur">
-              {t("calc.compareMetricLabel")}
-            </div>
-            {entries.map((entry) => (
-              <div
-                key={modelKey(entry.model)}
-                className={
-                  "min-w-0 border-b border-border/70 p-3 " +
-                  (entry.active ? "bg-brand-muted/40" : "")
-                }
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                      {entry.active ? (
-                        <Badge className="bg-brand text-brand-foreground text-[0.6rem]">
-                          {t("calc.compareActive")}
-                        </Badge>
-                      ) : null}
-                      <Badge variant="outline" className="text-[0.6rem] uppercase tracking-wide">
-                        {entry.model.kind}
+        {addControl ? <div className="w-full sm:w-80">{addControl}</div> : null}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
+        {entries.map((entry) => {
+          const total = entry.result.metrics.totalCost;
+          const lowest = total <= lowestTotal + 1e-12;
+          const barWidth =
+            highestTotal > 0 ? Math.max(6, Math.round((total / highestTotal) * 100)) : 0;
+          const barTone = lowest
+            ? "bg-brand"
+            : entry.active
+              ? "bg-foreground/45"
+              : "bg-muted-foreground/35";
+          return (
+            <article
+              key={modelKey(entry.model)}
+              className={
+                "flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition-colors " +
+                (entry.active
+                  ? "border-brand/55 bg-card shadow-[inset_0_1px_0_var(--glass-rim),0_14px_34px_-26px_var(--glass-lift)] ring-1 ring-brand/25"
+                  : "border-border/70 bg-card/55")
+              }
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {entry.active ? (
+                      <Badge className="bg-brand text-[0.6rem] text-brand-foreground">
+                        {t("calc.compareActive")}
                       </Badge>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <ModelIcon
-                        vendorId={entry.model.provider}
-                        name={entry.model.provider}
-                        size={24}
-                        decorative
-                        className="shrink-0"
-                      />
-                      <p className="line-clamp-2 text-sm font-semibold leading-snug">{entry.model.displayName}</p>
-                    </div>
-                    <p className="mt-0.5 truncate font-mono text-[0.65rem] text-muted-foreground">
-                      {entry.model.provider}/{entry.model.id}
-                    </p>
+                    ) : null}
+                    {lowest ? (
+                      <Badge variant="secondary" className="text-[0.6rem]">
+                        {t("calc.compareLowest")}
+                      </Badge>
+                    ) : null}
+                    <Badge variant="outline" className="text-[0.6rem] uppercase tracking-wide">
+                      {entry.model.kind}
+                    </Badge>
                   </div>
-                  {entry.active ? null : (
-                    <div className="flex shrink-0 items-center gap-0.5">
-                      <Button
-                        type="button"
-                        size="icon-xs"
-                        variant="ghost"
-                        title={t("calc.comparePromote", { name: entry.model.displayName })}
-                        aria-label={t("calc.comparePromote", { name: entry.model.displayName })}
-                        onClick={() => onPromote(entry.model)}
-                      >
-                        <ArrowRightLeftIcon aria-hidden="true" />
-                      </Button>
-                      <Button
-                        type="button"
-                        size="icon-xs"
-                        variant="ghost"
-                        title={t("calc.compareRemove", { name: entry.model.displayName })}
-                        aria-label={t("calc.compareRemove", { name: entry.model.displayName })}
-                        onClick={() => onRemove(modelKey(entry.model))}
-                      >
-                        <XIcon aria-hidden="true" />
-                      </Button>
+                  <div className="mt-2.5 flex items-start gap-2.5">
+                    <ModelIcon
+                      vendorId={entry.model.provider}
+                      name={entry.model.provider}
+                      size={32}
+                      decorative
+                      className="shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug">{entry.model.displayName}</h3>
+                      <p className="mt-0.5 truncate font-mono text-[0.65rem] text-muted-foreground">
+                        {entry.model.provider}/{entry.model.id}
+                      </p>
                     </div>
-                  )}
+                  </div>
+                </div>
+                {entry.active ? null : (
+                  <div className="flex shrink-0 items-center gap-0.5">
+                    <Button
+                      type="button"
+                      size="icon-xs"
+                      variant="ghost"
+                      title={t("calc.comparePromote", { name: entry.model.displayName })}
+                      aria-label={t("calc.comparePromote", { name: entry.model.displayName })}
+                      onClick={() => onPromote(entry.model)}
+                    >
+                      <ArrowRightLeftIcon aria-hidden="true" />
+                    </Button>
+                    <Button
+                      type="button"
+                      size="icon-xs"
+                      variant="ghost"
+                      title={t("calc.compareRemove", { name: entry.model.displayName })}
+                      aria-label={t("calc.compareRemove", { name: entry.model.displayName })}
+                      onClick={() => onRemove(modelKey(entry.model))}
+                    >
+                      <XIcon aria-hidden="true" />
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                  {t("calc.totalPerTurn")}
+                </p>
+                <p className="price-figure mt-0.5 text-[1.7rem] font-semibold leading-tight tracking-tight">
+                  {formatCurrency(total, entry.result.displayCurrency)}
+                </p>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted/70" aria-hidden="true">
+                  <span
+                    className={"block h-full rounded-full transition-[width] duration-300 " + barTone}
+                    style={{ width: barWidth + "%" }}
+                  />
                 </div>
               </div>
-            ))}
 
-            {metrics.map((metric) => (
-              <Fragment key={metric.key}>
-                <div className="sticky inset-inline-start-0 z-10 flex items-center border-b border-border/60 bg-card/95 px-3 py-2 text-xs text-muted-foreground backdrop-blur last:border-b-0">
-                  {metric.label}
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-border/60 pt-3 text-xs">
+                <div>
+                  <dt className="text-muted-foreground">{t("calc.inputCost")}</dt>
+                  <dd className="price-figure mt-0.5 font-medium">
+                    {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
+                  </dd>
                 </div>
-                {entries.map((entry) => (
-                  <div
-                    key={metric.key + ":" + modelKey(entry.model)}
-                    className={
-                      "flex items-center justify-end border-b border-border/60 px-3 py-2 text-end text-sm " +
-                      (entry.active ? "bg-brand-muted/20" : "")
-                    }
-                  >
-                    <span className={metric.key === "total" ? "" : "price-figure"}>{metric.render(entry)}</span>
-                  </div>
-                ))}
-              </Fragment>
-            ))}
-          </div>
-        </ScrollArea>
+                <div>
+                  <dt className="text-muted-foreground">{t("calc.outputCost")}</dt>
+                  <dd className="price-figure mt-0.5 font-medium">
+                    {formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">{t("calc.mixedInput")}</dt>
+                  <dd className="price-figure mt-0.5 font-medium">
+                    {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">{t("calc.maxContextFact")}</dt>
+                  <dd className="price-figure mt-0.5 font-medium">
+                    {entry.model.maxContextTokens
+                      ? formatTokens(entry.model.maxContextTokens) + " " + t("model.tokensUnit")
+                      : "—"}
+                  </dd>
+                </div>
+              </dl>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {peers.length === 0 ? (
-            <p className="text-xs text-muted-foreground">{t("calc.compareEmptyHint")}</p>
-          ) : null}
-          {suggestions.length > 0 ? (
-            <>
-              <span className="text-xs text-muted-foreground">{t("calc.compareSuggest")}</span>
-              {suggestions.map((suggestion) => {
-                const key = suggestion.provider + "/" + suggestion.id;
-                return (
-                  <Button
-                    key={key}
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    onClick={() => onAdd(key)}
-                  >
-                    <PlusIcon aria-hidden="true" />
-                    {suggestion.displayName}
-                  </Button>
-                );
-              })}
-            </>
-          ) : null}
+              <p className="mt-auto truncate border-t border-border/50 pt-2 text-[0.65rem] text-muted-foreground">
+                <span className="font-medium text-foreground/65">{t("calc.appliedTier")}:</span>{" "}
+                {appliedTierLabel(entry.result, t)}
+              </p>
+            </article>
+          );
+        })}
+
+        {peers.length === 0 ? (
+          <button
+            type="button"
+            onClick={onFocusAdd}
+            disabled={!onFocusAdd}
+            className="flex min-h-48 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-card/25 p-5 text-center text-muted-foreground transition-colors hover:border-brand/50 hover:bg-card/45 hover:text-foreground disabled:pointer-events-none"
+          >
+            <span className="flex size-9 items-center justify-center rounded-full border border-border bg-background">
+              <PlusIcon className="size-4" aria-hidden="true" />
+            </span>
+            <span className="text-sm font-medium text-foreground">{t("calc.compareAddSearch")}</span>
+            <span className="max-w-56 text-xs">{t("calc.compareEmptyHint")}</span>
+          </button>
+        ) : null}
+      </div>
+
+      {suggestions.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+          <span className="text-xs text-muted-foreground">{t("calc.compareSuggest")}</span>
+          {suggestions.map((suggestion) => {
+            const key = suggestion.provider + "/" + suggestion.id;
+            return (
+              <Button
+                key={key}
+                type="button"
+                size="sm"
+                variant="outline"
+                className="rounded-full bg-background/70"
+                onClick={() => onAdd(key)}
+              >
+                <PlusIcon aria-hidden="true" />
+                {suggestion.displayName}
+              </Button>
+            );
+          })}
         </div>
-      </CardContent>
-    </Card>
+      ) : null}
+    </section>
   );
 }

@@ -336,12 +336,6 @@
     box-shadow: inset 0 0 0 1px var(--brand);
   }
 
-  .icon-matrix-table .icon-cell[aria-pressed="true"]::after {
-    content: "✓";
-    margin-inline-start: 0.15rem;
-    font-size: 0.625rem;
-  }
-
   [dir="rtl"] .rtl-flip {
     transform: scaleX(-1);
   }
