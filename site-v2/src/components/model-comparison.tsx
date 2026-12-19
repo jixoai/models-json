@@ -28,12 +28,17 @@ function modeAvailable(model: NormalizedModel, mode: PricingMode | undefined): m
   return model.multiplier.enabled;
 }
 
-function optionsForModel(model: NormalizedModel, options: CostOptions): CostOptions {
+export function optionsForModel(model: NormalizedModel, options: CostOptions): CostOptions {
   const mode = modeAvailable(model, options.mode) ? options.mode : "auto";
   const timeTierId = (model.timeTiers ?? []).some((tier) => tier.id === options.timeTierId)
     ? options.timeTierId
     : undefined;
   return { ...options, mode, timeTierId };
+}
+
+export function comparisonColor(index: number): string {
+  if (index <= 0) return "var(--brand)";
+  return "var(--comparison-" + (((index - 1) % 3) + 1) + ")";
 }
 
 function appliedTierLabel(result: ModelCost, t: Translate): string {
@@ -128,10 +133,11 @@ export function ModelComparison({
           <span />
         </div>
         <ul className="divide-y divide-border/50">
-          {entries.map((entry) => {
+          {entries.map((entry, index) => {
             const total = entry.result.metrics.totalCost;
             const lowest = total <= lowestTotal + 1e-12;
             const tier = appliedTierLabel(entry.result, t);
+            const seriesColor = comparisonColor(index);
             return (
               <li
                 key={modelKey(entry.model)}
@@ -141,13 +147,19 @@ export function ModelComparison({
                   (entry.active ? " bg-brand-muted/25" : "")
                 }
               >
-                <div className="flex min-w-0 flex-1 items-start gap-2.5 xl:items-center">
+                <div className="flex min-w-0 flex-1 items-start gap-2 xl:items-center">
+                  <span
+                    className="mt-0.5 h-7 w-1 shrink-0 rounded-full xl:mt-0"
+                    style={{ backgroundColor: seriesColor }}
+                    aria-hidden="true"
+                    data-series-color={index}
+                  />
                   <ModelIcon
                     vendorId={entry.model.provider}
                     name={entry.model.provider}
                     size={24}
                     decorative
-                    className="mt-0.5 shrink-0 xl:mt-0"
+                    className="shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">

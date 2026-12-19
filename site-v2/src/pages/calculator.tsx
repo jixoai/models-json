@@ -16,7 +16,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
-import { ModelComparison } from "@/components/model-comparison";
+import { ModelComparison, comparisonColor, optionsForModel } from "@/components/model-comparison";
 import { ModelIcon } from "@/components/model-icon";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -502,6 +502,19 @@ export function ComparatorPage() {
     [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
   );
   const result = activeModel ? calcModelCost(activeModel, options) : null;
+  const curveSeries = useMemo(
+    () =>
+      activeModel
+        ? [activeModel, ...peerModels].map((model, index) => ({
+            model,
+            label: model.displayName,
+            options: optionsForModel(model, options),
+            color: comparisonColor(index),
+            active: index === 0,
+          }))
+        : [],
+    [activeModel, peerModels, options],
+  );
   const rows = activeModel && result ? tierBoundaryRows(activeModel, options) : [];
   const maxK = maxContextK(activeModel);
   const contextExceedsMax = Boolean(maxK && options.contextK > maxK);
@@ -2027,6 +2040,7 @@ export function ComparatorPage() {
                           options={options}
                           currentContextK={result.contextK}
                           currentCost={result.metrics.totalCost}
+                          series={curveSeries}
                         />
                         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/50 pt-2 text-[0.65rem] text-muted-foreground">
                           <span>

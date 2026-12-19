@@ -677,6 +677,29 @@ describe("redesigned surfaces", () => {
     expect(within(comparison).getByRole("button", { name: "Remove MiniMax-M3 from comparison" })).toBeInTheDocument();
     expect(within(comparison).getByRole("button", { name: "Use MiniMax-M3 as current model" })).toBeInTheDocument();
   });
+
+  it("draws every compared model as a distinct colored curve with a matching legend", async () => {
+    renderApp(
+      "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3&cmp=abacus%2FMiniMaxAI%2FMiniMax-M3",
+    );
+    await screen.findAllByText("Total per step");
+    const chart = await screen.findByRole("img", { name: /Single-step cost curves for/ });
+    expect(chart).toHaveAttribute("aria-label", expect.stringContaining("MiniMax-M3"));
+    expect(chart).toHaveAttribute("aria-label", expect.stringContaining("MiniMax M3 (Abacus)"));
+    const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
+    expect(lines).toHaveLength(3);
+    const colors = lines.map((line) => line.style.stroke);
+    expect(new Set(colors).size).toBe(3);
+    expect(colors).toEqual(expect.arrayContaining(["var(--brand)", "var(--comparison-1)", "var(--comparison-2)"]));
+
+    const comparison = screen.getByRole("region", { name: "Model comparison" });
+    const markers = [...comparison.querySelectorAll<HTMLElement>("[data-series-color]")];
+    expect(markers.map((marker) => marker.getAttribute("data-series-color"))).toEqual(["0", "1", "2"]);
+    expect(markers.map((marker) => marker.style.backgroundColor)).toEqual(
+      expect.arrayContaining(["var(--brand)", "var(--comparison-1)", "var(--comparison-2)"]),
+    );
+    expect(screen.getAllByText("DeepSeek V4.1 Flash").length).toBeGreaterThan(0);
+  });
 });
 
 describe("calculator custom models", () => {

@@ -2,6 +2,18 @@
    shadcn/ui; nothing here re-draws a button, card, input or table. */
 
 @layer base {
+  :root {
+    --comparison-1: #2563eb;
+    --comparison-2: #d97706;
+    --comparison-3: #db2777;
+  }
+
+  .dark {
+    --comparison-1: #60a5fa;
+    --comparison-2: #fbbf24;
+    --comparison-3: #f472b6;
+  }
+
   html {
     scroll-padding-top: 5rem;
   }
