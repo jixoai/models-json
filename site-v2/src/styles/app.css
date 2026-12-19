@@ -39,6 +39,33 @@
   ::selection {
     background: color-mix(in oklch, var(--brand) 32%, transparent);
   }
+
+  /* Native scroll surfaces outside ScrollArea (select popups, command list,
+     textareas) share the same quiet thumb as the shadcn ScrollArea. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 22%, transparent) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-color: color-mix(in oklch, var(--foreground) 22%, transparent);
+    background-clip: padding-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--foreground) 38%, transparent);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
 
 @layer components {
@@ -71,11 +98,20 @@
       transparent;
   }
 
+  .checkerboard {
+    background-color: var(--card);
+    background-image:
+      linear-gradient(45deg, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 25%, transparent 25%),
+      linear-gradient(-45deg, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 75%),
+      linear-gradient(-45deg, transparent 75%, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+
   .app-shell-pane {
     min-height: 0;
-    overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-gutter: stable;
   }
 
   .site-header {
@@ -376,7 +412,7 @@
     stroke-width: 2.5;
   }
 
-  .price-explorer .range-input::-webkit-slider-thumb {
+  .range-input::-webkit-slider-thumb {
     appearance: none;
     width: 1rem;
     height: 1rem;
@@ -386,7 +422,7 @@
     box-shadow: 0 1px 4px color-mix(in oklch, var(--foreground) 25%, transparent);
   }
 
-  .price-explorer .range-input::-moz-range-thumb {
+  .range-input::-moz-range-thumb {
     width: 1rem;
     height: 1rem;
     border-radius: 9999px;

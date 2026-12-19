@@ -1,11 +1,11 @@
 import {
   AlertTriangleIcon,
-  CalculatorIcon,
   CopyIcon,
   DownloadIcon,
   PlusIcon,
   RefreshCwIcon,
   SaveIcon,
+  ScaleIcon,
   SearchIcon,
   Trash2Icon,
   UploadIcon,
@@ -14,6 +14,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
+import { ModelComparison } from "@/components/model-comparison";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +22,9 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
@@ -198,7 +201,7 @@ interface CustomPatch {
   tiers?: CustomTierExport[];
 }
 
-export function CalculatorPage() {
+export function ComparatorPage() {
   const { t } = useI18n();
   usePageMeta(t("calc.title") + " — JixoAI Models", t("calc.description"));
 
@@ -251,6 +254,18 @@ export function CalculatorPage() {
 
   const [pickerRequested, setPickerRequested] = useState(false);
   const [pickerQuery, setPickerQuery] = useState("");
+  const [compareKeys, setCompareKeys] = useState<string[]>(() => {
+    const seen = new Set<string>();
+    const keys: string[] = [];
+    for (const raw of params.getAll("cmp")) {
+      if (!raw || raw.startsWith("custom:") || !splitKey(raw) || seen.has(raw)) continue;
+      seen.add(raw);
+      keys.push(raw);
+      if (keys.length >= 3) break;
+    }
+    return keys;
+  });
+  const [compareQuery, setCompareQuery] = useState("");
   const [importText, setImportText] = useState("");
   const [importedEntries, setImportedEntries] = useState<Array<Record<string, unknown>>>([]);
   const [importedRows, setImportedRows] = useState<SearchIndexRow[]>([]);
@@ -270,6 +285,9 @@ export function CalculatorPage() {
     const value = params.get("out");
     return value === null ? "4" : String(Math.max(0, numberOr(value, 4)));
   });
+  const [outUnit, setOutUnit] = useState<"k" | "steps">(() =>
+    params.get("unit") === "steps" ? "steps" : "k",
+  );
   const [displayCurrency, setDisplayCurrency] = useState(() =>
     params.get("cur") === "CNY" ? "CNY" : "USD",
   );
@@ -321,6 +339,44 @@ export function CalculatorPage() {
       ? "custom:" + activeCustom.id
       : ""
     : modelKey;
+
+  const peerKeys = useMemo(
+    () => compareKeys.filter((key) => key !== modelKey).slice(0, 3),
+    [compareKeys, modelKey],
+  );
+  const peerKeySignature = peerKeys.join("|");
+  const peerModelsState = useAsyncData(
+    async () => {
+      if (peerKeys.length === 0) return [] as NormalizedModel[];
+      const loaded = await Promise.all(
+        peerKeys.map(async (key) => {
+          const parts = splitKey(key);
+          if (!parts) return null;
+          try {
+            const raw = await loadModel(parts.provider, parts.id);
+            return raw ? normalizeModelConfig(raw, { custom: false }).model : null;
+          } catch {
+            return null;
+          }
+        }),
+      );
+      return loaded.filter((model): model is NormalizedModel => Boolean(model));
+    },
+    [peerKeySignature],
+  );
+  const peerModels = useMemo(() => {
+    const loaded = peerModelsState.data ?? [];
+    return peerKeys
+      .map((key) => loaded.find((model) => keyOf(model) === key))
+      .filter((model): model is NormalizedModel => Boolean(model));
+  }, [peerKeys, peerModelsState.data]);
+
+  useEffect(() => {
+    if (!modelKey) return;
+    setCompareKeys((previous) =>
+      previous.includes(modelKey) ? previous.filter((key) => key !== modelKey) : previous,
+    );
+  }, [modelKey]);
 
   useEffect(() => {
     if (!modelKey && defaultKey && !keepEmptySelectionRef.current) setModelKey(defaultKey);
@@ -470,6 +526,63 @@ export function CalculatorPage() {
     return merged;
   }, [pickerQuery, pickerSource, importedRows, metaState.data]);
 
+  const compareMatches = useMemo(() => {
+    const query = compareQuery.trim();
+    if (!query) return [] as SearchIndexRow[];
+    const catalogRows = (indexState.data?.models || []).filter((row) => {
+      const key = keyOf(row);
+      return key !== modelKey && !compareKeys.includes(key);
+    });
+    return searchNames(catalogRows, query, 5).map((entry) => entry.model);
+  }, [compareQuery, indexState.data, modelKey, compareKeys]);
+
+  const compareLabelByKey = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const model of peerModels) map.set(keyOf(model), model.displayName);
+    for (const model of indexState.data?.models || []) map.set(keyOf(model), model.displayName);
+    for (const model of metaState.data?.featured || []) map.set(keyOf(model), model.displayName);
+    for (const model of importedRows) map.set(keyOf(model), model.displayName);
+    return map;
+  }, [peerModels, indexState.data, metaState.data, importedRows]);
+
+  const compareSuggestions = useMemo(() => {
+    const featured = metaState.data?.featured || [];
+    const seen = new Set<string>([modelKey, ...compareKeys]);
+    const picks: SearchIndexRow[] = [];
+    for (const row of featured) {
+      const key = keyOf(row);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      picks.push(row);
+      if (picks.length >= 3) break;
+    }
+    return picks;
+  }, [metaState.data, modelKey, compareKeys]);
+
+  function addCompare(key: string): void {
+    if (!key || key === modelKey || compareKeys.includes(key)) return;
+    if (compareKeys.length >= 3) {
+      setStatus({ kind: "info", messages: [t("calc.compareMax")] });
+      return;
+    }
+    setCompareKeys((previous) => (previous.includes(key) ? previous : [...previous, key]));
+    setCompareQuery("");
+    setPickerRequested(true);
+  }
+
+  function removeCompare(key: string): void {
+    setCompareKeys((previous) => previous.filter((entry) => entry !== key));
+  }
+
+  function promoteModel(model: NormalizedModel): void {
+    const key = keyOf(model);
+    setModelKey(key);
+    setCustomDraft(null);
+    setCompareKeys((previous) => previous.filter((entry) => entry !== key));
+    keepEmptySelectionRef.current = false;
+    setCfgErrorNotice(null);
+  }
+
   const shareState = useMemo<ShareUrlState | null>(
     () =>
       activeModel
@@ -477,10 +590,12 @@ export function CalculatorPage() {
             model: isCustomKey && activeCustom ? "custom:" + activeCustom.id : modelKey,
             cfg: isCustomKey && activeCustom ? encodeShareConfig(activeCustom) : null,
             ...options,
+            outUnit: outUnit === "steps" ? "steps" : undefined,
+            compare: peerKeys.length > 0 ? peerKeys : undefined,
             timeTierId: timeTierId || null,
           }
         : null,
-    [activeModel, activeCustom, isCustomKey, modelKey, options, timeTierId],
+    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, peerKeys, timeTierId],
   );
   const share = useMemo(
     () =>
@@ -859,7 +974,7 @@ export function CalculatorPage() {
         <div className="min-w-0 flex-1">
           <p className="section-label">{t("calc.calculator")}</p>
           <h1 className="mt-0.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:text-xl">
-            <CalculatorIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            <ScaleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
             {t("calc.title")}
           </h1>
         </div>
@@ -890,7 +1005,7 @@ export function CalculatorPage() {
               {t("calc.dismiss")}
             </Button>
           </div>
-          <div className="app-shell-pane flex-1 space-y-3 p-3">
+          <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-3 p-3">
       {storageNotice ? (
         <Alert variant="destructive">
           <AlertTriangleIcon aria-hidden="true" />
@@ -1005,6 +1120,83 @@ export function CalculatorPage() {
               <span className="text-muted-foreground">{t("calc.pricesSuffix", { currency: activeModel.currency })}</span>
             </div>
           ) : null}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("calc.compareQueueTitle")}</CardTitle>
+          <CardDescription>{t("calc.compareQueueDesc")}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <ul className="space-y-1.5">
+            {modelKey ? (
+              <li className="flex items-center gap-2 rounded-lg border border-brand/50 bg-brand-muted/40 px-2.5 py-1.5">
+                <Badge className="shrink-0 bg-brand text-[0.6rem] text-brand-foreground">{t("calc.compareActive")}</Badge>
+                <span className="min-w-0 flex-1 truncate text-sm">{activeModel?.displayName ?? modelKey}</span>
+              </li>
+            ) : null}
+            {peerKeys.map((key) => {
+              const name = compareLabelByKey.get(key) ?? key;
+              return (
+                <li key={key} className="flex items-center gap-2 rounded-lg border border-border/70 px-2.5 py-1.5">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm">{name}</span>
+                    <span className="block truncate font-mono text-[0.6rem] text-muted-foreground">{key}</span>
+                  </span>
+                  <Button
+                    type="button"
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label={t("calc.compareRemove", { name })}
+                    onClick={() => removeCompare(key)}
+                  >
+                    <XIcon aria-hidden="true" />
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+          {peerKeys.length < 3 ? (
+            <div className="space-y-2">
+              <InputGroup>
+                <InputGroupAddon>
+                  <SearchIcon aria-hidden="true" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  type="search"
+                  aria-label={t("calc.compareAddSearch")}
+                  placeholder={t("calc.compareAddPlaceholder")}
+                  value={compareQuery}
+                  onFocus={() => setPickerRequested(true)}
+                  onChange={(event) => {
+                    setPickerRequested(true);
+                    setCompareQuery(event.target.value);
+                  }}
+                />
+              </InputGroup>
+              {compareQuery.trim() && indexState.status === "loading" ? (
+                <p role="status" className="text-xs text-muted-foreground">{t("calc.loadingIndex")}</p>
+              ) : null}
+              {compareMatches.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {compareMatches.map((entry) => {
+                    const key = keyOf(entry);
+                    return (
+                      <Button key={key} type="button" size="sm" variant="outline" onClick={() => addCompare(key)}>
+                        <PlusIcon aria-hidden="true" />
+                        {entry.displayName}
+                      </Button>
+                    );
+                  })}
+                </div>
+              ) : compareQuery.trim() && indexState.status === "success" ? (
+                <p className="text-xs text-muted-foreground">{t("calc.compareNoMatches", { query: compareQuery.trim() })}</p>
+              ) : null}
+            </div>
+          ) : (
+            <p className="text-xs text-muted-foreground">{t("calc.compareMax")}</p>
+          )}
         </CardContent>
       </Card>
 
@@ -1155,7 +1347,7 @@ export function CalculatorPage() {
         </CardContent>
       </Card>
 
-          </div>
+          </ScrollArea>
         </aside>
 
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -1226,13 +1418,14 @@ export function CalculatorPage() {
                 </button>
               </div>
 
-              <div className="grid min-h-0 flex-1 lg:grid-cols-[19rem_minmax(0,1fr)]">
+              <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] lg:grid-cols-[19rem_minmax(0,1fr)]">
                 <div
                   className={
-                    "min-h-0 space-y-3 p-3 lg:block lg:overflow-y-auto lg:border-e lg:border-border/60 " +
-                    (mobileTab === "inputs" ? "app-shell-pane flex-1 overflow-y-auto" : "hidden")
+                    "min-h-0 min-w-0 lg:block lg:border-e lg:border-border/60 " +
+                    (mobileTab === "inputs" ? "block" : "hidden")
                   }
                 >
+                  <ScrollArea className="h-full" contentClassName="space-y-3 p-3">
                   {warnings.length > 0 ? (
                     <Alert>
                       <AlertTriangleIcon aria-hidden="true" />
@@ -1258,11 +1451,68 @@ export function CalculatorPage() {
                 <Input id="context-k" type="number" min="0" step="1" value={contextK} onChange={(event) => setContextK(event.target.value)} />
               </Field>
               <Field label={t("calc.hitRate")} htmlFor="hit-rate">
-                <Input id="hit-rate" type="number" min="0" max="100" step="1" value={hitRatePct} onChange={(event) => setHitRatePct(event.target.value)} />
+                <Input id="hit-rate" type="number" min="0" max="100" step="0.1" value={hitRatePct} onChange={(event) => setHitRatePct(event.target.value)} />
               </Field>
-              <Field label={t("calc.outPerTurn")} htmlFor="out-per-turn">
-                <Input id="out-per-turn" type="number" min="0" step="1" value={outPerTurnK} onChange={(event) => setOutPerTurnK(event.target.value)} />
-              </Field>
+              <div className="col-span-2 space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Label htmlFor="out-per-turn">{t("calc.outPerStep")}</Label>
+                  <div
+                    role="group"
+                    aria-label={t("calc.outputUnitLabel")}
+                    className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={outUnit === "k"}
+                      onClick={() => setOutUnit("k")}
+                      className={
+                        "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
+                        (outUnit === "k"
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground")
+                      }
+                    >
+                      {t("calc.unitPerStep")}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={outUnit === "steps"}
+                      onClick={() => setOutUnit("steps")}
+                      className={
+                        "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
+                        (outUnit === "steps"
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground")
+                      }
+                    >
+                      {t("calc.unitStepsPerM")}
+                    </button>
+                  </div>
+                </div>
+                <Input
+                  id="out-per-turn"
+                  type="number"
+                  min="0"
+                  step={outUnit === "steps" ? "1" : "0.5"}
+                  value={
+                    outUnit === "steps"
+                      ? (() => {
+                          const k = numberValue(outPerTurnK, 0);
+                          return k > 0 ? String(Number((1000 / k).toPrecision(6))) : "0";
+                        })()
+                      : outPerTurnK
+                  }
+                  onChange={(event) => {
+                    const raw = event.target.value;
+                    if (outUnit === "steps") {
+                      const steps = Number(raw);
+                      setOutPerTurnK(Number.isFinite(steps) && steps > 0 ? String(1000 / steps) : "0");
+                    } else {
+                      setOutPerTurnK(raw);
+                    }
+                  }}
+                />
+              </div>
               <Field label={t("calc.displayCurrency")} htmlFor="currency">
                 <Select items={currencyOptions} value={displayCurrency} onValueChange={(value) => setDisplayCurrency(value || "USD")}>
                   <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="w-full">
@@ -1635,13 +1885,26 @@ export function CalculatorPage() {
             </Card>
           )}
 
+                  </ScrollArea>
                 </div>
                 <div
                   className={
-                    "min-h-0 space-y-3 p-3 lg:block lg:overflow-y-auto " +
-                    (mobileTab === "results" ? "app-shell-pane flex-1 overflow-y-auto" : "hidden")
+                    "min-h-0 min-w-0 lg:block " +
+                    (mobileTab === "results" ? "block" : "hidden")
                   }
                 >
+                  <ScrollArea className="h-full" contentClassName="space-y-3 p-3">
+          <ModelComparison
+            activeModel={activeModel}
+            peers={peerModels}
+            loading={peerModelsState.status === "loading" && peerKeys.length > 0}
+            options={options}
+            suggestions={compareSuggestions}
+            onAdd={addCompare}
+            onRemove={removeCompare}
+            onPromote={promoteModel}
+          />
+
           <div className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
             <Card>
               <CardHeader>
@@ -1707,11 +1970,12 @@ export function CalculatorPage() {
               </Table>
             </CardContent>
           </Card>
+                  </ScrollArea>
                 </div>
               </div>
             </>
           ) : (
-            <div className="app-shell-pane flex-1 space-y-4 p-4">
+            <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-4 p-4">
       {modelState.status === "loading" && !isCustomKey ? (
         <LoadingPanel label={t("calc.loadingModel")} rows={2} />
       ) : null}
@@ -1739,7 +2003,7 @@ export function CalculatorPage() {
         </EmptyPanel>
       ) : null}
 
-            </div>
+            </ScrollArea>
           )}
         </section>
       </div>

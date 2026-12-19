@@ -42,9 +42,9 @@ const ROUTES = [
   },
   {
     rel: "calculator/index.html",
-    title: "Token price calculator — JixoAI Models",
+    title: "Model price comparator — JixoAI Models",
     description:
-      "Calculate the cost of a model turn from published prices, context size, cache hit rate and output volume.",
+      "Compare models under the same assumptions using published prices, context size, cache hit rate and output per step.",
     canonical: SITE_ORIGIN + "/calculator/",
     alternates: true,
   },

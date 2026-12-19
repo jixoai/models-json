@@ -1,4 +1,4 @@
-import { AlertTriangleIcon, CalculatorIcon, ExternalLinkIcon } from "lucide-react";
+import { AlertTriangleIcon, ExternalLinkIcon, ScaleIcon } from "lucide-react";
 import { useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { ModelIcon } from "@/components/model-icon";
@@ -113,23 +113,53 @@ export function ModelPage() {
                 to={calculatorPath({ model: model.provider + "/" + model.id })}
                 className={buttonVariants({ variant: "secondary", className: "h-11 w-full sm:w-auto" })}
               >
-                <CalculatorIcon aria-hidden="true" />
+                <ScaleIcon aria-hidden="true" />
                 {t("model.calcCost")}
               </Link>
             </div>
           </div>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-3 border-t border-border/60 pt-4 lg:grid-cols-4">
-          <Fact
-            label={t("model.contextWindow")}
-            value={caps.contextWindow ? formatTokens(caps.contextWindow) + " " + t("model.tokensUnit") : "—"}
-          />
-          <Fact
-            label={t("model.maxOutput")}
-            value={caps.maxOutput ? formatTokens(caps.maxOutput) + " " + t("model.tokensUnit") : "—"}
-          />
-          <Fact label={t("model.released")} value={formatDate(caps.releaseDate)} />
-          <Fact label={t("model.knowledgeCutoff")} value={formatDate(caps.knowledgeCutoff)} />
+        <CardContent className="space-y-5 border-t border-border/60 pt-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <Fact
+              label={t("model.contextWindow")}
+              value={caps.contextWindow ? formatTokens(caps.contextWindow) + " " + t("model.tokensUnit") : "—"}
+            />
+            <Fact
+              label={t("model.maxOutput")}
+              value={caps.maxOutput ? formatTokens(caps.maxOutput) + " " + t("model.tokensUnit") : "—"}
+            />
+            <Fact label={t("model.released")} value={formatDate(caps.releaseDate)} />
+            <Fact label={t("model.knowledgeCutoff")} value={formatDate(caps.knowledgeCutoff)} />
+          </div>
+          <div className="space-y-3 rounded-xl border border-border/60 bg-background/35 p-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h2 className="text-sm font-medium">{t("model.capabilities")}</h2>
+              <p className="text-xs text-muted-foreground">{t("model.capabilitiesDesc")}</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Fact label={t("model.inputModalities")} value={(caps.modalities?.input || []).join(", ") || "—"} />
+              <Fact label={t("model.outputModalities")} value={(caps.modalities?.output || []).join(", ") || "—"} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {caps.reasoning ? <Badge variant="secondary">{t("model.reasoning")}</Badge> : null}
+              {caps.toolCall ? <Badge variant="secondary">{t("model.toolCall")}</Badge> : null}
+              {caps.structuredOutput ? <Badge variant="secondary">{t("model.structuredOutput")}</Badge> : null}
+              {caps.attachment ? <Badge variant="secondary">{t("model.attachment")}</Badge> : null}
+              {caps.temperature ? <Badge variant="secondary">{t("model.temperature")}</Badge> : null}
+              {caps.openWeights ? <Badge variant="secondary">{t("model.openWeights")}</Badge> : null}
+            </div>
+            {model.subcategories?.length ? (
+              <div>
+                <p className="text-xs text-muted-foreground">{t("model.subcategories")}</p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {model.subcategories.map((subcategory) => (
+                    <Badge key={subcategory} variant="outline">{subcategory}</Badge>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
         </CardContent>
       </Card>
 
@@ -273,62 +303,29 @@ export function ModelPage() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("model.capabilities")}</CardTitle>
-            <CardDescription>{t("model.capabilitiesDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Fact label={t("model.inputModalities")} value={(caps.modalities?.input || []).join(", ") || "—"} />
-              <Fact label={t("model.outputModalities")} value={(caps.modalities?.output || []).join(", ") || "—"} />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {caps.reasoning ? <Badge variant="secondary">{t("model.reasoning")}</Badge> : null}
-              {caps.toolCall ? <Badge variant="secondary">{t("model.toolCall")}</Badge> : null}
-              {caps.structuredOutput ? <Badge variant="secondary">{t("model.structuredOutput")}</Badge> : null}
-              {caps.attachment ? <Badge variant="secondary">{t("model.attachment")}</Badge> : null}
-              {caps.temperature ? <Badge variant="secondary">{t("model.temperature")}</Badge> : null}
-              {caps.openWeights ? <Badge variant="secondary">{t("model.openWeights")}</Badge> : null}
-            </div>
-            {model.subcategories?.length ? (
-              <div>
-                <p className="text-xs text-muted-foreground">{t("model.subcategories")}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {model.subcategories.map((subcategory) => (
-                    <Badge key={subcategory} variant="outline">{subcategory}</Badge>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("model.provenance")}</CardTitle>
-            <CardDescription>{t("model.provenanceDesc")}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2 text-sm">
-            {(model.sources || []).length === 0 ? <p className="text-muted-foreground">{t("model.noSources")}</p> : null}
-            {(model.sources || []).map((source) => {
-              const url = sourceUrls.get(source);
-              return url ? (
-                <a key={source} className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground" href={url}>
-                  {source}
-                  <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <p key={source} className="text-muted-foreground">{source}</p>
-              );
-            })}
-            {model.pricing?.source ? (
-              <p className="pt-2 text-xs text-muted-foreground">{t("model.pricingSource", { source: model.pricing.source })}</p>
-            ) : null}
-          </CardContent>
-        </Card>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("model.provenance")}</CardTitle>
+          <CardDescription>{t("model.provenanceDesc")}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-2 text-sm">
+          {(model.sources || []).length === 0 ? <p className="text-muted-foreground">{t("model.noSources")}</p> : null}
+          {(model.sources || []).map((source) => {
+            const url = sourceUrls.get(source);
+            return url ? (
+              <a key={source} className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground" href={url}>
+                {source}
+                <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <p key={source} className="text-muted-foreground">{source}</p>
+            );
+          })}
+          {model.pricing?.source ? (
+            <p className="pt-2 text-xs text-muted-foreground">{t("model.pricingSource", { source: model.pricing.source })}</p>
+          ) : null}
+        </CardContent>
+      </Card>
 
     </article>
   );

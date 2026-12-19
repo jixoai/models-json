@@ -128,6 +128,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const [contextDraft, setContextDraft] = useState(() => roundDraft(initialContextK));
   const [hitRateDraft, setHitRateDraft] = useState("98");
   const [outputDraft, setOutputDraft] = useState("4");
+  const [outputUnit, setOutputUnit] = useState<"k" | "steps">("k");
   const [displayCurrency, setDisplayCurrency] = useState<string>(
     model.currency === "CNY" ? "CNY" : "USD",
   );
@@ -144,6 +145,8 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     : Math.max(0, parseDraft(contextDraft, 0));
   const hitRatePct = clamp(parseDraft(hitRateDraft, 98), 0, 100);
   const outPerTurnK = Math.max(0, parseDraft(outputDraft, 4));
+  const stepsPerM = outPerTurnK > 0 ? 1000 / outPerTurnK : 0;
+  const stepsPerMDraft = outPerTurnK > 0 ? String(Number(stepsPerM.toPrecision(6))) : "0";
   const fxRate = normalizeFxRate(fxDraft, DEFAULT_FX_RATE);
 
   const options: CostOptions = useMemo(
@@ -485,30 +488,87 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               id="explorer-hit"
               label={t("calc.hitRate")}
               sliderLabel={t("model.sliderAria", { label: t("calc.hitRate") })}
-              display={Math.round(hitRatePct) + "%"}
+              display={
+                Number.isInteger(hitRatePct) ? hitRatePct.toFixed(0) + "%" : hitRatePct.toFixed(1) + "%"
+              }
               inputValue={hitRateDraft}
               onInputChange={setHitRateDraft}
-              inputProps={{ min: 0, max: 100, step: 1 }}
+              inputProps={{ min: 0, max: 100, step: 0.1 }}
               rangeValue={hitRatePct}
               rangeMin={0}
               rangeMax={100}
-              rangeStep={1}
-              onRangeChange={(value) => setHitRateDraft(String(Math.round(value)))}
+              rangeStep={0.1}
+              onRangeChange={(value) => setHitRateDraft(String(Math.round(value * 10) / 10))}
             />
 
             <RangeControl
               id="explorer-output"
-              label={t("calc.outPerTurn")}
-              sliderLabel={t("model.sliderAria", { label: t("calc.outPerTurn") })}
-              display={formatTokens(outPerTurnK * 1000)}
-              inputValue={outputDraft}
-              onInputChange={setOutputDraft}
-              inputProps={{ min: 0, max: 64, step: 0.5 }}
-              rangeValue={outPerTurnK}
+              label={t("calc.outPerStep")}
+              sliderLabel={t("model.sliderAria", { label: t("calc.outPerStep") })}
+              action={
+                <div
+                  role="group"
+                  aria-label={t("calc.outputUnitLabel")}
+                  className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={outputUnit === "k"}
+                    onClick={() => setOutputUnit("k")}
+                    className={
+                      "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
+                      (outputUnit === "k"
+                        ? "bg-card text-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground")
+                    }
+                  >
+                    {t("calc.unitPerStep")}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={outputUnit === "steps"}
+                    onClick={() => setOutputUnit("steps")}
+                    className={
+                      "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
+                      (outputUnit === "steps"
+                        ? "bg-card text-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground")
+                    }
+                  >
+                    {t("calc.unitStepsPerM")}
+                  </button>
+                </div>
+              }
+              display={
+                outputUnit === "steps"
+                  ? stepsPerMDraft + " " + t("calc.unitStepsPerM")
+                  : formatTokens(outPerTurnK * 1000)
+              }
+              inputValue={outputUnit === "steps" ? stepsPerMDraft : outputDraft}
+              onInputChange={(value) => {
+                if (outputUnit === "steps") {
+                  const steps = Number(value);
+                  setOutputDraft(Number.isFinite(steps) && steps > 0 ? String(1000 / steps) : "0");
+                } else {
+                  setOutputDraft(value);
+                }
+              }}
+              inputProps={{
+                min: 0,
+                max: outputUnit === "steps" ? 1000 : 64,
+                step: outputUnit === "steps" ? 1 : 0.5,
+              }}
+              rangeValue={outputUnit === "steps" ? stepsPerM : outPerTurnK}
               rangeMin={0}
-              rangeMax={64}
-              rangeStep={0.5}
-              onRangeChange={(value) => setOutputDraft(roundDraft(value))}
+              rangeMax={outputUnit === "steps" ? 1000 : 64}
+              rangeStep={outputUnit === "steps" ? 5 : 0.5}
+              onRangeChange={(value) => {
+                if (outputUnit === "steps") {
+                  setOutputDraft(value > 0 ? String(1000 / value) : "0");
+                } else {
+                  setOutputDraft(roundDraft(value));
+                }
+              }}
             />
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -616,6 +676,7 @@ function RangeControl({
   id,
   label,
   sliderLabel,
+  action,
   display,
   inputValue,
   onInputChange,
@@ -630,6 +691,7 @@ function RangeControl({
   id: string;
   label: string;
   sliderLabel: string;
+  action?: ReactNode;
   display: string;
   inputValue: string;
   onInputChange: (value: string) => void;
@@ -643,8 +705,11 @@ function RangeControl({
 }) {
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between gap-2">
-        <Label htmlFor={id}>{label}</Label>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Label htmlFor={id}>{label}</Label>
+          {action}
+        </div>
         <span className="price-figure text-xs text-muted-foreground">{display}</span>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-3">

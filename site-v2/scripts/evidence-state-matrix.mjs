@@ -71,7 +71,7 @@ const ROUTES = [
   {
     key: "calculator",
     path: "/calculator/?model=deepseek%2Fdeepseek-flash",
-    successReady: () => document.body.innerText.includes("Total per turn"),
+    successReady: () => document.body.innerText.includes("Total per step"),
     loadingPattern: "**/site-data/models/*.json",
     errorPattern: "**/site-data/models/*.json",
     errorReady: () => Boolean(document.querySelector('[role="alert"]')),

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { loadSearchIndex } from "@/data/catalog";
 import type { SearchIndexRow } from "@/data/types";
@@ -792,31 +793,37 @@ export function BrowsePage() {
           {groups.length > 0 ? (
             <div
               ref={navRef}
-              className="glass-panel sticky top-[4.5rem] z-30 -mx-1 flex items-center gap-1.5 overflow-x-auto rounded-xl px-2 py-1.5 md:top-[5rem]"
+              className="glass-panel sticky top-[4.5rem] z-30 -mx-1 rounded-xl px-2 py-1.5 md:top-[5rem]"
               role="navigation"
               aria-label={t("browse.jumpTo")}
             >
-              {groups.map((group) => {
-                const active = group.id === activeGroup;
-                return (
-                  <button
-                    key={group.id}
-                    type="button"
-                    data-group={group.id}
-                    onClick={() => jumpTo(group.id)}
-                    aria-current={active ? "true" : undefined}
-                    className={
-                      "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors " +
-                      (active
-                        ? "bg-brand-muted text-foreground ring-1 ring-brand/40"
-                        : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")
-                    }
-                  >
-                    <span className="max-w-40 truncate">{group.label}</span>
-                    <span className="font-mono text-[0.65rem] opacity-70">{formatCount(group.rows.length, locale)}</span>
-                  </button>
-                );
-              })}
+              <ScrollArea
+                orientation="horizontal"
+                className="w-full"
+                contentClassName="flex items-center gap-1.5"
+              >
+                {groups.map((group) => {
+                  const active = group.id === activeGroup;
+                  return (
+                    <button
+                      key={group.id}
+                      type="button"
+                      data-group={group.id}
+                      onClick={() => jumpTo(group.id)}
+                      aria-current={active ? "true" : undefined}
+                      className={
+                        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors " +
+                        (active
+                          ? "bg-brand-muted text-foreground ring-1 ring-brand/40"
+                          : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")
+                      }
+                    >
+                      <span className="max-w-40 truncate">{group.label}</span>
+                      <span className="font-mono text-[0.65rem] opacity-70">{formatCount(group.rows.length, locale)}</span>
+                    </button>
+                  );
+                })}
+              </ScrollArea>
             </div>
           ) : null}
 
