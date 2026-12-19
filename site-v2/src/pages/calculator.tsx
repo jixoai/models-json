@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
 import { ModelComparison } from "@/components/model-comparison";
+import { ModelIcon } from "@/components/model-icon";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -1756,10 +1757,13 @@ export function ComparatorPage() {
                   (mobileTab === "inputs" ? "block" : "hidden lg:block")
                 }
               >
-                <div className="mx-auto max-w-[1500px] px-4 py-3">
-                  <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
-                    <div className="space-y-1">
-                      <Label htmlFor="context-k" className="text-[0.7rem] text-muted-foreground">
+                <div className="mx-auto max-w-[1500px] px-4 py-2">
+                  <div className="grid grid-cols-2 gap-x-2.5 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="context-k"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
                         {t("calc.contextK")}
                       </Label>
                       <Input
@@ -1769,11 +1773,14 @@ export function ComparatorPage() {
                         step="1"
                         value={contextK}
                         onChange={(event) => setContextK(event.target.value)}
-                        className="price-figure h-9 w-28"
+                        className="price-figure h-8 w-16 shrink-0 px-2"
                       />
                     </div>
-                    <div className="space-y-1">
-                      <Label htmlFor="hit-rate" className="text-[0.7rem] text-muted-foreground">
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="hit-rate"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
                         {t("calc.hitRate")}
                       </Label>
                       <Input
@@ -1784,46 +1791,47 @@ export function ComparatorPage() {
                         step="0.1"
                         value={hitRatePct}
                         onChange={(event) => setHitRatePct(event.target.value)}
-                        className="price-figure h-9 w-24"
+                        className="price-figure h-8 w-16 shrink-0 px-2"
                       />
                     </div>
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Label htmlFor="out-per-turn" className="text-[0.7rem] text-muted-foreground">
-                          {t("calc.outPerStep")}
-                        </Label>
-                        <div
-                          role="group"
-                          aria-label={t("calc.outputUnitLabel")}
-                          className="inline-flex rounded-lg border border-border bg-muted/35 p-0.5"
+                    <div className="col-span-2 flex flex-wrap items-center gap-1.5 sm:col-auto sm:flex-nowrap">
+                      <Label
+                        htmlFor="out-per-turn"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.outPerStep")}
+                      </Label>
+                      <div
+                        role="group"
+                        aria-label={t("calc.outputUnitLabel")}
+                        className="inline-flex rounded-lg border border-border bg-muted/35 p-0.5"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={outUnit === "k"}
+                          onClick={() => setOutUnit("k")}
+                          className={
+                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            (outUnit === "k"
+                              ? "bg-card text-foreground shadow-sm"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
                         >
-                          <button
-                            type="button"
-                            aria-pressed={outUnit === "k"}
-                            onClick={() => setOutUnit("k")}
-                            className={
-                              "h-5 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
-                              (outUnit === "k"
-                                ? "bg-card text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground")
-                            }
-                          >
-                            {t("calc.unitPerStep")}
-                          </button>
-                          <button
-                            type="button"
-                            aria-pressed={outUnit === "steps"}
-                            onClick={() => setOutUnit("steps")}
-                            className={
-                              "h-5 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
-                              (outUnit === "steps"
-                                ? "bg-card text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground")
-                            }
-                          >
-                            {t("calc.unitStepsPerM")}
-                          </button>
-                        </div>
+                          {t("calc.unitPerStep")}
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={outUnit === "steps"}
+                          onClick={() => setOutUnit("steps")}
+                          className={
+                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            (outUnit === "steps"
+                              ? "bg-card text-foreground shadow-sm"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          {t("calc.unitStepsPerM")}
+                        </button>
                       </div>
                       <Input
                         id="out-per-turn"
@@ -1847,11 +1855,14 @@ export function ComparatorPage() {
                             setOutPerTurnK(raw);
                           }
                         }}
-                        className="price-figure h-9 w-28"
+                        className="price-figure h-8 w-16 shrink-0 px-2"
                       />
                     </div>
-                    <div className="space-y-1">
-                      <Label htmlFor="currency" className="text-[0.7rem] text-muted-foreground">
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="currency"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
                         {t("calc.displayCurrency")}
                       </Label>
                       <Select
@@ -1859,7 +1870,7 @@ export function ComparatorPage() {
                         value={displayCurrency}
                         onValueChange={(value) => setDisplayCurrency(value || "USD")}
                       >
-                        <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-9 w-28">
+                        <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-8 w-[4.5rem]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -1872,8 +1883,11 @@ export function ComparatorPage() {
                       </Select>
                     </div>
                     {displayCurrency === "CNY" ? (
-                      <div className="space-y-1">
-                        <Label htmlFor="fx-rate" className="text-[0.7rem] text-muted-foreground">
+                      <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                        <Label
+                          htmlFor="fx-rate"
+                          className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        >
                           {t("model.fxRate")}
                         </Label>
                         <Input
@@ -1883,13 +1897,16 @@ export function ComparatorPage() {
                           step="0.01"
                           value={fxRate}
                           onChange={(event) => setFxRate(event.target.value)}
-                          className="price-figure h-9 w-24"
+                          className="price-figure h-8 w-16 shrink-0 px-2"
                         />
                       </div>
                     ) : null}
-                    <div className="ms-auto flex flex-wrap items-end gap-3">
-                      <div className="space-y-1">
-                        <Label htmlFor="pricing-mode" className="text-[0.7rem] text-muted-foreground">
+                    <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-auto sm:ms-auto sm:flex-nowrap">
+                      <div className="flex items-center gap-1.5">
+                        <Label
+                          htmlFor="pricing-mode"
+                          className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        >
                           {t("calc.pricingMode")}
                         </Label>
                         <Select
@@ -1897,7 +1914,11 @@ export function ComparatorPage() {
                           value={mode}
                           onValueChange={(value) => setMode((value || "auto") as PricingMode)}
                         >
-                          <SelectTrigger id="pricing-mode" aria-label={t("calc.pricingMode")} className="h-9 w-32">
+                          <SelectTrigger
+                            id="pricing-mode"
+                            aria-label={t("calc.pricingMode")}
+                            className="h-8 w-24"
+                          >
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -1910,8 +1931,11 @@ export function ComparatorPage() {
                         </Select>
                       </div>
                       {timeTierOptions.length > 0 ? (
-                        <div className="space-y-1">
-                          <Label htmlFor="time-tier" className="text-[0.7rem] text-muted-foreground">
+                        <div className="flex items-center gap-1.5">
+                          <Label
+                            htmlFor="time-tier"
+                            className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                          >
                             {t("calc.timeOfDay")}
                           </Label>
                           <Select
@@ -1922,7 +1946,7 @@ export function ComparatorPage() {
                             <SelectTrigger
                               id="time-tier"
                               aria-label={t("calc.timeOfDay")}
-                              className="h-9 w-40"
+                              className="h-8 w-40"
                             >
                               <SelectValue />
                             </SelectTrigger>
@@ -1942,7 +1966,7 @@ export function ComparatorPage() {
               </div>
 
               <div className={"min-h-0 flex-1 " + (mobileTab === "results" ? "block" : "hidden lg:block")}>
-                <ScrollArea className="h-full" contentClassName="mx-auto max-w-[1500px] space-y-4 p-4">
+                <ScrollArea className="h-full" contentClassName="mx-auto max-w-[1500px] space-y-3 p-4">
                   {warnings.length > 0 ? (
                     <details className="group rounded-xl border border-border/60 bg-muted/25 text-xs leading-relaxed text-muted-foreground">
                       <summary className="flex cursor-pointer list-none items-start gap-2 px-3 py-2 [&::-webkit-details-marker]:hidden">
@@ -1965,126 +1989,204 @@ export function ComparatorPage() {
                     </details>
                   ) : null}
 
-                  <ModelComparison
-                    activeModel={activeModel}
-                    peers={peerModels}
-                    loading={peerModelsState.status === "loading" && peerKeys.length > 0}
-                    options={options}
-                    suggestions={compareSuggestions}
-                    onAdd={addCompare}
-                    onRemove={removeCompare}
-                    onPromote={promoteModel}
-                    onFocusAdd={() => compareInputRef.current?.focus()}
-                    addControl={
-                      <div className="relative">
-                        <InputGroup className="h-9 rounded-xl bg-background/85">
-                          <InputGroupAddon>
-                            <SearchIcon aria-hidden="true" />
-                          </InputGroupAddon>
-                          <InputGroupInput
-                            ref={compareInputRef}
-                            type="search"
-                            aria-label={t("calc.compareAddSearch")}
-                            placeholder={t("calc.compareAddPlaceholder")}
-                            value={compareQuery}
-                            onFocus={() => setPickerRequested(true)}
-                            onChange={(event) => {
-                              setPickerRequested(true);
-                              setCompareQuery(event.target.value);
-                            }}
-                          />
-                        </InputGroup>
-                        {compareQuery.trim() ? (
-                          <div className="absolute inset-x-0 top-full z-20 mt-1.5 rounded-xl border border-border/80 bg-popover p-1.5 shadow-xl">
-                            {indexState.status === "loading" ? (
-                              <p role="status" className="px-2 py-1.5 text-xs text-muted-foreground">
-                                {t("calc.loadingIndex")}
-                              </p>
-                            ) : null}
-                            {compareMatches.length > 0 ? (
-                              <ScrollArea className="max-h-60" contentClassName="space-y-0.5">
-                                {compareMatches.map((entry) => {
-                                  const key = keyOf(entry);
-                                  return (
-                                    <button
-                                      key={key}
-                                      type="button"
-                                      aria-label={t("calc.compareAddOption", { name: entry.displayName })}
-                                      onClick={() => addCompare(key)}
-                                      className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm transition-colors hover:bg-muted/60"
-                                    >
-                                      <PlusIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                                      <span className="min-w-0 flex-1 truncate">{entry.displayName}</span>
-                                      <span
-                                        className="shrink-0 font-mono text-[0.6rem] text-muted-foreground"
-                                        aria-hidden="true"
-                                      >
-                                        {entry.kind}
-                                      </span>
-                                    </button>
-                                  );
-                                })}
-                              </ScrollArea>
-                            ) : null}
-                            {compareQuery.trim() &&
-                            indexState.status === "success" &&
-                            compareMatches.length === 0 ? (
-                              <p className="px-2 py-1.5 text-xs text-muted-foreground">
-                                {t("calc.compareNoMatches", { query: compareQuery.trim() })}
-                              </p>
-                            ) : null}
-                            {indexState.status === "error" ? (
-                              <p className="px-2 py-1.5 text-xs text-destructive">{t("calc.indexError")}</p>
-                            ) : null}
+                  <div className="grid gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+                    <Card className="flex min-w-0 flex-col border-border/60 bg-card/60 shadow-none">
+                      <CardHeader className="pb-1">
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <CardTitle className="text-sm">{t("calc.costCurve")}</CardTitle>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-7 max-w-full rounded-lg px-2 text-xs font-normal"
+                              onClick={() => setLibraryOpen(true)}
+                              title={t("calc.model")}
+                              aria-label={t("calc.model") + ": " + activeModel.displayName}
+                            >
+                              <ModelIcon
+                                vendorId={activeModel.provider}
+                                name={activeModel.provider}
+                                size={20}
+                                decorative
+                                className="shrink-0"
+                              />
+                              <span className="truncate">{activeModel.displayName}</span>
+                              <ChevronDownIcon
+                                className="size-3.5 shrink-0 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                            </Button>
                           </div>
-                        ) : null}
-                      </div>
-                    }
-                  />
-
-                  <div className="grid gap-4 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)]">
-                    <Card className="border-border/60 bg-card/60 shadow-none">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-sm">{t("calc.costCurve")}</CardTitle>
-                        <CardDescription className="text-xs">{t("calc.curveDesc")}</CardDescription>
+                          <CardDescription className="text-xs">{t("calc.curveDesc")}</CardDescription>
+                        </div>
                       </CardHeader>
-                      <CardContent>
+                      <CardContent className="min-w-0 flex-1 space-y-2 pt-1">
                         <CostCurve
                           model={activeModel}
                           options={options}
                           currentContextK={result.contextK}
                           currentCost={result.metrics.totalCost}
                         />
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/50 pt-2 text-[0.65rem] text-muted-foreground">
+                          <span>
+                            {t("calc.context")}: {formatTokens(result.contextK * 1000)} {t("model.tokensUnit")}
+                          </span>
+                          <span className="min-w-0 truncate" title={appliedTierLabel(result, t)}>
+                            {t("calc.appliedTier")}: {appliedTierLabel(result, t)}
+                          </span>
+                        </div>
                       </CardContent>
                     </Card>
 
-                    <Card className="border-border/60 bg-card/60 shadow-none">
+                    <Card className="min-w-0 border-border/60 bg-card/60 shadow-none">
                       <CardHeader className="pb-2">
-                        <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
-                        <CardDescription className="text-xs">{t("calc.effectivePricesDesc")}</CardDescription>
-                      </CardHeader>
-                      <CardContent className="grid grid-cols-2 gap-2 text-sm">
-                        {[
-                          [t("calc.cacheHit"), formatCurrency(result.money.hit, result.displayCurrency)],
-                          [t("calc.inputMiss"), formatCurrency(result.money.miss, result.displayCurrency)],
-                          [t("calc.output"), formatCurrency(result.money.out, result.displayCurrency)],
-                          [t("calc.per1mEquivalent"), formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)],
-                          [t("calc.effectiveHitRate"), (result.metrics.hitRate * 100).toFixed(0) + "%"],
-                          [t("calc.appliedTier"), appliedTierLabel(result, t)],
-                        ].map(([label, value]) => (
-                          <div
-                            key={label}
-                            className="min-w-0 rounded-xl border border-border/60 bg-background/35 px-3 py-2"
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
+                            <CardDescription className="mt-0.5 text-xs">
+                              {t("calc.effectivePricesDesc")}
+                            </CardDescription>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className="shrink-0 text-[0.6rem] uppercase tracking-wide"
                           >
-                            <p className="truncate text-[0.65rem] text-muted-foreground">{label}</p>
-                            <p className="price-figure mt-0.5 truncate font-medium" title={value}>
-                              {value}
+                            {activeModel.kind}
+                          </Badge>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="flex flex-wrap items-end justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2">
+                          <div className="min-w-0">
+                            <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                              {t("calc.totalPerTurn")}
+                            </p>
+                            <p className="price-figure mt-0.5 text-2xl font-semibold leading-tight tracking-tight">
+                              {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
                             </p>
                           </div>
-                        ))}
+                          <p
+                            className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
+                            title={appliedTierLabel(result, t)}
+                          >
+                            {appliedTierLabel(result, t)}
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          {[
+                            [t("calc.inputCost"), formatCurrency(result.metrics.inputCost, result.displayCurrency)],
+                            [t("calc.outputCost"), formatCurrency(result.metrics.outputCost, result.displayCurrency)],
+                            [t("calc.cacheHit"), formatCurrency(result.money.hit, result.displayCurrency)],
+                            [t("calc.inputMiss"), formatCurrency(result.money.miss, result.displayCurrency)],
+                            [t("calc.output"), formatCurrency(result.money.out, result.displayCurrency)],
+                            [t("calc.per1mEquivalent"), formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)],
+                            [t("calc.effectiveHitRate"), (result.metrics.hitRate * 100).toFixed(0) + "%"],
+                            [
+                              t("calc.maxContextFact"),
+                              activeModel.maxContextTokens
+                                ? formatTokens(activeModel.maxContextTokens) + " " + t("model.tokensUnit")
+                                : "—",
+                            ],
+                          ].map(([label, value]) => (
+                            <div
+                              key={label}
+                              className="min-w-0 rounded-lg border border-border/60 bg-background/35 px-2.5 py-1.5"
+                            >
+                              <p className="truncate text-[0.62rem] text-muted-foreground">{label}</p>
+                              <p className="price-figure mt-0.5 truncate text-xs font-medium" title={value}>
+                                {value}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
                       </CardContent>
                     </Card>
                   </div>
+
+                  <Card className="border-border/60 bg-card/60 shadow-none">
+                    <CardContent className="p-3 sm:p-4">
+                      <ModelComparison
+                        activeModel={activeModel}
+                        peers={peerModels}
+                        loading={peerModelsState.status === "loading" && peerKeys.length > 0}
+                        options={options}
+                        suggestions={compareSuggestions}
+                        onAdd={addCompare}
+                        onRemove={removeCompare}
+                        onPromote={promoteModel}
+                        onFocusAdd={() => compareInputRef.current?.focus()}
+                        addControl={
+                          <div className="relative">
+                            <InputGroup className="h-9 rounded-xl bg-background/85">
+                              <InputGroupAddon>
+                                <SearchIcon aria-hidden="true" />
+                              </InputGroupAddon>
+                              <InputGroupInput
+                                ref={compareInputRef}
+                                type="search"
+                                aria-label={t("calc.compareAddSearch")}
+                                placeholder={t("calc.compareAddPlaceholder")}
+                                value={compareQuery}
+                                onFocus={() => setPickerRequested(true)}
+                                onChange={(event) => {
+                                  setPickerRequested(true);
+                                  setCompareQuery(event.target.value);
+                                }}
+                              />
+                            </InputGroup>
+                            {compareQuery.trim() ? (
+                              <div className="absolute inset-x-0 top-full z-20 mt-1.5 rounded-xl border border-border/80 bg-popover p-1.5 shadow-xl">
+                                {indexState.status === "loading" ? (
+                                  <p role="status" className="px-2 py-1.5 text-xs text-muted-foreground">
+                                    {t("calc.loadingIndex")}
+                                  </p>
+                                ) : null}
+                                {compareMatches.length > 0 ? (
+                                  <ScrollArea className="max-h-60" contentClassName="space-y-0.5">
+                                    {compareMatches.map((entry) => {
+                                      const key = keyOf(entry);
+                                      return (
+                                        <button
+                                          key={key}
+                                          type="button"
+                                          aria-label={t("calc.compareAddOption", { name: entry.displayName })}
+                                          onClick={() => addCompare(key)}
+                                          className="flex min-h-9 w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm transition-colors hover:bg-muted/60"
+                                        >
+                                          <PlusIcon
+                                            className="size-3.5 shrink-0 text-muted-foreground"
+                                            aria-hidden="true"
+                                          />
+                                          <span className="min-w-0 flex-1 truncate">{entry.displayName}</span>
+                                          <span
+                                            className="shrink-0 font-mono text-[0.6rem] text-muted-foreground"
+                                            aria-hidden="true"
+                                          >
+                                            {entry.kind}
+                                          </span>
+                                        </button>
+                                      );
+                                    })}
+                                  </ScrollArea>
+                                ) : null}
+                                {compareQuery.trim() &&
+                                indexState.status === "success" &&
+                                compareMatches.length === 0 ? (
+                                  <p className="px-2 py-1.5 text-xs text-muted-foreground">
+                                    {t("calc.compareNoMatches", { query: compareQuery.trim() })}
+                                  </p>
+                                ) : null}
+                                {indexState.status === "error" ? (
+                                  <p className="px-2 py-1.5 text-xs text-destructive">{t("calc.indexError")}</p>
+                                ) : null}
+                              </div>
+                            ) : null}
+                          </div>
+                        }
+                      />
+                    </CardContent>
+                  </Card>
 
                   <Card className="border-border/60 bg-card/60 shadow-none">
                     <CardHeader className="pb-2">

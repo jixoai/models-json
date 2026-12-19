@@ -59,6 +59,9 @@ function modelKey(model: NormalizedModel): string {
   return model.provider + "/" + model.id;
 }
 
+const XL_GRID =
+  "xl:grid-cols-[minmax(0,2.1fr)_minmax(5.5rem,0.7fr)_repeat(3,minmax(0,0.65fr))_minmax(0,0.9fr)_4.5rem]";
+
 export function ModelComparison({
   activeModel,
   peers,
@@ -90,84 +93,118 @@ export function ModelComparison({
   }));
   const totals = entries.map((entry) => entry.result.metrics.totalCost);
   const lowestTotal = Math.min(...totals);
-  const highestTotal = Math.max(...totals);
 
   return (
-    <section className="space-y-3" aria-label={t("calc.compareTitle")}>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base font-semibold tracking-tight">{t("calc.compareTitle")}</h2>
-            <Badge variant="outline" className="price-figure text-[0.65rem] font-normal text-muted-foreground">
-              {entries.length} / 4
-            </Badge>
-          </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">{t("calc.compareDesc")}</p>
+    <section className="min-w-0 space-y-2" aria-label={t("calc.compareTitle")}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <h2 className="text-sm font-semibold tracking-tight">{t("calc.compareTitle")}</h2>
+          <Badge variant="outline" className="price-figure text-[0.6rem] font-normal text-muted-foreground">
+            {entries.length} / 4
+          </Badge>
+          <span className="hidden text-xs text-muted-foreground lg:inline">{t("calc.compareDesc")}</span>
           {loading ? (
-            <p role="status" className="mt-1 text-xs text-muted-foreground">
+            <span role="status" className="text-xs text-muted-foreground">
               {t("calc.compareLoading")}
-            </p>
+            </span>
           ) : null}
         </div>
-        {addControl ? <div className="w-full sm:w-80">{addControl}</div> : null}
+        {addControl ? <div className="ms-auto w-full sm:w-72">{addControl}</div> : null}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
-        {entries.map((entry) => {
-          const total = entry.result.metrics.totalCost;
-          const lowest = total <= lowestTotal + 1e-12;
-          const barWidth =
-            highestTotal > 0 ? Math.max(6, Math.round((total / highestTotal) * 100)) : 0;
-          const barTone = lowest
-            ? "bg-brand"
-            : entry.active
-              ? "bg-foreground/45"
-              : "bg-muted-foreground/35";
-          return (
-            <article
-              key={modelKey(entry.model)}
-              className={
-                "flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition-colors " +
-                (entry.active
-                  ? "border-brand/55 bg-card shadow-[inset_0_1px_0_var(--glass-rim),0_14px_34px_-26px_var(--glass-lift)] ring-1 ring-brand/25"
-                  : "border-border/70 bg-card/55")
-              }
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {entry.active ? (
-                      <Badge className="bg-brand text-[0.6rem] text-brand-foreground">
-                        {t("calc.compareActive")}
-                      </Badge>
-                    ) : null}
-                    {lowest ? (
-                      <Badge variant="secondary" className="text-[0.6rem]">
-                        {t("calc.compareLowest")}
-                      </Badge>
-                    ) : null}
-                    <Badge variant="outline" className="text-[0.6rem] uppercase tracking-wide">
-                      {entry.model.kind}
-                    </Badge>
-                  </div>
-                  <div className="mt-2.5 flex items-start gap-2.5">
-                    <ModelIcon
-                      vendorId={entry.model.provider}
-                      name={entry.model.provider}
-                      size={32}
-                      decorative
-                      className="shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="line-clamp-2 text-sm font-semibold leading-snug">{entry.model.displayName}</h3>
-                      <p className="mt-0.5 truncate font-mono text-[0.65rem] text-muted-foreground">
-                        {entry.model.provider}/{entry.model.id}
-                      </p>
+      <div className="overflow-hidden rounded-xl border border-border/60 bg-background/30">
+        <div
+          className={
+            "hidden items-center gap-3 border-b border-border/50 px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.06em] text-muted-foreground xl:grid " +
+            XL_GRID
+          }
+        >
+          <span>{t("calc.model")}</span>
+          <span className="text-end">{t("calc.totalPerTurn")}</span>
+          <span className="text-end">{t("calc.inputCost")}</span>
+          <span className="text-end">{t("calc.outputCost")}</span>
+          <span className="text-end">{t("calc.mixedInput")}</span>
+          <span className="text-end">{t("calc.appliedTier")}</span>
+          <span />
+        </div>
+        <ul className="divide-y divide-border/50">
+          {entries.map((entry) => {
+            const total = entry.result.metrics.totalCost;
+            const lowest = total <= lowestTotal + 1e-12;
+            const tier = appliedTierLabel(entry.result, t);
+            return (
+              <li
+                key={modelKey(entry.model)}
+                className={
+                  "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 xl:grid xl:items-center xl:gap-3 xl:py-2 " +
+                  XL_GRID +
+                  (entry.active ? " bg-brand-muted/25" : "")
+                }
+              >
+                <div className="flex min-w-0 flex-1 items-start gap-2.5 xl:items-center">
+                  <ModelIcon
+                    vendorId={entry.model.provider}
+                    name={entry.model.provider}
+                    size={24}
+                    decorative
+                    className="mt-0.5 shrink-0 xl:mt-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                      <span className="break-words text-sm font-medium xl:truncate">
+                        {entry.model.displayName}
+                      </span>
+                      {entry.active ? (
+                        <Badge className="h-5 shrink-0 bg-brand px-1.5 text-[0.55rem] text-brand-foreground">
+                          {t("calc.compareActive")}
+                        </Badge>
+                      ) : null}
+                      {lowest ? (
+                        <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[0.55rem]">
+                          {t("calc.compareLowest")}
+                        </Badge>
+                      ) : null}
                     </div>
+                    <p className="truncate font-mono text-[0.62rem] text-muted-foreground">
+                      {entry.model.provider}/{entry.model.id}
+                    </p>
+                    <p className="mt-1 text-[0.62rem] leading-relaxed text-muted-foreground xl:hidden">
+                      {t("calc.inputCost")} {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
+                      {" · "}
+                      {t("calc.outputCost")} {formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency)}
+                      {" · "}
+                      {t("calc.mixedInput")} {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
+                      {" · "}
+                      {tier}
+                    </p>
                   </div>
                 </div>
+
+                <div className="flex shrink-0 flex-col items-end xl:block xl:text-end">
+                  <span className="block text-[0.55rem] uppercase tracking-wide text-muted-foreground xl:hidden">
+                    {t("calc.totalPerTurn")}
+                  </span>
+                  <span className="price-figure text-sm font-semibold xl:text-base">
+                    {formatCurrency(total, entry.result.displayCurrency)}
+                  </span>
+                </div>
+                <div className="price-figure hidden text-end text-xs xl:block">
+                  {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
+                </div>
+                <div className="price-figure hidden text-end text-xs xl:block">
+                  {formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency)}
+                </div>
+                <div className="price-figure hidden text-end text-xs xl:block">
+                  {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
+                </div>
+                <div
+                  className="hidden min-w-0 text-end text-[0.65rem] text-muted-foreground xl:block"
+                  title={tier}
+                >
+                  <span className="block truncate">{tier}</span>
+                </div>
                 {entry.active ? null : (
-                  <div className="flex shrink-0 items-center gap-0.5">
+                  <div className="flex shrink-0 items-center justify-end gap-0.5">
                     <Button
                       type="button"
                       size="icon-xs"
@@ -190,79 +227,29 @@ export function ModelComparison({
                     </Button>
                   </div>
                 )}
-              </div>
-
-              <div>
-                <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                  {t("calc.totalPerTurn")}
-                </p>
-                <p className="price-figure mt-0.5 text-[1.7rem] font-semibold leading-tight tracking-tight">
-                  {formatCurrency(total, entry.result.displayCurrency)}
-                </p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted/70" aria-hidden="true">
-                  <span
-                    className={"block h-full rounded-full transition-[width] duration-300 " + barTone}
-                    style={{ width: barWidth + "%" }}
-                  />
-                </div>
-              </div>
-
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-border/60 pt-3 text-xs">
-                <div>
-                  <dt className="text-muted-foreground">{t("calc.inputCost")}</dt>
-                  <dd className="price-figure mt-0.5 font-medium">
-                    {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">{t("calc.outputCost")}</dt>
-                  <dd className="price-figure mt-0.5 font-medium">
-                    {formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">{t("calc.mixedInput")}</dt>
-                  <dd className="price-figure mt-0.5 font-medium">
-                    {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">{t("calc.maxContextFact")}</dt>
-                  <dd className="price-figure mt-0.5 font-medium">
-                    {entry.model.maxContextTokens
-                      ? formatTokens(entry.model.maxContextTokens) + " " + t("model.tokensUnit")
-                      : "—"}
-                  </dd>
-                </div>
-              </dl>
-
-              <p className="mt-auto truncate border-t border-border/50 pt-2 text-[0.65rem] text-muted-foreground">
-                <span className="font-medium text-foreground/65">{t("calc.appliedTier")}:</span>{" "}
-                {appliedTierLabel(entry.result, t)}
-              </p>
-            </article>
-          );
-        })}
-
-        {peers.length === 0 ? (
-          <button
-            type="button"
-            onClick={onFocusAdd}
-            disabled={!onFocusAdd}
-            className="flex min-h-48 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-card/25 p-5 text-center text-muted-foreground transition-colors hover:border-brand/50 hover:bg-card/45 hover:text-foreground disabled:pointer-events-none"
-          >
-            <span className="flex size-9 items-center justify-center rounded-full border border-border bg-background">
-              <PlusIcon className="size-4" aria-hidden="true" />
-            </span>
-            <span className="text-sm font-medium text-foreground">{t("calc.compareAddSearch")}</span>
-            <span className="max-w-56 text-xs">{t("calc.compareEmptyHint")}</span>
-          </button>
-        ) : null}
+              </li>
+            );
+          })}
+          {peers.length === 0 ? (
+            <li className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs text-muted-foreground">
+              <span>{t("calc.compareEmptyHint")}</span>
+              {onFocusAdd ? (
+                <button
+                  type="button"
+                  onClick={onFocusAdd}
+                  className="font-medium text-foreground underline-offset-2 hover:underline"
+                >
+                  {t("calc.compareAddSearch")}
+                </button>
+              ) : null}
+            </li>
+          ) : null}
+        </ul>
       </div>
 
       {suggestions.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-2 pt-0.5">
-          <span className="text-xs text-muted-foreground">{t("calc.compareSuggest")}</span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[0.65rem] text-muted-foreground">{t("calc.compareSuggest")}</span>
           {suggestions.map((suggestion) => {
             const key = suggestion.provider + "/" + suggestion.id;
             return (
@@ -271,7 +258,7 @@ export function ModelComparison({
                 type="button"
                 size="sm"
                 variant="outline"
-                className="rounded-full bg-background/70"
+                className="h-7 rounded-full bg-background/55 px-2.5 text-[0.7rem]"
                 onClick={() => onAdd(key)}
               >
                 <PlusIcon aria-hidden="true" />
