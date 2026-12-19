@@ -256,6 +256,15 @@ export const testMeta: CatalogMeta = {
     { id: "openrouter-models-json", url: "https://example.com/openrouter.json", status: "available" },
   ],
   featured: testSearchRows.slice(0, 3),
+  release: {
+    updatedAt: "2026-12-19T00:08:02+08:00",
+    assets: [
+      { name: "models.json", bytes: 607888 },
+      { name: "models.lite.json", bytes: 114198 },
+      { name: "models.csv", bytes: 146429 },
+      { name: "models.lite.csv", bytes: 26331 },
+    ],
+  },
   shards: {
     count: 32,
     algorithm: "fnv1a32(provider/id) % count",

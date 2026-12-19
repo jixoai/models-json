@@ -442,5 +442,6 @@
   "icons.bgDark": "Тёмный",
   "icons.bgCustom": "Свой",
   "icons.foregroundScale": "Масштаб значка (%)",
-  "icons.foregroundScaleAria": "Настроить масштаб значка"
+  "icons.foregroundScaleAria": "Настроить масштаб значка",
+  "footer.updated": "Обновлено: {date}"
 }

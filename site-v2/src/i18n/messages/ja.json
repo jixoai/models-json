@@ -436,5 +436,6 @@
   "icons.bgDark": "濃色",
   "icons.bgCustom": "カスタム",
   "icons.foregroundScale": "前景スケール（%）",
-  "icons.foregroundScaleAria": "前景スケールを調整"
+  "icons.foregroundScaleAria": "前景スケールを調整",
+  "footer.updated": "更新日時：{date}"
 }

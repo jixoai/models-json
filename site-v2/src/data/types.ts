@@ -168,6 +168,10 @@ export interface CatalogMeta {
   providers: CatalogProvider[];
   sources: CatalogSource[];
   featured: SearchIndexRow[];
+  release?: {
+    updatedAt: string;
+    assets: Array<{ name: string; bytes: number }>;
+  };
   shards: {
     count: number;
     algorithm: string;

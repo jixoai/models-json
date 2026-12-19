@@ -446,5 +446,6 @@
   "icons.bgDark": "داكن",
   "icons.bgCustom": "مخصص",
   "icons.foregroundScale": "مقياس العنصر الأمامي (%)",
-  "icons.foregroundScaleAria": "ضبط مقياس العنصر الأمامي"
+  "icons.foregroundScaleAria": "ضبط مقياس العنصر الأمامي",
+  "footer.updated": "آخر تحديث: {date}"
 }

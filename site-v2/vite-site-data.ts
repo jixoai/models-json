@@ -16,14 +16,17 @@ let cached: SiteData | null = null;
 
 async function loadSiteData(): Promise<SiteData> {
   if (cached) return cached;
-  const { buildCreatorSiteData, searchNamesText } = await import(
+  const { buildCreatorSiteData, buildReleaseInfo, searchNamesText } = await import(
     pathToFileURL(path.resolve(SITE_ROOT, "../scripts/build-site-v2-data.mjs")).href
   );
+  const root = path.resolve(SITE_ROOT, "..");
   const creatorCatalogText = await readFile(
     path.resolve(SITE_ROOT, "../dist/creators/catalog.json"),
     "utf8",
   );
-  const data = buildCreatorSiteData(JSON.parse(creatorCatalogText));
+  const creatorCatalog = JSON.parse(creatorCatalogText);
+  const release = await buildReleaseInfo(root, creatorCatalog.asOf);
+  const data = buildCreatorSiteData(creatorCatalog, { release });
   cached = {
     searchText: data.searchText,
     nameText: searchNamesText(data.searchIndex),

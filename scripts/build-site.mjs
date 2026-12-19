@@ -290,6 +290,7 @@ export function buildCatalogMeta(catalog, lite, options = {}) {
     providers: catalog.providers,
     sources: catalog.sources,
     featured: selectFeatured(catalog),
+    ...(options.release ? { release: options.release } : {}),
     shards: {
       count: shardCount,
       algorithm: 'fnv1a32(provider/id) % count',

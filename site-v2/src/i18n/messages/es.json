@@ -440,5 +440,6 @@
   "icons.bgDark": "Oscuro",
   "icons.bgCustom": "Personalizado",
   "icons.foregroundScale": "Escala del primer plano (%)",
-  "icons.foregroundScaleAria": "Ajustar escala del primer plano"
+  "icons.foregroundScaleAria": "Ajustar escala del primer plano",
+  "footer.updated": "Actualizado: {date}"
 }
