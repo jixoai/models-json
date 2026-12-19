@@ -50,12 +50,16 @@ export function formatTimestamp(value: string | null | undefined, locale = "en-U
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
+  // UTC keeps prerendered HTML and browser hydration identical regardless of
+  // the build machine or browser timezone.
   return new Intl.DateTimeFormat(locale || "en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "UTC",
+    timeZoneName: "short",
   }).format(date);
 }
 
