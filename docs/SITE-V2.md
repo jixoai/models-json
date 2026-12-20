@@ -1676,6 +1676,15 @@ Anthropic / ByteDance / DeepSeek rows with divergent prices do not coexist.
 The calculator also keeps context, hit rate and output assumptions when the
 current model is switched, shows the effective hit rate with meaningful
 precision, and offers a run `steps` count with a total-for-N-steps figure.
+Models with multiple time-of-day tiers (DeepSeek off-peak/peak) draw one
+price line per tier in both the comparator cost curve and the detail Price
+Explorer: the selected tier is the solid active line, other tiers are dashed
+in the same model color, and the legend/hover/tooltip label each line with
+its tier. The "Steps / 1M out" unit toggle is an output unit conversion
+(`1000 / outPerTurnK` steps per 1M output tokens); it does not scale the
+number of steps with context size. Per-step cost vs context is therefore a
+straight line with a fixed output-per-step intercept and jumps only at price
+tiers; the optional run-steps field computes the aggregate total separately.
 
 ### 9.7 Brand icon implementation (2026-12-18)
 

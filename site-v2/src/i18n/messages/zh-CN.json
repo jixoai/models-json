@@ -334,7 +334,7 @@
   "calc.inputCost": "输入成本",
   "calc.outputCost": "输出成本",
   "calc.mixedInput": "混合输入 / 1M",
-  "calc.curveDesc": "已公布上下文窗口内的单步成本。虚线表示价格阶梯。",
+  "calc.curveDesc": "固定每步输出时，每步成本随上下文长度的变化。步数/M 指每 1M 输出 tokens 可拆的步数，与上下文长度无关。虚线表示价格阶梯或其他分时价格线。",
   "calc.effectivePrices": "生效价格",
   "calc.effectivePricesDesc": "此上下文大小下每 1,000,000 tokens 的价格。",
   "calc.cacheHit": "缓存命中",
@@ -409,7 +409,7 @@
   "calc.outPerStep": "每步输出",
   "calc.outputUnitLabel": "输出单位",
   "calc.unitPerStep": "千 tokens",
-  "calc.unitStepsPerM": "步数/M",
+  "calc.unitStepsPerM": "步数/1M 输出",
   "calc.compareTitle": "模型对比",
   "calc.compareDesc": "在同一组假设下并排比较每步成本与生效价格。",
   "calc.compareActive": "当前",
@@ -446,6 +446,6 @@
   "icons.shapeSuperellipse": "超椭圆",
   "icons.cornerRadius": "圆角量",
   "icons.cornerRadiusAria": "调整圆角量",
-  "calc.stepsLabel": "步数",
+  "calc.stepsLabel": "运行步数",
   "calc.runTotal": "{steps} 步合计"
 }

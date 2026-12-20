@@ -664,7 +664,7 @@ describe("redesigned surfaces", () => {
 
     const output = within(panel).getByLabelText("Output per step");
     expect(output).toHaveValue(4);
-    await user.click(within(panel).getByRole("button", { name: "Steps / M" }));
+    await user.click(within(panel).getByRole("button", { name: "Steps / 1M out" }));
     expect(output).toHaveValue(250);
   });
 
@@ -702,7 +702,7 @@ describe("redesigned surfaces", () => {
     const output = screen.getByLabelText("Output per step");
     expect(output).toHaveValue(4);
 
-    await user.click(screen.getByRole("button", { name: "Steps / M" }));
+    await user.click(screen.getByRole("button", { name: "Steps / 1M out" }));
     expect(output).toHaveValue(250);
     fireEvent.change(output, { target: { value: "100" } });
     expect(output).toHaveValue(100);
@@ -798,7 +798,7 @@ describe("redesigned surfaces", () => {
     await screen.findAllByText("Total per step");
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "442" } });
     fireEvent.change(screen.getByLabelText("Cache hit rate (%)"), { target: { value: "99.1" } });
-    await user.click(screen.getByRole("button", { name: "Steps / M" }));
+    await user.click(screen.getByRole("button", { name: "Steps / 1M out" }));
     fireEvent.change(screen.getByLabelText("Output per step"), { target: { value: "410" } });
 
     const comparison = screen.getByRole("region", { name: "Model comparison" });
@@ -821,7 +821,7 @@ describe("redesigned surfaces", () => {
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "442" } });
     fireEvent.change(screen.getByLabelText("Cache hit rate (%)"), { target: { value: "99.112232" } });
     fireEvent.change(screen.getByLabelText("Output per step"), { target: { value: "2.442087" } });
-    fireEvent.change(screen.getByLabelText("Steps"), { target: { value: "229" } });
+    fireEvent.change(screen.getByLabelText("Run steps"), { target: { value: "229" } });
     expect(await screen.findByText("Total for 229 steps")).toBeInTheDocument();
     expect((await screen.findAllByText("¥5.142")).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("¥0.0225")).length).toBeGreaterThan(0);
@@ -848,6 +848,52 @@ describe("redesigned surfaces", () => {
     expect((await screen.findAllByText("$0.0033")).length).toBeGreaterThan(0);
   });
 
+  it("draws both official DeepSeek time-of-day price lines and highlights the selected tier", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash");
+    await screen.findAllByText("Total per step");
+    const chart = await screen.findByRole("img", { name: /Single-step cost curves for/ });
+    const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
+    expect(lines).toHaveLength(2);
+    expect(lines.filter((line) => line.dataset.dashed === "false")).toHaveLength(1);
+    expect(lines.filter((line) => line.dataset.dashed === "true")).toHaveLength(1);
+    expect(chart.parentElement?.textContent).toContain("off-peak");
+    expect(chart.parentElement?.textContent).toContain("Peak ×2");
+    const selected = lines.find((line) => line.dataset.dashed === "false");
+    const other = lines.find((line) => line.dataset.dashed === "true");
+    expect(selected).toHaveAttribute("data-tier-id", "off-peak");
+    expect(other).toHaveAttribute("data-tier-id", "peak");
+
+    await user.click(screen.getByLabelText("Time-of-day pricing"));
+    await user.click(await screen.findByRole("option", { name: /Peak/ }));
+    await waitFor(() => {
+      const next = [...screen.getByRole("img", { name: /Single-step cost curves for/ }).querySelectorAll<SVGPathElement>(".cost-line")];
+      expect(next.find((line) => line.dataset.dashed === "false")).toHaveAttribute("data-tier-id", "peak");
+      expect(next.find((line) => line.dataset.dashed === "true")).toHaveAttribute("data-tier-id", "off-peak");
+    });
+  });
+
+  it("overlays both time-of-day price lines in the detail price explorer", async () => {
+    const user = userEvent.setup();
+    renderApp("/models/deepseek/deepseek-flash/");
+    await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
+    const panel = document.querySelector<HTMLElement>(".price-explorer") as HTMLElement;
+    const chart = within(panel).getByRole("img", { name: /Single-step cost curve from 0 to 1\.0M context tokens in CNY/ });
+    const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
+    expect(lines).toHaveLength(2);
+    expect(lines.filter((line) => line.dataset.dashed === "true")).toHaveLength(1);
+    expect(within(panel).getByTestId("explorer-tier-legend").textContent).toContain("off-peak");
+    expect(within(panel).getByTestId("explorer-tier-legend").textContent).toContain("Peak ×2");
+
+    await user.click(within(panel).getByLabelText("Time-of-day pricing"));
+    await user.click(await screen.findByRole("option", { name: /Peak/ }));
+    await waitFor(() => {
+      const next = [...within(panel).getByRole("img", { name: /Single-step cost curve/ }).querySelectorAll<SVGPathElement>(".cost-line")];
+      expect(next.find((line) => line.dataset.dashed === "false")).toHaveAttribute("data-tier-id", "peak");
+      expect(next.find((line) => line.dataset.dashed === "true")).toHaveAttribute("data-tier-id", "off-peak");
+    });
+  });
+
   it("draws every compared model as a distinct colored curve with a matching legend", async () => {
     renderApp(
       "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3&cmp=abacus%2FMiniMaxAI%2FMiniMax-M3",
@@ -857,7 +903,11 @@ describe("redesigned surfaces", () => {
     expect(chart).toHaveAttribute("aria-label", expect.stringContaining("MiniMax-M3"));
     expect(chart).toHaveAttribute("aria-label", expect.stringContaining("MiniMax M3 (Abacus)"));
     const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
-    expect(lines).toHaveLength(3);
+    // DeepSeek contributes two time-of-day curves (off-peak solid + peak dashed);
+    // the two peers contribute one curve each.
+    expect(lines).toHaveLength(4);
+    expect(lines.filter((line) => line.dataset.dashed === "true")).toHaveLength(1);
+    expect(lines.filter((line) => line.dataset.tierId === "peak")).toHaveLength(1);
     const colors = lines.map((line) => line.style.stroke);
     expect(new Set(colors).size).toBe(3);
     expect(colors).toEqual(expect.arrayContaining(["var(--brand)", "var(--comparison-1)", "var(--comparison-2)"]));

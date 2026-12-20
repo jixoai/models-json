@@ -10,11 +10,16 @@ import {
 } from "@/pricing/pricing";
 
 export interface CostCurveSeries {
+  /** Unique series key; one model can contribute several time-tier curves. */
+  id?: string;
   model: NormalizedModel;
   label: string;
+  /** Localized time-of-day tier label when the curve is a specific tier. */
+  tierLabel?: string;
   options: CostOptions;
   color: string;
   active?: boolean;
+  dashed?: boolean;
 }
 
 interface PreparedSeries extends CostCurveSeries {
@@ -69,6 +74,15 @@ export function CostCurve({
     [seriesList],
   );
   const activeSeries = prepared.find((entry) => entry.active) ?? prepared[0];
+  const legendGroups: Array<{ model: NormalizedModel; entries: PreparedSeries[] }> = [];
+  for (const entry of prepared) {
+    let group = legendGroups.find((item) => item.model.key === entry.model.key);
+    if (!group) {
+      group = { model: entry.model, entries: [] };
+      legendGroups.push(group);
+    }
+    group.entries.push(entry);
+  }
 
   useEffect(() => {
     const element = containerRef.current;
@@ -134,9 +148,10 @@ export function CostCurve({
     thresholds.add(activeSeries.model.multiplier.thresholdTokens / 1000);
   }
 
-  const drawOrder = [...prepared].sort(
-    (a, b) => Number(Boolean(a.active)) - Number(Boolean(b.active)),
-  );
+  const drawOrder = [...prepared].sort((a, b) => {
+    const rank = (entry: PreparedSeries) => (entry.active ? 2 : entry.dashed ? 0 : 1);
+    return rank(a) - rank(b);
+  });
   const hoverRows =
     hoverContextK === null
       ? []
@@ -154,7 +169,9 @@ export function CostCurve({
   const ariaLabel =
     prepared.length > 1
       ? "Single-step cost curves for " +
-        prepared.map((entry) => entry.label).join(", ") +
+        prepared
+          .map((entry) => entry.label + (entry.tierLabel ? " (" + entry.tierLabel + ")" : ""))
+          .join(", ") +
         " from 0 to " +
         formatTokens(xMaxK * 1000) +
         " context tokens in " +
@@ -168,19 +185,49 @@ export function CostCurve({
     <div ref={containerRef} className="w-full min-w-0">
       {prepared.length > 1 ? (
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-0.5 text-[0.68rem]">
-          {prepared.map((entry) => (
-            <span key={entry.model.key} className="inline-flex min-w-0 max-w-full items-center gap-1.5">
-              <span
-                className="h-1 w-4 shrink-0 rounded-full"
-                style={{ backgroundColor: entry.color }}
-                aria-hidden="true"
-              />
+          {legendGroups.map((group) => (
+            <span key={group.model.key} className="inline-flex min-w-0 max-w-full items-center gap-1.5">
+              {!group.entries.some((entry) => entry.tierLabel) && group.entries[0] ? (
+                <span
+                  className="h-1 w-4 shrink-0 rounded-full"
+                  style={{ backgroundColor: group.entries[0].color }}
+                  aria-hidden="true"
+                />
+              ) : null}
               <ModelIdentity
-                model={entry.model}
+                model={group.model}
                 size={16}
                 className="min-w-0"
-                nameClassName={entry.active ? "font-medium" : "text-muted-foreground"}
+                nameClassName={
+                  group.entries.some((entry) => entry.active) ? "font-medium" : "text-muted-foreground"
+                }
               />
+              {group.entries.some((entry) => entry.tierLabel) ? (
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  {group.entries.map((entry, index) => (
+                    <span
+                      key={entry.id ?? entry.model.key + "-" + index}
+                      className="inline-flex items-center gap-1"
+                    >
+                      <svg width="16" height="8" aria-hidden="true" className="shrink-0">
+                        <line
+                          x1="0"
+                          y1="4"
+                          x2="16"
+                          y2="4"
+                          stroke={entry.color}
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeDasharray={entry.dashed ? "4 3" : undefined}
+                        />
+                      </svg>
+                      <span className={entry.active ? "font-medium text-foreground" : "text-muted-foreground"}>
+                        {entry.tierLabel}
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              ) : null}
             </span>
           ))}
         </div>
@@ -231,22 +278,31 @@ export function CostCurve({
           const seriesIndex = seriesList.indexOf(entry);
           return (
             <path
-              key={"curve-" + entry.model.key + "-" + seriesIndex}
+              key={"curve-" + (entry.id ?? entry.model.key) + "-" + seriesIndex}
               className="cost-line"
               data-series-index={seriesIndex}
+              data-dashed={entry.dashed ? "true" : "false"}
+              data-tier-id={
+                entry.tierLabel
+                  ? entry.options.timeTierId ?? undefined
+                  : undefined
+              }
               d={d}
-              style={{ stroke: entry.color }}
+              style={{
+                stroke: entry.color,
+                ...(entry.dashed ? { strokeDasharray: "6 4", strokeWidth: 2, opacity: 0.78 } : {}),
+              }}
             />
           );
         })}
-        {currentMarkers.map((marker) => (
+        {currentMarkers.map((marker, index) => (
           <circle
-            key={"current-" + marker.entry.model.key}
+            key={"current-" + (marker.entry.id ?? marker.entry.model.key) + "-" + index}
             className="cost-point"
             cx={x(currentContextK)}
             cy={y(marker.cost)}
             r={marker.entry.active ? 5 : 3.5}
-            style={{ fill: marker.entry.color }}
+            style={{ fill: marker.entry.color, opacity: marker.entry.dashed ? 0.72 : 1 }}
           />
         ))}
         {hoverContextK !== null ? (
@@ -258,16 +314,16 @@ export function CostCurve({
               x2={x(hoverContextK)}
               y2={pad.top + plotH}
             />
-            {hoverRows.map(({ entry, cost }) => {
+            {hoverRows.map(({ entry, cost }, index) => {
               if (cost === null) return null;
               return (
                 <circle
-                  key={"hover-" + entry.model.key}
+                  key={"hover-" + (entry.id ?? entry.model.key) + "-" + index}
                   className="hover-point"
                   cx={x(hoverContextK)}
                   cy={y(cost)}
                   r={entry.active ? 4.5 : 3.5}
-                  style={{ fill: entry.color }}
+                  style={{ fill: entry.color, opacity: entry.dashed ? 0.72 : 1 }}
                 />
               );
             })}
@@ -304,7 +360,7 @@ export function CostCurve({
               })()
             ) : (
               (() => {
-                const boxW = Math.min(width - 8, 180);
+                const boxW = Math.min(width - 8, 224);
                 const boxH = 20 + hoverRows.length * 14 + 5;
                 const hx = x(hoverContextK);
                 const rightX = hx + 12;
@@ -334,14 +390,17 @@ export function CostCurve({
                     {hoverRows.map((row, index) => {
                       const rowY = boxY + 24 + index * 14;
                       return (
-                        <g key={row.entry.model.key}>
+                        <g key={(row.entry.id ?? row.entry.model.key) + "-" + index}>
                           <circle cx={boxX + 12} cy={rowY - 3} r={2.8} style={{ fill: row.entry.color }} />
                           <text
                             x={boxX + 19}
                             y={rowY}
                             style={{ fill: "var(--foreground)", fontSize: 9.5 }}
                           >
-                            {truncateLabel(row.entry.label, 18)}
+                            {truncateLabel(
+                              row.entry.label + (row.entry.tierLabel ? " · " + row.entry.tierLabel : ""),
+                              24,
+                            )}
                           </text>
                           <text
                             x={boxX + boxW - 8}

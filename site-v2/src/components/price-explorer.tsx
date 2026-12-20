@@ -87,6 +87,7 @@ function CurveTooltip({
   below,
   contextK,
   cost,
+  extra,
   currency,
   t,
 }: {
@@ -95,6 +96,7 @@ function CurveTooltip({
   below: boolean;
   contextK: number;
   cost: number;
+  extra?: Array<{ label: string; cost: number; dashed?: boolean }>;
   currency: string;
   t: Translate;
 }) {
@@ -110,6 +112,29 @@ function CurveTooltip({
       <p className="mt-0.5 whitespace-nowrap text-muted-foreground">
         {t("model.curvePointContext", { tokens: formatTokens(contextK * 1000) })}
       </p>
+      {extra && extra.length > 0 ? (
+        <div className="mt-1 space-y-0.5 border-t border-border/60 pt-1 text-[0.7rem] text-muted-foreground">
+          {extra.map((row) => (
+            <p key={row.label} className="flex items-center justify-between gap-3 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5">
+                <svg width="14" height="8" aria-hidden="true" className="shrink-0">
+                  <line
+                    x1="0"
+                    y1="4"
+                    x2="14"
+                    y2="4"
+                    stroke="var(--brand)"
+                    strokeWidth="2"
+                    strokeDasharray={row.dashed ? "4 3" : undefined}
+                  />
+                </svg>
+                {row.label}
+              </span>
+              <span className="price-figure">{formatCurrency(row.cost, currency)}</span>
+            </p>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -174,8 +199,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     }),
     [hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
   );
-  const points = useMemo(() => sampleCostCurve(model, curveOptions, 140), [model, curveOptions]);
-
   const modeOptions = modeOptionsFor(model, t);
   const timeTiers = model.timeTiers ?? [];
   const timeTierOptions = timeTiers.map((tier) => ({
@@ -191,6 +214,27 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     : defaultTimeTierId(model);
   const needsFx = displayCurrency !== model.currency;
 
+  const tierCurves = useMemo(
+    () =>
+      timeTiers.length > 1
+        ? timeTiers.map((tier) => ({
+            id: tier.id,
+            label: timeTierLabel(model, tier.id, t),
+            points: sampleCostCurve(model, { ...curveOptions, timeTierId: tier.id }, 140),
+          }))
+        : [
+            {
+              id: reservedTimeTier || "",
+              label: "",
+              points: sampleCostCurve(model, curveOptions, 140),
+            },
+          ],
+    [model, curveOptions, timeTiers, reservedTimeTier, t],
+  );
+  const primaryCurve =
+    tierCurves.find((entry) => entry.id === reservedTimeTier) ?? tierCurves[0];
+  const points = primaryCurve?.points ?? [];
+
   const thresholdSet = useMemo(() => {
     const thresholds = new Set<number>();
     if (!maxContextK) return thresholds;
@@ -203,14 +247,16 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     if (!maxContextK || maxContextK <= 0 || points.length === 0) return null;
     const peakCost = Math.max(
       result.metrics.totalCost,
-      ...points.map((point) => point.y),
+      ...tierCurves.flatMap((curve) => curve.points.map((point) => point.y)),
     );
     const maxY = Math.max(1e-9, peakCost * 1.12);
     const xFor = (contextK: number) => PAD.left + (clamp(contextK, 0, maxContextK) / maxContextK) * PLOT_W;
     const yFor = (cost: number) => PAD.top + PLOT_H - (cost / maxY) * PLOT_H;
-    const line = points
-      .map((point, index) => (index === 0 ? "M" : "L") + xFor(point.x).toFixed(2) + "," + yFor(point.y).toFixed(2))
-      .join(" ");
+    const pathFor = (seriesPoints: typeof points) =>
+      seriesPoints
+        .map((point, index) => (index === 0 ? "M" : "L") + xFor(point.x).toFixed(2) + "," + yFor(point.y).toFixed(2))
+        .join(" ");
+    const line = pathFor(points);
     const area =
       line +
       " L" +
@@ -222,8 +268,11 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
       "," +
       (PAD.top + PLOT_H).toFixed(2) +
       " Z";
-    return { xFor, yFor, maxY, line, area };
-  }, [maxContextK, points, result.metrics.totalCost]);
+    const others = tierCurves
+      .filter((curve) => curve.id !== primaryCurve?.id && curve.points.length > 0)
+      .map((curve) => ({ id: curve.id, label: curve.label, line: pathFor(curve.points) }));
+    return { xFor, yFor, maxY, line, area, others };
+  }, [maxContextK, points, tierCurves, primaryCurve?.id, result.metrics.totalCost]);
 
   const activeContextK =
     hoverContextK === null ? safeContextK : clamp(hoverContextK, 0, maxContextK ?? hoverContextK);
@@ -231,6 +280,16 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     hoverContextK === null
       ? result.metrics.totalCost
       : calcModelCost(model, { ...options, contextK: activeContextK }).metrics.totalCost;
+  const extraHover =
+    hoverContextK === null || timeTiers.length <= 1
+      ? undefined
+      : timeTiers
+          .filter((tier) => tier.id !== reservedTimeTier)
+          .map((tier) => ({
+            label: timeTierLabel(model, tier.id, t),
+            cost: calcModelCost(model, { ...options, contextK: activeContextK, timeTierId: tier.id }).metrics.totalCost,
+            dashed: true,
+          }));
 
   const contextFromPointer = (event: ReactPointerEvent<SVGSVGElement>) => {
     if (!svgRef.current || !maxContextK) return 0;
@@ -397,8 +456,23 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       />
                     );
                   })}
+                  {chart.others.map((curve) => (
+                    <path
+                      key={"tier-" + curve.id}
+                      className="cost-line cost-line-other"
+                      data-tier-id={curve.id}
+                      data-dashed="true"
+                      d={curve.line}
+                      style={{ stroke: "var(--brand)", strokeDasharray: "6 4", strokeWidth: 2, opacity: 0.72 }}
+                    />
+                  ))}
                   <path d={chart.area} fill={"url(#" + areaId + ")"} />
-                  <path className="cost-line" d={chart.line} />
+                  <path
+                    className="cost-line"
+                    data-tier-id={reservedTimeTier || undefined}
+                    data-dashed="false"
+                    d={chart.line}
+                  />
                   {hoverPoint ? (
                     <line
                       className="hover-line"
@@ -408,6 +482,27 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       y2={PAD.top + PLOT_H}
                     />
                   ) : null}
+                  {timeTiers.length > 1 && primaryCurve
+                    ? timeTiers.map((tier) => {
+                        if (tier.id === reservedTimeTier) return null;
+                        const cost = calcModelCost(model, {
+                          ...options,
+                          contextK: safeContextK,
+                          timeTierId: tier.id,
+                        }).metrics.totalCost;
+                        return (
+                          <circle
+                            key={"tier-dot-" + tier.id}
+                            className="cost-point"
+                            data-tier-id={tier.id}
+                            cx={chart.xFor(safeContextK)}
+                            cy={chart.yFor(cost)}
+                            r={4}
+                            style={{ fill: "var(--brand)", opacity: 0.72 }}
+                          />
+                        );
+                      })
+                    : null}
                   {markerPoint ? (
                     <circle
                       className="cost-point"
@@ -438,6 +533,32 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     {t("model.curveXAxis")}
                   </text>
                 </svg>
+                {timeTiers.length > 1 ? (
+                  <div
+                    className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.7rem] text-muted-foreground"
+                    data-testid="explorer-tier-legend"
+                  >
+                    {timeTiers.map((tier) => (
+                      <span key={tier.id} className="inline-flex items-center gap-1.5">
+                        <svg width="18" height="8" aria-hidden="true" className="shrink-0">
+                          <line
+                            x1="0"
+                            y1="4"
+                            x2="18"
+                            y2="4"
+                            stroke="var(--brand)"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeDasharray={tier.id === reservedTimeTier ? undefined : "4 3"}
+                          />
+                        </svg>
+                        <span className={tier.id === reservedTimeTier ? "font-medium text-foreground" : undefined}>
+                          {timeTierLabel(model, tier.id, t)}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
                 {hoverPoint && hoverContextK !== null ? (
                   <CurveTooltip
                     leftPct={clamp((hoverPoint.x / CHART_W) * 100, 12, 88)}
@@ -445,6 +566,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     below={hoverPoint.y < CHART_H * 0.3}
                     contextK={activeContextK}
                     cost={activeCost}
+                    extra={extraHover}
                     currency={displayCurrency}
                     t={t}
                   />
