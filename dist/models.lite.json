@@ -30,20 +30,20 @@
       "zhipuai"
     ],
     "counts": {
-      "candidates": 541,
+      "candidates": 526,
       "included": 93,
       "excludedNoDate": 83,
       "excludedFuture": 0,
-      "excludedBeyondTop": 365
+      "excludedBeyondTop": 350
     }
   },
   "sources": [
     {
       "id": "deepseek-pricing",
-      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "status": "available",
-      "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
-      "bytes": 29608,
+      "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+      "bytes": 29764,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
     },
@@ -968,8 +968,8 @@
     },
     {
       "provider": "anthropic",
-      "id": "claude-fable-5.2",
-      "displayName": "Anthropic: Claude Fable 5.2",
+      "id": "claude-mythos-5",
+      "displayName": "Anthropic: Claude Mythos 5",
       "family": null,
       "kind": "llm",
       "subcategories": [
@@ -996,8 +996,8 @@
         "attachment": true,
         "temperature": false,
         "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-11-09",
+        "knowledgeCutoff": "2026-01-01",
+        "releaseDate": "2026-10-29",
         "lastUpdated": null,
         "status": null
       },
@@ -1005,10 +1005,10 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 8,
-          "output": 40,
-          "cacheRead": 0.19999999999999998,
-          "cacheWrite": 10
+          "input": 10,
+          "output": 50,
+          "cacheRead": 1,
+          "cacheWrite": 12.5
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -1983,19 +1983,68 @@
         "status": null
       },
       "pricing": {
-        "currency": "USD",
+        "currency": "CNY",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.003
+          "input": 1,
+          "output": 4,
+          "cacheRead": 0.02
         },
         "tiers": [],
-        "source": "models.dev"
+        "source": "deepseek-pricing"
       },
       "sources": [
         "models.dev",
         "deepseek-pricing"
+      ]
+    },
+    {
+      "provider": "deepseek",
+      "id": "deepseek-v4.1-flash",
+      "displayName": "DeepSeek: DeepSeek V4.1 Flash",
+      "family": null,
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 943718,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": true,
+        "openWeights": true,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-09-10",
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.049999999999999996,
+          "output": 0.48,
+          "cacheRead": 0.018
+        },
+        "tiers": [],
+        "source": "openrouter-models-json"
+      },
+      "sources": [
+        "openrouter"
       ]
     },
     {
@@ -2039,55 +2088,6 @@
           "input": 0.09999999999999999,
           "output": 0.39999999999999997,
           "cacheRead": 0.002
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "deepseek",
-      "id": "deepseek-v4.1-flash-1214",
-      "displayName": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 393216,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-14",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.034,
-          "output": 0.55,
-          "cacheRead": 0.0135
         },
         "tiers": [],
         "source": "openrouter-models-json"

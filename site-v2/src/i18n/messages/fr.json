@@ -449,5 +449,7 @@
   "icons.shapeSquare": "Carré",
   "icons.shapeSuperellipse": "Superellipse",
   "icons.cornerRadius": "Rayon des coins",
-  "icons.cornerRadiusAria": "Ajuster le rayon des coins"
+  "icons.cornerRadiusAria": "Ajuster le rayon des coins",
+  "calc.stepsLabel": "Étapes",
+  "calc.runTotal": "Total pour {steps} étapes"
 }

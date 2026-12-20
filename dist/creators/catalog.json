@@ -5461,7 +5461,8 @@
           "otherCreatorNamespaceRows": 58,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 15
+          "deprecatedOnlyGroups": 15,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 90
       },
@@ -6008,7 +6009,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 3
         },
         "canonicalGroupCount": 7
       },
@@ -6262,156 +6264,6 @@
           }
         },
         {
-          "id": "claude-fable-5.1",
-          "canonicalId": "anthropic/claude-fable-5.1",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Fable 5.1",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-09-01",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 10,
-              "output": 50,
-              "cacheRead": 0.25,
-              "cacheWrite": 12.5
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "claude-fable-5.2",
-          "canonicalId": "anthropic/claude-fable-5.2",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Fable 5.2",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-11-09",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 8,
-              "output": 40,
-              "cacheRead": 0.19999999999999998,
-              "cacheWrite": 10
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
           "id": "claude-haiku-4-5",
           "canonicalId": "anthropic/claude-haiku-4-5",
           "canonicalIdSource": "models.dev",
@@ -6566,81 +6418,6 @@
           }
         },
         {
-          "id": "claude-haiku-4.5",
-          "canonicalId": "anthropic/claude-haiku-4.5",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Haiku 4.5",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 200000,
-            "maxOutput": 64000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2025-10-15",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 1,
-              "output": 5,
-              "cacheRead": 0.09999999999999999,
-              "cacheWrite": 1.25
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
           "id": "claude-haiku-5-5",
           "canonicalId": "anthropic/claude-haiku-5-5",
           "canonicalIdSource": "models.dev",
@@ -6726,81 +6503,6 @@
             "bytes": 458973,
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
-          }
-        },
-        {
-          "id": "claude-haiku-5.5",
-          "canonicalId": "anthropic/claude-haiku-5.5",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Haiku 5.5",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-10-07",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 0.09999999999999999,
-              "output": 0.5,
-              "cacheRead": 0.01,
-              "cacheWrite": 0.125
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
           }
         },
         {
@@ -7410,231 +7112,6 @@
           }
         },
         {
-          "id": "claude-opus-4.6",
-          "canonicalId": "anthropic/claude-opus-4.6",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Opus 4.6",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-02-04",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 5,
-              "output": 25,
-              "cacheRead": 0.5,
-              "cacheWrite": 6.25
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "claude-opus-4.7",
-          "canonicalId": "anthropic/claude-opus-4.7",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Opus 4.7",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-04-16",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 5,
-              "output": 25,
-              "cacheRead": 0.5,
-              "cacheWrite": 6.25
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "claude-opus-4.8",
-          "canonicalId": "anthropic/claude-opus-4.8",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Opus 4.8",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-05-27",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 5,
-              "output": 25,
-              "cacheRead": 0.5,
-              "cacheWrite": 6.25
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
           "id": "claude-opus-5",
           "canonicalId": "anthropic/claude-opus-5",
           "canonicalIdSource": "models.dev",
@@ -7789,81 +7266,6 @@
           }
         },
         {
-          "id": "claude-opus-5.5",
-          "canonicalId": "anthropic/claude-opus-5.5",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Opus 5.5",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-09-22",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 4,
-              "output": 20,
-              "cacheRead": 0.19999999999999998,
-              "cacheWrite": 5
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
           "id": "claude-sonnet-4-6",
           "canonicalId": "anthropic/claude-sonnet-4-6",
           "canonicalIdSource": "official-provider-id",
@@ -7980,81 +7382,6 @@
             "openWeights": false,
             "knowledgeCutoff": "2025-01-31",
             "releaseDate": "2025-09-29",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 3,
-              "output": 15,
-              "cacheRead": 0.3,
-              "cacheWrite": 3.75
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "claude-sonnet-4.6",
-          "canonicalId": "anthropic/claude-sonnet-4.6",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Sonnet 4.6",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-02-17",
             "lastUpdated": null,
             "status": null,
             "source": "openrouter-model-catalog",
@@ -8243,81 +7570,6 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           }
-        },
-        {
-          "id": "claude-sonnet-5.5",
-          "canonicalId": "anthropic/claude-sonnet-5.5",
-          "canonicalIdSource": "openrouter",
-          "provider": "anthropic",
-          "displayName": "Anthropic: Claude Sonnet 5.5",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "anthropic",
-          "iconName": "anthropic",
-          "creator": "anthropic",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "pdf"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1000000,
-            "maxOutput": 128000,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": false,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-09-28",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 2,
-              "output": 10,
-              "cacheRead": 0.09999999999999999,
-              "cacheWrite": 2.5
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
         }
       ],
       "coverage": {
@@ -8327,15 +7579,16 @@
         "missingOfficialProviders": [],
         "scannedRows": 35,
         "activeRows": 33,
-        "modelCount": 30,
+        "modelCount": 20,
         "aliasCount": 0,
         "dropped": {
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 2
+          "deprecatedOnlyGroups": 2,
+          "duplicateCanonicalRows": 13
         },
-        "canonicalGroupCount": 32
+        "canonicalGroupCount": 22
       },
       "gap": null
     },
@@ -8633,7 +7886,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 4
       },
@@ -9439,7 +8693,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 11
       },
@@ -9867,225 +9122,6 @@
               "input": 0.09999999999999999,
               "output": 0.19999999999999998,
               "cacheRead": 0.09999999999999999
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "seed-2-1-turbo",
-          "canonicalId": "bytedance-seed/seed-2-1-turbo",
-          "canonicalIdSource": "openrouter",
-          "provider": "bytedance-seed",
-          "displayName": "ByteDance Seed: Seed 2.1 Turbo",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "bytedance",
-          "iconName": "bytedance",
-          "creator": "bytedance",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "video"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 262144,
-            "maxOutput": 235929,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-08-12",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 0.5,
-              "output": 2.5
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "seed-2.0-lite",
-          "canonicalId": "bytedance-seed/seed-2.0-lite",
-          "canonicalIdSource": "openrouter",
-          "provider": "bytedance-seed",
-          "displayName": "ByteDance Seed: Seed-2.0-Lite",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "bytedance",
-          "iconName": "bytedance",
-          "creator": "bytedance",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "video"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 262144,
-            "maxOutput": 131072,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-03-10",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 0.25,
-              "output": 2
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
-        },
-        {
-          "id": "seed-2.0-mini",
-          "canonicalId": "bytedance-seed/seed-2.0-mini",
-          "canonicalIdSource": "openrouter",
-          "provider": "bytedance-seed",
-          "displayName": "ByteDance Seed: Seed-2.0-Mini",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "bytedance",
-          "iconName": "bytedance",
-          "creator": "bytedance",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image",
-                "video"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 262144,
-            "maxOutput": 131072,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": false,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-02-26",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 0.09999999999999999,
-              "output": 0.39999999999999997
             },
             "tiers": [],
             "timeTiers": [],
@@ -11571,15 +10607,16 @@
         "missingOfficialProviders": [],
         "scannedRows": 53,
         "activeRows": 52,
-        "modelCount": 28,
+        "modelCount": 25,
         "aliasCount": 5,
         "dropped": {
           "otherCreatorNamespaceRows": 20,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 3
         },
-        "canonicalGroupCount": 28
+        "canonicalGroupCount": 25
       },
       "gap": null
     },
@@ -13418,7 +12455,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 3
         },
         "canonicalGroupCount": 26
       },
@@ -13652,7 +12690,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 3
       },
@@ -13665,7 +12704,7 @@
       "iconName": "deepseek",
       "homepage": "https://www.deepseek.com/",
       "docsUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-      "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "pricingUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "pricingProvenance": "official-pricing-page",
       "officialProviders": [
         "deepseek"
@@ -13929,17 +12968,17 @@
             "lastUpdated": "2026-12-14",
             "status": null,
             "source": "deepseek-official+models.dev",
-            "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-            "retrievedAt": "2026-12-17",
-            "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+            "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+            "retrievedAt": "2026-12-20",
+            "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
           },
           "pricing": {
-            "currency": "USD",
+            "currency": "CNY",
             "unit": "per_1m_tokens",
             "baseline": {
-              "input": 0.15,
-              "output": 0.6,
-              "cacheRead": 0.003,
+              "input": 1,
+              "output": 4,
+              "cacheRead": 0.02,
               "cacheWrite": null
             },
             "tiers": [],
@@ -13949,9 +12988,9 @@
                 "default": true,
                 "multiplier": 1,
                 "prices": {
-                  "input": 0.15,
-                  "output": 0.6,
-                  "cacheRead": 0.003,
+                  "input": 1,
+                  "output": 4,
+                  "cacheRead": 0.02,
                   "cacheWrite": null
                 }
               },
@@ -13960,9 +12999,9 @@
                 "default": false,
                 "multiplier": 2,
                 "prices": {
-                  "input": 0.3,
-                  "output": 1.2,
-                  "cacheRead": 0.006,
+                  "input": 2,
+                  "output": 8,
+                  "cacheRead": 0.04,
                   "cacheWrite": null
                 },
                 "window": {
@@ -13989,9 +13028,9 @@
               }
             ],
             "source": "deepseek-official",
-            "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-            "retrievedAt": "2026-12-17",
-            "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
+            "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+            "retrievedAt": "2026-12-20",
+            "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
             "status": "official-time-tiers"
           },
           "sources": [
@@ -14402,17 +13441,17 @@
             "lastUpdated": "2026-08-22",
             "status": null,
             "source": "deepseek-official+models.dev",
-            "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-            "retrievedAt": "2026-12-17",
-            "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+            "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+            "retrievedAt": "2026-12-20",
+            "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
           },
           "pricing": {
-            "currency": "USD",
+            "currency": "CNY",
             "unit": "per_1m_tokens",
             "baseline": {
-              "input": 0.66,
-              "output": 1.98,
-              "cacheRead": 0.022,
+              "input": 4.5,
+              "output": 13.5,
+              "cacheRead": 0.15,
               "cacheWrite": null
             },
             "tiers": [],
@@ -14422,9 +13461,9 @@
                 "default": true,
                 "multiplier": 1,
                 "prices": {
-                  "input": 0.66,
-                  "output": 1.98,
-                  "cacheRead": 0.022,
+                  "input": 4.5,
+                  "output": 13.5,
+                  "cacheRead": 0.15,
                   "cacheWrite": null
                 }
               },
@@ -14433,9 +13472,9 @@
                 "default": false,
                 "multiplier": 2,
                 "prices": {
-                  "input": 1.32,
-                  "output": 3.96,
-                  "cacheRead": 0.044,
+                  "input": 9,
+                  "output": 27,
+                  "cacheRead": 0.3,
                   "cacheWrite": null
                 },
                 "window": {
@@ -14462,9 +13501,9 @@
               }
             ],
             "source": "deepseek-official",
-            "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-            "retrievedAt": "2026-12-17",
-            "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
+            "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+            "retrievedAt": "2026-12-20",
+            "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
             "status": "official-time-tiers"
           },
           "sources": [
@@ -14479,77 +13518,6 @@
             "bytes": 458973,
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
-          }
-        },
-        {
-          "id": "deepseek-v4-pro-0813",
-          "canonicalId": "deepseek/deepseek-v4-pro-0813",
-          "canonicalIdSource": "openrouter",
-          "provider": "deepseek",
-          "displayName": "DeepSeek: DeepSeek V4 Pro 0813",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "deepseek",
-          "iconName": "deepseek",
-          "creator": "deepseek",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1048576,
-            "maxOutput": 393216,
-            "vision": false,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": false,
-            "temperature": true,
-            "openWeights": true,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-08-12",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 0.66,
-              "output": 1.9800000000000002,
-              "cacheRead": 0.022
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
           }
         },
         {
@@ -14697,79 +13665,6 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           }
-        },
-        {
-          "id": "deepseek-v4.1-flash-1214",
-          "canonicalId": "deepseek/deepseek-v4.1-flash-1214",
-          "canonicalIdSource": "openrouter",
-          "provider": "deepseek",
-          "displayName": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "family": null,
-          "kind": "llm",
-          "subcategories": [
-            "chat",
-            "reasoning",
-            "vision"
-          ],
-          "status": "active",
-          "aliases": [],
-          "vendor": "deepseek",
-          "iconName": "deepseek",
-          "creator": "deepseek",
-          "capabilities": {
-            "modalities": {
-              "input": [
-                "text",
-                "image"
-              ],
-              "output": [
-                "text"
-              ]
-            },
-            "contextWindow": 1048576,
-            "maxOutput": 393216,
-            "vision": true,
-            "reasoning": true,
-            "toolCall": true,
-            "structuredOutput": true,
-            "attachment": true,
-            "temperature": true,
-            "openWeights": true,
-            "knowledgeCutoff": null,
-            "releaseDate": "2026-12-14",
-            "lastUpdated": null,
-            "status": null,
-            "source": "openrouter-model-catalog",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4"
-          },
-          "pricing": {
-            "currency": "USD",
-            "unit": "per_1m_tokens",
-            "baseline": {
-              "input": 0.034,
-              "output": 0.55,
-              "cacheRead": 0.0135
-            },
-            "tiers": [],
-            "timeTiers": [],
-            "source": "openrouter",
-            "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "status": "published"
-          },
-          "sources": [
-            "openrouter"
-          ],
-          "identitySource": {
-            "sourceId": "openrouter",
-            "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-            "retrievedAt": "2026-12-18",
-            "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
-            "bytes": 590702
-          }
         }
       ],
       "coverage": {
@@ -14779,15 +13674,16 @@
         "missingOfficialProviders": [],
         "scannedRows": 19,
         "activeRows": 17,
-        "modelCount": 14,
+        "modelCount": 12,
         "aliasCount": 2,
         "dropped": {
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 2
         },
-        "canonicalGroupCount": 14
+        "canonicalGroupCount": 12
       },
       "gap": null
     },
@@ -15733,7 +14629,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 14
       },
@@ -16299,7 +15196,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 8
       },
@@ -20406,7 +19304,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 12
+          "deprecatedOnlyGroups": 12,
+          "duplicateCanonicalRows": 22
         },
         "canonicalGroupCount": 67
       },
@@ -20853,7 +19752,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 6
       },
@@ -21087,7 +19987,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 3
       },
@@ -21407,7 +20308,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 4
       },
@@ -21707,7 +20609,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 4
       },
@@ -22856,7 +21759,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 4
         },
         "canonicalGroupCount": 15
       },
@@ -23909,7 +22813,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 15
       },
@@ -24882,7 +23787,8 @@
           "otherCreatorNamespaceRows": 2,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 6
+          "deprecatedOnlyGroups": 6,
+          "duplicateCanonicalRows": 3
         },
         "canonicalGroupCount": 19
       },
@@ -26737,7 +25643,8 @@
           "otherCreatorNamespaceRows": 4,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 8
+          "deprecatedOnlyGroups": 8,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 33
       },
@@ -27225,7 +26132,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 3
+          "deprecatedOnlyGroups": 3,
+          "duplicateCanonicalRows": 2
         },
         "canonicalGroupCount": 9
       },
@@ -27393,7 +26301,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 2
       },
@@ -33875,7 +32784,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 13
+          "deprecatedOnlyGroups": 13,
+          "duplicateCanonicalRows": 19
         },
         "canonicalGroupCount": 97
       },
@@ -34267,7 +33177,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 4
+          "deprecatedOnlyGroups": 4,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 9
       },
@@ -35644,7 +34555,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 19
       },
@@ -35817,7 +34729,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 2
       },
@@ -36208,7 +35121,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 5
       },
@@ -36310,7 +35224,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 1
       },
@@ -37138,7 +36053,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 1
+          "deprecatedOnlyGroups": 1,
+          "duplicateCanonicalRows": 2
         },
         "canonicalGroupCount": 12
       },
@@ -37537,7 +36453,8 @@
           "otherCreatorNamespaceRows": 28,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 1
+          "deprecatedOnlyGroups": 1,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 6
       },
@@ -39080,7 +37997,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 20
       },
@@ -40773,7 +39691,8 @@
           "otherCreatorNamespaceRows": 0,
           "missingCanonicalIdRows": 0,
           "malformedCanonicalIdRows": 0,
-          "deprecatedOnlyGroups": 0
+          "deprecatedOnlyGroups": 0,
+          "duplicateCanonicalRows": 0
         },
         "canonicalGroupCount": 21
       },
@@ -41236,10 +40155,10 @@
     {
       "id": "deepseek-pricing",
       "kind": "official-pricing",
-      "url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "retrievedAt": "2026-12-17",
-      "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
-      "bytes": 29608,
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "retrievedAt": "2026-12-20",
+      "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+      "bytes": 29764,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply."
     },
     {
@@ -41339,7 +40258,7 @@
     "creators": 32,
     "creatorsWithActiveModels": 32,
     "creatorsWithGaps": [],
-    "models": 541,
+    "models": 526,
     "providers": 41,
     "officialRowsScanned": 893,
     "activeRows": 795,
@@ -41348,7 +40267,8 @@
       "otherCreatorNamespaceRows": 112,
       "missingCanonicalIdRows": 0,
       "malformedCanonicalIdRows": 0,
-      "deprecatedOnlyGroups": 65
+      "deprecatedOnlyGroups": 65,
+      "duplicateCanonicalRows": 76
     },
     "thirdPartyProviders": 0,
     "catalogSnapshot": {

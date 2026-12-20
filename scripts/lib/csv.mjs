@@ -181,7 +181,7 @@ export const COLUMNS = [
     type: 'string',
     required: true,
     nullable: false,
-    description: 'Price currency (always USD).',
+    description: 'Price currency (USD, or CNY for native official pricing).',
   },
   {
     name: 'pricing.unit',
@@ -197,7 +197,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline input price in USD per 1M tokens; empty when baseline is null or field unspecified.',
+    description: 'Baseline input price in pricing.currency per 1M tokens; empty when baseline is null or field unspecified.',
   },
   {
     name: 'pricing.baseline.output',
@@ -205,7 +205,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline output price in USD per 1M tokens; empty when baseline is null or field unspecified.',
+    description: 'Baseline output price in pricing.currency per 1M tokens; empty when baseline is null or field unspecified.',
   },
   {
     name: 'pricing.baseline.cacheRead',
@@ -213,7 +213,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline cache-read price in USD per 1M tokens; empty when unspecified.',
+    description: 'Baseline cache-read price in pricing.currency per 1M tokens; empty when unspecified.',
   },
   {
     name: 'pricing.baseline.cacheWrite',
@@ -221,7 +221,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline cache-write price in USD per 1M tokens; empty when unspecified.',
+    description: 'Baseline cache-write price in pricing.currency per 1M tokens; empty when unspecified.',
   },
   {
     name: 'pricing.baseline.reasoning',
@@ -229,7 +229,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline reasoning-token price in USD per 1M tokens; empty when unspecified.',
+    description: 'Baseline reasoning-token price in pricing.currency per 1M tokens; empty when unspecified.',
   },
   {
     name: 'pricing.baseline.inputAudio',
@@ -237,7 +237,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline audio-input price in USD per 1M tokens; empty when unspecified.',
+    description: 'Baseline audio-input price in pricing.currency per 1M tokens; empty when unspecified.',
   },
   {
     name: 'pricing.baseline.outputAudio',
@@ -245,7 +245,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Baseline audio-output price in USD per 1M tokens; empty when unspecified.',
+    description: 'Baseline audio-output price in pricing.currency per 1M tokens; empty when unspecified.',
   },
   {
     name: 'pricing.tiers',

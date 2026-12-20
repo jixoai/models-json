@@ -89,7 +89,8 @@ export function formatContext(tokens: number | null | undefined): string {
   return formatTokens(tokens) + " tokens";
 }
 
-export function percent(value: number | null | undefined): string {
+/** Percent value with meaningful precision (trims trailing zeros). */
+export function percent(value: number | null | undefined, digits = 2): string {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
-  return value.toFixed(1).replace(/\.0$/, "") + "%";
+  return String(Number(value.toFixed(digits))) + "%";
 }

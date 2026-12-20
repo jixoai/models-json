@@ -70,7 +70,7 @@ import {
 import { loadMeta, loadModel, loadSearchIndex } from "@/data/catalog";
 import { useI18n } from "@/i18n";
 import type { SearchIndexRow } from "@/data/types";
-import { formatCurrency, formatTimeTierWindow, formatTokens } from "@/lib/format";
+import { formatCurrency, formatTimeTierWindow, formatTokens, percent } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -292,6 +292,11 @@ export function ComparatorPage() {
   const [outUnit, setOutUnit] = useState<"k" | "steps">(() =>
     params.get("unit") === "steps" ? "steps" : "k",
   );
+  const [steps, setSteps] = useState(() => {
+    const value = params.get("steps");
+    const parsed = value === null ? 1 : numberOr(value, 1);
+    return parsed > 0 ? String(parsed) : "1";
+  });
   const [displayCurrency, setDisplayCurrency] = useState(() =>
     params.get("cur") === "CNY" ? "CNY" : "USD",
   );
@@ -305,6 +310,7 @@ export function ComparatorPage() {
   const [timeTierId, setTimeTierId] = useState(initialTimeTier);
   const requestedTimeTierRef = useRef(initialTimeTier);
   const contextFromUrlRef = useRef(initialContext !== null);
+  const currencyFromUrlRef = useRef(params.get("cur") === "CNY" || params.get("cur") === "USD");
   const modeFromUrlRef = useRef(initialUrlMode !== null);
 
   const metaState = useAsyncData(loadMeta, []);
@@ -457,30 +463,47 @@ export function ComparatorPage() {
   }, [requestedKey, cfgParam]);
 
   const lastInitializedSelectionRef = useRef<string | null>(null);
+  const assumptionsInitializedRef = useRef(false);
   useEffect(() => {
     if (!activeModel) return;
     if (lastInitializedSelectionRef.current === activeSelectionKey) return;
     lastInitializedSelectionRef.current = activeSelectionKey;
-    if (!contextFromUrlRef.current) {
-      setContextK(editableNumber(defaultContextK(activeModel)));
+    if (!assumptionsInitializedRef.current) {
+      // First active model only: seed context size, native display currency,
+      // mode and time tier from the URL (or model defaults). Switching the
+      // current model afterwards keeps the same assumptions so compared rows
+      // stay comparable; only the time tier falls back when unsupported.
+      assumptionsInitializedRef.current = true;
+      if (!contextFromUrlRef.current) {
+        setContextK(editableNumber(defaultContextK(activeModel)));
+      }
+      contextFromUrlRef.current = false;
+      if (!currencyFromUrlRef.current) {
+        setDisplayCurrency(activeModel.currency === "CNY" ? "CNY" : "USD");
+      }
+      currencyFromUrlRef.current = false;
+      const requestedMode = modeFromUrlRef.current ? initialUrlMode : null;
+      modeFromUrlRef.current = false;
+      const allowed = modeOptionsFor(activeModel, t).map((option) => option.value);
+      setMode(requestedMode && allowed.includes(requestedMode) ? requestedMode : "auto");
+      const allowedTimeTiers = (activeModel.timeTiers ?? []).map((tier) => tier.id);
+      const requestedTimeTier = requestedTimeTierRef.current;
+      requestedTimeTierRef.current = "";
+      setTimeTierId(
+        allowedTimeTiers.includes(requestedTimeTier)
+          ? requestedTimeTier
+          : defaultTimeTierId(activeModel),
+      );
+    } else {
+      const allowedTimeTiers = (activeModel.timeTiers ?? []).map((tier) => tier.id);
+      setTimeTierId((previous) =>
+        allowedTimeTiers.includes(previous) ? previous : defaultTimeTierId(activeModel),
+      );
     }
-    contextFromUrlRef.current = false;
-    const requestedMode = modeFromUrlRef.current ? initialUrlMode : null;
-    modeFromUrlRef.current = false;
-    const allowed = modeOptionsFor(activeModel, t).map((option) => option.value);
-    setMode(requestedMode && allowed.includes(requestedMode) ? requestedMode : "auto");
-    const allowedTimeTiers = (activeModel.timeTiers ?? []).map((tier) => tier.id);
-    const requestedTimeTier = requestedTimeTierRef.current;
-    requestedTimeTierRef.current = "";
-    setTimeTierId(
-      allowedTimeTiers.includes(requestedTimeTier)
-        ? requestedTimeTier
-        : defaultTimeTierId(activeModel),
-    );
-    // The selection key is the model identity; price edits must not reset
-    // the inputs. The refs make the URL-provided values apply only once.
-    // Include activeModel so a catalog model loaded after the key arrives
-    // initializes its default time tier instead of leaving the selector blank.
+    // The selection key is the model identity; price edits and model switches
+    // must not reset the user's context/hit/output assumptions. Include
+    // activeModel so a catalog model loaded after the key arrives initializes
+    // its time tier instead of leaving the selector blank.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSelectionKey, activeModel]);
 
@@ -503,6 +526,8 @@ export function ComparatorPage() {
     [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
   );
   const result = activeModel ? calcModelCost(activeModel, options) : null;
+  const stepCount = Math.max(1, numberValue(steps, 1));
+  const runTotalCost = result ? result.metrics.totalCost * stepCount : 0;
   const curveSeries = useMemo(
     () =>
       activeModel
@@ -631,11 +656,12 @@ export function ComparatorPage() {
             cfg: isCustomKey && activeCustom ? encodeShareConfig(activeCustom) : null,
             ...options,
             outUnit: outUnit === "steps" ? "steps" : undefined,
+            steps: numberValue(steps, 1) > 0 && numberValue(steps, 1) !== 1 ? numberValue(steps, 1) : undefined,
             compare: peerKeys.length > 0 ? peerKeys : undefined,
             timeTierId: timeTierId || null,
           }
         : null,
-    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, peerKeys, timeTierId],
+    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, steps, peerKeys, timeTierId],
   );
   const share = useMemo(
     () =>
@@ -1927,6 +1953,23 @@ export function ComparatorPage() {
                     </div>
                     <div className="flex items-center justify-between gap-1.5 sm:justify-start">
                       <Label
+                        htmlFor="steps"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.stepsLabel")}
+                      </Label>
+                      <Input
+                        id="steps"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value={steps}
+                        onChange={(event) => setSteps(event.target.value)}
+                        className="price-figure h-8 w-16 shrink-0 px-2"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
                         htmlFor="currency"
                         className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
                       >
@@ -1949,7 +1992,7 @@ export function ComparatorPage() {
                         </SelectContent>
                       </Select>
                     </div>
-                    {displayCurrency === "CNY" ? (
+                    {activeModel && displayCurrency !== activeModel.currency ? (
                       <div className="flex items-center justify-between gap-1.5 sm:justify-start">
                         <Label
                           htmlFor="fx-rate"
@@ -2140,12 +2183,29 @@ export function ComparatorPage() {
                               {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
                             </p>
                           </div>
-                          <p
-                            className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
-                            title={appliedTierLabel(result, t)}
-                          >
-                            {appliedTierLabel(result, t)}
-                          </p>
+                          {stepCount > 1 ? (
+                            <div className="min-w-0 text-end">
+                              <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                                {t("calc.runTotal", { steps: stepCount })}
+                              </p>
+                              <p className="price-figure mt-0.5 text-base font-semibold leading-tight tracking-tight">
+                                {formatCurrency(runTotalCost, result.displayCurrency)}
+                              </p>
+                              <p
+                                className="max-w-[11rem] truncate text-[0.65rem] text-muted-foreground"
+                                title={appliedTierLabel(result, t)}
+                              >
+                                {appliedTierLabel(result, t)}
+                              </p>
+                            </div>
+                          ) : (
+                            <p
+                              className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
+                              title={appliedTierLabel(result, t)}
+                            >
+                              {appliedTierLabel(result, t)}
+                            </p>
+                          )}
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-sm">
                           {[
@@ -2155,7 +2215,7 @@ export function ComparatorPage() {
                             [t("calc.inputMiss"), formatCurrency(result.money.miss, result.displayCurrency)],
                             [t("calc.output"), formatCurrency(result.money.out, result.displayCurrency)],
                             [t("calc.per1mEquivalent"), formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)],
-                            [t("calc.effectiveHitRate"), (result.metrics.hitRate * 100).toFixed(0) + "%"],
+                            [t("calc.effectiveHitRate"), percent(result.metrics.hitRate * 100)],
                             [
                               t("calc.maxContextFact"),
                               activeModel.maxContextTokens
@@ -2185,6 +2245,7 @@ export function ComparatorPage() {
                         peers={peerModels}
                         loading={peerModelsState.status === "loading" && peerKeys.length > 0}
                         options={options}
+                        steps={stepCount}
                         suggestions={compareSuggestions}
                         onAdd={addCompare}
                         onRemove={removeCompare}

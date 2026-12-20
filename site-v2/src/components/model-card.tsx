@@ -41,6 +41,7 @@ export function ModelCard({
       ? timingParts.join(" · ")
       : t("model.cardBaselineOnly");
   const offPeakDefault = model.pricing?.defaultTimeTier === "off-peak";
+  const currency = model.pricing?.currency || "USD";
 
   const header = (
     <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
@@ -124,7 +125,7 @@ export function ModelCard({
           {offPeakDefault ? t("calc.offPeakInput") : t("calc.inputPerM")}
         </p>
         <p className="price-figure">
-          {priced ? formatCurrency(model.pricing?.input ?? null, "USD") : "—"}
+          {priced ? formatCurrency(model.pricing?.input ?? null, currency) : "—"}
         </p>
       </div>
       <div>
@@ -132,18 +133,18 @@ export function ModelCard({
           {offPeakDefault ? t("calc.offPeakOutput") : t("calc.outputPerM")}
         </p>
         <p className="price-figure">
-          {priced ? formatCurrency(model.pricing?.output ?? null, "USD") : "—"}
+          {priced ? formatCurrency(model.pricing?.output ?? null, currency) : "—"}
         </p>
       </div>
       {model.pricing?.peak ? (
         <>
           <div>
             <p className="text-xs text-muted-foreground">{t("calc.peakInputPerM")}</p>
-            <p className="price-figure">{formatCurrency(model.pricing.peak.input ?? null, "USD")}</p>
+            <p className="price-figure">{formatCurrency(model.pricing.peak.input ?? null, currency)}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">{t("calc.peakOutputPerM")}</p>
-            <p className="price-figure">{formatCurrency(model.pricing.peak.output ?? null, "USD")}</p>
+            <p className="price-figure">{formatCurrency(model.pricing.peak.output ?? null, currency)}</p>
           </div>
         </>
       ) : null}

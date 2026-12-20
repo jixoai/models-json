@@ -8,10 +8,10 @@
     "iconName": "deepseek",
     "officialProvider": "deepseek",
     "homepage": "https://www.deepseek.com/",
-    "pricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+    "pricingUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
     "docsUrl": "https://api-docs.deepseek.com/"
   },
-  "currencyAssumption": "The official pricing page writes prices with a $ sign but no ISO currency code; this artifact records them as USD.",
+  "currencyAssumption": "DeepSeek's Chinese official pricing page lists native CNY amounts (¥0.02 / ¥1 / ¥4 off-peak for deepseek-flash; ¥0.15 / ¥4.5 / ¥13.5 for deepseek-v4-pro). The English page shows rounded USD equivalents ($0.003 / $0.15 / $0.6) at an implicit ~7.2 fx; this record keeps the native CNY amounts so display conversion is exact.",
   "icons": {
     "iconName": "deepseek",
     "formats": [
@@ -29,7 +29,7 @@
       "name": "DeepSeek",
       "official": true,
       "api": "https://api.deepseek.com",
-      "doc": "https://api-docs.deepseek.com/quick_start/pricing",
+      "doc": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "npm": "@ai-sdk/openai-compatible",
       "env": [
         "DEEPSEEK_API_KEY"
@@ -77,17 +77,17 @@
         "releaseDate": "2026-12-14",
         "lastUpdated": "2026-12-14",
         "source": "deepseek-official+models.dev",
-        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-        "retrievedAt": "2026-12-17",
-        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+        "retrievedAt": "2026-12-20",
+        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
       },
       "pricing": {
-        "currency": "USD",
+        "currency": "CNY",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.003,
+          "input": 1,
+          "output": 4,
+          "cacheRead": 0.02,
           "cacheWrite": null
         },
         "timeTiers": [
@@ -96,9 +96,9 @@
             "default": true,
             "multiplier": 1,
             "prices": {
-              "input": 0.15,
-              "output": 0.6,
-              "cacheRead": 0.003,
+              "input": 1,
+              "output": 4,
+              "cacheRead": 0.02,
               "cacheWrite": null
             }
           },
@@ -107,9 +107,9 @@
             "default": false,
             "multiplier": 2,
             "prices": {
-              "input": 0.3,
-              "output": 1.2,
-              "cacheRead": 0.006,
+              "input": 2,
+              "output": 8,
+              "cacheRead": 0.04,
               "cacheWrite": null
             },
             "window": {
@@ -136,9 +136,9 @@
           }
         ],
         "source": "deepseek-official",
-        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-        "retrievedAt": "2026-12-17",
-        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+        "retrievedAt": "2026-12-20",
+        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
       },
       "identitySource": {
         "sourceId": "models.dev",
@@ -182,17 +182,17 @@
         "releaseDate": "2026-08-13",
         "lastUpdated": "2026-08-22",
         "source": "deepseek-official+models.dev",
-        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-        "retrievedAt": "2026-12-17",
-        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+        "retrievedAt": "2026-12-20",
+        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
       },
       "pricing": {
-        "currency": "USD",
+        "currency": "CNY",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.66,
-          "output": 1.98,
-          "cacheRead": 0.022,
+          "input": 4.5,
+          "output": 13.5,
+          "cacheRead": 0.15,
           "cacheWrite": null
         },
         "timeTiers": [
@@ -201,9 +201,9 @@
             "default": true,
             "multiplier": 1,
             "prices": {
-              "input": 0.66,
-              "output": 1.98,
-              "cacheRead": 0.022,
+              "input": 4.5,
+              "output": 13.5,
+              "cacheRead": 0.15,
               "cacheWrite": null
             }
           },
@@ -212,9 +212,9 @@
             "default": false,
             "multiplier": 2,
             "prices": {
-              "input": 1.32,
-              "output": 3.96,
-              "cacheRead": 0.044,
+              "input": 9,
+              "output": 27,
+              "cacheRead": 0.3,
               "cacheWrite": null
             },
             "window": {
@@ -241,9 +241,9 @@
           }
         ],
         "source": "deepseek-official",
-        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-        "retrievedAt": "2026-12-17",
-        "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2"
+        "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+        "retrievedAt": "2026-12-20",
+        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
       },
       "identitySource": {
         "sourceId": "models.dev",
@@ -258,10 +258,10 @@
     {
       "id": "deepseek-pricing",
       "kind": "official-pricing",
-      "url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "retrievedAt": "2026-12-17",
-      "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
-      "bytes": 29608,
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+      "retrievedAt": "2026-12-20",
+      "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+      "bytes": 29764,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply."
     },
     {

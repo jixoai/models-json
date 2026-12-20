@@ -1,7 +1,7 @@
 import { RotateCcwIcon } from "lucide-react";
 import { useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useI18n } from "@/i18n";
-import { formatCurrency, formatTokens } from "@/lib/format";
+import { formatCurrency, formatTokens, percent } from "@/lib/format";
 import {
   calcModelCost,
   DEFAULT_FX_RATE,
@@ -489,7 +489,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               label={t("calc.hitRate")}
               sliderLabel={t("model.sliderAria", { label: t("calc.hitRate") })}
               display={
-                Number.isInteger(hitRatePct) ? hitRatePct.toFixed(0) + "%" : hitRatePct.toFixed(1) + "%"
+                percent(hitRatePct)
               }
               inputValue={hitRateDraft}
               onInputChange={setHitRateDraft}

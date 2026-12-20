@@ -451,5 +451,7 @@
   "icons.shapeSquare": "Квадрат",
   "icons.shapeSuperellipse": "Суперэллипс",
   "icons.cornerRadius": "Скругление углов",
-  "icons.cornerRadiusAria": "Настроить скругление углов"
+  "icons.cornerRadiusAria": "Настроить скругление углов",
+  "calc.stepsLabel": "Шаги",
+  "calc.runTotal": "Итого за {steps} шагов"
 }

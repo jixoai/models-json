@@ -27,18 +27,18 @@ function boolLabel(value) {
   return '<span class="muted">—</span>';
 }
 
-function pricingTable(baseline) {
+function pricingTable(baseline, currency) {
   return `<div class="table-wrap"><table class="price-table">
-    <thead><tr><th>Price facet</th><th>USD per 1M tokens</th></tr></thead>
+    <thead><tr><th>Price facet</th><th>${escapeHtml(currency)} per 1M tokens</th></tr></thead>
     <tbody>
       ${BASELINE_FIELDS.map(([key, label]) => `
-        <tr><th>${label}</th><td class="num">${baseline && baseline[key] !== undefined ? escapeHtml(formatCurrency(baseline[key], 'USD')) : '<span class="muted">—</span>'}</td></tr>
+        <tr><th>${label}</th><td class="num">${baseline && baseline[key] !== undefined ? escapeHtml(formatCurrency(baseline[key], currency)) : '<span class="muted">—</span>'}</td></tr>
       `).join('')}
     </tbody>
   </table></div>`;
 }
 
-function tierTable(model, normalized) {
+function tierTable(model, normalized, currency) {
   if (!model.pricing?.tiers?.length) {
     return '<p class="muted">No context-size price tiers are published for this model.</p>';
   }
@@ -60,7 +60,7 @@ function tierTable(model, normalized) {
         const cell = (field) => {
           const value = tier.line[field];
           const inherited = tier.explicit[field] === null || tier.explicit[field] === undefined;
-          return `<td class="num ${inherited ? key : ''}" title="${inherited ? 'Inherited from the baseline' : 'Explicit tier price'}">${value === null || value === undefined ? '—' : escapeHtml(formatCurrency(value, 'USD'))}</td>`;
+          return `<td class="num ${inherited ? key : ''}" title="${inherited ? 'Inherited from the baseline' : 'Explicit tier price'}">${value === null || value === undefined ? '—' : escapeHtml(formatCurrency(value, currency))}</td>`;
         };
         return `<tr>
           <td>≥ ${formatTokens(tier.minContextTokens)} tokens <span class="muted">(${tier.minContextTokens.toLocaleString('en-US')})</span></td>
@@ -106,6 +106,7 @@ export async function renderDetail({ root, route, meta, navigate, isCurrent }) {
   const capabilities = model.capabilities || {};
   const modalities = capabilities.modalities || { input: [], output: [] };
   const baseline = model.pricing?.baseline || null;
+  const currency = model.pricing?.currency || 'USD';
   const sourceInfo = model.pricing?.source ? sourceMap[model.pricing.source] : null;
   const calculatorHref = calculatorPath({ model: provider + '/' + id });
 
@@ -141,11 +142,11 @@ export async function renderDetail({ root, route, meta, navigate, isCurrent }) {
               <span class="muted">${escapeHtml(model.pricing?.unit || 'per_1m_tokens')} · ${escapeHtml(model.pricing?.currency || 'USD')}</span>
             </div>
             ${baseline
-              ? `${pricingTable(baseline)}
+              ? `${pricingTable(baseline, currency)}
                  <p class="note">Baseline applies below the first tier.${sourceInfo ? ` Source: <a href="${escapeHtml(sourceInfo.url)}">${escapeHtml(sourceInfo.id)}</a>.` : ''} Missing facets are unspecified, not zero; <code>pricing.raw</code> stays in the downloadable catalog.</p>`
               : '<div class="empty-state compact"><h3>No published baseline price</h3><p>The upstreams published no usable token price. The calculator starts at 0 so you can enter your own negotiated prices.</p><a class="button" href="' + calculatorHref + '" data-link>Open calculator</a></div>'}
             <h3 class="subhead">Context-size tiers</h3>
-            ${tierTable(model, normalized)}
+            ${tierTable(model, normalized, currency)}
           </section>
 
           <section class="card" aria-labelledby="capabilities-heading">

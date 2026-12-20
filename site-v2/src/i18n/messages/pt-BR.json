@@ -449,5 +449,7 @@
   "icons.shapeSquare": "Quadrado",
   "icons.shapeSuperellipse": "Superelipse",
   "icons.cornerRadius": "Raio dos cantos",
-  "icons.cornerRadiusAria": "Ajustar raio dos cantos"
+  "icons.cornerRadiusAria": "Ajustar raio dos cantos",
+  "calc.stepsLabel": "Etapas",
+  "calc.runTotal": "Total para {steps} etapas"
 }

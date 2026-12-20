@@ -127,8 +127,22 @@ async function main() {
   if (!deepseekSearch || deepseekSearch.pricing?.timeTierCount !== 2) {
     throw new Error("search index is missing the DeepSeek off-peak/peak time tiers");
   }
-  if (deepseekSearch.pricing?.peak?.input !== 0.3 || deepseekSearch.pricing?.peak?.output !== 1.2) {
-    throw new Error("search index is missing the DeepSeek peak prices");
+  if (
+    deepseekSearch.pricing?.currency !== "CNY" ||
+    deepseekSearch.pricing?.peak?.input !== 2 ||
+    deepseekSearch.pricing?.peak?.output !== 8
+  ) {
+    throw new Error("search index is missing the native-CNY DeepSeek peak prices");
+  }
+  const searchKeys = new Set();
+  for (const model of search.models) {
+    const key = model.provider + "/" + model.id;
+    if (searchKeys.has(key)) throw new Error("duplicate search row " + key);
+    searchKeys.add(key);
+  }
+  const deepseekRows = search.models.filter((model) => model.provider === "deepseek");
+  if (deepseekRows.some((model) => model.id === "deepseek-v4.1-flash-1214")) {
+    throw new Error("OpenRouter duplicate of the official DeepSeek Flash row is still in the search index");
   }
 
   const shardDir = path.join(dir, "site-data", "models");
@@ -147,8 +161,9 @@ async function main() {
   const peakTier = deepseekDetail?.pricing?.timeTiers?.find((tier) => tier.id === "peak");
   if (
     !peakTier ||
-    peakTier.prices?.input !== 0.3 ||
-    peakTier.prices?.output !== 1.2 ||
+    deepseekDetail.pricing?.currency !== "CNY" ||
+    peakTier.prices?.input !== 2 ||
+    peakTier.prices?.output !== 8 ||
     peakTier.multiplier !== 2 ||
     peakTier.window?.timezone !== "UTC"
   ) {

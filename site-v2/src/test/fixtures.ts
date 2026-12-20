@@ -31,6 +31,7 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
     ...(model.iconName !== undefined ? { iconName: model.iconName ?? null } : {}),
     pricing: baseline
       ? {
+          currency: model.pricing?.currency ?? "USD",
           input: baseline.input ?? null,
           output: baseline.output ?? null,
           cacheRead: baseline.cacheRead ?? null,
@@ -75,22 +76,22 @@ export const testModels: CatalogModelDetail[] = [
       modalities: { input: ["text", "image"], output: ["text"] },
     },
     pricing: {
-      currency: "USD",
+      currency: "CNY",
       unit: "per_1m_tokens",
-      baseline: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+      baseline: { input: 1, output: 4, cacheRead: 0.02 },
       tiers: [],
       timeTiers: [
         {
           id: "off-peak",
           default: true,
           multiplier: 1,
-          prices: { input: 0.15, output: 0.6, cacheRead: 0.003 },
+          prices: { input: 1, output: 4, cacheRead: 0.02 },
         },
         {
           id: "peak",
           default: false,
           multiplier: 2,
-          prices: { input: 0.3, output: 1.2, cacheRead: 0.006 },
+          prices: { input: 2, output: 8, cacheRead: 0.04 },
           window: {
             timezone: "UTC",
             days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -103,7 +104,7 @@ export const testModels: CatalogModelDetail[] = [
         },
       ],
       source: "deepseek-official",
-      sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing",
+      sourceUrl: "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       status: "official-time-tiers",
     },
     vendor: "deepseek",
@@ -250,7 +251,7 @@ export const testMeta: CatalogMeta = {
     { id: "models.dev", url: "https://models.dev/api.json", status: "available" },
     {
       id: "deepseek-pricing",
-      url: "https://api-docs.deepseek.com/quick_start/pricing",
+      url: "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       status: "available",
     },
     { id: "openrouter-models-json", url: "https://example.com/openrouter.json", status: "available" },

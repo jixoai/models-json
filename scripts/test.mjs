@@ -1133,6 +1133,7 @@ test('search index carries one compact row per model and search filters/ranks', 
   const gpt = index.models.find((model) => model.provider === 'openai' && model.id === 'gpt-4.1');
   assert.ok(gpt);
   assert.deepEqual(gpt.pricing, {
+    currency: 'USD',
     input: 2,
     output: 8,
     cacheRead: 0.5,
@@ -1416,22 +1417,24 @@ test('DeepSeek creator artifact is official-priced, alias-folded and third-party
   assert.equal(flash.capabilities.maxOutput, 393_216);
   assert.equal(flash.capabilities.vision, true);
   assert.equal(pro.capabilities.vision, false);
+  assert.equal(flash.pricing.currency, 'CNY');
+  assert.equal(pro.pricing.currency, 'CNY');
   assert.deepEqual(flash.pricing.baseline, {
-    input: 0.15,
-    output: 0.6,
-    cacheRead: 0.003,
+    input: 1,
+    output: 4,
+    cacheRead: 0.02,
     cacheWrite: null,
   });
   assert.deepEqual(pro.pricing.baseline, {
-    input: 0.66,
-    output: 1.98,
-    cacheRead: 0.022,
+    input: 4.5,
+    output: 13.5,
+    cacheRead: 0.15,
     cacheWrite: null,
   });
   const flashPeak = flash.pricing.timeTiers.find((tier) => tier.id === 'peak');
   const proPeak = pro.pricing.timeTiers.find((tier) => tier.id === 'peak');
-  assert.deepEqual(flashPeak.prices, { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: null });
-  assert.deepEqual(proPeak.prices, { input: 1.32, output: 3.96, cacheRead: 0.044, cacheWrite: null });
+  assert.deepEqual(flashPeak.prices, { input: 2, output: 8, cacheRead: 0.04, cacheWrite: null });
+  assert.deepEqual(proPeak.prices, { input: 9, output: 27, cacheRead: 0.3, cacheWrite: null });
   for (const [label, peak] of [['flash', flashPeak], ['pro', proPeak]]) {
     assert.equal(peak.window.timezone, 'UTC', label + ' peak timezone');
     assert.deepEqual(
@@ -1450,13 +1453,13 @@ test('DeepSeek creator artifact is official-priced, alias-folded and third-party
     assert.equal(peak.window.excludes, 'Chinese public holidays', label + ' peak holidays');
     assert.ok(!Object.prototype.hasOwnProperty.call(peak.window, 'sourceText'), label + ' peak has no page text');
   }
-  assert.equal(artifact.sources[0].sha256, '010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2');
-  assert.equal(artifact.sources[0].bytes, 29608);
+  assert.equal(artifact.sources[0].sha256, 'c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b');
+  assert.equal(artifact.sources[0].bytes, 29764);
 
   for (const model of artifact.models) {
     for (const section of ['capabilities', 'pricing']) {
       assert.equal(model[section].sourceUrl, artifact.creator.pricingUrl);
-      assert.equal(model[section].retrievedAt, '2026-12-17');
+      assert.equal(model[section].retrievedAt, '2026-12-20');
       assert.match(model[section].sha256, /^[a-f0-9]{64}$/);
     }
     assert.equal(model.identitySource.sourceId, 'models.dev');
@@ -1498,7 +1501,7 @@ test('official facts and artifact gates reject a 01:00 → 02:00 peak window', a
     'fixtures',
     'creators',
     'deepseek',
-    'deepseek-pricing-facts-2026-12-17.json',
+    'deepseek-pricing-facts-2026-12-20.json',
   );
   const facts = JSON.parse(await readFile(factsFixture, 'utf8'));
   facts.peakPolicy.ranges[0].start = '02:00';
@@ -1552,6 +1555,7 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
 
   const providerById = new Map(catalog.providers.map((provider) => [provider.id, provider]));
   const seen = new Set();
+  const seenCanonical = new Map();
   for (const creator of catalog.creators) {
     assert.ok(creator.officialProviders.length > 0);
     assert.equal(creator.coverage.modelCount, creator.models.length, creator.id + ' modelCount is in models');
@@ -1572,6 +1576,12 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
       const key = model.provider + '/' + model.id;
       assert.ok(!seen.has(key), 'duplicate creator model ' + key);
       seen.add(key);
+      const canonicalKey = creator.id + '|' + model.canonicalId.toLowerCase().replace(/[._]+/g, '-');
+      assert.ok(
+        !seenCanonical.has(canonicalKey),
+        'duplicate canonical model ' + canonicalKey + ' (' + seenCanonical.get(canonicalKey) + ' and ' + key + ')',
+      );
+      seenCanonical.set(canonicalKey, key);
       const provider = providerById.get(model.provider);
       assert.ok(provider, 'provider is listed for ' + key);
       assert.equal(provider.creator, creator.id, 'provider belongs to the creator for ' + key);
@@ -1648,12 +1658,17 @@ test('creator catalog keeps only each creator identity and folds aliases', async
   assert.ok(!deepseek.models.some((model) => model.id === 'deepseek-v4-flash'));
   assert.equal(flash.pricing.source, 'deepseek-official');
   assert.equal(flash.pricing.status, 'official-time-tiers');
+  assert.equal(flash.pricing.currency, 'CNY');
   assert.deepEqual(flash.pricing.baseline, {
-    input: 0.15,
-    output: 0.6,
-    cacheRead: 0.003,
+    input: 1,
+    output: 4,
+    cacheRead: 0.02,
     cacheWrite: null,
   });
+  // OpenRouter rows that repeat an official canonical ID must be folded away.
+  assert.ok(!deepseek.models.some((model) => model.pricing.source === 'openrouter' && model.canonicalId === 'deepseek/deepseek-v4.1-flash-1214'));
+  assert.ok(!deepseek.models.some((model) => model.id === 'deepseek-v4.1-flash-1214'));
+  assert.ok(deepseek.coverage.dropped.duplicateCanonicalRows >= 2);
 
   // The aggregate DeepSeek entry must agree with the frozen v1 artifact.
   const { artifact: v1 } = await buildCreatorArtifact();
@@ -1704,10 +1719,11 @@ test('creator site data carries vendor/iconName independently and never deployer
   assert.ok(deepseekSearch, 'DeepSeek search row is present');
   assert.equal(deepseekSearch.pricing.timeTierCount, 2);
   assert.equal(deepseekSearch.pricing.defaultTimeTier, 'off-peak');
+  assert.equal(deepseekSearch.pricing.currency, 'CNY');
   assert.deepEqual(deepseekSearch.pricing.peak, {
-    input: 0.3,
-    output: 1.2,
-    cacheRead: 0.006,
+    input: 2,
+    output: 8,
+    cacheRead: 0.04,
     cacheWrite: null,
   });
   assert.equal(deepseekSearch.pricing.peakMultiplier, 2);
@@ -1742,16 +1758,17 @@ test('creator site data carries vendor/iconName independently and never deployer
   assert.equal(shardModels, artifact.audit.models);
   assert.ok(deepseekDetail, 'DeepSeek detail shard must include deepseek-flash');
   assert.equal(deepseekDetail.pricing.status, 'official-time-tiers');
-  assert.equal(deepseekDetail.pricing.sourceUrl, 'https://api-docs.deepseek.com/quick_start/pricing');
+  assert.equal(deepseekDetail.pricing.sourceUrl, 'https://api-docs.deepseek.com/zh-cn/quick_start/pricing');
   assert.equal(deepseekDetail.pricing.timeTiers.length, 2);
   assert.deepEqual(
     deepseekDetail.pricing.timeTiers.map((tier) => tier.id),
     ['off-peak', 'peak'],
   );
+  assert.equal(deepseekDetail.pricing.currency, 'CNY');
   assert.deepEqual(deepseekDetail.pricing.timeTiers[1].prices, {
-    input: 0.3,
-    output: 1.2,
-    cacheRead: 0.006,
+    input: 2,
+    output: 8,
+    cacheRead: 0.04,
     cacheWrite: null,
   });
   assert.equal(deepseekDetail.pricing.timeTiers[1].multiplier, 2);

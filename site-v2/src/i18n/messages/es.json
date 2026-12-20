@@ -449,5 +449,7 @@
   "icons.shapeSquare": "Cuadrado",
   "icons.shapeSuperellipse": "Superelipse",
   "icons.cornerRadius": "Radio de esquinas",
-  "icons.cornerRadiusAria": "Ajustar el radio de esquinas"
+  "icons.cornerRadiusAria": "Ajustar el radio de esquinas",
+  "calc.stepsLabel": "Pasos",
+  "calc.runTotal": "Total para {steps} pasos"
 }

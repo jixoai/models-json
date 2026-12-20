@@ -29,7 +29,7 @@
     },
     {
       "provider": "anthropic",
-      "id": "claude-haiku-5.5",
+      "id": "claude-haiku-5-5",
       "comment": "An explicitly replaced context-tier list: arrays replace, they are not element-merged.",
       "set": {
         "pricing": {

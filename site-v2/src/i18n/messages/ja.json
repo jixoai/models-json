@@ -445,5 +445,7 @@
   "icons.shapeSquare": "正方形",
   "icons.shapeSuperellipse": "スーパー楕円",
   "icons.cornerRadius": "角丸",
-  "icons.cornerRadiusAria": "角丸を調整"
+  "icons.cornerRadiusAria": "角丸を調整",
+  "calc.stepsLabel": "ステップ数",
+  "calc.runTotal": "{steps} ステップ合計"
 }
