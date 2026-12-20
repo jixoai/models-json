@@ -16,6 +16,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
+import { FxRateInput } from "@/components/fx-rate-input";
 import { ModelCompareCombobox } from "@/components/model-compare-combobox";
 import { ModelComparison, comparisonColor, optionsForModel } from "@/components/model-comparison";
 import { ModelIdentity } from "@/components/model-identity";
@@ -33,10 +34,14 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { Textarea } from "@/components/ui/textarea";
 import {
   DISPLAY_CURRENCIES,
+  FX_RATES,
   RATES_DATE,
   calcModelCost,
   calcSessionCost,
+  fxPairFor,
   normalizeModelConfig,
+  overrideRate,
+  rateBetween,
   tierBoundaryRows,
   type CurveMetric,
   type NormalizedModel,
@@ -72,7 +77,7 @@ import {
 import { loadMeta, loadModel, loadSearchIndex } from "@/data/catalog";
 import { useI18n } from "@/i18n";
 import type { SearchIndexRow } from "@/data/types";
-import { formatCurrency, formatTimeTierWindow, formatTokens, percent } from "@/lib/format";
+import { currencyLabel, formatCurrency, formatTimeTierWindow, formatTokens, percent } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -80,7 +85,7 @@ import { searchNames } from "@/search/name-search";
 
 const currencyOptions = DISPLAY_CURRENCIES.map((currency) => ({
   value: currency,
-  label: currency,
+  label: currencyLabel(currency),
 }));
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
@@ -306,6 +311,19 @@ export function ComparatorPage() {
   const [metric, setMetric] = useState<CurveMetric>(() =>
     params.get("metric") === "step" ? "step" : "session",
   );
+  const [startContextK, setStartContextK] = useState(() => {
+    const value = params.get("start");
+    return value === null ? "" : String(Math.max(0, numberOr(value, 0)));
+  });
+  const [steps, setSteps] = useState(() => {
+    const value = params.get("steps");
+    return value === null ? "" : String(Math.max(0, numberOr(value, 0)));
+  });
+  const [customFx, setCustomFx] = useState(() => {
+    const value = params.get("fx");
+    const parsed = value === null ? NaN : Number(value);
+    return Number.isFinite(parsed) && parsed > 0 ? String(parsed) : "";
+  });
   const initialCurrency = params.get("cur");
   const [displayCurrency, setDisplayCurrency] = useState(() =>
     initialCurrency && DISPLAY_CURRENCIES.includes(initialCurrency as (typeof DISPLAY_CURRENCIES)[number])
@@ -487,6 +505,7 @@ export function ComparatorPage() {
       // current model afterwards keeps the same assumptions so compared rows
       // stay comparable; only the time tier falls back when unsupported.
       assumptionsInitializedRef.current = true;
+      lastModelCurrencyRef.current = activeModel.currency || "USD";
       if (!contextFromUrlRef.current) {
         setContextK(editableNumber(defaultContextK(activeModel)));
       }
@@ -508,6 +527,16 @@ export function ComparatorPage() {
           : defaultTimeTierId(activeModel),
       );
     } else {
+      const previousCurrency = lastModelCurrencyRef.current;
+      const nextCurrency = activeModel.currency || "USD";
+      if (previousCurrency && previousCurrency !== nextCurrency) {
+        const previousPair = fxPairFor(previousCurrency, displayCurrency);
+        const nextPair = fxPairFor(nextCurrency, displayCurrency);
+        if (previousPair.from !== nextPair.from || previousPair.to !== nextPair.to) {
+          setCustomFx("");
+        }
+      }
+      lastModelCurrencyRef.current = nextCurrency;
       const allowedTimeTiers = (activeModel.timeTiers ?? []).map((tier) => tier.id);
       setTimeTierId((previous) =>
         allowedTimeTiers.includes(previous) ? previous : defaultTimeTierId(activeModel),
@@ -526,19 +555,43 @@ export function ComparatorPage() {
     if (!allowed.includes(mode)) setMode("auto");
   }, [activeModel, mode]);
 
+  const fxPair = fxPairFor(activeModel?.currency ?? "USD", displayCurrency);
+  const fxSnapshotRate = rateBetween(fxPair.from, fxPair.to, FX_RATES);
+  const parsedCustomFx = Number(customFx);
+  const fxRates = useMemo(
+    () =>
+      customFx.trim() !== "" && Number.isFinite(parsedCustomFx) && parsedCustomFx > 0
+        ? overrideRate(FX_RATES, fxPair.from, fxPair.to, parsedCustomFx)
+        : FX_RATES,
+    [customFx, parsedCustomFx, fxPair.from, fxPair.to],
+  );
+  const lastModelCurrencyRef = useRef<string | null>(null);
+
+  const startContextValue = startContextK.trim() === "" ? undefined : Math.max(0, numberValue(startContextK, 0));
+  const stepsValue = steps.trim() === "" ? undefined : Math.max(0, numberValue(steps, 0));
   const options = useMemo(
     () => ({
       contextK: Math.max(0, numberValue(contextK, 0)),
       hitRatePct: numberValue(hitRatePct, 98),
       outPerTurnK: Math.max(0, numberValue(outPerTurnK, 4)),
       displayCurrency,
+      rates: fxRates,
       mode,
       timeTierId: timeTierId || undefined,
+      ...(startContextValue !== undefined ? { startContextK: startContextValue } : {}),
+      ...(stepsValue !== undefined ? { steps: stepsValue } : {}),
     }),
-    [contextK, hitRatePct, outPerTurnK, displayCurrency, mode, timeTierId],
+    [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRates, mode, timeTierId, startContextValue, stepsValue],
   );
-  const result = activeModel ? calcModelCost(activeModel, options) : null;
   const session = activeModel ? calcSessionCost(activeModel, options) : null;
+  const resultOptions =
+    metric === "session" &&
+    session &&
+    activeModel &&
+    Math.abs(session.endContextK - options.contextK) > 1e-9
+      ? { ...options, contextK: session.endContextK, steps: undefined }
+      : options;
+  const result = activeModel ? calcModelCost(activeModel, resultOptions) : null;
   const activeTotal = session && metric === "session" ? session.totalCost : result?.metrics.totalCost ?? 0;
   const activeInputCost =
     session && metric === "session" ? session.inputCost : result?.metrics.inputCost ?? 0;
@@ -691,11 +744,20 @@ export function ComparatorPage() {
             ...options,
             outUnit: outUnit === "steps" ? "steps" : undefined,
             metric: metric === "step" ? "step" : undefined,
+            startContextK: startContextValue,
+            steps: stepsValue,
+            fx:
+              customFx.trim() !== "" &&
+              Number.isFinite(parsedCustomFx) &&
+              parsedCustomFx > 0 &&
+              Math.abs(parsedCustomFx - fxSnapshotRate) > 1e-9
+                ? parsedCustomFx
+                : undefined,
             compare: peerKeys.length > 0 ? peerKeys : undefined,
             timeTierId: timeTierId || null,
           }
         : null,
-    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, metric, peerKeys, timeTierId],
+    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, metric, startContextValue, stepsValue, customFx, parsedCustomFx, fxSnapshotRate, peerKeys, timeTierId],
   );
   const share = useMemo(
     () =>
@@ -1358,7 +1420,7 @@ export function ComparatorPage() {
                             label={t("calc.cacheWritePerM")}
                             value={formatCurrency(activeModel.cacheWrite, activeModel.currency)}
                           />
-                          <ReadOnlyFact label={t("calc.currencyLabel")} value={activeModel.currency} />
+                          <ReadOnlyFact label={t("calc.currencyLabel")} value={currencyLabel(activeModel.currency)} />
                           <ReadOnlyFact
                             label={t("calc.maxContextFact")}
                             value={maxK ? formatTokens(maxK * 1000) + " " + t("model.tokensUnit") : "—"}
@@ -1987,6 +2049,42 @@ export function ComparatorPage() {
                     </div>
                     <div className="flex items-center justify-between gap-1.5 sm:justify-start">
                       <Label
+                        htmlFor="start-context"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.startContext")}
+                      </Label>
+                      <Input
+                        id="start-context"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder={t("calc.auto")}
+                        value={startContextK}
+                        onChange={(event) => setStartContextK(event.target.value)}
+                        className="price-figure h-8 w-16 shrink-0 px-2"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
+                        htmlFor="run-steps"
+                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                      >
+                        {t("calc.stepsLabel")}
+                      </Label>
+                      <Input
+                        id="run-steps"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder={t("calc.auto")}
+                        value={steps}
+                        onChange={(event) => setSteps(event.target.value)}
+                        className="price-figure h-8 w-16 shrink-0 px-2"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                      <Label
                         className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
                       >
                         {t("calc.metricLabel")}
@@ -2034,7 +2132,16 @@ export function ComparatorPage() {
                       <Select
                         items={currencyOptions}
                         value={displayCurrency}
-                        onValueChange={(value) => setDisplayCurrency(value || "USD")}
+                        onValueChange={(value) => {
+                          const next = value || "USD";
+                          if (activeModel) {
+                            const nextPair = fxPairFor(activeModel.currency || "USD", next);
+                            if (nextPair.from !== fxPair.from || nextPair.to !== fxPair.to) {
+                              setCustomFx("");
+                            }
+                          }
+                          setDisplayCurrency(next);
+                        }}
                       >
                         <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-8 w-[5.5rem]">
                           <SelectValue />
@@ -2049,6 +2156,21 @@ export function ComparatorPage() {
                       </Select>
                     </div>
 
+                    {activeModel ? (
+                      <FxRateInput
+                        sourceCurrency={activeModel.currency}
+                        displayCurrency={displayCurrency}
+                        rates={fxRates}
+                        onRatesChange={(nextRates) => {
+                          const nextRate = rateBetween(fxPair.from, fxPair.to, nextRates);
+                          setCustomFx(
+                            Math.abs(nextRate - fxSnapshotRate) > 1e-9
+                              ? String(Number(nextRate.toPrecision(10)))
+                              : "",
+                          );
+                        }}
+                      />
+                    ) : null}
                     <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-auto sm:ms-auto sm:flex-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Label
@@ -2227,11 +2349,20 @@ export function ComparatorPage() {
                               {formatCurrency(activeTotal, result.displayCurrency)}
                             </p>
                             {metric === "session" && session ? (
-                              <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
-                                {t("calc.sessionSteps", {
-                                  steps: String(Number(session.steps.toFixed(1))),
-                                })}
-                              </p>
+                              <div className="mt-0.5 space-y-0.5 text-[0.65rem] text-muted-foreground">
+                                <p>
+                                  {t("calc.sessionSteps", {
+                                    steps: String(Number(session.steps.toFixed(1))),
+                                  })}
+                                </p>
+                                <p>
+                                  {t("calc.sessionSpan", {
+                                    start: formatTokens(session.startContextK * 1000),
+                                    end: formatTokens(session.endContextK * 1000),
+                                    avg: formatTokens(session.averageContextK * 1000),
+                                  })}
+                                </p>
+                              </div>
                             ) : null}
                           </div>
                           <p

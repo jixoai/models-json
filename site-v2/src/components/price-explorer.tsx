@@ -1,12 +1,17 @@
 import { RotateCcwIcon } from "lucide-react";
 import { useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useI18n } from "@/i18n";
-import { formatCurrency, formatTokens, percent } from "@/lib/format";
+import { currencyLabel, formatCurrency, formatTokens, percent } from "@/lib/format";
+import { FxRateInput } from "@/components/fx-rate-input";
 import {
   calcModelCost,
   calcSessionCost,
   DISPLAY_CURRENCIES,
+  FX_RATES,
+  fxPairFor,
+  overrideRate,
   RATES_DATE,
+  rateBetween,
   sampleCostCurve,
   sampleSessionCurve,
   type CostOptions,
@@ -162,6 +167,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const [mode, setMode] = useState<PricingMode>("auto");
   const [timeTierId, setTimeTierId] = useState(() => defaultTimeTierId(model));
   const [metric, setMetric] = useState<CurveMetric>("session");
+  const [customFx, setCustomFx] = useState("");
   const [hoverContextK, setHoverContextK] = useState<number | null>(null);
   const draggingRef = useRef(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -175,16 +181,28 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const stepsPerM = outPerTurnK > 0 ? 1000 / outPerTurnK : 0;
   const stepsPerMDraft = outPerTurnK > 0 ? String(Number(stepsPerM.toPrecision(6))) : "0";
 
+  const fxPair = fxPairFor(model.currency || "USD", displayCurrency);
+  const fxSnapshotRate = rateBetween(fxPair.from, fxPair.to, FX_RATES);
+  const parsedCustomFx = Number(customFx);
+  const fxRates = useMemo(
+    () =>
+      customFx.trim() !== "" && Number.isFinite(parsedCustomFx) && parsedCustomFx > 0
+        ? overrideRate(FX_RATES, fxPair.from, fxPair.to, parsedCustomFx)
+        : FX_RATES,
+    [customFx, parsedCustomFx, fxPair.from, fxPair.to],
+  );
+
   const options: CostOptions = useMemo(
     () => ({
       contextK: safeContextK,
       hitRatePct,
       outPerTurnK,
       displayCurrency,
+      rates: fxRates,
       mode,
       timeTierId: timeTierId || undefined,
     }),
-    [safeContextK, hitRatePct, outPerTurnK, displayCurrency, mode, timeTierId],
+    [safeContextK, hitRatePct, outPerTurnK, displayCurrency, fxRates, mode, timeTierId],
   );
 
   const result = useMemo(() => calcModelCost(model, options), [model, options]);
@@ -194,10 +212,11 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
       hitRatePct,
       outPerTurnK,
       displayCurrency,
+      rates: fxRates,
       mode,
       timeTierId: timeTierId || undefined,
     }),
-    [hitRatePct, outPerTurnK, displayCurrency, mode, timeTierId],
+    [hitRatePct, outPerTurnK, displayCurrency, fxRates, mode, timeTierId],
   );
   const modeOptions = modeOptionsFor(model, t);
   const timeTiers = model.timeTiers ?? [];
@@ -207,7 +226,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   }));
   const currencyOptions = DISPLAY_CURRENCIES.map((currency) => ({
     value: currency,
-    label: currency,
+    label: currencyLabel(currency),
   }));
   const reservedTimeTier = timeTierOptions.some((option) => option.value === timeTierId)
     ? timeTierId
@@ -362,6 +381,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     setMode("auto");
     setTimeTierId(defaultTimeTierId(model));
     setMetric("session");
+    setCustomFx("");
     setHoverContextK(null);
   };
 
@@ -440,9 +460,18 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                   )}
                 </p>
                 {metric === "session" ? (
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {t("calc.sessionSteps", { steps: String(Number(session.steps.toFixed(1))) })}
-                  </p>
+                  <div className="mt-1 space-y-0.5 text-xs text-muted-foreground">
+                    <p>
+                      {t("calc.sessionSteps", { steps: String(Number(session.steps.toFixed(1))) })}
+                    </p>
+                    <p>
+                      {t("calc.sessionSpan", {
+                        start: formatTokens(session.startContextK * 1000),
+                        end: formatTokens(session.endContextK * 1000),
+                        avg: formatTokens(session.averageContextK * 1000),
+                      })}
+                    </p>
+                  </div>
                 ) : null}
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-muted-foreground">
@@ -767,7 +796,11 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                 <Select
                   items={currencyOptions}
                   value={displayCurrency}
-                  onValueChange={(value) => setDisplayCurrency(value || "USD")}
+                  onValueChange={(value) => {
+                    const next = value || "USD";
+                    if (fxPairFor(model.currency || "USD", next).to !== fxPair.to) setCustomFx("");
+                    setDisplayCurrency(next);
+                  }}
                 >
                   <SelectTrigger id="explorer-currency" aria-label={t("calc.displayCurrency")} className="h-11 w-full">
                     <SelectValue />
@@ -800,6 +833,22 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                   </SelectContent>
                 </Select>
               </Field>
+            <div className="sm:col-span-2">
+              <FxRateInput
+                id="explorer-fx-rate"
+                sourceCurrency={model.currency || "USD"}
+                displayCurrency={displayCurrency}
+                rates={fxRates}
+                onRatesChange={(nextRates) => {
+                  const nextRate = rateBetween(fxPair.from, fxPair.to, nextRates);
+                  setCustomFx(
+                    Math.abs(nextRate - fxSnapshotRate) > 1e-9
+                      ? String(Number(nextRate.toPrecision(10)))
+                      : "",
+                  );
+                }}
+              />
+            </div>
             <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">
               {t("calc.ratesNote", { date: RATES_DATE, source: "exchangerate-api.com" })}
             </p>

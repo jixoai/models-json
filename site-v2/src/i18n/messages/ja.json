@@ -452,5 +452,11 @@
   "model.sessionCurveAria": "セッション累計コスト曲線：コンテキスト 0〜{max} トークン、{currency} 単位",
   "calc.sessionSteps": "セッション累計：コンテキスト拡大に伴い約 {steps} ステップ（出力がコンテキストに蓄積）",
   "calc.ratesNote": "日次参考レート {date} · {source}",
-  "calc.sessionCurveDesc": "コンテキスト長に応じたセッション累計コスト。ステップごとの出力がコンテキストに蓄積されるため、後半ほどコストの伸びが大きくなります。破線は価格ティアや時間帯価格を示します。"
+  "calc.sessionCurveDesc": "コンテキスト長に応じたセッション累計コスト。ステップごとの出力がコンテキストに蓄積されるため、後半ほどコストの伸びが大きくなります。破線は価格ティアや時間帯価格を示します。",
+  "calc.startContext": "開始コンテキスト (K)",
+  "calc.stepsLabel": "実行ステップ数",
+  "calc.auto": "自動",
+  "calc.sessionSpan": "コンテキスト {start} → {end} · 平均 {avg}",
+  "calc.fxRateLabel": "{from} → {to} レート",
+  "calc.fxReset": "為替レートをリセット"
 }

@@ -14,7 +14,7 @@ import { loadMeta, loadModel } from "@/data/catalog";
 import { useInitialSiteData } from "@/data/site-data-context";
 import { normalizeModelConfig, resolveTierLines } from "@/pricing/pricing";
 import { useI18n } from "@/i18n";
-import { formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
+import { currencyLabel, formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { calculatorPath, parseRoute } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -178,7 +178,7 @@ export function ModelPage() {
       <Card>
         <CardHeader>
           <CardTitle>{t("model.pricing")}</CardTitle>
-          <CardDescription>{t("model.pricingDesc", { currency })}</CardDescription>
+          <CardDescription>{t("model.pricingDesc", { currency: currencyLabel(currency) })}</CardDescription>
         </CardHeader>
         <CardContent className="min-w-0 space-y-5">
           {!priced ? (

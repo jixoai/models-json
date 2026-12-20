@@ -32,8 +32,8 @@ export function formatMoney(value) {
 export function currencySymbol(currency) {
   const symbols = {
     USD: '$', CNY: '¥', TWD: 'NT$', JPY: 'JP¥', KRW: '₩', EUR: '€', RUB: '₽',
-    SAR: 'SAR ', AED: 'AED ', BRL: 'R$', GBP: '£', HKD: 'HK$', INR: '₹',
-    CAD: 'C$', AUD: 'A$', SGD: 'S$', CHF: 'CHF ',
+    SAR: '﷼', AED: 'د.إ', BRL: 'R$', GBP: '£', HKD: 'HK$', INR: '₹',
+    CAD: 'C$', AUD: 'A$', SGD: 'S$', CHF: 'Fr.',
   };
   return symbols[currency] ?? (currency ? currency + ' ' : '');
 }
@@ -41,6 +41,12 @@ export function currencySymbol(currency) {
 export function formatCurrency(value, currency) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
   return currencySymbol(currency) + formatMoney(value);
+}
+
+export function currencyLabel(currency) {
+  const code = String(currency || 'USD').toUpperCase();
+  const symbol = currencySymbol(code).trim();
+  return symbol && symbol !== code ? symbol + ' ' + code : code;
 }
 
 export function formatCount(value) {

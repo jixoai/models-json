@@ -8,6 +8,8 @@ declare module "@oracle-pricing" {
   export function resolveTierLines(model: unknown): unknown;
   export function sampleCostCurve(model: unknown, options?: Record<string, unknown>, count?: number): unknown;
   export function calcSessionCost(model: unknown, options?: Record<string, unknown>): unknown;
+  export function overrideRate(rates: Record<string, number>, fromCurrency: string, toCurrency: string, rate: number): Record<string, number>;
+  export function fxPairFor(sourceCurrency: string, displayCurrency: string): { from: string; to: string };
   export function sampleSessionCurve(model: unknown, options?: Record<string, unknown>, count?: number): unknown;
   export function toDisplayCurrency(value: number, from: string, to: string, fx?: number): number;
   export function normalizeFxRate(value: unknown, fallback?: number): number;

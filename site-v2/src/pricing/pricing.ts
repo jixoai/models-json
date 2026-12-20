@@ -38,8 +38,8 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   KRW: "₩",
   EUR: "€",
   RUB: "₽",
-  SAR: "SAR ",
-  AED: "AED ",
+  SAR: "﷼",
+  AED: "د.إ",
   BRL: "R$",
   GBP: "£",
   HKD: "HK$",
@@ -47,7 +47,7 @@ const CURRENCY_SYMBOLS: Record<string, string> = {
   CAD: "C$",
   AUD: "A$",
   SGD: "S$",
-  CHF: "CHF ",
+  CHF: "Fr.",
 };
 
 export type PriceKey = (typeof PRICE_KEYS)[number];
@@ -195,10 +195,18 @@ export interface CostOptions {
   rates?: Record<string, number>;
   mode?: PricingMode;
   timeTierId?: string;
+  /** Session start context. Omitted means auto (0, or derived from contextK - steps*outPerTurnK). */
+  startContextK?: number;
+  /** Explicit session step count; omitted means auto from the context span. */
+  steps?: number;
 }
 
 export interface SessionCost {
+  /** End context after the final step (post-output). */
   contextK: number;
+  startContextK: number;
+  endContextK: number;
+  averageContextK: number;
   outPerTurnK: number;
   steps: number;
   inputCost: number;
@@ -326,6 +334,44 @@ export function convertCurrency(
     return value;
   }
   return (value / fromRate) * toRate;
+}
+
+/** Return a copy of the USD-based rates table with one pair overridden. */
+export function overrideRate(
+  rates: Record<string, number>,
+  fromCurrency: string,
+  toCurrency: string,
+  rate: number,
+): Record<string, number> {
+  const next: Record<string, number> = { ...rates, USD: rates.USD ?? 1 };
+  const value = Number(rate);
+  if (
+    fromCurrency === toCurrency ||
+    !Number.isFinite(value) ||
+    value <= 0 ||
+    typeof fromCurrency !== "string" ||
+    typeof toCurrency !== "string" ||
+    !fromCurrency ||
+    !toCurrency
+  ) {
+    return next;
+  }
+  if (toCurrency === "USD") {
+    next[fromCurrency] = 1 / Math.max(0.0001, value);
+  } else {
+    const fromRate = next[fromCurrency] ?? 1;
+    next[toCurrency] = fromRate * value;
+  }
+  return next;
+}
+
+/** Rate pair shown/edited in the UI for a model's native and display currencies. */
+export function fxPairFor(sourceCurrency: string, displayCurrency: string): { from: string; to: string } {
+  if (sourceCurrency !== displayCurrency) {
+    return { from: sourceCurrency || "USD", to: displayCurrency || "USD" };
+  }
+  if (displayCurrency !== "USD") return { from: "USD", to: displayCurrency || "USD" };
+  return { from: "USD", to: "CNY" };
 }
 
 export function toDisplayCurrency(
@@ -589,7 +635,7 @@ export function calcModelCost(model: NormalizedModel, options: CostOptions = {})
  * price line is constant) rather than a straight line.
  */
 export function calcSessionCost(model: NormalizedModel, options: CostOptions = {}): SessionCost {
-  const contextK = Number.isFinite(Number(options.contextK ?? model.defaultContextK ?? 0))
+  const targetContextK = Number.isFinite(Number(options.contextK ?? model.defaultContextK ?? 0))
     ? Math.max(0, Number(options.contextK ?? model.defaultContextK ?? 0))
     : 0;
   const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
@@ -600,16 +646,68 @@ export function calcSessionCost(model: NormalizedModel, options: CostOptions = {
   const fxRate = normalizeFxRate(options.fxRate, DEFAULT_FX_RATE);
   const mode = options.mode || "auto";
   const fromCurrency = model.currency || "USD";
-  const steps = outPerTurnK > 0 ? contextK / outPerTurnK : 0;
+
+  const hasStart =
+    options.startContextK !== undefined &&
+    options.startContextK !== null &&
+    Number.isFinite(Number(options.startContextK));
+  const requestedStart = hasStart ? Math.max(0, Number(options.startContextK)) : null;
+  const requestedSteps =
+    options.steps !== undefined && options.steps !== null && Number.isFinite(Number(options.steps))
+      ? Math.max(0, Number(options.steps))
+      : null;
+
+  let startContextK = 0;
+  let endContextK = targetContextK;
+  let steps = 0;
+  if (outPerTurnK <= 0) {
+    startContextK = requestedStart ?? 0;
+    endContextK = startContextK;
+    steps = 0;
+  } else if (requestedStart !== null && requestedSteps !== null && requestedSteps > 0) {
+    // Explicit span: start + run steps. contextK is derived (post-output end).
+    startContextK = requestedStart;
+    steps = requestedSteps;
+    endContextK = startContextK + steps * outPerTurnK;
+  } else if (requestedSteps !== null && requestedSteps > 0) {
+    // Steps with a target end context: walk backwards to the implied start.
+    endContextK = targetContextK;
+    const impliedStart = endContextK - requestedSteps * outPerTurnK;
+    if (impliedStart >= 0) {
+      startContextK = impliedStart;
+      steps = requestedSteps;
+    } else {
+      startContextK = 0;
+      steps = endContextK / outPerTurnK;
+    }
+  } else if (requestedStart !== null) {
+    // Start with a target end context: fill the span with auto steps.
+    startContextK = Math.min(requestedStart, targetContextK);
+    endContextK = targetContextK;
+    steps = (endContextK - startContextK) / outPerTurnK;
+  } else {
+    // Auto fill from 0 to the target context.
+    startContextK = 0;
+    endContextK = targetContextK;
+    steps = endContextK / outPerTurnK;
+  }
+
+  const lastStepInputK =
+    steps > 0
+      ? startContextK + Math.floor(Math.max(0, steps - 1e-12)) * outPerTurnK
+      : startContextK;
   const finalStepCost = calcModelCost(model, {
     ...options,
-    contextK,
+    contextK: Math.min(endContextK, lastStepInputK),
     outPerTurnK,
     hitRatePct,
   }).metrics.totalCost;
   if (steps <= 0) {
     return {
-      contextK,
+      contextK: endContextK,
+      startContextK,
+      endContextK,
+      averageContextK: startContextK,
       outPerTurnK,
       steps: 0,
       inputCost: 0,
@@ -620,59 +718,71 @@ export function calcSessionCost(model: NormalizedModel, options: CostOptions = {
     };
   }
   const h = hitRatePct / 100;
+  const rates = options.rates ?? (options.fxRate === undefined ? FX_RATES : undefined);
   const lineAt = (context: number) => {
     const prices = effectivePrices(model, context, mode, options.timeTierId);
-    const rates = options.rates ?? (options.fxRate === undefined ? FX_RATES : undefined);
     const hit = toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate, rates);
     const miss = toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate, rates);
     const out = toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate, rates);
     return { mixed: h * hit + (1 - h) * miss, out };
   };
-  const unit = outPerTurnK / 1000;
-  const unitTokens = outPerTurnK * 1000;
-  const nInt = Math.floor(steps);
-  const frac = steps - nInt;
+  const nInt = Math.floor(steps + 1e-12);
+  const frac = Math.max(0, steps - nInt);
   let inputCost = 0;
   let outputCost = 0;
+  let contextSumK = 0;
 
-  // Effective prices are piecewise constant in context (baseline, catalog
-  // tiers, long-context multiplier, then a fixed time tier). Partition the
-  // integer steps at those thresholds and sum each segment analytically:
-  // sum_{i=a..b} i = (a + b) * (b - a + 1) / 2. This keeps 1M context with a
-  // 4K output per step (250 steps) or smaller outputs fast to sample.
-  const boundaries = new Set<number>([1, nInt + 1]);
+  // Each step reads the context accumulated before it: start + i * outPerTurnK
+  // (0 <= i < steps), then emits outPerTurnK output. Effective prices are
+  // piecewise constant in context (baseline, catalog tiers, long-context
+  // multiplier, then a fixed time tier). Partition the integer steps at those
+  // thresholds and sum each segment analytically:
+  // sum_{i=a..b} context(i) = count*start + out * (a+b)*count/2.
+  const boundaries = new Set<number>([0, nInt]);
+  const addBoundary = (value: number) => {
+    if (!Number.isFinite(value)) return;
+    const clamped = Math.max(0, Math.min(nInt, Math.ceil(value - 1e-9)));
+    boundaries.add(clamped);
+  };
   for (const tier of model.tiers || []) {
     if (tier.minContextTokens <= 0) continue;
-    const boundaryStep = Math.ceil(tier.minContextTokens / unitTokens - 1e-9);
-    if (boundaryStep > 1 && boundaryStep <= nInt) boundaries.add(boundaryStep);
+    addBoundary((tier.minContextTokens / 1000 - startContextK) / outPerTurnK);
   }
   if (model.multiplier?.enabled) {
-    const ratio = model.multiplier.thresholdTokens / unitTokens;
-    if (Number.isFinite(ratio) && ratio >= 0) {
-      const boundaryStep = Math.floor(ratio + 1e-9) + 1;
-      if (boundaryStep > 1 && boundaryStep <= nInt) boundaries.add(boundaryStep);
+    // Multiplier applies strictly above the threshold: first step with context > thresholdK.
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    const raw = (thresholdK - startContextK) / outPerTurnK;
+    if (Number.isFinite(raw)) {
+      const boundary = Math.max(0, Math.min(nInt, Math.floor(raw + 1e-9) + 1));
+      boundaries.add(boundary);
     }
   }
   const sorted = [...boundaries].sort((a, b) => a - b);
   for (let index = 0; index < sorted.length - 1; index += 1) {
-    const start = sorted[index];
-    const next = sorted[index + 1];
-    const end = next - 1;
-    if (start > end) continue;
-    const line = lineAt(start * outPerTurnK);
-    const count = end - start + 1;
-    const sumSteps = ((start + end) * count) / 2;
-    inputCost += unit * line.mixed * sumSteps;
-    outputCost += unit * line.out * count;
+    const startIndex = sorted[index];
+    const endIndex = sorted[index + 1];
+    const count = endIndex - startIndex;
+    if (count <= 0) continue;
+    const line = lineAt(startContextK + startIndex * outPerTurnK);
+    const indexSum = ((startIndex + endIndex - 1) * count) / 2;
+    const segmentContextSumK = count * startContextK + outPerTurnK * indexSum;
+    contextSumK += segmentContextSumK;
+    inputCost += (segmentContextSumK / 1000) * line.mixed;
+    outputCost += ((count * outPerTurnK) / 1000) * line.out;
   }
   if (frac > 0) {
-    const line = lineAt(steps * outPerTurnK);
-    inputCost += frac * unit * line.mixed * steps;
-    outputCost += frac * unit * line.out;
+    const context = startContextK + nInt * outPerTurnK;
+    const line = lineAt(context);
+    contextSumK += frac * context;
+    inputCost += (frac * context / 1000) * line.mixed;
+    outputCost += (frac * outPerTurnK / 1000) * line.out;
   }
   const totalCost = inputCost + outputCost;
   return {
-    contextK,
+    contextK: endContextK,
+    startContextK,
+    endContextK,
+    averageContextK: contextSumK / steps,
     outPerTurnK,
     steps,
     inputCost,
@@ -683,7 +793,7 @@ export function calcSessionCost(model: NormalizedModel, options: CostOptions = {
   };
 }
 
-/** Cumulative session cost curve: y = totalCost of filling context x via steps. */
+/** Cumulative session cost curve: y = cost of the span from startContextK to context x. */
 export function sampleSessionCurve(
   model: NormalizedModel,
   options: CostOptions = {},
@@ -694,7 +804,7 @@ export function sampleSessionCurve(
   const add = (x: number) => {
     if (!Number.isFinite(x) || x < 0) return;
     const contextK = Math.min(maxContextK, x);
-    const result = calcSessionCost(model, { ...options, contextK });
+    const result = calcSessionCost(model, { ...options, steps: undefined, contextK });
     points.set(contextK.toFixed(6), { x: contextK, y: result.totalCost });
   };
   const count = Math.max(8, Math.min(256, Math.floor(sampleCount)));

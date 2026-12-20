@@ -1674,9 +1674,12 @@ USD-based exchange-rate snapshot (`site-v2/src/pricing/rates.json`, mirrored
 to `site/assets/lib/rates.mjs`, fetched from exchangerate-api.com by
 `scripts/update-rates.mjs`): 17 currencies (USD, CNY, TWD, JPY, KRW, EUR, RUB,
 SAR, AED, BRL, GBP, HKD, INR, CAD, AUD, SGD, CHF) cover all site locales. The
-UI shows the snapshot date/source and makes no runtime third-party requests;
-the manual fx input was removed, while the kernel keeps `fxRate` as an
-explicit legacy option for parity tests. The creator
+UI shows the snapshot date/source and makes no runtime third-party requests.
+Currency selectors and labels show the symbol plus ISO code; the active
+conversion pair's rate is displayed and editable as a local override
+(`overrideRate` copies the USD-based table and updates one pair, with a reset
+button restoring the snapshot; share URLs store the pair rate in `fx=`), while
+the kernel keeps `fxRate` as an explicit legacy option for parity tests. The creator
 catalog now drops OpenRouter rows whose normalized canonical id matches an
 official-provider row (`audit.dropped.duplicateCanonicalRows`), so duplicate
 Anthropic / ByteDance / DeepSeek rows with divergent prices do not coexist.
@@ -1692,16 +1695,27 @@ its tier. The "Steps / 1M out" unit toggle is an output unit conversion
 
 Session-cost model (2026-12-20): because output accumulates into context, the
 comparator and Price Explorer default to **Session total** (`calcSessionCost`
-/ `sampleSessionCurve` in both kernels). Filling `contextK` takes
-`contextK / outPerTurnK` steps; step `i` reads context `i * outPerTurnK`, so
-the cumulative input cost is quadratic on a constant line and convex overall
-(growth accelerates as the context grows), with jumps at context tiers,
-long-context multipliers and time-of-day tiers. Piecewise segments between
-price boundaries are summed analytically (`sum i = (a+b)(b-a+1)/2`) with
-fractional tail support, so 1M context at 4K output per step renders quickly.
-The **Per step** metric remains available as the linear single-step reference
-(and keeps the `metric=step` share parameter); `Run steps` was removed in
-favor of the context-derived step count and cumulative total.
+/ `sampleSessionCurve` in both kernels). Each step reads context before it
+emits output. The default span starts at 0 and fills `contextK` in
+`contextK / outPerTurnK` steps; step `i` reads
+`startContextK + i * outPerTurnK`, so cumulative input cost is quadratic on a
+constant line and convex overall (growth accelerates as the context grows),
+with jumps at context tiers, long-context multipliers and time-of-day tiers.
+`Start context (K)` and `Run steps` are optional: start+steps derives the end
+context (`start + steps * outPerTurnK`); steps-only walks back from the
+context target when the implied start is non-negative; start-only fills from
+start to the context target; neither auto-fills from 0. The result reports
+start/end/average context and `finalStepCost` is evaluated at the last step's
+input context. Piecewise segments between price boundaries are summed
+analytically (`sum i = (a+b)(b-a+1)/2`) with fractional tail support, so 1M
+context at 4K output per step renders quickly. The **Per step** metric remains
+available as the linear single-step reference (and keeps the `metric=step`
+share parameter). Screenshot reconciliation (2026-12-14, DeepSeek V4.1 Flash
+off-peak): 898,627 uncached input + 100,324,608 cache-read + 559,238 output
+tokens total **¥5.14207116**; the 229-step linear span starts at 163.624904K,
+averages 442.022860K and ends at 722.862904K. Aggregate totals cannot show
+whether compression happened mid-session, and billed cost from actual token
+totals is unchanged either way.
 
 ### 9.7 Brand icon implementation (2026-12-18)
 

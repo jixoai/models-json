@@ -98,10 +98,15 @@ export function ModelComparison({
   const { t } = useI18n();
   const entries: CompareEntry[] = [activeModel, ...peers].map((model, index) => {
     const modelOptions = optionsForModel(model, options);
+    const session = calcSessionCost(model, modelOptions);
+    const resultOptions =
+      metric === "session" && Math.abs(session.endContextK - (modelOptions.contextK ?? 0)) > 1e-9
+        ? { ...modelOptions, contextK: session.endContextK, steps: undefined }
+        : modelOptions;
     return {
       model,
-      result: calcModelCost(model, modelOptions),
-      session: calcSessionCost(model, modelOptions),
+      result: calcModelCost(model, resultOptions),
+      session,
       active: index === 0,
     };
   });

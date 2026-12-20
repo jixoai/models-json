@@ -74,9 +74,11 @@ import {
   DISPLAY_CURRENCIES,
   effectivePrices,
   FX_RATES,
+  fxPairFor,
   normalizeFxRate,
   normalizeImport,
   normalizeModelConfig,
+  overrideRate,
   RATES_DATE,
   rateBetween,
   resolveTierLines,
@@ -1859,7 +1861,7 @@ test('session cost accumulates output into context and is convex across steps', 
   };
   const session = calcSessionCost(model, options);
   assert.equal(session.steps, 50);
-  assertClose(session.totalCost, 1.00196);
+  assertClose(session.totalCost, 0.99404);
 
   const exact = calcSessionCost(model, {
     ...options,
@@ -1868,7 +1870,7 @@ test('session cost accumulates output into context and is convex across steps', 
     outPerTurnK: 2.442087,
   });
   assertClose(exact.steps, 180.9927328551358, 9);
-  assertClose(exact.totalCost, 2.9223301377182187, 9);
+  assertClose(exact.totalCost, 2.9096451874891063, 9);
 
   // Direct per-step summation across a tier boundary (16K out -> 20 steps
   // for 320K context, crossing the 128K tier at step 8).
@@ -1887,7 +1889,7 @@ test('session cost accumulates output into context and is convex across steps', 
     outPerTurnK: 16,
   });
   let direct = 0;
-  for (let step = 1; step <= stepped.steps; step += 1) {
+  for (let step = 0; step < stepped.steps; step += 1) {
     direct += calcModelCost(tiered, {
       ...options,
       contextK: step * 16,
@@ -1895,7 +1897,10 @@ test('session cost accumulates output into context and is convex across steps', 
     }).metrics.totalCost;
   }
   assertClose(stepped.totalCost, direct, 9);
-  assertClose(stepped.finalStepCost, calcModelCost(tiered, { ...options, contextK: 320 }).metrics.totalCost, 9);
+  assertClose(stepped.finalStepCost, calcModelCost(tiered, { ...options, contextK: 304 }).metrics.totalCost, 9);
+  assertClose(stepped.averageContextK, 152, 9);
+  assert.equal(stepped.startContextK, 0);
+  assert.equal(stepped.endContextK, 320);
 
   const half = calcSessionCost(model, { ...options, contextK: 100 }).totalCost;
   const full = calcSessionCost(model, { ...options, contextK: 200 }).totalCost;
@@ -1913,6 +1918,56 @@ test('session cost accumulates output into context and is convex across steps', 
     assert.ok(slope > previousSlope, 'curve slope is monotonically increasing');
     previousSlope = slope;
   }
+
+  // Screenshot reconciliation: 229 steps, 559,238 output tokens, 99.112232%
+  // cache hit, off-peak CNY. Context is read before each step's output.
+  const steps = 229;
+  const outPerTurnK = 559238 / 1000 / steps;
+  const hitRatePct = (100324608 / (100324608 + 898627)) * 100;
+  const startContextK = (100324608 + 898627) / 1000 / steps - (outPerTurnK * (steps - 1)) / 2;
+  const screenshot = calcSessionCost(model, {
+    startContextK,
+    steps,
+    hitRatePct,
+    outPerTurnK,
+    displayCurrency: 'CNY',
+  });
+  assertClose(screenshot.totalCost, 5.14207116, 9);
+  assertClose(screenshot.inputCost, 2.90511916, 9);
+  assertClose(screenshot.outputCost, 2.236952, 9);
+  assertClose(screenshot.averageContextK, 442.022860262, 8);
+  assertClose(screenshot.endContextK, 722.86290393, 8);
+  const implied = calcSessionCost(model, {
+    contextK: 722.86290393,
+    steps,
+    hitRatePct,
+    outPerTurnK,
+    displayCurrency: 'CNY',
+  });
+  assertClose(implied.startContextK, startContextK, 8);
+  assertClose(implied.totalCost, screenshot.totalCost, 8);
+  // Explicit start/steps wins over a conflicting target context.
+  assertClose(
+    calcSessionCost(model, {
+      startContextK,
+      steps,
+      hitRatePct,
+      outPerTurnK,
+      displayCurrency: 'CNY',
+      contextK: 100,
+    }).totalCost,
+    screenshot.totalCost,
+    9,
+  );
+
+  // Local FX override updates one pair without mutating the daily snapshot.
+  const overridden = overrideRate(FX_RATES, 'USD', 'CNY', 7.2);
+  assert.notEqual(FX_RATES.CNY, 7.2);
+  assertClose(rateBetween('USD', 'CNY', overridden), 7.2, 10);
+  assertClose(rateBetween('CNY', 'USD', overridden), 1 / 7.2, 10);
+  assert.equal(overridden.EUR, FX_RATES.EUR);
+  assert.deepEqual(fxPairFor('CNY', 'USD'), { from: 'CNY', to: 'USD' });
+  assert.deepEqual(fxPairFor('CNY', 'CNY'), { from: 'USD', to: 'CNY' });
 });
 
 test('daily rate snapshot covers 17 currencies and powers cross-currency conversion', async () => {

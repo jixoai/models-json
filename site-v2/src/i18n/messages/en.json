@@ -454,5 +454,11 @@
   "model.sessionCurveAria": "Cumulative cost from 0 to {max} context tokens in {currency}",
   "calc.sessionSteps": "Session total accumulates output into context over {steps} steps",
   "calc.ratesNote": "Daily reference rates {date} · {source}",
-  "calc.sessionCurveDesc": "Cumulative session cost from 0 to the published context window. Output grows the context step by step; dashed lines mark price tiers and time-of-day lines."
+  "calc.sessionCurveDesc": "Cumulative session cost from 0 to the published context window. Output grows the context step by step; dashed lines mark price tiers and time-of-day lines.",
+  "calc.startContext": "Start context (K)",
+  "calc.stepsLabel": "Run steps",
+  "calc.auto": "Auto",
+  "calc.sessionSpan": "Context {start} → {end} · avg {avg}",
+  "calc.fxRateLabel": "{from} → {to} rate",
+  "calc.fxReset": "Reset exchange rate"
 }
