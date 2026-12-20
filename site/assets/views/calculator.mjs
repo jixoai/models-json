@@ -10,14 +10,17 @@ import { loadSearchIndex, loadModel } from '../lib/data.mjs';
 import { searchModels } from '../lib/search.mjs';
 import {
   calcModelCost,
+  calcSessionCost,
   tierBoundaryRows,
   sampleCostCurve,
+  sampleSessionCurve,
   normalizeModelConfig,
   formatTokens,
   currencySymbol,
   clampMultiplier,
-  normalizeFxRate,
-  DEFAULT_FX_RATE,
+  DISPLAY_CURRENCIES,
+  RATES_DATE,
+  RATES_SOURCE,
 } from '../lib/pricing.mjs';
 import {
   loadCustomModels,
@@ -167,23 +170,26 @@ function appliedTierLabel(result) {
   return 'Baseline';
 }
 
-function chartSvg(result, model, shared) {
+function chartSvg(result, model, shared, activeTotal) {
   const maxK = maxContextK(model);
   if (!maxK || maxK <= 0) return '<p class="muted">No maximum context is published, so no curve is drawn.</p>';
-  const points = sampleCostCurve(model, {
+  const isSession = shared.metric === 'session';
+  const curveOptions = {
     hitRatePct: result.hitRatePct,
     outPerTurnK: result.outPerTurnK,
     displayCurrency: result.displayCurrency,
-    fxRate: result.fxRate,
     mode: result.mode,
-  });
+  };
+  const points = isSession
+    ? sampleSessionCurve(model, curveOptions, 64)
+    : sampleCostCurve(model, curveOptions, 96);
   if (points.length === 0) return '';
   const width = 680;
   const height = 260;
   const pad = { left: 72, right: 18, top: 18, bottom: 42 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const maxY = Math.max(1e-12, ...points.map((point) => point.y), result.metrics.totalCost) * 1.12;
+  const maxY = Math.max(1e-12, ...points.map((point) => point.y), activeTotal) * 1.12;
   const x = (value) => pad.left + (value / maxK) * plotW;
   const y = (value) => pad.top + plotH - (value / maxY) * plotH;
   const path = points.map((point, index) => (index === 0 ? 'M' : 'L') + x(point.x).toFixed(2) + ',' + y(point.y).toFixed(2)).join(' ');
@@ -207,14 +213,15 @@ function chartSvg(result, model, shared) {
     thresholdLines.push(`<line class="chart-threshold" x1="${px.toFixed(2)}" y1="${pad.top}" x2="${px.toFixed(2)}" y2="${pad.top + plotH}"></line>`);
   }
   const currentX = Math.max(0, Math.min(maxK, result.contextK));
-  const currentY = result.metrics.totalCost;
-  return `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Single-turn cost curve from 0 to ${escapeHtml(formatTokens(maxK * 1000))} context tokens">
+  const currentY = activeTotal;
+  const metricLabel = isSession ? 'Cumulative session cost' : 'Single-step cost';
+  return `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(metricLabel)} curve from 0 to ${escapeHtml(formatTokens(maxK * 1000))} context tokens">
     ${grid}
     ${thresholdLines.join('')}
     <path class="chart-line" d="${path}"></path>
     <circle class="chart-point" cx="${x(currentX).toFixed(2)}" cy="${y(currentY).toFixed(2)}" r="5"></circle>
     ${xLabels}
-    <text class="chart-label" x="${pad.left}" y="${pad.top - 4}" text-anchor="start">${escapeHtml(currencySymbol(result.displayCurrency))} per turn</text>
+    <text class="chart-label" x="${pad.left}" y="${pad.top - 4}" text-anchor="start">${escapeHtml(currencySymbol(result.displayCurrency))} ${isSession ? 'cumulative' : 'per turn'}</text>
     <text class="chart-label" x="${width / 2}" y="${height - 2}" text-anchor="middle">context tokens</text>
   </svg>`;
 }
@@ -255,7 +262,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       hitRatePct: 98,
       outPerTurnK: 4,
       displayCurrency: 'USD',
-      fxRate: DEFAULT_FX_RATE,
+      metric: 'session',
     },
     mode: 'base',
     picker: { results: [], active: -1, visible: false },
@@ -350,14 +357,12 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     contextK: requestedContext ?? defaultContextK(initial),
     hitRatePct: Math.max(0, Math.min(100, numberOr(params.get('hit'), 98))),
     outPerTurnK: Math.max(0, numberOr(params.get('out'), 4)),
-    displayCurrency: requestedCurrency === 'CNY'
-      ? 'CNY'
-      : requestedCurrency === 'USD'
-        ? 'USD'
-        : initial.currency === 'CNY'
-          ? 'CNY'
-          : 'USD',
-    fxRate: normalizeFxRate(params.get('fx'), DEFAULT_FX_RATE),
+    displayCurrency: DISPLAY_CURRENCIES.includes(requestedCurrency)
+      ? requestedCurrency
+      : DISPLAY_CURRENCIES.includes(initial.currency)
+        ? initial.currency
+        : 'USD',
+    metric: params.get('metric') === 'step' ? 'step' : 'session',
   };
 
   renderPage();
@@ -384,7 +389,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         <header class="page-head">
           <p class="eyebrow">Price calculator · formula from the Owner price chart</p>
           <h1>What will this model cost?</h1>
-          <p class="lede">One turn, any context size: cache hit vs miss, output per turn, USD/CNY display, catalog context tiers, and the attachment's long-context multipliers. Import a catalog or a single model; add your own prices.</p>
+          <p class="lede">Any context size, cache hit vs miss, output per step: cumulative session cost that grows as output accumulates, plus a single-step reference. 17 display currencies use a dated daily exchange-rate snapshot, alongside catalog context tiers and long-context multipliers. Import a catalog or a single model; add your own prices.</p>
         </header>
         <div class="calculator-layout">
           <section class="card calculator-form" aria-label="Calculator inputs">
@@ -409,14 +414,16 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
             <div class="shared-block">
               <h3>Shared calculation inputs</h3>
               <div class="shared-grid">
-                <label class="field">Display currency
-                  <select id="shared-currency">
-                    <option value="USD" ${state.shared.displayCurrency === 'USD' ? 'selected' : ''}>$ USD</option>
-                    <option value="CNY" ${state.shared.displayCurrency === 'CNY' ? 'selected' : ''}>¥ CNY</option>
+                <label class="field">Metric
+                  <select id="shared-metric">
+                    <option value="session" ${state.shared.metric === 'session' ? 'selected' : ''}>Session total (cumulative)</option>
+                    <option value="step" ${state.shared.metric === 'step' ? 'selected' : ''}>Per step</option>
                   </select>
                 </label>
-                <label class="field">USD → CNY fx
-                  <input id="shared-fx" type="number" min="0.0001" step="0.0001" value="${escapeHtml(state.shared.fxRate)}">
+                <label class="field">Display currency
+                  <select id="shared-currency">
+                    ${DISPLAY_CURRENCIES.map((code) => `<option value="${code}" ${state.shared.displayCurrency === code ? 'selected' : ''}>${escapeHtml(currencySymbol(code))} ${code}</option>`).join('')}
+                  </select>
                 </label>
                 <label class="field">Context (K tokens)
                   <input id="shared-context" type="number" min="0" step="1" value="${escapeHtml(state.shared.contextK)}">
@@ -424,11 +431,12 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
                 <label class="field">Cache hit rate (%)
                   <input id="shared-hit" type="number" min="0" max="100" step="0.1" value="${escapeHtml(state.shared.hitRatePct)}">
                 </label>
-                <label class="field">Output per turn (K)
+                <label class="field">Output per step (K)
                   <input id="shared-out" type="number" min="0" step="0.5" value="${escapeHtml(state.shared.outPerTurnK)}">
                 </label>
               </div>
-              <p class="hint">Prices are per 1M tokens. 1000 K = 1M tokens. The attachment's strict "&gt;" long-context step and the catalog's "≥" tier threshold are both implemented.</p>
+              <p class="hint">Prices are per 1M tokens. 1000 K = 1M tokens. Session total accumulates output into context over context/output steps, so cumulative cost is convex; per-step is the single-turn linear reference. The attachment's strict "&gt;" long-context step and the catalog's "≥" tier threshold are both implemented.</p>
+              <p class="hint">Daily reference rates ${escapeHtml(RATES_DATE)} · ${escapeHtml(RATES_SOURCE)}.</p>
             </div>
 
             <div class="custom-block">
@@ -528,8 +536,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
             <label class="field">Provider <input data-edit-field="provider" type="text" value="${escapeHtml(model.provider)}"></label>
             <label class="field">Currency
               <select data-edit-field="currency">
-                <option value="USD" ${model.currency === 'USD' ? 'selected' : ''}>$ USD</option>
-                <option value="CNY" ${model.currency === 'CNY' ? 'selected' : ''}>¥ CNY</option>
+                ${DISPLAY_CURRENCIES.map((code) => `<option value="${code}" ${model.currency === code ? 'selected' : ''}>${escapeHtml(currencySymbol(code))} ${code}</option>`).join('')}
               </select>
             </label>
             <label class="field">Max context (K tokens) <input data-edit-field="maxContextK" type="number" min="0" step="1" value="${maxContextK(model) ?? ''}"></label>
@@ -721,31 +728,30 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       container.innerHTML = '<div class="empty-state"><h2>Pick a model</h2><p>Search the catalog or create a custom model to calculate a cost.</p></div>';
       return;
     }
-    const result = calcModelCost(state.active, {
+    const calcOptions = {
       contextK: state.shared.contextK,
       hitRatePct: state.shared.hitRatePct,
       outPerTurnK: state.shared.outPerTurnK,
       displayCurrency: state.shared.displayCurrency,
-      fxRate: state.shared.fxRate,
       mode: state.mode,
-    });
+    };
+    const result = calcModelCost(state.active, calcOptions);
+    const session = calcSessionCost(state.active, calcOptions);
+    const isSession = state.shared.metric === 'session';
+    const activeTotal = isSession ? session.totalCost : result.metrics.totalCost;
+    const activeInput = isSession ? session.inputCost : result.metrics.inputCost;
+    const activeOutput = isSession ? session.outputCost : result.metrics.outputCost;
     const warnings = warningMessages(result, state.active);
-    const rows = tierBoundaryRows(state.active, {
-      hitRatePct: state.shared.hitRatePct,
-      outPerTurnK: state.shared.outPerTurnK,
-      displayCurrency: state.shared.displayCurrency,
-      fxRate: state.shared.fxRate,
-      mode: state.mode,
-    });
+    const rows = tierBoundaryRows(state.active, calcOptions);
     const currency = result.displayCurrency;
     container.innerHTML = `
       <div class="card result-hero">
-        <span class="eyebrow">Single-turn total</span>
-        <strong class="result-total">${escapeHtml(formatCurrency(result.metrics.totalCost, currency))}</strong>
-        <span class="result-context">${escapeHtml(formatCount(result.contextK * 1000))} context tokens · ${escapeHtml(String(result.hitRatePct))}% cache hit · ${escapeHtml(formatCount(result.outPerTurnK * 1000))} output tokens</span>
+        <span class="eyebrow">${isSession ? 'Cumulative session total' : 'Single-step total'}</span>
+        <strong class="result-total">${escapeHtml(formatCurrency(activeTotal, currency))}</strong>
+        <span class="result-context">${escapeHtml(formatCount(result.contextK * 1000))} context tokens · ${escapeHtml(String(result.hitRatePct))}% cache hit · ${escapeHtml(formatCount(result.outPerTurnK * 1000))} output tokens${isSession ? ' · ' + escapeHtml(String(Number(session.steps.toFixed(1)))) + ' steps' : ''}</span>
         <div class="result-pills">
-          <span>Input ${escapeHtml(formatCurrency(result.metrics.inputCost, currency))}</span>
-          <span>Output ${escapeHtml(formatCurrency(result.metrics.outputCost, currency))}</span>
+          <span>Input ${escapeHtml(formatCurrency(activeInput, currency))}</span>
+          <span>Output ${escapeHtml(formatCurrency(activeOutput, currency))}</span>
           <span>${escapeHtml(formatCurrency(result.metrics.per1mEquivalent, currency))} / 1M equivalent</span>
         </div>
       </div>
@@ -757,9 +763,9 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
           <div><dt>Uncached input / 1M</dt><dd>${escapeHtml(formatCurrency(result.money.miss, currency))}</dd></div>
           <div><dt>Output / 1M</dt><dd>${escapeHtml(formatCurrency(result.money.out, currency))}</dd></div>
           <div><dt>Mixed input / 1M</dt><dd>${escapeHtml(formatCurrency(result.metrics.mixedInputPricePer1M, currency))}</dd></div>
-          <div><dt>Input cost</dt><dd>${escapeHtml(formatCurrency(result.metrics.inputCost, currency))}</dd></div>
-          <div><dt>Output cost</dt><dd>${escapeHtml(formatCurrency(result.metrics.outputCost, currency))}</dd></div>
-          <div><dt>Total</dt><dd class="strong">${escapeHtml(formatCurrency(result.metrics.totalCost, currency))}</dd></div>
+          <div><dt>Input cost</dt><dd>${escapeHtml(formatCurrency(activeInput, currency))}</dd></div>
+          <div><dt>Output cost</dt><dd>${escapeHtml(formatCurrency(activeOutput, currency))}</dd></div>
+          <div><dt>Total</dt><dd class="strong">${escapeHtml(formatCurrency(activeTotal, currency))}</dd></div>
           <div><dt>Per 1M input equivalent</dt><dd>${escapeHtml(formatCurrency(result.metrics.per1mEquivalent, currency))}</dd></div>
         </dl>
         <p class="formula-note">
@@ -770,12 +776,12 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         </p>
       </div>
       <div class="card">
-        <div class="card-head"><h2>Cost at tier boundaries</h2><span class="muted">current: ${escapeHtml(formatCurrency(result.metrics.totalCost, currency))}</span></div>
+        <div class="card-head"><h2>Cost at tier boundaries</h2><span class="muted">single-step current: ${escapeHtml(formatCurrency(result.metrics.totalCost, currency))}</span></div>
         ${tierTable(rows)}
       </div>
       <div class="card">
-        <div class="card-head"><h2>Cost curve</h2><span class="muted">${escapeHtml(formatCurrency(result.metrics.totalCost, currency))} at ${escapeHtml(formatTokens(result.contextK * 1000))}</span></div>
-        <div class="chart-wrap">${chartSvg(result, state.active, state.shared)}</div>
+        <div class="card-head"><h2>${isSession ? 'Cumulative session cost curve' : 'Single-step cost curve'}</h2><span class="muted">${escapeHtml(formatCurrency(activeTotal, currency))} at ${escapeHtml(formatTokens(result.contextK * 1000))}</span></div>
+        <div class="chart-wrap">${chartSvg(result, state.active, state.shared, activeTotal)}</div>
       </div>
     `;
   }
@@ -786,9 +792,9 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       hit: state.shared.hitRatePct,
       out: state.shared.outPerTurnK,
       cur: state.shared.displayCurrency,
-      fx: state.shared.fxRate,
       mode: state.mode,
     };
+    if (state.shared.metric === 'step') query.metric = 'step';
     if (state.active) {
       if (state.activeType === 'catalog') {
         query.model = state.active.provider + '/' + state.active.id;
@@ -840,13 +846,13 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
   }
 
   function updateSharedInputs() {
+    const metric = root.querySelector('#shared-metric');
     const currency = root.querySelector('#shared-currency');
-    const fx = root.querySelector('#shared-fx');
     const context = root.querySelector('#shared-context');
     const hit = root.querySelector('#shared-hit');
     const out = root.querySelector('#shared-out');
+    if (metric) metric.value = state.shared.metric;
     if (currency) currency.value = state.shared.displayCurrency;
-    if (fx) fx.value = state.shared.fxRate;
     if (context) context.value = state.shared.contextK;
     if (hit) hit.value = state.shared.hitRatePct;
     if (out) out.value = state.shared.outPerTurnK;
@@ -1065,18 +1071,18 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
   }
 
   function bindPage() {
-    const currency = root.querySelector('#shared-currency');
-    if (currency) {
-      currency.addEventListener('change', () => {
-        state.shared.displayCurrency = currency.value;
+    const metric = root.querySelector('#shared-metric');
+    if (metric) {
+      metric.addEventListener('change', () => {
+        state.shared.metric = metric.value === 'step' ? 'step' : 'session';
         updateResults();
         syncUrlSoon();
       });
     }
-    const fx = root.querySelector('#shared-fx');
-    if (fx) {
-      fx.addEventListener('input', () => {
-        state.shared.fxRate = normalizeFxRate(fx.value, DEFAULT_FX_RATE);
+    const currency = root.querySelector('#shared-currency');
+    if (currency) {
+      currency.addEventListener('change', () => {
+        state.shared.displayCurrency = currency.value;
         updateResults();
         syncUrlSoon();
       });
@@ -1203,7 +1209,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         syncUrl();
         try {
           await navigator.clipboard.writeText(location.href);
-          setStatus('Share URL copied. It includes the model, prices, context, hit rate, output, currency and fx.');
+          setStatus('Share URL copied. It includes the model, prices, context, hit rate, output, currency and metric.');
         } catch {
           setStatus(location.href);
         }

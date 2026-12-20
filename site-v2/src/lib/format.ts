@@ -1,6 +1,6 @@
-import { formatTokens } from "@/pricing/pricing";
+import { currencySymbol, formatTokens } from "@/pricing/pricing";
 
-export { formatTokens };
+export { currencySymbol, formatTokens };
 
 export function formatMoney(value: number | null | undefined): string {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
@@ -11,12 +11,6 @@ export function formatMoney(value: number | null | undefined): string {
   if (absolute < 10) return value.toFixed(3);
   if (absolute < 100) return value.toFixed(2);
   return value.toFixed(1);
-}
-
-export function currencySymbol(currency: string): string {
-  if (currency === "USD") return "$";
-  if (currency === "CNY") return "¥";
-  return currency ? currency + " " : "";
 }
 
 export function formatCurrency(value: number | null | undefined, currency: string): string {

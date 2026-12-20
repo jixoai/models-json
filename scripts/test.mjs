@@ -67,13 +67,20 @@ import {
 } from './build-site-v2-data.mjs';
 import {
   calcModelCost,
+  calcSessionCost,
   calcTurnCost,
   clampMultiplier,
+  convertCurrency,
+  DISPLAY_CURRENCIES,
   effectivePrices,
+  FX_RATES,
   normalizeFxRate,
   normalizeImport,
   normalizeModelConfig,
+  RATES_DATE,
+  rateBetween,
   resolveTierLines,
+  sampleSessionCurve,
   tierBoundaryRows,
   toDisplayCurrency,
 } from '../site/assets/lib/pricing.mjs';
@@ -1830,4 +1837,108 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(verifier.includes('https://github.com/jixoai/models-json/releases/latest/download'));
   assert.ok(verifier.includes('SHA256SUMS.txt'));
   assert.ok(verifier.includes('no client bundle references'));
+});
+
+test('session cost accumulates output into context and is convex across steps', () => {
+  const model = normalizeModelConfig({
+    id: 'session-kernel',
+    provider: 'deepseek',
+    currency: 'CNY',
+    input: 1,
+    output: 4,
+    cacheRead: 0.02,
+    maxContextTokens: 1_048_576,
+  }, { custom: true }).model;
+
+  const options = {
+    contextK: 200,
+    hitRatePct: 98,
+    outPerTurnK: 4,
+    displayCurrency: 'CNY',
+    mode: 'auto',
+  };
+  const session = calcSessionCost(model, options);
+  assert.equal(session.steps, 50);
+  assertClose(session.totalCost, 1.00196);
+
+  const exact = calcSessionCost(model, {
+    ...options,
+    contextK: 442,
+    hitRatePct: 99.112232,
+    outPerTurnK: 2.442087,
+  });
+  assertClose(exact.steps, 180.9927328551358, 9);
+  assertClose(exact.totalCost, 2.9223301377182187, 9);
+
+  // Direct per-step summation across a tier boundary (16K out -> 20 steps
+  // for 320K context, crossing the 128K tier at step 8).
+  const tiered = normalizeModelConfig({
+    id: 'session-tiered',
+    provider: 'deepseek',
+    currency: 'CNY',
+    input: 1,
+    output: 4,
+    cacheRead: 0.02,
+    tiers: [{ minContextTokens: 128_000, baseline: { input: 2, output: 8, cacheRead: 0.04 } }],
+  }, { custom: true }).model;
+  const stepped = calcSessionCost(tiered, {
+    ...options,
+    contextK: 320,
+    outPerTurnK: 16,
+  });
+  let direct = 0;
+  for (let step = 1; step <= stepped.steps; step += 1) {
+    direct += calcModelCost(tiered, {
+      ...options,
+      contextK: step * 16,
+      outPerTurnK: 16,
+    }).metrics.totalCost;
+  }
+  assertClose(stepped.totalCost, direct, 9);
+  assertClose(stepped.finalStepCost, calcModelCost(tiered, { ...options, contextK: 320 }).metrics.totalCost, 9);
+
+  const half = calcSessionCost(model, { ...options, contextK: 100 }).totalCost;
+  const full = calcSessionCost(model, { ...options, contextK: 200 }).totalCost;
+  assert.ok(full > 2 * half, 'cumulative session cost grows faster than linear');
+  assert.ok(full < 4 * half, 'linear per-step output keeps growth below pure quadratic');
+
+  const points = sampleSessionCurve(model, { hitRatePct: 98, outPerTurnK: 4 });
+  assert.equal(points[0].x, 0);
+  assert.equal(points[points.length - 1].x, 1048.576);
+  let previousSlope = -Infinity;
+  for (let index = 1; index < points.length; index += 1) {
+    assert.ok(points[index].x > points[index - 1].x);
+    assert.ok(points[index].y > points[index - 1].y);
+    const slope = (points[index].y - points[index - 1].y) / (points[index].x - points[index - 1].x);
+    assert.ok(slope > previousSlope, 'curve slope is monotonically increasing');
+    previousSlope = slope;
+  }
+});
+
+test('daily rate snapshot covers 17 currencies and powers cross-currency conversion', async () => {
+  const snapshot = JSON.parse(await readFile(path.join(ROOT, 'site-v2', 'src', 'pricing', 'rates.json'), 'utf8'));
+  assert.equal(snapshot.base, 'USD');
+  assert.equal(snapshot.provider, 'exchangerate-api.com');
+  assert.match(RATES_DATE, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(snapshot.fetchedAt, RATES_DATE);
+  assert.equal(DISPLAY_CURRENCIES.length, 17);
+  assert.deepEqual(Object.keys(snapshot.rates).sort(), [...DISPLAY_CURRENCIES].sort());
+  assert.deepEqual(FX_RATES, snapshot.rates);
+  for (const code of DISPLAY_CURRENCIES) {
+    assert.ok(snapshot.rates[code] > 0, code + ' has a positive USD rate');
+  }
+  assert.equal(rateBetween('USD', 'CNY'), snapshot.rates.CNY);
+  assertClose(rateBetween('CNY', 'USD'), 1 / snapshot.rates.CNY, 10);
+  assertClose(convertCurrency(1, 'USD', 'EUR'), snapshot.rates.EUR, 10);
+  assertClose(convertCurrency(1, 'CNY', 'USD'), 1 / snapshot.rates.CNY, 10);
+
+  const model = normalizeModelConfig({ id: 'cny-fx', provider: 'deepseek', currency: 'CNY', input: 2, output: 8 }, { custom: true }).model;
+  const real = calcModelCost(model, { contextK: 100, displayCurrency: 'USD' });
+  const legacy = calcModelCost(model, { contextK: 100, displayCurrency: 'USD', fxRate: 7.2 });
+  assertClose(real.money.miss, 2 / snapshot.rates.CNY, 10);
+  assertClose(legacy.money.miss, 2 / 7.2, 10);
+  assert.notEqual(real.money.miss, legacy.money.miss);
+
+  const pages = await readFile(path.join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8');
+  assert.ok(pages.includes('node scripts/update-rates.mjs'));
 });

@@ -4,11 +4,13 @@ import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens, percent } from "@/lib/format";
 import {
   calcModelCost,
-  DEFAULT_FX_RATE,
+  calcSessionCost,
   DISPLAY_CURRENCIES,
-  normalizeFxRate,
+  RATES_DATE,
   sampleCostCurve,
+  sampleSessionCurve,
   type CostOptions,
+  type CurveMetric,
   type ModelCost,
   type NormalizedModel,
   type PricingMode,
@@ -154,12 +156,12 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const [hitRateDraft, setHitRateDraft] = useState("98");
   const [outputDraft, setOutputDraft] = useState("4");
   const [outputUnit, setOutputUnit] = useState<"k" | "steps">("k");
-  const [displayCurrency, setDisplayCurrency] = useState<string>(
-    model.currency === "CNY" ? "CNY" : "USD",
+  const [displayCurrency, setDisplayCurrency] = useState<string>(() =>
+    (DISPLAY_CURRENCIES as readonly string[]).includes(model.currency) ? model.currency : "USD",
   );
-  const [fxDraft, setFxDraft] = useState(String(DEFAULT_FX_RATE));
   const [mode, setMode] = useState<PricingMode>("auto");
   const [timeTierId, setTimeTierId] = useState(() => defaultTimeTierId(model));
+  const [metric, setMetric] = useState<CurveMetric>("session");
   const [hoverContextK, setHoverContextK] = useState<number | null>(null);
   const draggingRef = useRef(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -172,7 +174,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const outPerTurnK = Math.max(0, parseDraft(outputDraft, 4));
   const stepsPerM = outPerTurnK > 0 ? 1000 / outPerTurnK : 0;
   const stepsPerMDraft = outPerTurnK > 0 ? String(Number(stepsPerM.toPrecision(6))) : "0";
-  const fxRate = normalizeFxRate(fxDraft, DEFAULT_FX_RATE);
 
   const options: CostOptions = useMemo(
     () => ({
@@ -180,24 +181,23 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
       hitRatePct,
       outPerTurnK,
       displayCurrency,
-      fxRate,
       mode,
       timeTierId: timeTierId || undefined,
     }),
-    [safeContextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
+    [safeContextK, hitRatePct, outPerTurnK, displayCurrency, mode, timeTierId],
   );
 
   const result = useMemo(() => calcModelCost(model, options), [model, options]);
+  const session = useMemo(() => calcSessionCost(model, options), [model, options]);
   const curveOptions: CostOptions = useMemo(
     () => ({
       hitRatePct,
       outPerTurnK,
       displayCurrency,
-      fxRate,
       mode,
       timeTierId: timeTierId || undefined,
     }),
-    [hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
+    [hitRatePct, outPerTurnK, displayCurrency, mode, timeTierId],
   );
   const modeOptions = modeOptionsFor(model, t);
   const timeTiers = model.timeTiers ?? [];
@@ -212,24 +212,28 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const reservedTimeTier = timeTierOptions.some((option) => option.value === timeTierId)
     ? timeTierId
     : defaultTimeTierId(model);
-  const needsFx = displayCurrency !== model.currency;
-
   const tierCurves = useMemo(
     () =>
       timeTiers.length > 1
         ? timeTiers.map((tier) => ({
             id: tier.id,
             label: timeTierLabel(model, tier.id, t),
-            points: sampleCostCurve(model, { ...curveOptions, timeTierId: tier.id }, 140),
+            points:
+              metric === "session"
+                ? sampleSessionCurve(model, { ...curveOptions, timeTierId: tier.id }, 64)
+                : sampleCostCurve(model, { ...curveOptions, timeTierId: tier.id }, 140),
           }))
         : [
             {
               id: reservedTimeTier || "",
               label: "",
-              points: sampleCostCurve(model, curveOptions, 140),
+              points:
+                metric === "session"
+                  ? sampleSessionCurve(model, curveOptions, 64)
+                  : sampleCostCurve(model, curveOptions, 140),
             },
           ],
-    [model, curveOptions, timeTiers, reservedTimeTier, t],
+    [model, curveOptions, timeTiers, reservedTimeTier, t, metric],
   );
   const primaryCurve =
     tierCurves.find((entry) => entry.id === reservedTimeTier) ?? tierCurves[0];
@@ -243,10 +247,16 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     return new Set([...thresholds].filter((value) => value > 0 && value <= maxContextK));
   }, [model, maxContextK]);
 
+  const activeCostValue = metric === "session" ? session.totalCost : result.metrics.totalCost;
+  const activeResult = {
+    inputCost: metric === "session" ? session.inputCost : result.metrics.inputCost,
+    outputCost: metric === "session" ? session.outputCost : result.metrics.outputCost,
+    totalCost: activeCostValue,
+  };
   const chart = useMemo(() => {
     if (!maxContextK || maxContextK <= 0 || points.length === 0) return null;
     const peakCost = Math.max(
-      result.metrics.totalCost,
+      activeCostValue,
       ...tierCurves.flatMap((curve) => curve.points.map((point) => point.y)),
     );
     const maxY = Math.max(1e-9, peakCost * 1.12);
@@ -272,14 +282,16 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
       .filter((curve) => curve.id !== primaryCurve?.id && curve.points.length > 0)
       .map((curve) => ({ id: curve.id, label: curve.label, line: pathFor(curve.points) }));
     return { xFor, yFor, maxY, line, area, others };
-  }, [maxContextK, points, tierCurves, primaryCurve?.id, result.metrics.totalCost]);
+  }, [maxContextK, points, tierCurves, primaryCurve?.id, activeCostValue]);
 
   const activeContextK =
     hoverContextK === null ? safeContextK : clamp(hoverContextK, 0, maxContextK ?? hoverContextK);
   const activeCost =
     hoverContextK === null
-      ? result.metrics.totalCost
-      : calcModelCost(model, { ...options, contextK: activeContextK }).metrics.totalCost;
+      ? activeCostValue
+      : metric === "session"
+        ? calcSessionCost(model, { ...options, contextK: activeContextK }).totalCost
+        : calcModelCost(model, { ...options, contextK: activeContextK }).metrics.totalCost;
   const extraHover =
     hoverContextK === null || timeTiers.length <= 1
       ? undefined
@@ -287,7 +299,10 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
           .filter((tier) => tier.id !== reservedTimeTier)
           .map((tier) => ({
             label: timeTierLabel(model, tier.id, t),
-            cost: calcModelCost(model, { ...options, contextK: activeContextK, timeTierId: tier.id }).metrics.totalCost,
+            cost:
+              metric === "session"
+                ? calcSessionCost(model, { ...options, contextK: activeContextK, timeTierId: tier.id }).totalCost
+                : calcModelCost(model, { ...options, contextK: activeContextK, timeTierId: tier.id }).metrics.totalCost,
             dashed: true,
           }));
 
@@ -341,15 +356,17 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     setContextDraft(roundDraft(initialContextK));
     setHitRateDraft("98");
     setOutputDraft("4");
-    setDisplayCurrency(model.currency === "CNY" ? "CNY" : "USD");
-    setFxDraft(String(DEFAULT_FX_RATE));
+    setDisplayCurrency(
+      (DISPLAY_CURRENCIES as readonly string[]).includes(model.currency) ? model.currency : "USD",
+    );
     setMode("auto");
     setTimeTierId(defaultTimeTierId(model));
+    setMetric("session");
     setHoverContextK(null);
   };
 
   const activePoint = chart ? { x: chart.xFor(activeContextK), y: chart.yFor(activeCost) } : null;
-  const markerPoint = chart ? { x: chart.xFor(safeContextK), y: chart.yFor(result.metrics.totalCost) } : null;
+  const markerPoint = chart ? { x: chart.xFor(safeContextK), y: chart.yFor(activeCostValue) } : null;
   const hoverPoint = chart ? { x: chart.xFor(activeContextK), y: chart.yFor(activeCost) } : null;
   const contextStep = maxContextK ? Math.max(0.1, maxContextK / 200) : 1;
   const contextOverflow =
@@ -379,13 +396,54 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
           <div className="min-w-0 rounded-xl border border-border/70 bg-background/40 p-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-xs text-muted-foreground">{t("calc.totalPerTurn")}</p>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <p className="text-xs text-muted-foreground">
+                    {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
+                  </p>
+                  <div
+                    role="group"
+                    aria-label={t("calc.metricLabel")}
+                    className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={metric === "step"}
+                      onClick={() => setMetric("step")}
+                      className={
+                        "h-5 rounded-md px-1.5 text-[0.62rem] font-medium transition-colors " +
+                        (metric === "step"
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground")
+                      }
+                    >
+                      {t("calc.metricStep")}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={metric === "session"}
+                      onClick={() => setMetric("session")}
+                      className={
+                        "h-5 rounded-md px-1.5 text-[0.62rem] font-medium transition-colors " +
+                        (metric === "session"
+                          ? "bg-card text-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground")
+                      }
+                    >
+                      {t("calc.metricSession")}
+                    </button>
+                  </div>
+                </div>
                 <p className="price-figure mt-1 text-3xl font-semibold tracking-tight">
                   {formatCurrency(
-                    hoverContextK === null ? result.metrics.totalCost : activeCost,
+                    hoverContextK === null ? activeCostValue : activeCost,
                     result.displayCurrency,
                   )}
                 </p>
+                {metric === "session" ? (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {t("calc.sessionSteps", { steps: String(Number(session.steps.toFixed(1))) })}
+                  </p>
+                ) : null}
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-muted-foreground">
                 <Badge variant="outline">{appliedTierLabel(result, t)}</Badge>
@@ -406,10 +464,17 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                   className="cost-chart cursor-crosshair select-none"
                   viewBox={"0 0 " + CHART_W + " " + CHART_H}
                   role="img"
-                  aria-label={t("model.curveAria", {
-                    max: formatTokens(maxContextK * 1000),
-                    currency: displayCurrency,
-                  })}
+                  aria-label={
+                    metric === "session"
+                      ? t("model.sessionCurveAria", {
+                          max: formatTokens(maxContextK * 1000),
+                          currency: displayCurrency,
+                        })
+                      : t("model.curveAria", {
+                          max: formatTokens(maxContextK * 1000),
+                          currency: displayCurrency,
+                        })
+                  }
                   style={{ touchAction: "pan-y" }}
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
@@ -485,11 +550,15 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                   {timeTiers.length > 1 && primaryCurve
                     ? timeTiers.map((tier) => {
                         if (tier.id === reservedTimeTier) return null;
-                        const cost = calcModelCost(model, {
+                        const tierOptions = {
                           ...options,
                           contextK: safeContextK,
                           timeTierId: tier.id,
-                        }).metrics.totalCost;
+                        };
+                        const cost =
+                          metric === "session"
+                            ? calcSessionCost(model, tierOptions).totalCost
+                            : calcModelCost(model, tierOptions).metrics.totalCost;
                         return (
                           <circle
                             key={"tier-dot-" + tier.id}
@@ -713,20 +782,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                 </Select>
               </Field>
 
-              {needsFx ? (
-                <Field label={t("model.fxRate")} htmlFor="explorer-fx">
-                  <Input
-                    id="explorer-fx"
-                    type="number"
-                    min="0.0001"
-                    step="0.01"
-                    value={fxDraft}
-                    onChange={(event) => setFxDraft(event.target.value)}
-                    className="h-11"
-                  />
-                </Field>
-              ) : null}
-
               <Field label={t("calc.pricingMode")} htmlFor="explorer-mode">
                 <Select
                   items={modeOptions}
@@ -745,6 +800,9 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                   </SelectContent>
                 </Select>
               </Field>
+            <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">
+              {t("calc.ratesNote", { date: RATES_DATE, source: "exchangerate-api.com" })}
+            </p>
 
               {timeTierOptions.length > 0 ? (
                 <Field label={t("calc.timeOfDay")} htmlFor="explorer-time-tier">
@@ -772,17 +830,17 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
 
         <div className="grid gap-3 border-t border-border/60 pt-4 sm:grid-cols-2 lg:grid-cols-4">
           <ExplorerStat
-            label={t("calc.totalPerTurn")}
-            value={formatCurrency(result.metrics.totalCost, result.displayCurrency)}
+            label={metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
+            value={formatCurrency(activeResult.totalCost, result.displayCurrency)}
             emphasis
           />
           <ExplorerStat
             label={t("calc.inputCost")}
-            value={formatCurrency(result.metrics.inputCost, result.displayCurrency)}
+            value={formatCurrency(activeResult.inputCost, result.displayCurrency)}
           />
           <ExplorerStat
             label={t("calc.outputCost")}
-            value={formatCurrency(result.metrics.outputCost, result.displayCurrency)}
+            value={formatCurrency(activeResult.outputCost, result.displayCurrency)}
           />
           <ExplorerStat
             label={t("calc.mixedInput")}

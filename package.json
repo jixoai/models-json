@@ -17,6 +17,7 @@
     "check:creators": "node scripts/build-creators.mjs --check",
     "validate": "node scripts/validate.mjs && node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json",
     "test": "node --test scripts/test.mjs",
+    "rates:update": "node scripts/update-rates.mjs",
     "site:build": "node scripts/build-site.mjs --out _site",
     "site:build:v2": "node scripts/build-site-v2.mjs",
     "site:test:v2": "node --test scripts/build-site-v2.test.mjs",

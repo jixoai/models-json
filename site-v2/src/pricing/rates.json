@@ -1,0 +1,28 @@
+{
+  "provider": "exchangerate-api.com",
+  "providerUrl": "https://www.exchangerate-api.com",
+  "sourceUrl": "https://open.er-api.com/v6/latest/USD",
+  "base": "USD",
+  "updatedAt": "2026-12-20T00:02:31Z",
+  "fetchedAt": "2026-12-20",
+  "note": "Committed snapshot of real daily USD exchange rates. The site never calls a third-party API at runtime (CSP connect-src self); refresh this file with node scripts/update-rates.mjs.",
+  "rates": {
+    "USD": 1,
+    "CNY": 6.713517,
+    "TWD": 33.12375,
+    "JPY": 161.712216,
+    "KRW": 1342.842251,
+    "EUR": 0.935605,
+    "RUB": 83.22453,
+    "SAR": 3.75,
+    "AED": 3.6725,
+    "BRL": 5.671553,
+    "GBP": 0.782666,
+    "HKD": 7.835032,
+    "INR": 92.668193,
+    "CAD": 1.44251,
+    "AUD": 1.548178,
+    "SGD": 1.302157,
+    "CHF": 0.868826
+  }
+}

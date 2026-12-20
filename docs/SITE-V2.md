@@ -1669,22 +1669,39 @@ recorded in native CNY from the Chinese pricing page (`pricing.currency:
 "CNY"`, `¥0.02 / ¥1 / ¥4` off-peak) instead of the English page's rounded USD
 figures; search rows carry `pricing.currency`, v1 and v2 views format each model
 in its native currency, and the calculator defaults its display currency to the
-model's currency (showing the fx input only when converting). The creator
+model's currency. Real cross-currency display comes from a committed daily
+USD-based exchange-rate snapshot (`site-v2/src/pricing/rates.json`, mirrored
+to `site/assets/lib/rates.mjs`, fetched from exchangerate-api.com by
+`scripts/update-rates.mjs`): 17 currencies (USD, CNY, TWD, JPY, KRW, EUR, RUB,
+SAR, AED, BRL, GBP, HKD, INR, CAD, AUD, SGD, CHF) cover all site locales. The
+UI shows the snapshot date/source and makes no runtime third-party requests;
+the manual fx input was removed, while the kernel keeps `fxRate` as an
+explicit legacy option for parity tests. The creator
 catalog now drops OpenRouter rows whose normalized canonical id matches an
 official-provider row (`audit.dropped.duplicateCanonicalRows`), so duplicate
 Anthropic / ByteDance / DeepSeek rows with divergent prices do not coexist.
-The calculator also keeps context, hit rate and output assumptions when the
-current model is switched, shows the effective hit rate with meaningful
-precision, and offers a run `steps` count with a total-for-N-steps figure.
+The calculator also keeps context, hit rate, output, display currency and
+metric assumptions when the current model is switched, and shows the effective
+hit rate with meaningful precision.
 Models with multiple time-of-day tiers (DeepSeek off-peak/peak) draw one
 price line per tier in both the comparator cost curve and the detail Price
 Explorer: the selected tier is the solid active line, other tiers are dashed
 in the same model color, and the legend/hover/tooltip label each line with
 its tier. The "Steps / 1M out" unit toggle is an output unit conversion
-(`1000 / outPerTurnK` steps per 1M output tokens); it does not scale the
-number of steps with context size. Per-step cost vs context is therefore a
-straight line with a fixed output-per-step intercept and jumps only at price
-tiers; the optional run-steps field computes the aggregate total separately.
+(`1000 / outPerTurnK` steps per 1M output tokens).
+
+Session-cost model (2026-12-20): because output accumulates into context, the
+comparator and Price Explorer default to **Session total** (`calcSessionCost`
+/ `sampleSessionCurve` in both kernels). Filling `contextK` takes
+`contextK / outPerTurnK` steps; step `i` reads context `i * outPerTurnK`, so
+the cumulative input cost is quadratic on a constant line and convex overall
+(growth accelerates as the context grows), with jumps at context tiers,
+long-context multipliers and time-of-day tiers. Piecewise segments between
+price boundaries are summed analytically (`sum i = (a+b)(b-a+1)/2`) with
+fractional tail support, so 1M context at 4K output per step renders quickly.
+The **Per step** metric remains available as the linear single-step reference
+(and keeps the `metric=step` share parameter); `Run steps` was removed in
+favor of the context-derived step count and cumulative total.
 
 ### 9.7 Brand icon implementation (2026-12-18)
 

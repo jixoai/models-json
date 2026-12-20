@@ -32,10 +32,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  DEFAULT_FX_RATE,
+  DISPLAY_CURRENCIES,
+  RATES_DATE,
   calcModelCost,
+  calcSessionCost,
   normalizeModelConfig,
   tierBoundaryRows,
+  type CurveMetric,
   type NormalizedModel,
   type PricingMode,
 } from "@/pricing/pricing";
@@ -54,7 +57,6 @@ import {
   importJsonText,
   loadCustomModels,
   newCustomModel,
-  normalizeFxInput,
   normalizeImportedModel,
   normalizeMultiplierInput,
   numberOr,
@@ -76,10 +78,10 @@ import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { searchNames } from "@/search/name-search";
 
-const currencyOptions = [
-  { value: "USD", label: "USD" },
-  { value: "CNY", label: "CNY" },
-];
+const currencyOptions = DISPLAY_CURRENCIES.map((currency) => ({
+  value: currency,
+  label: currency,
+}));
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
@@ -301,25 +303,27 @@ export function ComparatorPage() {
   const [outUnit, setOutUnit] = useState<"k" | "steps">(() =>
     params.get("unit") === "steps" ? "steps" : "k",
   );
-  const [steps, setSteps] = useState(() => {
-    const value = params.get("steps");
-    const parsed = value === null ? 1 : numberOr(value, 1);
-    return parsed > 0 ? String(parsed) : "1";
-  });
-  const [displayCurrency, setDisplayCurrency] = useState(() =>
-    params.get("cur") === "CNY" ? "CNY" : "USD",
+  const [metric, setMetric] = useState<CurveMetric>(() =>
+    params.get("metric") === "step" ? "step" : "session",
   );
-  const [fxRate, setFxRate] = useState(() => {
-    const value = params.get("fx");
-    return String(value === null ? DEFAULT_FX_RATE : normalizeFxInput(value));
-  });
+  const initialCurrency = params.get("cur");
+  const [displayCurrency, setDisplayCurrency] = useState(() =>
+    initialCurrency && DISPLAY_CURRENCIES.includes(initialCurrency as (typeof DISPLAY_CURRENCIES)[number])
+      ? initialCurrency
+      : "USD",
+  );
   const initialUrlMode = parsePricingMode(params.get("mode"));
   const [mode, setMode] = useState<PricingMode>(() => initialUrlMode ?? "auto");
   const initialTimeTier = params.get("tt") || "";
   const [timeTierId, setTimeTierId] = useState(initialTimeTier);
   const requestedTimeTierRef = useRef(initialTimeTier);
   const contextFromUrlRef = useRef(initialContext !== null);
-  const currencyFromUrlRef = useRef(params.get("cur") === "CNY" || params.get("cur") === "USD");
+  const currencyFromUrlRef = useRef(
+    Boolean(
+      initialCurrency &&
+        DISPLAY_CURRENCIES.includes(initialCurrency as (typeof DISPLAY_CURRENCIES)[number]),
+    ),
+  );
   const modeFromUrlRef = useRef(initialUrlMode !== null);
 
   const metaState = useAsyncData(loadMeta, []);
@@ -488,7 +492,7 @@ export function ComparatorPage() {
       }
       contextFromUrlRef.current = false;
       if (!currencyFromUrlRef.current) {
-        setDisplayCurrency(activeModel.currency === "CNY" ? "CNY" : "USD");
+        setDisplayCurrency((DISPLAY_CURRENCIES as readonly string[]).includes(activeModel.currency) ? activeModel.currency : "USD");
       }
       currencyFromUrlRef.current = false;
       const requestedMode = modeFromUrlRef.current ? initialUrlMode : null;
@@ -528,15 +532,18 @@ export function ComparatorPage() {
       hitRatePct: numberValue(hitRatePct, 98),
       outPerTurnK: Math.max(0, numberValue(outPerTurnK, 4)),
       displayCurrency,
-      fxRate: numberValue(fxRate, DEFAULT_FX_RATE),
       mode,
       timeTierId: timeTierId || undefined,
     }),
-    [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRate, mode, timeTierId],
+    [contextK, hitRatePct, outPerTurnK, displayCurrency, mode, timeTierId],
   );
   const result = activeModel ? calcModelCost(activeModel, options) : null;
-  const stepCount = Math.max(1, numberValue(steps, 1));
-  const runTotalCost = result ? result.metrics.totalCost * stepCount : 0;
+  const session = activeModel ? calcSessionCost(activeModel, options) : null;
+  const activeTotal = session && metric === "session" ? session.totalCost : result?.metrics.totalCost ?? 0;
+  const activeInputCost =
+    session && metric === "session" ? session.inputCost : result?.metrics.inputCost ?? 0;
+  const activeOutputCost =
+    session && metric === "session" ? session.outputCost : result?.metrics.outputCost ?? 0;
   const curveSeries = useMemo(() => {
     if (!activeModel) return [];
     return [activeModel, ...peerModels].flatMap((model, index) => {
@@ -683,12 +690,12 @@ export function ComparatorPage() {
             cfg: isCustomKey && activeCustom ? encodeShareConfig(activeCustom) : null,
             ...options,
             outUnit: outUnit === "steps" ? "steps" : undefined,
-            steps: numberValue(steps, 1) > 0 && numberValue(steps, 1) !== 1 ? numberValue(steps, 1) : undefined,
+            metric: metric === "step" ? "step" : undefined,
             compare: peerKeys.length > 0 ? peerKeys : undefined,
             timeTierId: timeTierId || null,
           }
         : null,
-    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, steps, peerKeys, timeTierId],
+    [activeModel, activeCustom, isCustomKey, modelKey, options, outUnit, metric, peerKeys, timeTierId],
   );
   const share = useMemo(
     () =>
@@ -1980,20 +1987,42 @@ export function ComparatorPage() {
                     </div>
                     <div className="flex items-center justify-between gap-1.5 sm:justify-start">
                       <Label
-                        htmlFor="steps"
                         className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
                       >
-                        {t("calc.stepsLabel")}
+                        {t("calc.metricLabel")}
                       </Label>
-                      <Input
-                        id="steps"
-                        type="number"
-                        min="1"
-                        step="1"
-                        value={steps}
-                        onChange={(event) => setSteps(event.target.value)}
-                        className="price-figure h-8 w-16 shrink-0 px-2"
-                      />
+                      <div
+                        role="group"
+                        aria-label={t("calc.metricLabel")}
+                        className="inline-flex rounded-lg border border-border bg-muted/35 p-0.5"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={metric === "step"}
+                          onClick={() => setMetric("step")}
+                          className={
+                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            (metric === "step"
+                              ? "bg-card text-foreground shadow-sm"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          {t("calc.metricStep")}
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={metric === "session"}
+                          onClick={() => setMetric("session")}
+                          className={
+                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            (metric === "session"
+                              ? "bg-card text-foreground shadow-sm"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          {t("calc.metricSession")}
+                        </button>
+                      </div>
                     </div>
                     <div className="flex items-center justify-between gap-1.5 sm:justify-start">
                       <Label
@@ -2007,7 +2036,7 @@ export function ComparatorPage() {
                         value={displayCurrency}
                         onValueChange={(value) => setDisplayCurrency(value || "USD")}
                       >
-                        <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-8 w-[4.5rem]">
+                        <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-8 w-[5.5rem]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -2019,25 +2048,7 @@ export function ComparatorPage() {
                         </SelectContent>
                       </Select>
                     </div>
-                    {activeModel && displayCurrency !== activeModel.currency ? (
-                      <div className="flex items-center justify-between gap-1.5 sm:justify-start">
-                        <Label
-                          htmlFor="fx-rate"
-                          className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
-                        >
-                          {t("model.fxRate")}
-                        </Label>
-                        <Input
-                          id="fx-rate"
-                          type="number"
-                          min="0.0001"
-                          step="0.01"
-                          value={fxRate}
-                          onChange={(event) => setFxRate(event.target.value)}
-                          className="price-figure h-8 w-16 shrink-0 px-2"
-                        />
-                      </div>
-                    ) : null}
+
                     <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-auto sm:ms-auto sm:flex-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Label
@@ -2100,6 +2111,9 @@ export function ComparatorPage() {
                     </div>
                   </div>
                 </div>
+                <p className="mt-1.5 text-[0.62rem] text-muted-foreground">
+                  {t("calc.ratesNote", { date: RATES_DATE, source: "exchangerate-api.com" })}
+                </p>
               </div>
 
               <div className={"min-h-0 flex-1 " + (mobileTab === "results" ? "block" : "hidden lg:block")}>
@@ -2153,16 +2167,19 @@ export function ComparatorPage() {
                               />
                             </Button>
                           </div>
-                          <CardDescription className="text-xs">{t("calc.curveDesc")}</CardDescription>
+                          <CardDescription className="text-xs">
+                            {metric === "session" ? t("calc.sessionCurveDesc") : t("calc.curveDesc")}
+                          </CardDescription>
                         </div>
                       </CardHeader>
                       <CardContent className="min-w-0 flex-1 space-y-2 pt-1">
                         <CostCurve
                           model={activeModel}
                           options={options}
+                          metric={metric}
                           currentContextK={result.contextK}
-                          currentCost={result.metrics.totalCost}
-                          series={curveSeries}
+                          currentCost={activeTotal}
+                          series={curveSeries.map((series) => ({ ...series, metric }))}
                         />
                         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/50 pt-2 text-[0.65rem] text-muted-foreground">
                           <span>
@@ -2204,40 +2221,30 @@ export function ComparatorPage() {
                         <div className="flex flex-wrap items-end justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2">
                           <div className="min-w-0">
                             <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                              {t("calc.totalPerTurn")}
+                              {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
                             </p>
                             <p className="price-figure mt-0.5 text-2xl font-semibold leading-tight tracking-tight">
-                              {formatCurrency(result.metrics.totalCost, result.displayCurrency)}
+                              {formatCurrency(activeTotal, result.displayCurrency)}
                             </p>
+                            {metric === "session" && session ? (
+                              <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
+                                {t("calc.sessionSteps", {
+                                  steps: String(Number(session.steps.toFixed(1))),
+                                })}
+                              </p>
+                            ) : null}
                           </div>
-                          {stepCount > 1 ? (
-                            <div className="min-w-0 text-end">
-                              <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                                {t("calc.runTotal", { steps: stepCount })}
-                              </p>
-                              <p className="price-figure mt-0.5 text-base font-semibold leading-tight tracking-tight">
-                                {formatCurrency(runTotalCost, result.displayCurrency)}
-                              </p>
-                              <p
-                                className="max-w-[11rem] truncate text-[0.65rem] text-muted-foreground"
-                                title={appliedTierLabel(result, t)}
-                              >
-                                {appliedTierLabel(result, t)}
-                              </p>
-                            </div>
-                          ) : (
-                            <p
-                              className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
-                              title={appliedTierLabel(result, t)}
-                            >
-                              {appliedTierLabel(result, t)}
-                            </p>
-                          )}
+                          <p
+                            className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
+                            title={appliedTierLabel(result, t)}
+                          >
+                            {appliedTierLabel(result, t)}
+                          </p>
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-sm">
                           {[
-                            [t("calc.inputCost"), formatCurrency(result.metrics.inputCost, result.displayCurrency)],
-                            [t("calc.outputCost"), formatCurrency(result.metrics.outputCost, result.displayCurrency)],
+                            [t("calc.inputCost"), formatCurrency(activeInputCost, result.displayCurrency)],
+                            [t("calc.outputCost"), formatCurrency(activeOutputCost, result.displayCurrency)],
                             [t("calc.cacheHit"), formatCurrency(result.money.hit, result.displayCurrency)],
                             [t("calc.inputMiss"), formatCurrency(result.money.miss, result.displayCurrency)],
                             [t("calc.output"), formatCurrency(result.money.out, result.displayCurrency)],
@@ -2272,7 +2279,7 @@ export function ComparatorPage() {
                         peers={peerModels}
                         loading={peerModelsState.status === "loading" && peerKeys.length > 0}
                         options={options}
-                        steps={stepCount}
+                        metric={metric}
                         suggestions={compareSuggestions}
                         onAdd={addCompare}
                         onRemove={removeCompare}

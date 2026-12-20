@@ -444,7 +444,7 @@ describe("cfg= share links", () => {
     expect(params.get("hit")).toBe("98");
     expect(params.get("out")).toBe("4");
     expect(params.get("cur")).toBe("CNY");
-    expect(params.get("fx")).toBe("7.2");
+    expect(params.get("fx")).toBeNull();
     expect(params.get("mode")).toBe("auto");
 
     const result = buildShareUrl("https://models.jixoai.com", state);

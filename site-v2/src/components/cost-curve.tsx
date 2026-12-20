@@ -4,8 +4,11 @@ import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens } from "@/lib/format";
 import {
   calcModelCost,
+  calcSessionCost,
   sampleCostCurve,
+  sampleSessionCurve,
   type CostOptions,
+  type CurveMetric,
   type NormalizedModel,
 } from "@/pricing/pricing";
 
@@ -20,6 +23,7 @@ export interface CostCurveSeries {
   color: string;
   active?: boolean;
   dashed?: boolean;
+  metric?: CurveMetric;
 }
 
 interface PreparedSeries extends CostCurveSeries {
@@ -42,12 +46,14 @@ function truncateLabel(label: string, maxUnits: number): string {
 export function CostCurve({
   model,
   options,
+  metric: metricProp,
   currentContextK,
   currentCost,
   series,
 }: {
   model: NormalizedModel;
   options: CostOptions;
+  metric?: CurveMetric;
   currentContextK: number;
   currentCost: number;
   series?: CostCurveSeries[];
@@ -64,14 +70,21 @@ export function CostCurve({
         : [{ model, label: model.displayName, options, color: "var(--brand)", active: true }],
     [series, model, options],
   );
+  const metric: CurveMetric = metricProp ?? seriesList[0]?.metric ?? "step";
   const prepared = useMemo<PreparedSeries[]>(
     () =>
       seriesList.map((entry) => {
         const maxK = entry.model.maxContextTokens ? entry.model.maxContextTokens / 1000 : null;
-        const points = maxK && maxK > 0 ? sampleCostCurve(entry.model, entry.options, 96) : [];
-        return { ...entry, maxK, points };
+        const curveMetric = entry.metric ?? metric;
+        const points =
+          maxK && maxK > 0
+            ? curveMetric === "session"
+              ? sampleSessionCurve(entry.model, entry.options, 64)
+              : sampleCostCurve(entry.model, entry.options, 96)
+            : [];
+        return { ...entry, metric: curveMetric, maxK, points };
       }),
-    [seriesList],
+    [seriesList, metric],
   );
   const activeSeries = prepared.find((entry) => entry.active) ?? prepared[0];
   const legendGroups: Array<{ model: NormalizedModel; entries: PreparedSeries[] }> = [];
@@ -119,7 +132,9 @@ export function CostCurve({
 
   function costAt(entry: PreparedSeries, contextK: number): number | null {
     if (entry.maxK === null || contextK > entry.maxK + 1e-9) return null;
-    return calcModelCost(entry.model, { ...entry.options, contextK }).metrics.totalCost;
+    return entry.metric === "session"
+      ? calcSessionCost(entry.model, { ...entry.options, contextK }).totalCost
+      : calcModelCost(entry.model, { ...entry.options, contextK }).metrics.totalCost;
   }
 
   const currentMarkers = prepared
@@ -166,9 +181,11 @@ export function CostCurve({
     setHoverContextK(((clampedX - pad.left) / plotW) * xMaxK);
   }
 
+  const metricLabel = metric === "session" ? "Cumulative session cost" : "Single-step cost";
   const ariaLabel =
     prepared.length > 1
-      ? "Single-step cost curves for " +
+      ? metricLabel +
+        " curves for " +
         prepared
           .map((entry) => entry.label + (entry.tierLabel ? " (" + entry.tierLabel + ")" : ""))
           .join(", ") +
@@ -176,7 +193,8 @@ export function CostCurve({
         formatTokens(xMaxK * 1000) +
         " context tokens in " +
         currency
-      : "Single-step cost curve from 0 to " +
+      : metricLabel +
+        " curve from 0 to " +
         formatTokens(xMaxK * 1000) +
         " context tokens in " +
         currency;

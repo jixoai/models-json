@@ -404,7 +404,7 @@ Pricing provenance is deliberate and two-tiered:
   with the UTC weekday windows (01:00-04:00, 06:00-10:00, Monday-Friday) and
   the Chinese-holiday exclusion. The English page's rounded USD figures
   ($0.003 / $0.15 / $0.6) are approximate conversions, so the catalog keeps the
-  native CNY prices and converts at display time with the user's fx rate.
+  native CNY prices and converts at display time with the committed daily USD exchange-rate snapshot (`site-v2/src/pricing/rates.json` / `site/assets/lib/rates.mjs`, sourced from exchangerate-api.com and refreshable with `node scripts/update-rates.mjs`).
   The official fixture is a **facts-only JSON**; the page markup/full text is
   not committed or redistributed.
 - **Other creators**: the price is the models.dev official-provider row cost,
@@ -847,15 +847,31 @@ The dedicated `/calculator/` page implements the Owner attachment
   back to the baseline.
 - Currency: each catalog model stores prices in its native currency (`USD`, or
   `CNY` for official DeepSeek pricing); the calculator defaults its display
-  currency to that native currency and converts to the other currency with a
-  user-set USD→CNY fx rate (default 7.2, minimum 0.0001 and clamped like the
-  attachment). Context size, hit rate and output per step are kept when the
-  current model is switched, so compared rows always share the same assumptions.
+  currency to that native currency. A committed daily USD-based exchange-rate
+  snapshot (`site-v2/src/pricing/rates.json`, mirrored to
+  `site/assets/lib/rates.mjs`) provides real cross-rates for 17 display
+  currencies mapped to the site locales: USD, CNY, TWD, JPY, KRW, EUR, RUB,
+  SAR, AED, BRL, GBP, HKD, INR, CAD, AUD, SGD and CHF. The snapshot is fetched
+  from exchangerate-api.com (`open.er-api.com/v6/latest/USD`) by
+  `node scripts/update-rates.mjs`; the UI shows its date and source, and no
+  third-party request happens at runtime (CSP stays `connect-src 'self'`).
+  The legacy API-level `fxRate` option still works for direct kernel callers
+  and differential tests, while the site UI has no manual fx input. Context
+  size, hit rate, output per step, display currency and metric are kept when
+  the current model is switched, so compared rows always share assumptions.
+- Cost metrics: the default **Session total** metric models a growing context.
+  With fixed output per step, filling `contextK` takes `contextK / outPerTurnK`
+  steps; step `i` reads context `i * outPerTurnK`, so cumulative input cost is
+  quadratic on a constant line and therefore convex (growth accelerates as the
+  context grows), with jumps at context tiers, long-context multipliers and
+  time-of-day tiers. Cumulative costs are summed analytically per piecewise
+  price segment and support fractional steps. The **Per step** metric is the
+  single-step linear reference from the attachment formula. `Steps / 1M out`
+  remains an output-unit conversion (`1000 / outPerTurnK` steps per 1M output
+  tokens).
 - Time-of-day tiers draw one price line per tier where they exist (selected tier
-  solid, others dashed). `Steps / 1M out` is an output-unit conversion
-  (`1000 / outPerTurnK` steps per 1M output tokens, independent of context);
-  per-step cost vs context stays linear with a fixed output-per-step intercept
-  and jumps only at price tiers. The separate run-steps field totals N steps.
+  solid, others dashed) in both the comparator and the detail explorer;
+  selecting another tier flips which line is solid.
 - Missing prices degrade explicitly: missing `cacheRead` falls back to the
   uncached input price; missing input/output are treated as 0 with a visible
   warning; models with no baseline start at 0 so negotiated prices can be
@@ -877,12 +893,16 @@ strict `>` multiplier step, fractional thresholds, multiplier/fx clamping,
 per-1M equivalent, CNY conversion, and catalog `>=` tiers with baseline
 fallback), import/export round-trips, search index/filters, route parsing
 (including model ids with slashes), payload
-bounds, and the built artifact tree. `node scripts/build-site.mjs --out _site`
-builds and reports payload sizes. The PR browser smoke covers home, search
+bounds, and the built artifact tree. Site-v2 pricing tests additionally cover
+the convex session summation against direct per-step loops, decimal tier and
+multiplier boundaries inside a session, the dated cross-rate snapshot for all
+17 currencies, and the multi-currency calculator/explorer UI.
+`node scripts/build-site.mjs --out _site` builds and reports payload sizes. The PR browser smoke covers home, search
 (keyboard + Enter, Load more highlight), a direct `/#/models/<provider>/<id>`
 deep link (HTTP 200, including refresh), back/forward, the calculator at 1280 px
 and 390 px, and a custom import with a fractional threshold, multi-tier
-baseline fallback, sub-1 multiplier clamping, and fx clamping. The hash route
+baseline fallback, sub-1 multiplier clamping, and legacy fx-rate clamping (the
+site UI uses the daily rate snapshot instead of manual fx). The hash route
 loads the 200 home document; the legacy path-style `/models/...` fallback
 remains only for old links. Screenshots:
 

@@ -8,7 +8,9 @@ import { useI18n } from "@/i18n";
 import { formatCurrency, formatTokens } from "@/lib/format";
 import {
   calcModelCost,
+  calcSessionCost,
   type CostOptions,
+  type CurveMetric,
   type ModelCost,
   type NormalizedModel,
   type PricingMode,
@@ -19,6 +21,7 @@ type Translate = (key: string, params?: Record<string, string | number>) => stri
 interface CompareEntry {
   model: NormalizedModel;
   result: ModelCost;
+  session: ReturnType<typeof calcSessionCost>;
   active: boolean;
 }
 
@@ -72,7 +75,7 @@ export function ModelComparison({
   peers,
   loading,
   options,
-  steps,
+  metric,
   suggestions,
   addControl,
   onAdd,
@@ -84,7 +87,7 @@ export function ModelComparison({
   peers: NormalizedModel[];
   loading: boolean;
   options: CostOptions;
-  steps: number;
+  metric: CurveMetric;
   suggestions: SearchIndexRow[];
   addControl?: ReactNode;
   onAdd: (key: string) => void;
@@ -93,12 +96,18 @@ export function ModelComparison({
   onFocusAdd?: () => void;
 }) {
   const { t } = useI18n();
-  const entries: CompareEntry[] = [activeModel, ...peers].map((model, index) => ({
-    model,
-    result: calcModelCost(model, optionsForModel(model, options)),
-    active: index === 0,
-  }));
-  const totals = entries.map((entry) => entry.result.metrics.totalCost);
+  const entries: CompareEntry[] = [activeModel, ...peers].map((model, index) => {
+    const modelOptions = optionsForModel(model, options);
+    return {
+      model,
+      result: calcModelCost(model, modelOptions),
+      session: calcSessionCost(model, modelOptions),
+      active: index === 0,
+    };
+  });
+  const totals = entries.map((entry) =>
+    metric === "session" ? entry.session.totalCost : entry.result.metrics.totalCost,
+  );
   const lowestTotal = Math.min(...totals);
 
   return (
@@ -127,7 +136,9 @@ export function ModelComparison({
           }
         >
           <span>{t("calc.model")}</span>
-          <span className="text-end">{t("calc.totalPerTurn")}</span>
+          <span className="text-end">
+            {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
+          </span>
           <span className="text-end">{t("calc.inputCost")}</span>
           <span className="text-end">{t("calc.outputCost")}</span>
           <span className="text-end">{t("calc.mixedInput")}</span>
@@ -136,7 +147,12 @@ export function ModelComparison({
         </div>
         <ul className="divide-y divide-border/50">
           {entries.map((entry, index) => {
-            const total = entry.result.metrics.totalCost;
+            const total =
+              metric === "session" ? entry.session.totalCost : entry.result.metrics.totalCost;
+            const inputCost =
+              metric === "session" ? entry.session.inputCost : entry.result.metrics.inputCost;
+            const outputCost =
+              metric === "session" ? entry.session.outputCost : entry.result.metrics.outputCost;
             const lowest = total <= lowestTotal + 1e-12;
             const tier = appliedTierLabel(entry.result, t);
             const seriesColor = comparisonColor(index);
@@ -184,9 +200,9 @@ export function ModelComparison({
                       ) : null}
                     </ModelIdentity>
                     <p className="mt-1 text-[0.62rem] leading-relaxed text-muted-foreground xl:hidden">
-                      {t("calc.inputCost")} {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
+                      {t("calc.inputCost")} {formatCurrency(inputCost, entry.result.displayCurrency)}
                       {" · "}
-                      {t("calc.outputCost")} {formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency)}
+                      {t("calc.outputCost")} {formatCurrency(outputCost, entry.result.displayCurrency)}
                       {" · "}
                       {t("calc.mixedInput")} {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
                       {" · "}
@@ -197,22 +213,24 @@ export function ModelComparison({
 
                 <div className="flex shrink-0 flex-col items-end xl:block xl:text-end">
                   <span className="block text-[0.55rem] uppercase tracking-wide text-muted-foreground xl:hidden">
-                    {t("calc.totalPerTurn")}
+                    {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
                   </span>
                   <span className="price-figure text-sm font-semibold xl:text-base">
                     {formatCurrency(total, entry.result.displayCurrency)}
                   </span>
-                  {steps > 1 ? (
+                  {metric === "session" ? (
                     <span className="block text-[0.55rem] text-muted-foreground">
-                      {t("calc.runTotal", { steps })} {formatCurrency(total * steps, entry.result.displayCurrency)}
+                      {t("calc.sessionSteps", {
+                        steps: String(Number(entry.session.steps.toFixed(1))),
+                      })}
                     </span>
                   ) : null}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
-                  {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}
+                  {formatCurrency(inputCost, entry.result.displayCurrency)}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
-                  {formatCurrency(entry.result.metrics.outputCost, entry.result.displayCurrency)}
+                  {formatCurrency(outputCost, entry.result.displayCurrency)}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
                   {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}

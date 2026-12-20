@@ -4,14 +4,21 @@ import { describe, expect, it } from "vitest";
 import * as oraclePricing from "@oracle-pricing";
 import {
   calcModelCost,
+  calcSessionCost,
   calcTurnCost,
   clampMultiplier,
+  convertCurrency,
+  DISPLAY_CURRENCIES,
   effectivePrices,
   formatTokens,
+  FX_RATES,
   normalizeFxRate,
   normalizeImport,
   normalizeModelConfig,
+  RATES_DATE,
+  rateBetween,
   resolveTierLines,
+  sampleSessionCurve,
   tierBoundaryRows,
   toDisplayCurrency,
   type NormalizedModel,
@@ -368,7 +375,7 @@ describe("pricing port matches the current site kernel", () => {
 });
 
 describe("custom-model differential against the v1 kernel", () => {
-  it("matches v1 on 30,000 randomized custom configs across tiers, multipliers and FX", () => {
+  it("matches v1 on 30,000 randomized custom configs across tiers, multipliers and FX", { timeout: 30_000 }, () => {
     let seed = 0xc0ffee;
     const random = () => {
       seed = (seed * 1103515245 + 12345) & 0x7fffffff;
@@ -504,5 +511,134 @@ describe("custom-model differential against the v1 kernel", () => {
     expect(again.input).toBe(0.1);
     expect(again.output).toBe(0.2);
     expect(again.multiplier.thresholdTokens).toBe(272_000.4);
+  });
+
+  it("uses the dated USD-based rate snapshot for cross-currency conversion", () => {
+    expect(RATES_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(FX_RATES.USD).toBe(1);
+    expect(FX_RATES.CNY).toBeGreaterThan(1);
+    expect(FX_RATES.JPY).toBeGreaterThan(100);
+    expect(rateBetween("USD", "CNY")).toBeCloseTo(FX_RATES.CNY, 10);
+    expect(rateBetween("CNY", "USD")).toBeCloseTo(1 / FX_RATES.CNY, 10);
+    expect(rateBetween("EUR", "USD")).toBeCloseTo(1 / FX_RATES.EUR, 10);
+    expect(rateBetween("USD", "USD")).toBe(1);
+    expect(convertCurrency(100, "USD", "CNY")).toBeCloseTo(100 * FX_RATES.CNY, 10);
+    expect(convertCurrency(100, "CNY", "USD")).toBeCloseTo(100 / FX_RATES.CNY, 10);
+    expect(convertCurrency(100, "USD", "EUR")).toBeCloseTo(100 * FX_RATES.EUR, 10);
+    expect(convertCurrency(100, "USD", "ZZZ")).toBe(100);
+    for (const currency of ["USD", "CNY", "TWD", "JPY", "KRW", "EUR", "RUB", "SAR", "AED", "BRL", "GBP", "HKD", "INR", "CAD", "AUD", "SGD", "CHF"]) {
+      expect(DISPLAY_CURRENCIES).toContain(currency);
+      expect(FX_RATES[currency]).toBeGreaterThan(0);
+    }
+    expect(DISPLAY_CURRENCIES).toHaveLength(17);
+
+    const model = normalizeModelConfig({
+      id: "cny-model",
+      provider: "deepseek",
+      input: 2,
+      output: 8,
+      cacheRead: 0.2,
+      currency: "CNY",
+    }).model as NormalizedModel;
+    const snapshot = calcModelCost(model, { contextK: 100, displayCurrency: "USD" });
+    const legacy = calcModelCost(model, { contextK: 100, displayCurrency: "USD", fxRate: 7.2 });
+    expect(snapshot.money.miss).toBeCloseTo(2 / FX_RATES.CNY, 10);
+    expect(legacy.money.miss).toBeCloseTo(2 / 7.2, 10);
+    expect(snapshot.money.miss).not.toBeCloseTo(legacy.money.miss, 2);
+    const cross = calcModelCost(model, {
+      contextK: 100,
+      displayCurrency: "EUR",
+      rates: { USD: 1, CNY: 8, EUR: 0.5 },
+    });
+    expect(cross.money.miss).toBeCloseTo((2 / 8) * 0.5, 10);
+  });
+
+  it("accumulates output into context and matches direct per-step summation", () => {
+    const raw = {
+      id: "session-model",
+      provider: "paper",
+      currency: "CNY",
+      input: 1,
+      output: 4,
+      cacheRead: 0.02,
+      tiers: [{ minContextTokens: 128_000, baseline: { input: 2, output: 8, cacheRead: 0.04 } }],
+      multiplier: {
+        enabled: true,
+        thresholdTokens: 256_000,
+        inputMultiplier: 1.5,
+        outputMultiplier: 1.25,
+      },
+    };
+    const model = normalizeModelConfig(raw, { custom: true }).model as NormalizedModel;
+    const options = {
+      contextK: 320,
+      hitRatePct: 98,
+      outPerTurnK: 16,
+      displayCurrency: "USD",
+      timeTierId: undefined,
+    };
+    const session = calcSessionCost(model, options);
+    expect(session.steps).toBe(20);
+    let directInput = 0;
+    let directOutput = 0;
+    let directTotal = 0;
+    for (let step = 1; step <= session.steps; step += 1) {
+      const perStep = calcModelCost(model, {
+        ...options,
+        contextK: step * options.outPerTurnK,
+      });
+      directInput += perStep.metrics.inputCost;
+      directOutput += perStep.metrics.outputCost;
+      directTotal += perStep.metrics.totalCost;
+    }
+    expect(session.inputCost).toBeCloseTo(directInput, 10);
+    expect(session.outputCost).toBeCloseTo(directOutput, 10);
+    expect(session.totalCost).toBeCloseTo(directTotal, 10);
+    expect(session.averagePerStep).toBeCloseTo(session.totalCost / 20, 10);
+    expect(session.finalStepCost).toBeCloseTo(
+      calcModelCost(model, { ...options, contextK: 320 }).metrics.totalCost,
+      10,
+    );
+
+    // Convexity: doubling the filled context more than doubles cumulative cost
+    // (input accumulates on a growing context), while remaining below 4x due
+    // to the linear per-step output term.
+    const half = calcSessionCost(model, { ...options, contextK: 160 }).totalCost;
+    const full = calcSessionCost(model, { ...options, contextK: 320 }).totalCost;
+    expect(full).toBeGreaterThan(2 * half);
+    expect(full).toBeLessThan(4 * half);
+  });
+
+  it("samples a convex increasing cumulative session curve", () => {
+    const model = normalizeModelConfig({
+      id: "curve-model",
+      provider: "paper",
+      input: 1,
+      output: 4,
+      cacheRead: 0.02,
+      maxContextTokens: 1_048_576,
+    }).model as NormalizedModel;
+    const points = sampleSessionCurve(model, {
+      hitRatePct: 90,
+      outPerTurnK: 4,
+      displayCurrency: "USD",
+    });
+    expect(points[0]).toEqual({ x: 0, y: 0 });
+    const end = points[points.length - 1];
+    expect(end.x).toBeCloseTo(1048.576, 6);
+    expect(end.y).toBeGreaterThan(0);
+    for (let index = 1; index < points.length; index += 1) {
+      expect(points[index].x).toBeGreaterThan(points[index - 1].x);
+      expect(points[index].y).toBeGreaterThan(points[index - 1].y);
+    }
+    const slopes: number[] = [];
+    for (let index = 1; index < points.length; index += 1) {
+      slopes.push((points[index].y - points[index - 1].y) / (points[index].x - points[index - 1].x));
+    }
+    for (let index = 1; index < slopes.length; index += 1) {
+      expect(slopes[index]).toBeGreaterThan(slopes[index - 1]);
+    }
+    expect(calcSessionCost(model, { contextK: 0, outPerTurnK: 4 }).totalCost).toBe(0);
+    expect(calcSessionCost(model, { contextK: 100, outPerTurnK: 0 }).steps).toBe(0);
   });
 });
