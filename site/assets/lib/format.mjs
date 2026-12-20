@@ -30,9 +30,12 @@ export function formatMoney(value) {
 }
 
 export function currencySymbol(currency) {
-  if (currency === 'USD') return '$';
-  if (currency === 'CNY') return '¥';
-  return currency ? currency + ' ' : '';
+  const symbols = {
+    USD: '$', CNY: '¥', TWD: 'NT$', JPY: 'JP¥', KRW: '₩', EUR: '€', RUB: '₽',
+    SAR: 'SAR ', AED: 'AED ', BRL: 'R$', GBP: '£', HKD: 'HK$', INR: '₹',
+    CAD: 'C$', AUD: 'A$', SGD: 'S$', CHF: 'CHF ',
+  };
+  return symbols[currency] ?? (currency ? currency + ' ' : '');
 }
 
 export function formatCurrency(value, currency) {

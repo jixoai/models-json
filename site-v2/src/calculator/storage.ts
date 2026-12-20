@@ -114,11 +114,12 @@ export interface ShareUrlState {
   contextK: number;
   hitRatePct: number;
   outPerTurnK: number;
-  steps?: number;
   outUnit?: "k" | "steps";
+  metric?: "step" | "session";
   compare?: string[];
   displayCurrency: string;
-  fxRate: number;
+  /** Legacy manual USD→CNY rate kept for old share links; ignored in favor of the daily rates snapshot. */
+  fxRate?: number;
   mode: PricingMode;
   timeTierId?: string | null;
 }
@@ -617,10 +618,9 @@ export function calculatorSearchParams(state: ShareUrlState): URLSearchParams {
   params.set("ctx", String(state.contextK));
   params.set("hit", String(state.hitRatePct));
   params.set("out", String(state.outPerTurnK));
-  if (state.steps && state.steps !== 1) params.set("steps", String(state.steps));
   if (state.outUnit === "steps") params.set("unit", "steps");
+  if (state.metric === "step") params.set("metric", "step");
   params.set("cur", state.displayCurrency);
-  params.set("fx", String(state.fxRate));
   params.set("mode", state.mode);
   if (state.timeTierId) params.set("tt", state.timeTierId);
   if (state.compare) {

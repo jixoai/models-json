@@ -250,7 +250,7 @@ describe("site routes", () => {
 
   it("shows the calculator time-of-day selector and a no-silent-off-peak note", async () => {
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     expect(screen.getByLabelText("Time-of-day pricing")).toHaveTextContent(/off-peak/);
     expect(screen.getByText(/never silently applies the off-peak line/)).toBeInTheDocument();
     expect(screen.getByText(/Peak applies during/)).toBeInTheDocument();
@@ -259,14 +259,14 @@ describe("site routes", () => {
   it("switches the calculator to Peak and puts tt=peak in the share URL", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
-    expect((await screen.findAllByText("¥0.0239")).length).toBeGreaterThan(0);
+    await screen.findAllByText("Session total");
+    expect((await screen.findAllByText("¥1.002")).length).toBeGreaterThan(0);
 
     await user.click(screen.getByLabelText("Time-of-day pricing"));
     const peakOption = await screen.findByRole("option", { name: /Peak/ });
     await user.click(peakOption);
 
-    expect((await screen.findAllByText("¥0.0478")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥2.004")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("tt=peak"));
   });
 
@@ -450,8 +450,11 @@ describe("site routes", () => {
   });
 
   it("calculates a turn cost with the ported formula", async () => {
+    const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    expect((await screen.findAllByText("Total per step")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("Session total")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥1.002")).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: "Per step" }));
     expect((await screen.findAllByText("¥0.0239")).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Single-step cost curve/ })).toBeInTheDocument();
     const library = openCalculatorLibrary();
@@ -461,7 +464,7 @@ describe("site routes", () => {
 
   it("keeps the calculator Tier boundaries table in one scroll container", async () => {
     renderApp("/calculator/?model=minimax/MiniMax-M3");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     const card = (await screen.findByText("Tier boundaries")).closest('[data-slot="card"]');
     expect(card).not.toBeNull();
     const table = within(card as HTMLElement).getByRole("table");
@@ -477,7 +480,7 @@ describe("site routes", () => {
   it("does not load the full search index until the calculator picker is used", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     const hasIndexCall = () =>
       fetchMock.mock.calls.some((call) => String(call[0]).includes("search-index.json"));
     expect(hasIndexCall()).toBe(false);
@@ -645,21 +648,25 @@ describe("redesigned surfaces", () => {
     expect(explorer).not.toBeNull();
     const panel = explorer as HTMLElement;
     expect(within(panel).getByText("Interactive price explorer")).toBeInTheDocument();
-    expect(within(panel).getByRole("img", { name: /Single-step cost curve from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
-    expect(within(panel).getAllByText("¥0.0173").length).toBeGreaterThan(0);
+    expect(within(panel).getByRole("img", { name: /Cumulative cost from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
+    expect(within(panel).getAllByText("¥0.134").length).toBeGreaterThan(0);
     const contextInput = within(panel).getByLabelText("Context (K tokens)");
     expect(contextInput).toHaveValue(32);
 
     fireEvent.change(within(panel).getByLabelText("Adjust Context (K tokens)"), { target: { value: "64" } });
     expect(contextInput).toHaveValue(64);
-    expect(within(panel).getAllByText("¥0.0185").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.278").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByLabelText("Time-of-day pricing"));
     await user.click(await screen.findByRole("option", { name: /Peak/ }));
-    expect(within(panel).getAllByText("¥0.0371").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.555").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByRole("button", { name: "Reset" }));
     expect(contextInput).toHaveValue(32);
+    expect(within(panel).getAllByText("¥0.134").length).toBeGreaterThan(0);
+
+    await user.click(within(panel).getByRole("button", { name: "Per step" }));
+    expect(within(panel).getByRole("img", { name: /Single-step cost curve from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
     expect(within(panel).getAllByText("¥0.0173").length).toBeGreaterThan(0);
 
     const output = within(panel).getByLabelText("Output per step");
@@ -680,7 +687,7 @@ describe("redesigned surfaces", () => {
     first.unmount();
 
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     const calcShell = document.querySelector(".app-shell");
     expect(calcShell).not.toBeNull();
     expect(calcShell?.querySelectorAll('[data-slot="scroll-area"]').length).toBeGreaterThan(0);
@@ -706,6 +713,8 @@ describe("redesigned surfaces", () => {
     expect(output).toHaveValue(250);
     fireEvent.change(output, { target: { value: "100" } });
     expect(output).toHaveValue(100);
+    expect((await screen.findAllByText("¥0.883")).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: "Per step" }));
     expect((await screen.findAllByText("¥0.0479")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("unit=steps"));
   });
@@ -713,7 +722,7 @@ describe("redesigned surfaces", () => {
   it("adds models to the comparison queue with a proper combobox and side-by-side totals", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     const comparison = screen.getByRole("region", { name: "Model comparison" });
     const add = within(comparison).getByRole("combobox", { name: "Add model to comparison" });
     expect(add).toHaveAttribute("aria-expanded", "false");
@@ -748,7 +757,7 @@ describe("redesigned surfaces", () => {
     const { router } = renderApp(
       "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3&cmp=abacus%2FMiniMaxAI%2FMiniMax-M3",
     );
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
     expect(effective.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/deepseek/");
     expect(within(effective).getByText("DeepSeek V4.1 Flash")).toBeInTheDocument();
@@ -795,7 +804,7 @@ describe("redesigned surfaces", () => {
     const { router } = renderApp(
       "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3",
     );
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "442" } });
     fireEvent.change(screen.getByLabelText("Cache hit rate (%)"), { target: { value: "99.1" } });
     await user.click(screen.getByRole("button", { name: "Steps / 1M out" }));
@@ -814,45 +823,51 @@ describe("redesigned surfaces", () => {
     expect(within(effective).getByText("99.1%")).toBeInTheDocument();
   });
 
-  it("computes the aggregate run total for 229 steps and converts CNY to USD at fx 7.2", async () => {
+  it("computes the cumulative session cost for the screenshot scenario and converts with the rate snapshot", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "442" } });
     fireEvent.change(screen.getByLabelText("Cache hit rate (%)"), { target: { value: "99.112232" } });
     fireEvent.change(screen.getByLabelText("Output per step"), { target: { value: "2.442087" } });
-    fireEvent.change(screen.getByLabelText("Run steps"), { target: { value: "229" } });
-    expect(await screen.findByText("Total for 229 steps")).toBeInTheDocument();
-    expect((await screen.findAllByText("¥5.142")).length).toBeGreaterThan(0);
-    expect((await screen.findAllByText("¥0.0225")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/over 181 steps/)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥2.922")).length).toBeGreaterThan(0);
     expect(screen.getByText("99.11%")).toBeInTheDocument();
-    await waitFor(() => expect(router.state.location.search).toContain("steps=229"));
+    expect(router.state.location.search).not.toContain("steps=");
 
     await user.click(screen.getByLabelText("Display currency"));
     await user.click(await screen.findByRole("option", { name: "USD" }));
-    expect((await screen.findAllByText("$0.714")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.435")).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Display currency")).toHaveTextContent("USD");
+    expect(screen.getByText(/Daily reference rates 2026-12-20/)).toBeInTheDocument();
+    expect(screen.getByText(/exchangerate-api.com/)).toBeInTheDocument();
   });
 
-  it("defaults to the model's native currency and shows FX only when converting", async () => {
+  it("defaults to the model's native currency and converts with live snapshot rates across supported currencies", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     expect(screen.getByLabelText("Display currency")).toHaveTextContent("CNY");
     expect(screen.queryByLabelText("USD → CNY rate")).not.toBeInTheDocument();
-    expect((await screen.findAllByText("¥0.0239")).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Daily reference rates 2026-12-20/)).toBeInTheDocument();
+    expect((await screen.findAllByText("¥1.002")).length).toBeGreaterThan(0);
 
     await user.click(screen.getByLabelText("Display currency"));
     await user.click(await screen.findByRole("option", { name: "USD" }));
-    expect(await screen.findByLabelText("USD → CNY rate")).toBeInTheDocument();
-    expect((await screen.findAllByText("$0.0033")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.149")).length).toBeGreaterThan(0);
+    expect(screen.queryByLabelText("USD → CNY rate")).not.toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("Display currency"));
+    await user.click(await screen.findByRole("option", { name: "EUR" }));
+    expect((await screen.findAllByText("€0.140")).length).toBeGreaterThan(0);
+    expect(screen.getByLabelText("Display currency")).toHaveTextContent("EUR");
   });
 
   it("draws both official DeepSeek time-of-day price lines and highlights the selected tier", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
-    const chart = await screen.findByRole("img", { name: /Single-step cost curves for/ });
+    await screen.findAllByText("Session total");
+    const chart = await screen.findByRole("img", { name: /Cumulative session cost curves for/ });
     const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
     expect(lines).toHaveLength(2);
     expect(lines.filter((line) => line.dataset.dashed === "false")).toHaveLength(1);
@@ -867,7 +882,7 @@ describe("redesigned surfaces", () => {
     await user.click(screen.getByLabelText("Time-of-day pricing"));
     await user.click(await screen.findByRole("option", { name: /Peak/ }));
     await waitFor(() => {
-      const next = [...screen.getByRole("img", { name: /Single-step cost curves for/ }).querySelectorAll<SVGPathElement>(".cost-line")];
+      const next = [...screen.getByRole("img", { name: /Cumulative session cost curves for/ }).querySelectorAll<SVGPathElement>(".cost-line")];
       expect(next.find((line) => line.dataset.dashed === "false")).toHaveAttribute("data-tier-id", "peak");
       expect(next.find((line) => line.dataset.dashed === "true")).toHaveAttribute("data-tier-id", "off-peak");
     });
@@ -878,7 +893,7 @@ describe("redesigned surfaces", () => {
     renderApp("/models/deepseek/deepseek-flash/");
     await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
     const panel = document.querySelector<HTMLElement>(".price-explorer") as HTMLElement;
-    const chart = within(panel).getByRole("img", { name: /Single-step cost curve from 0 to 1\.0M context tokens in CNY/ });
+    const chart = within(panel).getByRole("img", { name: /Cumulative cost from 0 to 1\.0M context tokens in CNY/ });
     const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
     expect(lines).toHaveLength(2);
     expect(lines.filter((line) => line.dataset.dashed === "true")).toHaveLength(1);
@@ -888,7 +903,7 @@ describe("redesigned surfaces", () => {
     await user.click(within(panel).getByLabelText("Time-of-day pricing"));
     await user.click(await screen.findByRole("option", { name: /Peak/ }));
     await waitFor(() => {
-      const next = [...within(panel).getByRole("img", { name: /Single-step cost curve/ }).querySelectorAll<SVGPathElement>(".cost-line")];
+      const next = [...within(panel).getByRole("img", { name: /Cumulative cost from 0 to/ }).querySelectorAll<SVGPathElement>(".cost-line")];
       expect(next.find((line) => line.dataset.dashed === "false")).toHaveAttribute("data-tier-id", "peak");
       expect(next.find((line) => line.dataset.dashed === "true")).toHaveAttribute("data-tier-id", "off-peak");
     });
@@ -898,8 +913,8 @@ describe("redesigned surfaces", () => {
     renderApp(
       "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3&cmp=abacus%2FMiniMaxAI%2FMiniMax-M3",
     );
-    await screen.findAllByText("Total per step");
-    const chart = await screen.findByRole("img", { name: /Single-step cost curves for/ });
+    await screen.findAllByText("Session total");
+    const chart = await screen.findByRole("img", { name: /Cumulative session cost curves for/ });
     expect(chart).toHaveAttribute("aria-label", expect.stringContaining("MiniMax-M3"));
     expect(chart).toHaveAttribute("aria-label", expect.stringContaining("MiniMax M3 (Abacus)"));
     const lines = [...chart.querySelectorAll<SVGPathElement>(".cost-line")];
@@ -929,7 +944,7 @@ describe("calculator custom models", () => {
   it("creates, edits and persists a versioned custom model", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
 
     await user.click(screen.getByRole("button", { name: "New custom model" }));
@@ -960,7 +975,7 @@ describe("calculator custom models", () => {
 
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     await user.click(screen.getByRole("button", { name: /^Stored model/ }));
 
@@ -972,7 +987,7 @@ describe("calculator custom models", () => {
   it("clones a catalog model and saves price edits", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
 
     await user.click(screen.getByRole("button", { name: "Clone as custom model" }));
@@ -994,7 +1009,7 @@ describe("calculator custom models", () => {
   it("adds tiers and clamps multiplier inputs", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     await user.click(screen.getByRole("button", { name: "New custom model" }));
 
@@ -1016,7 +1031,7 @@ describe("calculator custom models", () => {
   it("imports a single model from pasted JSON and rejects malformed input", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     const textarea = screen.getByLabelText("Paste model or catalog JSON");
 
@@ -1045,7 +1060,7 @@ describe("calculator custom models", () => {
   it("imports a full catalog file and makes its models searchable", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
 
     const entries = Array.from({ length: 201 }, (_, index) => ({
@@ -1076,7 +1091,7 @@ describe("calculator custom models", () => {
     );
     const cfg = encodeShareConfig(model);
     const first = renderApp("/calculator/?model=custom:shared-model&cfg=" + cfg);
-    await first.findAllByText("Total per step");
+    await first.findAllByText("Session total");
     openCalculatorLibrary();
     expect(await screen.findByText("Selected: custom:shared-model")).toBeInTheDocument();
     expect(await screen.findByLabelText("Display name")).toHaveValue("Shared model");
@@ -1098,7 +1113,7 @@ describe("calculator custom models", () => {
     );
     const cfg = encodeShareConfig(model);
     const { router } = renderApp("/calculator/?model=deepseek/missing-model&cfg=" + cfg);
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     expect(await screen.findByText("Selected: custom:shared-fallback")).toBeInTheDocument();
     expect(await screen.findByLabelText("Display name")).toHaveValue("Shared fallback");
@@ -1114,7 +1129,7 @@ describe("calculator custom models", () => {
     );
     saveCustomModels([stored]);
     const { router } = renderApp("/calculator/");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     expect(await screen.findByText("Selected: custom:first-saved")).toBeInTheDocument();
     expect(await screen.findByLabelText("Display name")).toHaveValue("First saved");
@@ -1128,7 +1143,7 @@ describe("calculator custom models", () => {
     saveCustomModels([model]);
     const user = userEvent.setup();
     renderApp("/calculator/?model=custom:only-one");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     await screen.findByLabelText("Display name");
 
@@ -1141,7 +1156,7 @@ describe("calculator custom models", () => {
   it("clears the storage notice after a later save succeeds", async () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     const spy = vi.spyOn(Storage.prototype, "setItem");
     spy.mockImplementationOnce(() => {
@@ -1162,7 +1177,7 @@ describe("calculator custom models", () => {
     saveCustomModels([model]);
     const user = userEvent.setup();
     renderApp("/calculator/?model=custom:delete-me");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
     openCalculatorLibrary();
     await screen.findByLabelText("Display name");
 
@@ -1181,7 +1196,7 @@ describe("calculator custom models", () => {
       configurable: true,
     });
     renderApp("/calculator/?model=deepseek/deepseek-flash");
-    await screen.findAllByText("Total per step");
+    await screen.findAllByText("Session total");
 
     await user.click(screen.getByRole("button", { name: "Copy share URL" }));
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));

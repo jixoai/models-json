@@ -11,7 +11,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { loadSearchIndex } from "@/data/catalog";
 import type { SearchIndexRow } from "@/data/types";
-import { DEFAULT_FX_RATE, toDisplayCurrency } from "@/pricing/pricing";
+import { convertCurrency } from "@/pricing/pricing";
 import { useI18n } from "@/i18n";
 import { formatCount, formatTokens } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
@@ -113,7 +113,7 @@ function modalityKey(row: SearchIndexRow): string {
 
 function priceInUsd(row: SearchIndexRow, value: number | null | undefined): number | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
-  return toDisplayCurrency(value, row.pricing?.currency || "USD", "USD", DEFAULT_FX_RATE);
+  return convertCurrency(value, row.pricing?.currency || "USD", "USD");
 }
 
 function pricedAt(row: SearchIndexRow): number | null {

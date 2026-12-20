@@ -18,9 +18,12 @@
 //   2. import/normalization of catalog or custom model JSON.
 // The turn-cost formula itself is untouched.
 
+import { RATES_DATE, RATES_SOURCE, RATES_UPDATED_AT, FX_RATES } from './rates.mjs';
+
 export const PRICE_KEYS = ['input', 'output', 'cacheRead', 'cacheWrite'];
-export const DISPLAY_CURRENCIES = ['USD', 'CNY'];
+export const DISPLAY_CURRENCIES = ['USD', 'CNY', 'TWD', 'JPY', 'KRW', 'EUR', 'RUB', 'SAR', 'AED', 'BRL', 'GBP', 'HKD', 'INR', 'CAD', 'AUD', 'SGD', 'CHF'];
 export const DEFAULT_FX_RATE = 7.2;
+export { FX_RATES, RATES_SOURCE, RATES_UPDATED_AT, RATES_DATE };
 
 function finiteNonNegative(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
@@ -72,20 +75,66 @@ export function normalizeFxRate(value, fallback = DEFAULT_FX_RATE) {
   return Math.max(0.0001, number);
 }
 
-/** Attachment toDisplayCurrency(): USD <-> CNY through a user-set fx rate. */
-export function toDisplayCurrency(value, fromCurrency, toCurrency, fxRate = DEFAULT_FX_RATE) {
+export function currencySymbol(currency) {
+  const symbols = {
+    USD: '$',
+    CNY: '¥',
+    TWD: 'NT$',
+    JPY: 'JP¥',
+    KRW: '₩',
+    EUR: '€',
+    RUB: '₽',
+    SAR: 'SAR ',
+    AED: 'AED ',
+    BRL: 'R$',
+    GBP: '£',
+    HKD: 'HK$',
+    INR: '₹',
+    CAD: 'C$',
+    AUD: 'A$',
+    SGD: 'S$',
+    CHF: 'CHF ',
+  };
+  return symbols[currency] ?? (currency ? currency + ' ' : '');
+}
+
+/** Daily snapshot rate: units of `toCurrency` per 1 unit of `fromCurrency`. */
+export function rateBetween(fromCurrency, toCurrency, rates = FX_RATES) {
+  if (fromCurrency === toCurrency) return 1;
+  const fromRate = rates[fromCurrency];
+  const toRate = rates[toCurrency];
+  if (!(typeof fromRate === 'number' && fromRate > 0 && typeof toRate === 'number' && toRate > 0)) return 1;
+  return toRate / fromRate;
+}
+
+export function convertCurrency(value, fromCurrency, toCurrency, rates = FX_RATES) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return value;
   if (fromCurrency === toCurrency) return value;
+  const fromRate = rates[fromCurrency];
+  const toRate = rates[toCurrency];
+  if (!(typeof fromRate === 'number' && fromRate > 0 && typeof toRate === 'number' && toRate > 0)) return value;
+  return (value / fromRate) * toRate;
+}
+
+/**
+ * Display conversion. With a `rates` table (the committed daily snapshot), any
+ * two supported currencies cross-convert through USD. Without it, the legacy
+ * Owner attachment USD <-> CNY fx pair is preserved exactly for callers/tests.
+ */
+export function toDisplayCurrency(value, fromCurrency, toCurrency, fxRate = DEFAULT_FX_RATE, rates) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return value;
+  if (fromCurrency === toCurrency) return value;
+  if (rates) {
+    const fromRate = rates[fromCurrency];
+    const toRate = rates[toCurrency];
+    if (typeof fromRate === 'number' && fromRate > 0 && typeof toRate === 'number' && toRate > 0) {
+      return (value / fromRate) * toRate;
+    }
+  }
   const fx = normalizeFxRate(fxRate);
   if (fromCurrency === 'USD' && toCurrency === 'CNY') return value * fx;
   if (fromCurrency === 'CNY' && toCurrency === 'USD') return value / fx;
   return value;
-}
-
-export function currencySymbol(currency) {
-  if (currency === 'USD') return '$';
-  if (currency === 'CNY') return '¥';
-  return currency ? currency + ' ' : '';
 }
 
 /**
@@ -261,10 +310,11 @@ export function calcModelCost(model, options = {}) {
   const fromCurrency = model.currency || 'USD';
 
   const prices = effectivePrices(model, contextK, mode);
+  const rates = options.rates ?? (options.fxRate === undefined ? FX_RATES : undefined);
   const money = {
-    hit: toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate),
-    miss: toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate),
-    out: toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate),
+    hit: toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate, rates),
+    miss: toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate, rates),
+    out: toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate, rates),
   };
   const metrics = calcTurnCost({
     ...money,
@@ -294,6 +344,98 @@ export function calcModelCost(model, options = {}) {
  * threshold (>= semantics). Multiplier mode gets just-below / threshold /
  * just-above rows so the attachment's strict-> jump is visible.
  */
+export function calcSessionCost(model, options = {}) {
+  const contextK = Number.isFinite(Number(options.contextK ?? model.defaultContextK ?? 0))
+    ? Math.max(0, Number(options.contextK ?? model.defaultContextK ?? 0))
+    : 0;
+  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
+    ? Math.max(0, Number(options.outPerTurnK))
+    : 4;
+  const displayCurrency = options.displayCurrency || 'USD';
+  const fxRate = normalizeFxRate(options.fxRate, DEFAULT_FX_RATE);
+  const mode = options.mode || 'auto';
+  const fromCurrency = model.currency || 'USD';
+  const steps = outPerTurnK > 0 ? contextK / outPerTurnK : 0;
+  const finalStepCost = calcModelCost(model, { ...options, contextK, outPerTurnK, hitRatePct }).metrics.totalCost;
+  if (steps <= 0) {
+    return { contextK, outPerTurnK, steps: 0, inputCost: 0, outputCost: 0, totalCost: 0, averagePerStep: 0, finalStepCost };
+  }
+  const h = hitRatePct / 100;
+  const rates = options.rates ?? (options.fxRate === undefined ? FX_RATES : undefined);
+  const lineAt = (context) => {
+    const prices = effectivePrices(model, context, mode);
+    const hit = toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate, rates);
+    const miss = toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate, rates);
+    const out = toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate, rates);
+    return { mixed: h * hit + (1 - h) * miss, out };
+  };
+  const unit = outPerTurnK / 1000;
+  const unitTokens = outPerTurnK * 1000;
+  const nInt = Math.floor(steps);
+  const frac = steps - nInt;
+  let inputCost = 0;
+  let outputCost = 0;
+  const boundaries = new Set([1, nInt + 1]);
+  for (const tier of model.tiers || []) {
+    if (tier.minContextTokens <= 0) continue;
+    const boundaryStep = Math.ceil(tier.minContextTokens / unitTokens - 1e-9);
+    if (boundaryStep > 1 && boundaryStep <= nInt) boundaries.add(boundaryStep);
+  }
+  if (model.multiplier?.enabled) {
+    const ratio = model.multiplier.thresholdTokens / unitTokens;
+    if (Number.isFinite(ratio) && ratio >= 0) {
+      const boundaryStep = Math.floor(ratio + 1e-9) + 1;
+      if (boundaryStep > 1 && boundaryStep <= nInt) boundaries.add(boundaryStep);
+    }
+  }
+  const sorted = [...boundaries].sort((a, b) => a - b);
+  for (let index = 0; index < sorted.length - 1; index += 1) {
+    const start = sorted[index];
+    const end = sorted[index + 1] - 1;
+    if (start > end) continue;
+    const line = lineAt(start * outPerTurnK);
+    const count = end - start + 1;
+    const sumSteps = ((start + end) * count) / 2;
+    inputCost += unit * line.mixed * sumSteps;
+    outputCost += unit * line.out * count;
+  }
+  if (frac > 0) {
+    const line = lineAt(steps * outPerTurnK);
+    inputCost += frac * unit * line.mixed * steps;
+    outputCost += frac * unit * line.out;
+  }
+  const totalCost = inputCost + outputCost;
+  return { contextK, outPerTurnK, steps, inputCost, outputCost, totalCost, averagePerStep: totalCost / steps, finalStepCost };
+}
+
+export function sampleSessionCurve(model, options = {}, sampleCount = 64) {
+  const maxContextK = model.maxContextTokens ? model.maxContextTokens / 1000 : 1000;
+  const points = new Map();
+  const add = (x) => {
+    if (!Number.isFinite(x) || x < 0) return;
+    const contextK = Math.min(maxContextK, x);
+    const result = calcSessionCost(model, { ...options, contextK });
+    points.set(contextK.toFixed(6), { x: contextK, y: result.totalCost });
+  };
+  const count = Math.max(8, Math.min(256, Math.floor(sampleCount)));
+  for (let index = 0; index <= count; index += 1) add((maxContextK * index) / count);
+  if (Array.isArray(model.tiers)) {
+    for (const tier of model.tiers) {
+      const thresholdK = tier.minContextTokens / 1000;
+      add(thresholdK);
+      add(Math.max(0, thresholdK - 0.001));
+    }
+  }
+  if (model.multiplier && model.multiplier.enabled) {
+    const thresholdK = model.multiplier.thresholdTokens / 1000;
+    add(thresholdK);
+    add(Math.max(0, thresholdK - 0.001));
+    add(thresholdK + 0.001);
+  }
+  return Array.from(points.values()).sort((a, b) => a.x - b.x);
+}
+
 export function tierBoundaryRows(model, options = {}) {
   const rows = [];
   const mode = options.mode || 'auto';

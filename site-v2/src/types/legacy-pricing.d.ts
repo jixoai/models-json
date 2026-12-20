@@ -7,10 +7,13 @@ declare module "@oracle-pricing" {
   export function tierBoundaryRows(model: unknown, options?: Record<string, unknown>): unknown;
   export function resolveTierLines(model: unknown): unknown;
   export function sampleCostCurve(model: unknown, options?: Record<string, unknown>, count?: number): unknown;
+  export function calcSessionCost(model: unknown, options?: Record<string, unknown>): unknown;
+  export function sampleSessionCurve(model: unknown, options?: Record<string, unknown>, count?: number): unknown;
   export function toDisplayCurrency(value: number, from: string, to: string, fx?: number): number;
   export function normalizeFxRate(value: unknown, fallback?: number): number;
   export function clampMultiplier(value: unknown, fallback?: number): number;
   export const DEFAULT_FX_RATE: number;
+  export const FX_RATES: Record<string, number>;
 }
 
 declare module "@oracle-store" {

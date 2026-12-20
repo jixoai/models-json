@@ -56,6 +56,9 @@ jobs:
         run: node scripts/validate.mjs
       - name: Install site-v2 dependencies
         run: pnpm --prefix site-v2 install --frozen-lockfile
+      - name: Refresh daily exchange-rate snapshot
+        continue-on-error: true
+        run: node scripts/update-rates.mjs
       - name: Check the committed icon matrix
         run: node scripts/build-icons.mjs --check
       - name: Check i18n catalogs and key usage
