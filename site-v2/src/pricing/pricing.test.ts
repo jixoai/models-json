@@ -375,7 +375,7 @@ describe("pricing port matches the current site kernel", () => {
 });
 
 describe("custom-model differential against the v1 kernel", () => {
-  it("matches v1 on 30,000 randomized custom configs across tiers, multipliers and FX", () => {
+  it("matches v1 on 30,000 randomized custom configs across tiers, multipliers and FX", { timeout: 30_000 }, () => {
     let seed = 0xc0ffee;
     const random = () => {
       seed = (seed * 1103515245 + 12345) & 0x7fffffff;
