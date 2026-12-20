@@ -132,6 +132,15 @@ function defaultTimeTierId(model: NormalizedModel | null): string {
   return tiers.find((tier) => tier.default)?.id ?? tiers[0]?.id ?? "";
 }
 
+function timeTierShortLabel(
+  tier: NonNullable<NormalizedModel["timeTiers"]>[number],
+  t: Translate,
+): string {
+  const name =
+    tier.id === "off-peak" ? t("model.offPeak") : tier.id === "peak" ? t("model.peak") : tier.id;
+  return name + (tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "");
+}
+
 function appliedTierLabel(result: ReturnType<typeof calcModelCost>, t: Translate): string {
   const tier = result.prices.appliedTier;
   const timeTier = result.prices.appliedTimeTier;
@@ -528,19 +537,37 @@ export function ComparatorPage() {
   const result = activeModel ? calcModelCost(activeModel, options) : null;
   const stepCount = Math.max(1, numberValue(steps, 1));
   const runTotalCost = result ? result.metrics.totalCost * stepCount : 0;
-  const curveSeries = useMemo(
-    () =>
-      activeModel
-        ? [activeModel, ...peerModels].map((model, index) => ({
-            model,
-            label: model.displayName,
-            options: optionsForModel(model, options),
-            color: comparisonColor(index),
-            active: index === 0,
-          }))
-        : [],
-    [activeModel, peerModels, options],
-  );
+  const curveSeries = useMemo(() => {
+    if (!activeModel) return [];
+    return [activeModel, ...peerModels].flatMap((model, index) => {
+      const modelOptions = optionsForModel(model, options);
+      const tiers = model.timeTiers ?? [];
+      const color = comparisonColor(index);
+      if (tiers.length > 1) {
+        const primaryTierId = modelOptions.timeTierId ?? defaultTimeTierId(model);
+        return tiers.map((tier) => ({
+          id: model.key + ":" + tier.id,
+          model,
+          label: model.displayName,
+          tierLabel: timeTierShortLabel(tier, t),
+          options: { ...modelOptions, timeTierId: tier.id },
+          color,
+          active: index === 0 && tier.id === primaryTierId,
+          dashed: tier.id !== primaryTierId,
+        }));
+      }
+      return [
+        {
+          id: model.key,
+          model,
+          label: model.displayName,
+          options: modelOptions,
+          color,
+          active: index === 0,
+        },
+      ];
+    });
+  }, [activeModel, peerModels, options, t]);
   const rows = activeModel && result ? tierBoundaryRows(activeModel, options) : [];
   const maxK = maxContextK(activeModel);
   const contextExceedsMax = Boolean(maxK && options.contextK > maxK);

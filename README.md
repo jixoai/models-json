@@ -851,6 +851,11 @@ The dedicated `/calculator/` page implements the Owner attachment
   user-set USD→CNY fx rate (default 7.2, minimum 0.0001 and clamped like the
   attachment). Context size, hit rate and output per step are kept when the
   current model is switched, so compared rows always share the same assumptions.
+- Time-of-day tiers draw one price line per tier where they exist (selected tier
+  solid, others dashed). `Steps / 1M out` is an output-unit conversion
+  (`1000 / outPerTurnK` steps per 1M output tokens, independent of context);
+  per-step cost vs context stays linear with a fixed output-per-step intercept
+  and jumps only at price tiers. The separate run-steps field totals N steps.
 - Missing prices degrade explicitly: missing `cacheRead` falls back to the
   uncached input price; missing input/output are treated as 0 with a visible
   warning; models with no baseline start at 0 so negotiated prices can be

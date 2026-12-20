@@ -336,7 +336,7 @@
   "calc.inputCost": "Input cost",
   "calc.outputCost": "Output cost",
   "calc.mixedInput": "Mixed input / 1M",
-  "calc.curveDesc": "Cost per step across the published context window. Dashed lines mark price tiers.",
+  "calc.curveDesc": "Cost per step across context size with output per step held fixed. Steps/M means steps per 1M output tokens, not per 1M context. Dashed lines mark price tiers and alternate time-of-day price lines.",
   "calc.effectivePrices": "Effective prices",
   "calc.effectivePricesDesc": "Per 1,000,000 tokens at this context size.",
   "calc.cacheHit": "Cache hit",
@@ -411,7 +411,7 @@
   "calc.outPerStep": "Output per step",
   "calc.outputUnitLabel": "Output unit",
   "calc.unitPerStep": "K tokens",
-  "calc.unitStepsPerM": "Steps / M",
+  "calc.unitStepsPerM": "Steps / 1M out",
   "calc.compareTitle": "Model comparison",
   "calc.compareDesc": "Side-by-side per-step cost and effective prices under the same assumptions.",
   "calc.compareActive": "Current",
@@ -448,6 +448,6 @@
   "icons.shapeSuperellipse": "Superellipse",
   "icons.cornerRadius": "Corner radius",
   "icons.cornerRadiusAria": "Adjust corner radius",
-  "calc.stepsLabel": "Steps",
+  "calc.stepsLabel": "Run steps",
   "calc.runTotal": "Total for {steps} steps"
 }
