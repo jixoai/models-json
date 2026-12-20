@@ -864,6 +864,10 @@ The dedicated `/calculator/` page implements the Owner attachment
   `fxRate` option still works for direct kernel callers and differential tests.
   Context size, hit rate, output per step, display currency and metric are kept
   when the current model is switched, so compared rows always share assumptions.
+  A bare `/calculator/` (or one without a `model=` parameter) defaults to
+  DeepSeek V4.1 Flash when it is in the featured list (or the first featured
+  DeepSeek model), falling back to the first featured row; a saved custom model
+  still takes precedence as in v1.
 - Cost metrics: the default **Session total** metric models a growing context.
   Every step reads the context before it emits its output. By default the span
   starts at 0 and fills `contextK` in `contextK / outPerTurnK` steps; step `i`
@@ -908,7 +912,12 @@ The dedicated `/calculator/` page implements the Owner attachment
 
 ### Site tests and browser evidence
 
-`node --test scripts/test.mjs` covers the attachment formula (including the
+`pnpm --prefix site-v2 check:mobile` runs the Playwright mobile regression
+check at 320, 360, 390 and 1280 px: pricing/tier tables stay in a single
+scrollable shadcn container, long headings wrap, the comparator assumptions
+form keeps 32px+ touch heights and unclipped labels without horizontal
+overflow, its bare route selects DeepSeek, and the explorer toggles/sliders
+meet mobile touch targets. `node --test scripts/test.mjs` covers the attachment formula (including the
 strict `>` multiplier step, fractional thresholds, multiplier/fx clamping,
 per-1M equivalent, CNY conversion, and catalog `>=` tiers with baseline
 fallback), import/export round-trips, search index/filters, route parsing

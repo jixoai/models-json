@@ -55,6 +55,7 @@ import {
   customModelToExport,
   customSetToExport,
   decodeShareConfig,
+  defaultCalculatorModelKey,
   defaultContextK,
   editableNumber,
   encodeShareConfig,
@@ -349,7 +350,10 @@ export function ComparatorPage() {
     () => (pickerRequested ? loadSearchIndex() : Promise.resolve(null)),
     [pickerRequested],
   );
-  const defaultKey = metaState.data?.featured?.[0] ? keyOf(metaState.data.featured[0]) : "";
+  const defaultKey = useMemo(
+    () => defaultCalculatorModelKey(metaState.data?.featured),
+    [metaState.data],
+  );
 
   const isCustomKey = modelKey.startsWith("custom:");
   const customId = isCustomKey ? modelKey.slice("custom:".length) : "";
@@ -1141,8 +1145,8 @@ export function ComparatorPage() {
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className="min-w-0">
             <p className="section-label">{t("calc.calculator")}</p>
-            <h1 className="mt-0.5 flex items-center gap-2 text-lg font-semibold tracking-tight md:text-xl">
-              <ScaleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
+            <h1 className="mt-0.5 flex items-center gap-2 text-base font-semibold tracking-tight sm:text-lg md:text-xl">
+              <ScaleIcon className="size-4 shrink-0 text-muted-foreground sm:size-5" aria-hidden="true" />
               {t("calc.title")}
             </h1>
           </div>
@@ -1911,7 +1915,7 @@ export function ComparatorPage() {
           {activeModel && result ? (
             <>
               <div
-                className="flex shrink-0 items-center gap-1 border-b border-border/60 bg-background/40 px-3 py-1.5 lg:hidden"
+                className="flex h-11 shrink-0 items-center gap-1 border-b border-border/60 bg-background/40 px-3 py-1 lg:hidden"
                 role="tablist"
               >
                 <button
@@ -1920,7 +1924,7 @@ export function ComparatorPage() {
                   aria-selected={mobileTab === "results"}
                   onClick={() => setMobileTab("results")}
                   className={
-                    "h-8 flex-1 rounded-lg px-3 text-xs font-medium transition-colors " +
+                    "h-9 flex-1 rounded-lg px-3 text-xs font-medium transition-colors " +
                     (mobileTab === "results" ? "bg-brand-muted text-foreground" : "text-muted-foreground")
                   }
                 >
@@ -1932,7 +1936,7 @@ export function ComparatorPage() {
                   aria-selected={mobileTab === "inputs"}
                   onClick={() => setMobileTab("inputs")}
                   className={
-                    "h-8 flex-1 rounded-lg px-3 text-xs font-medium transition-colors " +
+                    "h-9 flex-1 rounded-lg px-3 text-xs font-medium transition-colors " +
                     (mobileTab === "inputs" ? "bg-brand-muted text-foreground" : "text-muted-foreground")
                   }
                 >
@@ -1941,17 +1945,20 @@ export function ComparatorPage() {
               </div>
 
               <div
+                data-testid="calculator-assumptions"
                 className={
-                  "shrink-0 border-b border-border/60 bg-card/30 " +
-                  (mobileTab === "inputs" ? "block" : "hidden lg:block")
+                  "min-h-0 border-b border-border/60 bg-card/30 " +
+                  (mobileTab === "inputs"
+                    ? "flex-1 overflow-y-auto overscroll-contain pb-3 lg:block lg:flex-none lg:overflow-visible lg:pb-0"
+                    : "hidden shrink-0 lg:block")
                 }
               >
-                <div className="mx-auto max-w-[1500px] px-4 py-2">
-                  <div className="grid grid-cols-2 gap-x-2.5 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">
-                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                <div className="mx-auto max-w-[1500px] px-3 py-2.5 sm:px-4 sm:py-2">
+                  <div className="grid grid-cols-2 gap-x-2.5 gap-y-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-2">
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="context-k"
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                       >
                         {t("calc.contextK")}
                       </Label>
@@ -1962,13 +1969,13 @@ export function ComparatorPage() {
                         step="1"
                         value={contextK}
                         onChange={(event) => setContextK(event.target.value)}
-                        className="price-figure h-8 w-16 shrink-0 px-2"
+                        className="price-figure h-9 w-full min-w-0 px-2 sm:h-8 sm:w-16 sm:shrink-0"
                       />
                     </div>
-                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="hit-rate"
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                       >
                         {t("calc.hitRate")}
                       </Label>
@@ -1980,77 +1987,79 @@ export function ComparatorPage() {
                         step="0.1"
                         value={hitRatePct}
                         onChange={(event) => setHitRatePct(event.target.value)}
-                        className="price-figure h-8 w-16 shrink-0 px-2"
+                        className="price-figure h-9 w-full min-w-0 px-2 sm:h-8 sm:w-16 sm:shrink-0"
                       />
                     </div>
-                    <div className="col-span-2 flex flex-wrap items-center gap-1.5 sm:col-auto sm:flex-nowrap">
+                    <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:col-auto sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="out-per-turn"
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                       >
                         {t("calc.outPerStep")}
                       </Label>
-                      <div
-                        role="group"
-                        aria-label={t("calc.outputUnitLabel")}
-                        className="inline-flex rounded-lg border border-border bg-muted/35 p-0.5"
-                      >
-                        <button
-                          type="button"
-                          aria-pressed={outUnit === "k"}
-                          onClick={() => setOutUnit("k")}
-                          className={
-                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
-                            (outUnit === "k"
-                              ? "bg-card text-foreground shadow-sm"
-                              : "text-muted-foreground hover:text-foreground")
-                          }
+                      <div className="flex min-w-0 items-center gap-1.5 sm:gap-1.5">
+                        <div
+                          role="group"
+                          aria-label={t("calc.outputUnitLabel")}
+                          className="inline-flex shrink-0 rounded-lg border border-border bg-muted/35 p-0.5"
                         >
-                          {t("calc.unitPerStep")}
-                        </button>
-                        <button
-                          type="button"
-                          aria-pressed={outUnit === "steps"}
-                          onClick={() => setOutUnit("steps")}
-                          className={
-                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
-                            (outUnit === "steps"
-                              ? "bg-card text-foreground shadow-sm"
-                              : "text-muted-foreground hover:text-foreground")
+                          <button
+                            type="button"
+                            aria-pressed={outUnit === "k"}
+                            onClick={() => setOutUnit("k")}
+                            className={
+                              "h-8 rounded-md px-2 text-[0.68rem] font-medium transition-colors sm:h-6 sm:px-1.5 sm:text-[0.65rem] " +
+                              (outUnit === "k"
+                                ? "bg-card text-foreground shadow-sm"
+                                : "text-muted-foreground hover:text-foreground")
+                            }
+                          >
+                            {t("calc.unitPerStep")}
+                          </button>
+                          <button
+                            type="button"
+                            aria-pressed={outUnit === "steps"}
+                            onClick={() => setOutUnit("steps")}
+                            className={
+                              "h-8 rounded-md px-2 text-[0.68rem] font-medium transition-colors sm:h-6 sm:px-1.5 sm:text-[0.65rem] " +
+                              (outUnit === "steps"
+                                ? "bg-card text-foreground shadow-sm"
+                                : "text-muted-foreground hover:text-foreground")
+                            }
+                          >
+                            {t("calc.unitStepsPerM")}
+                          </button>
+                        </div>
+                        <Input
+                          id="out-per-turn"
+                          type="number"
+                          min="0"
+                          step={outUnit === "steps" ? "1" : "0.5"}
+                          value={
+                            outUnit === "steps"
+                              ? (() => {
+                                  const k = numberValue(outPerTurnK, 0);
+                                  return k > 0 ? String(Number((1000 / k).toPrecision(6))) : "0";
+                                })()
+                              : outPerTurnK
                           }
-                        >
-                          {t("calc.unitStepsPerM")}
-                        </button>
+                          onChange={(event) => {
+                            const raw = event.target.value;
+                            if (outUnit === "steps") {
+                              const steps = Number(raw);
+                              setOutPerTurnK(Number.isFinite(steps) && steps > 0 ? String(1000 / steps) : "0");
+                            } else {
+                              setOutPerTurnK(raw);
+                            }
+                          }}
+                          className="price-figure h-9 min-w-0 flex-1 px-2 sm:h-8 sm:w-16 sm:flex-none sm:shrink-0"
+                        />
                       </div>
-                      <Input
-                        id="out-per-turn"
-                        type="number"
-                        min="0"
-                        step={outUnit === "steps" ? "1" : "0.5"}
-                        value={
-                          outUnit === "steps"
-                            ? (() => {
-                                const k = numberValue(outPerTurnK, 0);
-                                return k > 0 ? String(Number((1000 / k).toPrecision(6))) : "0";
-                              })()
-                            : outPerTurnK
-                        }
-                        onChange={(event) => {
-                          const raw = event.target.value;
-                          if (outUnit === "steps") {
-                            const steps = Number(raw);
-                            setOutPerTurnK(Number.isFinite(steps) && steps > 0 ? String(1000 / steps) : "0");
-                          } else {
-                            setOutPerTurnK(raw);
-                          }
-                        }}
-                        className="price-figure h-8 w-16 shrink-0 px-2"
-                      />
                     </div>
-                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="start-context"
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                       >
                         {t("calc.startContext")}
                       </Label>
@@ -2062,13 +2071,13 @@ export function ComparatorPage() {
                         placeholder={t("calc.auto")}
                         value={startContextK}
                         onChange={(event) => setStartContextK(event.target.value)}
-                        className="price-figure h-8 w-16 shrink-0 px-2"
+                        className="price-figure h-9 w-full min-w-0 px-2 sm:h-8 sm:w-16 sm:shrink-0"
                       />
                     </div>
-                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="run-steps"
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                       >
                         {t("calc.stepsLabel")}
                       </Label>
@@ -2080,26 +2089,24 @@ export function ComparatorPage() {
                         placeholder={t("calc.auto")}
                         value={steps}
                         onChange={(event) => setSteps(event.target.value)}
-                        className="price-figure h-8 w-16 shrink-0 px-2"
+                        className="price-figure h-9 w-full min-w-0 px-2 sm:h-8 sm:w-16 sm:shrink-0"
                       />
                     </div>
-                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
-                      <Label
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
-                      >
+                    <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:col-auto sm:flex-row sm:items-center sm:gap-1.5">
+                      <span className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]">
                         {t("calc.metricLabel")}
-                      </Label>
+                      </span>
                       <div
                         role="group"
                         aria-label={t("calc.metricLabel")}
-                        className="inline-flex rounded-lg border border-border bg-muted/35 p-0.5"
+                        className="grid w-full grid-cols-2 rounded-lg border border-border bg-muted/35 p-0.5 sm:inline-flex sm:w-auto"
                       >
                         <button
                           type="button"
                           aria-pressed={metric === "step"}
                           onClick={() => setMetric("step")}
                           className={
-                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            "h-8 flex-1 rounded-md px-2 text-[0.68rem] font-medium transition-colors sm:h-6 sm:flex-none sm:px-1.5 sm:text-[0.65rem] " +
                             (metric === "step"
                               ? "bg-card text-foreground shadow-sm"
                               : "text-muted-foreground hover:text-foreground")
@@ -2112,7 +2119,7 @@ export function ComparatorPage() {
                           aria-pressed={metric === "session"}
                           onClick={() => setMetric("session")}
                           className={
-                            "h-6 rounded-md px-1.5 text-[0.65rem] font-medium transition-colors " +
+                            "h-8 flex-1 rounded-md px-2 text-[0.68rem] font-medium transition-colors sm:h-6 sm:flex-none sm:px-1.5 sm:text-[0.65rem] " +
                             (metric === "session"
                               ? "bg-card text-foreground shadow-sm"
                               : "text-muted-foreground hover:text-foreground")
@@ -2122,10 +2129,10 @@ export function ComparatorPage() {
                         </button>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between gap-1.5 sm:justify-start">
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="currency"
-                        className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                       >
                         {t("calc.displayCurrency")}
                       </Label>
@@ -2143,11 +2150,43 @@ export function ComparatorPage() {
                           setDisplayCurrency(next);
                         }}
                       >
-                        <SelectTrigger id="currency" aria-label={t("calc.displayCurrency")} className="h-8 w-[5.5rem]">
+                        <SelectTrigger
+                          id="currency"
+                          aria-label={t("calc.displayCurrency")}
+                          className="h-9 w-full sm:h-8 sm:w-[5.5rem]"
+                        >
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
                           {currencyOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
+                      <Label
+                        htmlFor="pricing-mode"
+                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
+                      >
+                        {t("calc.pricingMode")}
+                      </Label>
+                      <Select
+                        items={modeOptions}
+                        value={mode}
+                        onValueChange={(value) => setMode((value || "auto") as PricingMode)}
+                      >
+                        <SelectTrigger
+                          id="pricing-mode"
+                          aria-label={t("calc.pricingMode")}
+                          className="h-9 w-full sm:h-8 sm:w-24"
+                        >
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {modeOptions.map((option) => (
                             <SelectItem key={option.value} value={option.value}>
                               {option.label}
                             </SelectItem>
@@ -2169,30 +2208,31 @@ export function ComparatorPage() {
                               : "",
                           );
                         }}
+                        className="col-span-2 sm:col-auto"
                       />
                     ) : null}
-                    <div className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:col-auto sm:ms-auto sm:flex-nowrap">
-                      <div className="flex items-center gap-1.5">
+                    {timeTierOptions.length > 0 ? (
+                      <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:col-auto sm:flex-row sm:items-center sm:gap-1.5">
                         <Label
-                          htmlFor="pricing-mode"
-                          className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
+                          htmlFor="time-tier"
+                          className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
                         >
-                          {t("calc.pricingMode")}
+                          {t("calc.timeOfDay")}
                         </Label>
                         <Select
-                          items={modeOptions}
-                          value={mode}
-                          onValueChange={(value) => setMode((value || "auto") as PricingMode)}
+                          items={timeTierOptions}
+                          value={timeTierId}
+                          onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
                         >
                           <SelectTrigger
-                            id="pricing-mode"
-                            aria-label={t("calc.pricingMode")}
-                            className="h-8 w-24"
+                            id="time-tier"
+                            aria-label={t("calc.timeOfDay")}
+                            className="h-9 w-full sm:h-8 sm:w-40"
                           >
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            {modeOptions.map((option) => (
+                            {timeTierOptions.map((option) => (
                               <SelectItem key={option.value} value={option.value}>
                                 {option.label}
                               </SelectItem>
@@ -2200,42 +2240,12 @@ export function ComparatorPage() {
                           </SelectContent>
                         </Select>
                       </div>
-                      {timeTierOptions.length > 0 ? (
-                        <div className="flex items-center gap-1.5">
-                          <Label
-                            htmlFor="time-tier"
-                            className="whitespace-nowrap text-[0.7rem] text-muted-foreground"
-                          >
-                            {t("calc.timeOfDay")}
-                          </Label>
-                          <Select
-                            items={timeTierOptions}
-                            value={timeTierId}
-                            onValueChange={(value) => setTimeTierId(value || defaultTimeTierId(activeModel))}
-                          >
-                            <SelectTrigger
-                              id="time-tier"
-                              aria-label={t("calc.timeOfDay")}
-                              className="h-8 w-40"
-                            >
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {timeTierOptions.map((option) => (
-                                <SelectItem key={option.value} value={option.value}>
-                                  {option.label}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      ) : null}
-                    </div>
+                    ) : null}
                   </div>
+                  <p className="mt-2 text-[0.65rem] leading-relaxed text-muted-foreground sm:mt-1.5 sm:text-[0.62rem]">
+                    {t("calc.ratesNote", { date: RATES_DATE, source: "exchangerate-api.com" })}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-[0.62rem] text-muted-foreground">
-                  {t("calc.ratesNote", { date: RATES_DATE, source: "exchangerate-api.com" })}
-                </p>
               </div>
 
               <div className={"min-h-0 flex-1 " + (mobileTab === "results" ? "block" : "hidden lg:block")}>

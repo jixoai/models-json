@@ -277,6 +277,126 @@ async function measureTableCase(page, tableCase, width, pushCheck) {
   };
 }
 
+async function measureCalculatorAssumptions(page, width, pushCheck) {
+  await page.goto(BASE_URL + "/calculator/?model=deepseek%2Fdeepseek-flash", { waitUntil: "networkidle" });
+  await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="calculator-assumptions"]')), { timeout: 30000 });
+  if (width < 1024) {
+    const tab = page.getByRole("tab", { name: "Assumptions" });
+    if ((await tab.count()) === 1) await tab.click();
+    await page.waitForTimeout(250);
+  }
+  const mobile = width < 640;
+  const snapshot = await page.evaluate(() => {
+    const panel = document.querySelector('[data-testid="calculator-assumptions"]');
+    if (!panel) return { missing: true };
+    const rectOf = (el) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+    };
+    const controls = [...panel.querySelectorAll("input[id], select[id], button[aria-label]")].map((el) => ({
+      id: el.id || el.getAttribute("aria-label"),
+      ...rectOf(el),
+      visible: el.getClientRects().length > 0,
+    }));
+    const metricButtons = [...panel.querySelectorAll('[role="group"][aria-label="Metric"] button')].map(rectOf);
+    const metricGroup = rectOf(panel.querySelector('[role="group"][aria-label="Metric"]'));
+    const labels = [...panel.querySelectorAll("label")].map((el) => ({
+      text: el.textContent,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      ...rectOf(el),
+    }));
+    return {
+      missing: false,
+      panel: rectOf(panel),
+      controls,
+      metricButtons,
+      metricGroup,
+      labels,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+
+  pushCheck("calculator assumptions panel exists", !snapshot.missing);
+  if (snapshot.missing) return snapshot;
+  pushCheck("calculator assumptions have no horizontal page overflow", snapshot.overflow <= 0);
+  const mainControls = snapshot.controls.filter((control) =>
+    ["context-k", "hit-rate", "out-per-turn", "start-context", "run-steps", "currency", "pricing-mode", "time-tier", "fx-rate"].includes(control.id),
+  );
+  pushCheck(
+    "calculator assumptions controls stay inside the panel",
+    mainControls.length >= 7 &&
+      mainControls.every(
+        (control) =>
+          !control.visible ||
+          (control.left >= snapshot.panel.left - 0.5 && control.right <= snapshot.panel.right + 0.5),
+      ),
+  );
+  if (mobile) {
+    pushCheck(
+      "calculator assumptions controls are at least 32px tall on mobile",
+      mainControls.filter((control) => control.visible).every((control) => control.height >= 32),
+    );
+    pushCheck(
+      "calculator start/steps inputs stay comfortably wide on mobile",
+      ["start-context", "run-steps"].every((id) => {
+        const control = mainControls.find((entry) => entry.id === id);
+        return Boolean(control && control.width >= 100);
+      }),
+    );
+    pushCheck(
+      "calculator metric toggle fits on one row on mobile",
+      snapshot.metricButtons.length === 2 &&
+        Math.abs(snapshot.metricButtons[0].top - snapshot.metricButtons[1].top) <= 1 &&
+        snapshot.metricButtons.every((button) => button.height >= 32) &&
+        snapshot.metricGroup.height <= 44,
+    );
+  }
+  pushCheck(
+    "calculator assumption labels are not clipped",
+    snapshot.labels.every((label) => label.scrollWidth <= label.clientWidth + 1),
+  );
+  return snapshot;
+}
+
+async function measureMobileTouchTargets(page, width, pushCheck) {
+  await page.goto(BASE_URL + "/models/deepseek/deepseek-flash/", { waitUntil: "networkidle" });
+  await waitForHeading(page, "DeepSeek");
+  const mobile = width < 1024;
+  const data = await page.evaluate(() => {
+    const panel = document.querySelector(".price-explorer");
+    if (!panel) return { missing: true };
+    const metric = [...panel.querySelectorAll('[role="group"][aria-label="Metric"] button')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { height: r.height, width: r.width };
+    });
+    const unit = [...panel.querySelectorAll('[role="group"][aria-label="Output unit"] button')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { height: r.height, width: r.width };
+    });
+    const slider = [...panel.querySelectorAll('input[type="range"]')].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { height: r.height };
+    });
+    return { missing: false, metric, unit, slider };
+  });
+  pushCheck("price explorer exists for touch-target measurement", !data.missing);
+  if (data.missing) return data;
+  if (mobile) {
+    pushCheck(
+      "price explorer metric and unit toggles are at least 32px tall on mobile",
+      data.metric.every((button) => button.height >= 32) &&
+        data.unit.every((button) => button.height >= 32),
+    );
+    pushCheck(
+      "price explorer sliders expose a 36px touch area on mobile",
+      data.slider.length > 0 && data.slider.every((slider) => slider.height >= 36),
+    );
+  }
+  return data;
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: chromePath() });
@@ -306,6 +426,29 @@ async function main() {
       }
 
       consoleErrors.length = 0;
+      const assumptions = await measureCalculatorAssumptions(page, width, pushCheck);
+      pushCheck("calculator assumptions: no console errors", consoleErrors.length === 0);
+
+      consoleErrors.length = 0;
+      await page.goto(BASE_URL + "/calculator/", { waitUntil: "networkidle" });
+      await page.waitForSelector('[data-testid="calculator-assumptions"]', { state: "attached", timeout: 30000 });
+      const defaultModel = await page.evaluate(() => {
+        const button = [...document.querySelectorAll("button")].find((node) =>
+          node.getAttribute("aria-label")?.startsWith("Model:"),
+        );
+        return { label: button?.getAttribute("aria-label") || "", url: location.href };
+      });
+      pushCheck(
+        "bare /calculator/ defaults to DeepSeek Flash",
+        defaultModel.label.includes("DeepSeek"),
+      );
+      pushCheck("calculator default model: no console errors", consoleErrors.length === 0);
+
+      consoleErrors.length = 0;
+      const touchTargets = await measureMobileTouchTargets(page, width, pushCheck);
+      pushCheck("price explorer touch targets: no console errors", consoleErrors.length === 0);
+
+      consoleErrors.length = 0;
       await page.goto(BASE_URL + LONG_H1_PATH, { waitUntil: "networkidle" });
       await waitForHeading(page, "Gemini 3.1 Pro Preview Custom Tools");
       const heading = await readHeading(page);
@@ -331,7 +474,16 @@ async function main() {
       pushCheck("heading page: no console errors", consoleErrors.length === 0);
 
       report.checks.push(...checks);
-      report.measurements.push({ width, cases, heading, consoleErrors, screenshots: { heading: headingScreenshot } });
+      report.measurements.push({
+        width,
+        cases,
+        heading,
+        assumptions,
+        defaultModel,
+        touchTargets,
+        consoleErrors,
+        screenshots: { heading: headingScreenshot },
+      });
       await context.close();
     }
   } finally {

@@ -696,6 +696,18 @@ export function calculatorSyncParams(
   return calculatorSearchParams(candidate);
 }
 
+/** Pick the comparator default model: DeepSeek Flash when featured, otherwise DeepSeek, then first featured. */
+export function defaultCalculatorModelKey(
+  featured: Array<{ provider: string; id: string }> | undefined | null,
+): string {
+  const rows = featured ?? [];
+  const pick =
+    rows.find((row) => row.provider === "deepseek" && row.id === "deepseek-flash") ??
+    rows.find((row) => row.provider === "deepseek") ??
+    rows[0];
+  return pick ? pick.provider + "/" + pick.id : "";
+}
+
 export function parsePricingMode(value: string | null | undefined): PricingMode | null {
   return value && (PRICING_MODES as string[]).includes(value) ? (value as PricingMode) : null;
 }

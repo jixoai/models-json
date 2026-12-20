@@ -16,6 +16,7 @@ import {
   customModelToExport,
   customSetToExport,
   decodeShareConfig,
+  defaultCalculatorModelKey,
   editableNumber,
   encodeShareConfig,
   findImportedEntry,
@@ -629,5 +630,28 @@ describe("precision and formula integration", () => {
     expect(normalizeImport(raw, { custom: true })).toEqual(
       oracle.normalizeImport(raw, { custom: true }),
     );
+  });
+});
+
+describe("comparator default model", () => {
+  it("prefers DeepSeek Flash even when another model is featured first", () => {
+    expect(
+      defaultCalculatorModelKey([
+        { provider: "mistral", id: "mistral-5-flash" },
+        { provider: "deepseek", id: "deepseek-flash" },
+        { provider: "minimax", id: "MiniMax-M3" },
+      ]),
+    ).toBe("deepseek/deepseek-flash");
+    expect(
+      defaultCalculatorModelKey([
+        { provider: "mistral", id: "mistral-5-flash" },
+        { provider: "deepseek", id: "deepseek-reasoner" },
+      ]),
+    ).toBe("deepseek/deepseek-reasoner");
+    expect(defaultCalculatorModelKey([{ provider: "mistral", id: "mistral-5-flash" }])).toBe(
+      "mistral/mistral-5-flash",
+    );
+    expect(defaultCalculatorModelKey([])).toBe("");
+    expect(defaultCalculatorModelKey(undefined)).toBe("");
   });
 });
