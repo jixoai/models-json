@@ -598,13 +598,29 @@ export function ComparatorPage() {
     setCompareKeys((previous) => previous.filter((entry) => entry !== key));
   }
 
+  // Switching the current model must not discard the rest of the comparison.
+  // The previous current model becomes the first peer instead (catalog peers
+  // only: custom models cannot be loaded as comparison peers).
+  function rememberCurrentInComparison(
+    previousKey: string,
+    nextKey: string,
+    apply?: () => void,
+  ): void {
+    apply?.();
+    if (!previousKey || previousKey === nextKey) return;
+    if (previousKey.startsWith("custom:") || !splitKey(previousKey)) return;
+    setCompareKeys((previous) => {
+      const others = previous.filter((entry) => entry !== previousKey && entry !== nextKey);
+      return [previousKey, ...others].slice(0, 3);
+    });
+  }
+
   function promoteModel(model: NormalizedModel): void {
     const key = keyOf(model);
-    setModelKey(key);
     setCustomDraft(null);
-    setCompareKeys((previous) => previous.filter((entry) => entry !== key));
     keepEmptySelectionRef.current = false;
     setCfgErrorNotice(null);
+    rememberCurrentInComparison(modelKey, key, () => setModelKey(key));
   }
 
   const shareState = useMemo<ShareUrlState | null>(
@@ -721,27 +737,29 @@ export function ComparatorPage() {
         });
         return;
       }
-      setModelKey("custom:" + model.id);
+      const nextKey = "custom:" + model.id;
       setCustomDraft(model);
       keepEmptySelectionRef.current = false;
       setCfgErrorNotice(null);
+      rememberCurrentInComparison(modelKey, nextKey, () => setModelKey(nextKey));
       setStatus({
         kind: "info",
         messages: [t("calc.msgLoadedImported", { key })],
       });
       return;
     }
-    setModelKey(key);
     setCustomDraft(null);
     keepEmptySelectionRef.current = false;
     setCfgErrorNotice(null);
+    rememberCurrentInComparison(modelKey, key, () => setModelKey(key));
   }
 
   function selectStoredCustom(model: NormalizedModel): void {
-    setModelKey("custom:" + model.id);
+    const nextKey = "custom:" + model.id;
     setCustomDraft(null);
     keepEmptySelectionRef.current = false;
     setCfgErrorNotice(null);
+    rememberCurrentInComparison(modelKey, nextKey, () => setModelKey(nextKey));
     setStatus({ kind: "info", messages: [t("calc.msgEditing", { name: model.displayName })] });
   }
 

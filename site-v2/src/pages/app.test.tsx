@@ -743,9 +743,11 @@ describe("redesigned surfaces", () => {
     expect(within(comparison).getByRole("button", { name: "Use MiniMax-M3 as current model" })).toBeInTheDocument();
   });
 
-  it("switches the current model by clicking a comparison row and shows its icon in Effective prices", async () => {
+  it("switches the current model by clicking a comparison row while keeping the other models compared", async () => {
     const user = userEvent.setup();
-    const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
+    const { router } = renderApp(
+      "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3&cmp=abacus%2FMiniMaxAI%2FMiniMax-M3",
+    );
     await screen.findAllByText("Total per step");
     const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
     expect(effective.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/deepseek/");
@@ -758,14 +760,34 @@ describe("redesigned surfaces", () => {
     await waitFor(() =>
       expect(router.state.location.search).toContain("model=minimax%2FMiniMax-M3"),
     );
+    // The previous current model becomes a peer; the other compared model stays.
     await waitFor(() => {
-      expect(router.state.location.search).not.toContain("cmp=");
+      const search = new URLSearchParams(router.state.location.search);
+      expect(search.get("model")).toBe("minimax/MiniMax-M3");
+      expect(search.getAll("cmp")).toEqual([
+        "deepseek/deepseek-flash",
+        "abacus/MiniMaxAI/MiniMax-M3",
+      ]);
     });
     await waitFor(() => {
       const card = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
       expect(within(card).getByText("MiniMax-M3")).toBeInTheDocument();
       expect(card.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/minimax/");
     });
+    await waitFor(() => {
+      const current = screen.getByRole("region", { name: "Model comparison" });
+      const modelRows = within(current)
+        .getAllByRole("listitem")
+        .filter((item) => item.querySelector("picture.model-icon"));
+      expect(modelRows).toHaveLength(3);
+    });
+    const afterComparison = screen.getByRole("region", { name: "Model comparison" });
+    expect(afterComparison.querySelector('[data-active="true"]')).toHaveTextContent("MiniMax-M3");
+    expect(afterComparison.textContent).toContain("DeepSeek V4.1 Flash");
+    expect(afterComparison.textContent).toContain("MiniMax M3 (Abacus)");
+    expect(
+      within(afterComparison).getByRole("button", { name: "Remove DeepSeek V4.1 Flash from comparison" }),
+    ).toBeInTheDocument();
   });
 
   it("draws every compared model as a distinct colored curve with a matching legend", async () => {
