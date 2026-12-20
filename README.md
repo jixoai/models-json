@@ -855,20 +855,40 @@ The dedicated `/calculator/` page implements the Owner attachment
   from exchangerate-api.com (`open.er-api.com/v6/latest/USD`) by
   `node scripts/update-rates.mjs`; the UI shows its date and source, and no
   third-party request happens at runtime (CSP stays `connect-src 'self'`).
-  The legacy API-level `fxRate` option still works for direct kernel callers
-  and differential tests, while the site UI has no manual fx input. Context
-  size, hit rate, output per step, display currency and metric are kept when
-  the current model is switched, so compared rows always share assumptions.
+  Currency selectors show the symbol plus ISO code (for example `¥ CNY`,
+  `$ USD`, `€ EUR`) and model pricing descriptions use the same label. The UI
+  displays the active source→display pair rate and lets the user edit it as a
+  local override (share URL `fx=` stores that pair rate), with a reset button
+  that restores the dated snapshot; `overrideRate` updates one pair in a copy
+  of the USD-based table without mutating the snapshot. The legacy API-level
+  `fxRate` option still works for direct kernel callers and differential tests.
+  Context size, hit rate, output per step, display currency and metric are kept
+  when the current model is switched, so compared rows always share assumptions.
 - Cost metrics: the default **Session total** metric models a growing context.
-  With fixed output per step, filling `contextK` takes `contextK / outPerTurnK`
-  steps; step `i` reads context `i * outPerTurnK`, so cumulative input cost is
+  Every step reads the context before it emits its output. By default the span
+  starts at 0 and fills `contextK` in `contextK / outPerTurnK` steps; step `i`
+  reads `startContextK + i * outPerTurnK`, so cumulative input cost is
   quadratic on a constant line and therefore convex (growth accelerates as the
   context grows), with jumps at context tiers, long-context multipliers and
-  time-of-day tiers. Cumulative costs are summed analytically per piecewise
-  price segment and support fractional steps. The **Per step** metric is the
-  single-step linear reference from the attachment formula. `Steps / 1M out`
-  remains an output-unit conversion (`1000 / outPerTurnK` steps per 1M output
-  tokens).
+  time-of-day tiers. `Start context (K)` and `Run steps` are optional:
+  - start + steps: the end context is derived as `start + steps * outPerTurnK`
+    (this reproduces a real multi-step session from its starting context and
+    step count);
+  - steps only + context target: the implied start is `end - steps * out`;
+  - start only + context target: the span is filled from start to target;
+  - neither: auto span from 0 to target.
+  Cumulative costs are summed analytically per piecewise price segment and
+  support fractional steps. The **Per step** metric is the single-step linear
+  reference from the attachment formula. `Steps / 1M out` remains an
+  output-unit conversion (`1000 / outPerTurnK` steps per 1M output tokens).
+  Screenshot reconciliation (2026-12-14 off-peak DeepSeek V4.1 Flash): 898,627
+  uncached input + 100,324,608 cache-read tokens and 559,238 output tokens over
+  229 steps bills **¥5.14207116** (`898627×1 + 100324608×0.02 +
+  559238×4` micro-CNY). The exact hit rate is 99.11223248%; with a linear
+  session starting at 163.624904K and emitting 2.442087K per step, the average
+  context is 442.022860K and the end context is 722.862904K. Aggregate token
+  totals cannot reveal whether context compression happened mid-session, and
+  compression does not change the billed total computed from actual tokens.
 - Time-of-day tiers draw one price line per tier where they exist (selected tier
   solid, others dashed) in both the comparator and the detail explorer;
   selecting another tier flips which line is solid.
@@ -894,15 +914,16 @@ per-1M equivalent, CNY conversion, and catalog `>=` tiers with baseline
 fallback), import/export round-trips, search index/filters, route parsing
 (including model ids with slashes), payload
 bounds, and the built artifact tree. Site-v2 pricing tests additionally cover
-the convex session summation against direct per-step loops, decimal tier and
-multiplier boundaries inside a session, the dated cross-rate snapshot for all
-17 currencies, and the multi-currency calculator/explorer UI.
+the convex session summation against direct per-step loops, explicit
+start/steps screenshot reconciliation, decimal tier and multiplier boundaries
+inside a session, the dated cross-rate snapshot for all 17 currencies, local
+FX pair overrides, and the multi-currency calculator/explorer UI.
 `node scripts/build-site.mjs --out _site` builds and reports payload sizes. The PR browser smoke covers home, search
 (keyboard + Enter, Load more highlight), a direct `/#/models/<provider>/<id>`
 deep link (HTTP 200, including refresh), back/forward, the calculator at 1280 px
 and 390 px, and a custom import with a fractional threshold, multi-tier
 baseline fallback, sub-1 multiplier clamping, and legacy fx-rate clamping (the
-site UI uses the daily rate snapshot instead of manual fx). The hash route
+site UI uses the daily rate snapshot with an editable per-pair override). The hash route
 loads the 200 home document; the legacy path-style `/models/...` fallback
 remains only for old links. Screenshots:
 

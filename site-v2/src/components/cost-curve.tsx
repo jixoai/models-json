@@ -133,7 +133,7 @@ export function CostCurve({
   function costAt(entry: PreparedSeries, contextK: number): number | null {
     if (entry.maxK === null || contextK > entry.maxK + 1e-9) return null;
     return entry.metric === "session"
-      ? calcSessionCost(entry.model, { ...entry.options, contextK }).totalCost
+      ? calcSessionCost(entry.model, { ...entry.options, steps: undefined, contextK }).totalCost
       : calcModelCost(entry.model, { ...entry.options, contextK }).metrics.totalCost;
   }
 

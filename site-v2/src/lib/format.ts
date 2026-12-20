@@ -18,6 +18,12 @@ export function formatCurrency(value: number | null | undefined, currency: strin
   return currencySymbol(currency) + formatMoney(value);
 }
 
+export function currencyLabel(currency: string): string {
+  const code = (currency || "USD").toUpperCase();
+  const symbol = currencySymbol(code).trim();
+  return symbol && symbol !== code ? symbol + " " + code : code;
+}
+
 export function formatCount(value: number | null | undefined, locale = "en-US"): string {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
   return new Intl.NumberFormat(locale || "en-US").format(value);

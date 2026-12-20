@@ -452,5 +452,11 @@
   "model.sessionCurveAria": "세션 누적 비용 곡선: 컨텍스트 0~{max} 토큰, {currency} 단위",
   "calc.sessionSteps": "세션 누적: 컨텍스트 증가에 따라 약 {steps}스텝 (출력 누적)",
   "calc.ratesNote": "일일 참고 환율 {date} · {source}",
-  "calc.sessionCurveDesc": "컨텍스트 크기에 따른 세션 누적 비용입니다. 스텝당 출력이 컨텍스트에 누적되어 뒤로 갈수록 비용이 더 빠르게 증가합니다. 점선은 가격 구간과 시간대 가격선을 나타냅니다."
+  "calc.sessionCurveDesc": "컨텍스트 크기에 따른 세션 누적 비용입니다. 스텝당 출력이 컨텍스트에 누적되어 뒤로 갈수록 비용이 더 빠르게 증가합니다. 점선은 가격 구간과 시간대 가격선을 나타냅니다.",
+  "calc.startContext": "시작 컨텍스트(K)",
+  "calc.stepsLabel": "실행 단계",
+  "calc.auto": "자동",
+  "calc.sessionSpan": "컨텍스트 {start} → {end} · 평균 {avg}",
+  "calc.fxRateLabel": "{from} → {to} 환율",
+  "calc.fxReset": "환율 초기화"
 }

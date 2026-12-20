@@ -454,5 +454,11 @@
   "model.sessionCurveAria": "Kumulierte Sitzungskosten von 0 bis {max} Kontext-Tokens in {currency}",
   "calc.sessionSteps": "Sitzungssumme: Ausgabe läuft über {steps} Schritte in den Kontext",
   "calc.ratesNote": "Tägliche Referenzkurse {date} · {source}",
-  "calc.sessionCurveDesc": "Kumulierte Sitzungskosten über die Kontextgröße. Der Output wächst in den Kontext, daher steigen die Kosten später schneller. Gestrichelte Linien markieren Preisstufen und Tageszeit-Tarife."
+  "calc.sessionCurveDesc": "Kumulierte Sitzungskosten über die Kontextgröße. Der Output wächst in den Kontext, daher steigen die Kosten später schneller. Gestrichelte Linien markieren Preisstufen und Tageszeit-Tarife.",
+  "calc.startContext": "Startkontext (K)",
+  "calc.stepsLabel": "Ausgeführte Schritte",
+  "calc.auto": "Automatisch",
+  "calc.sessionSpan": "Kontext {start} → {end} · Ø {avg}",
+  "calc.fxRateLabel": "Kurs {from} → {to}",
+  "calc.fxReset": "Wechselkurs zurücksetzen"
 }

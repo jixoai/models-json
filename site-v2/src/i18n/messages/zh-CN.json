@@ -452,5 +452,11 @@
   "model.sessionCurveAria": "会话累计成本曲线：上下文 0 到 {max} tokens，单位 {currency}",
   "calc.sessionSteps": "会话累计：随上下文增长共约 {steps} 步（输出累加进上下文）",
   "calc.ratesNote": "每日参考汇率 {date} · {source}",
-  "calc.sessionCurveDesc": "会话累计成本随上下文长度的变化：每步输出会累加进上下文，越往后缓存越大、成本上升越快。虚线表示价格阶梯或其他分时价格线。"
+  "calc.sessionCurveDesc": "会话累计成本随上下文长度的变化：每步输出会累加进上下文，越往后缓存越大、成本上升越快。虚线表示价格阶梯或其他分时价格线。",
+  "calc.startContext": "起始上下文（K）",
+  "calc.stepsLabel": "运行步数",
+  "calc.auto": "自动",
+  "calc.sessionSpan": "上下文 {start} → {end} · 平均 {avg}",
+  "calc.fxRateLabel": "{from} → {to} 汇率",
+  "calc.fxReset": "重置汇率"
 }

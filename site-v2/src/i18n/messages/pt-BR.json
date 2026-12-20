@@ -456,5 +456,11 @@
   "model.sessionCurveAria": "Curva de custo acumulado da sessão de 0 a {max} tokens de contexto em {currency}",
   "calc.sessionSteps": "Total da sessão: a saída se acumula no contexto em {steps} passos",
   "calc.ratesNote": "Taxas de referência diárias {date} · {source}",
-  "calc.sessionCurveDesc": "Custo acumulado da sessão conforme o tamanho do contexto. A saída se acumula no contexto, então o custo cresce mais rápido adiante. Linhas tracejadas indicam faixas de preço e tarifas por horário."
+  "calc.sessionCurveDesc": "Custo acumulado da sessão conforme o tamanho do contexto. A saída se acumula no contexto, então o custo cresce mais rápido adiante. Linhas tracejadas indicam faixas de preço e tarifas por horário.",
+  "calc.startContext": "Contexto inicial (K)",
+  "calc.stepsLabel": "Passos executados",
+  "calc.auto": "Automático",
+  "calc.sessionSpan": "Contexto {start} → {end} · méd. {avg}",
+  "calc.fxRateLabel": "Taxa {from} → {to}",
+  "calc.fxReset": "Redefinir taxa de câmbio"
 }

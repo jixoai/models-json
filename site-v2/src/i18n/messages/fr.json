@@ -456,5 +456,11 @@
   "model.sessionCurveAria": "Courbe du coût cumulé de session de 0 à {max} tokens de contexte en {currency}",
   "calc.sessionSteps": "Total session : cumule la sortie dans le contexte sur {steps} étapes",
   "calc.ratesNote": "Taux de référence quotidiens {date} · {source}",
-  "calc.sessionCurveDesc": "Coût cumulé de session selon la taille du contexte. La sortie s’accumule dans le contexte, donc le coût croît plus vite plus tard. Les pointillés indiquent paliers de prix et tarifs horaires."
+  "calc.sessionCurveDesc": "Coût cumulé de session selon la taille du contexte. La sortie s’accumule dans le contexte, donc le coût croît plus vite plus tard. Les pointillés indiquent paliers de prix et tarifs horaires.",
+  "calc.startContext": "Contexte initial (K)",
+  "calc.stepsLabel": "Étapes exécutées",
+  "calc.auto": "Auto",
+  "calc.sessionSpan": "Contexte {start} → {end} · moy. {avg}",
+  "calc.fxRateLabel": "Taux {from} → {to}",
+  "calc.fxReset": "Réinitialiser le taux de change"
 }

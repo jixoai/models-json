@@ -19,6 +19,10 @@ import {
   currencySymbol,
   clampMultiplier,
   DISPLAY_CURRENCIES,
+  FX_RATES,
+  fxPairFor,
+  overrideRate,
+  rateBetween,
   RATES_DATE,
   RATES_SOURCE,
 } from '../lib/pricing.mjs';
@@ -39,6 +43,7 @@ import {
   formatMoney,
   formatCount,
   formatTokens as fmtTokens,
+  currencyLabel,
 } from '../lib/format.mjs';
 
 const DEFAULT_CATALOG = { provider: 'deepseek', id: 'deepseek-flash' };
@@ -90,6 +95,21 @@ function modeLabel(mode) {
   if (mode === 'tiers') return 'Catalog tiers';
   if (mode === 'multiplier') return 'Long-context multiplier';
   return 'Baseline';
+}
+
+function formatPairRate(value) {
+  return String(Number(Number(value).toPrecision(10)));
+}
+
+function sharedPair(model, shared) {
+  return fxPairFor(model?.currency || 'USD', shared.displayCurrency);
+}
+
+function sharedRates(model, shared) {
+  const pair = sharedPair(model, shared);
+  return shared.customFx > 0
+    ? overrideRate(FX_RATES, pair.from, pair.to, shared.customFx)
+    : FX_RATES;
 }
 
 function encodeCfg(model) {
@@ -170,7 +190,7 @@ function appliedTierLabel(result) {
   return 'Baseline';
 }
 
-function chartSvg(result, model, shared, activeTotal) {
+function chartSvg(result, model, shared, activeTotal, calcOptions, displayContextK) {
   const maxK = maxContextK(model);
   if (!maxK || maxK <= 0) return '<p class="muted">No maximum context is published, so no curve is drawn.</p>';
   const isSession = shared.metric === 'session';
@@ -179,6 +199,8 @@ function chartSvg(result, model, shared, activeTotal) {
     outPerTurnK: result.outPerTurnK,
     displayCurrency: result.displayCurrency,
     mode: result.mode,
+    rates: calcOptions?.rates,
+    startContextK: calcOptions?.startContextK,
   };
   const points = isSession
     ? sampleSessionCurve(model, curveOptions, 64)
@@ -212,7 +234,7 @@ function chartSvg(result, model, shared, activeTotal) {
     const px = x(threshold);
     thresholdLines.push(`<line class="chart-threshold" x1="${px.toFixed(2)}" y1="${pad.top}" x2="${px.toFixed(2)}" y2="${pad.top + plotH}"></line>`);
   }
-  const currentX = Math.max(0, Math.min(maxK, result.contextK));
+  const currentX = Math.max(0, Math.min(maxK, displayContextK ?? result.contextK));
   const currentY = activeTotal;
   const metricLabel = isSession ? 'Cumulative session cost' : 'Single-step cost';
   return `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(metricLabel)} curve from 0 to ${escapeHtml(formatTokens(maxK * 1000))} context tokens">
@@ -353,6 +375,9 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
 
   const requestedContext = params.has('ctx') ? numberOrNull(params.get('ctx')) : null;
   const requestedCurrency = params.get('cur');
+  const requestedStart = params.has('start') ? numberOrNull(params.get('start')) : null;
+  const requestedSteps = params.has('steps') ? numberOrNull(params.get('steps')) : null;
+  const requestedFx = params.has('fx') ? numberOrNull(params.get('fx')) : null;
   state.shared = {
     contextK: requestedContext ?? defaultContextK(initial),
     hitRatePct: Math.max(0, Math.min(100, numberOr(params.get('hit'), 98))),
@@ -363,6 +388,9 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         ? initial.currency
         : 'USD',
     metric: params.get('metric') === 'step' ? 'step' : 'session',
+    startContextK: requestedStart,
+    steps: requestedSteps,
+    customFx: requestedFx && requestedFx > 0 ? requestedFx : null,
   };
 
   renderPage();
@@ -384,6 +412,10 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
   }
 
   function renderPage() {
+    const initialPair = sharedPair(state.active, state.shared);
+    const initialSnapshotRate = rateBetween(initialPair.from, initialPair.to, FX_RATES);
+    const initialRate = state.shared.customFx ?? initialSnapshotRate;
+    const fxModified = Math.abs(initialRate - initialSnapshotRate) > 1e-9;
     root.innerHTML = `
       <div class="page calculator-page">
         <header class="page-head">
@@ -425,8 +457,20 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
                     ${DISPLAY_CURRENCIES.map((code) => `<option value="${code}" ${state.shared.displayCurrency === code ? 'selected' : ''}>${escapeHtml(currencySymbol(code))} ${code}</option>`).join('')}
                   </select>
                 </label>
+                <label class="field"><span id="shared-fx-label">${escapeHtml(initialPair.from)} → ${escapeHtml(initialPair.to)} rate</span>
+                  <span class="fx-input-row">
+                    <input id="shared-fx" type="number" min="0.000001" step="0.000001" value="${escapeHtml(formatPairRate(initialRate))}">
+                    <button class="button" type="button" id="shared-fx-reset" ${fxModified ? '' : 'hidden'}>Reset rate</button>
+                  </span>
+                </label>
                 <label class="field">Context (K tokens)
                   <input id="shared-context" type="number" min="0" step="1" value="${escapeHtml(state.shared.contextK)}">
+                </label>
+                <label class="field">Start context (K, optional)
+                  <input id="shared-start" type="number" min="0" step="1" placeholder="Auto" value="${escapeHtml(state.shared.startContextK ?? '')}">
+                </label>
+                <label class="field">Run steps (optional)
+                  <input id="shared-steps" type="number" min="0" step="1" placeholder="Auto" value="${escapeHtml(state.shared.steps ?? '')}">
                 </label>
                 <label class="field">Cache hit rate (%)
                   <input id="shared-hit" type="number" min="0" max="100" step="0.1" value="${escapeHtml(state.shared.hitRatePct)}">
@@ -435,8 +479,8 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
                   <input id="shared-out" type="number" min="0" step="0.5" value="${escapeHtml(state.shared.outPerTurnK)}">
                 </label>
               </div>
-              <p class="hint">Prices are per 1M tokens. 1000 K = 1M tokens. Session total accumulates output into context over context/output steps, so cumulative cost is convex; per-step is the single-turn linear reference. The attachment's strict "&gt;" long-context step and the catalog's "≥" tier threshold are both implemented.</p>
-              <p class="hint">Daily reference rates ${escapeHtml(RATES_DATE)} · ${escapeHtml(RATES_SOURCE)}.</p>
+              <p class="hint">Prices are per 1M tokens. 1000 K = 1M tokens. Session total accumulates output into context over context/output steps, reading context before each output; start context and run steps are optional. Per-step is the single-turn linear reference. The attachment's strict "&gt;" long-context step and the catalog's "≥" tier threshold are both implemented.</p>
+              <p class="hint">Daily reference rates ${escapeHtml(RATES_DATE)} · ${escapeHtml(RATES_SOURCE)}. Edit the displayed pair rate to override locally; Reset rate restores the snapshot.</p>
             </div>
 
             <div class="custom-block">
@@ -489,7 +533,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       </div>
       <div class="selected-meta">
         <span>${escapeHtml(source)}</span>
-        <span>${escapeHtml(model.currency)} prices</span>
+        <span>${escapeHtml(currencyLabel(model.currency))} prices</span>
         <span>${escapeHtml(tierText)}</span>
         <span>${max ? 'max ' + escapeHtml(fmtTokens(max * 1000)) + ' tokens' : 'no max context'}</span>
       </div>
@@ -517,7 +561,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
             <div><span class="mini-label">Output / 1M</span><strong>${formatCurrency(model.output, model.currency)}</strong></div>
             <div><span class="mini-label">Cache read / 1M</span><strong>${formatCurrency(model.cacheRead, model.currency)}</strong></div>
             <div><span class="mini-label">Cache write / 1M</span><strong>${formatCurrency(model.cacheWrite, model.currency)}</strong></div>
-            <div><span class="mini-label">Currency</span><strong>${escapeHtml(model.currency)}</strong></div>
+            <div><span class="mini-label">Currency</span><strong>${escapeHtml(currencyLabel(model.currency))}</strong></div>
             <div><span class="mini-label">Max context</span><strong>${maxContextK(model) ? escapeHtml(fmtTokens(model.maxContextTokens)) + ' tokens' : '—'}</strong></div>
           </div>
           <div class="button-row">
@@ -734,21 +778,35 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       outPerTurnK: state.shared.outPerTurnK,
       displayCurrency: state.shared.displayCurrency,
       mode: state.mode,
+      rates: sharedRates(state.active, state.shared),
+      ...(state.shared.startContextK !== null && state.shared.startContextK !== undefined
+        ? { startContextK: state.shared.startContextK }
+        : {}),
+      ...(state.shared.steps !== null && state.shared.steps !== undefined
+        ? { steps: state.shared.steps }
+        : {}),
     };
-    const result = calcModelCost(state.active, calcOptions);
     const session = calcSessionCost(state.active, calcOptions);
     const isSession = state.shared.metric === 'session';
+    const displayContextK = isSession ? session.endContextK : calcOptions.contextK;
+    const resultOptions = isSession && Math.abs(displayContextK - calcOptions.contextK) > 1e-9
+      ? { ...calcOptions, contextK: displayContextK, steps: undefined }
+      : calcOptions;
+    const result = calcModelCost(state.active, resultOptions);
     const activeTotal = isSession ? session.totalCost : result.metrics.totalCost;
     const activeInput = isSession ? session.inputCost : result.metrics.inputCost;
     const activeOutput = isSession ? session.outputCost : result.metrics.outputCost;
     const warnings = warningMessages(result, state.active);
     const rows = tierBoundaryRows(state.active, calcOptions);
     const currency = result.displayCurrency;
+    const sessionSpan = isSession
+      ? ` · start ${escapeHtml(formatTokens(session.startContextK * 1000))} → end ${escapeHtml(formatTokens(session.endContextK * 1000))} · avg ${escapeHtml(formatTokens(session.averageContextK * 1000))}`
+      : '';
     container.innerHTML = `
       <div class="card result-hero">
         <span class="eyebrow">${isSession ? 'Cumulative session total' : 'Single-step total'}</span>
         <strong class="result-total">${escapeHtml(formatCurrency(activeTotal, currency))}</strong>
-        <span class="result-context">${escapeHtml(formatCount(result.contextK * 1000))} context tokens · ${escapeHtml(String(result.hitRatePct))}% cache hit · ${escapeHtml(formatCount(result.outPerTurnK * 1000))} output tokens${isSession ? ' · ' + escapeHtml(String(Number(session.steps.toFixed(1)))) + ' steps' : ''}</span>
+        <span class="result-context">${escapeHtml(formatCount(displayContextK * 1000))} context tokens · ${escapeHtml(String(result.hitRatePct))}% cache hit · ${escapeHtml(formatCount(result.outPerTurnK * 1000))} output tokens${isSession ? ' · ' + escapeHtml(String(Number(session.steps.toFixed(1)))) + ' steps' + sessionSpan : ''}</span>
         <div class="result-pills">
           <span>Input ${escapeHtml(formatCurrency(activeInput, currency))}</span>
           <span>Output ${escapeHtml(formatCurrency(activeOutput, currency))}</span>
@@ -780,13 +838,15 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         ${tierTable(rows)}
       </div>
       <div class="card">
-        <div class="card-head"><h2>${isSession ? 'Cumulative session cost curve' : 'Single-step cost curve'}</h2><span class="muted">${escapeHtml(formatCurrency(activeTotal, currency))} at ${escapeHtml(formatTokens(result.contextK * 1000))}</span></div>
-        <div class="chart-wrap">${chartSvg(result, state.active, state.shared, activeTotal)}</div>
+        <div class="card-head"><h2>${isSession ? 'Cumulative session cost curve' : 'Single-step cost curve'}</h2><span class="muted">${escapeHtml(formatCurrency(activeTotal, currency))} at ${escapeHtml(formatTokens(displayContextK * 1000))}</span></div>
+        <div class="chart-wrap">${chartSvg(result, state.active, state.shared, activeTotal, calcOptions, displayContextK)}</div>
       </div>
     `;
   }
 
   function currentParams() {
+    const pair = sharedPair(state.active, state.shared);
+    const snapshotRate = rateBetween(pair.from, pair.to, FX_RATES);
     const query = {
       ctx: state.shared.contextK,
       hit: state.shared.hitRatePct,
@@ -795,6 +855,11 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       mode: state.mode,
     };
     if (state.shared.metric === 'step') query.metric = 'step';
+    if (state.shared.startContextK > 0) query.start = state.shared.startContextK;
+    if (state.shared.steps > 0) query.steps = state.shared.steps;
+    if (state.shared.customFx > 0 && Math.abs(state.shared.customFx - snapshotRate) > 1e-9) {
+      query.fx = Number(state.shared.customFx.toPrecision(10));
+    }
     if (state.active) {
       if (state.activeType === 'catalog') {
         query.model = state.active.provider + '/' + state.active.id;
@@ -849,13 +914,26 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     const metric = root.querySelector('#shared-metric');
     const currency = root.querySelector('#shared-currency');
     const context = root.querySelector('#shared-context');
+    const start = root.querySelector('#shared-start');
+    const steps = root.querySelector('#shared-steps');
     const hit = root.querySelector('#shared-hit');
     const out = root.querySelector('#shared-out');
     if (metric) metric.value = state.shared.metric;
     if (currency) currency.value = state.shared.displayCurrency;
     if (context) context.value = state.shared.contextK;
+    if (start) start.value = state.shared.startContextK ?? '';
+    if (steps) steps.value = state.shared.steps ?? '';
     if (hit) hit.value = state.shared.hitRatePct;
     if (out) out.value = state.shared.outPerTurnK;
+    const pair = sharedPair(state.active, state.shared);
+    const snapshotRate = rateBetween(pair.from, pair.to, FX_RATES);
+    const rate = state.shared.customFx ?? snapshotRate;
+    const fxInput = root.querySelector('#shared-fx');
+    const fxLabel = root.querySelector('#shared-fx-label');
+    const fxReset = root.querySelector('#shared-fx-reset');
+    if (fxLabel) fxLabel.textContent = pair.from + ' → ' + pair.to + ' rate';
+    if (fxInput) fxInput.value = formatPairRate(rate);
+    if (fxReset) fxReset.hidden = Math.abs(rate - snapshotRate) <= 1e-9;
   }
 
   async function selectCatalog(provider, id) {
@@ -1082,7 +1160,13 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     const currency = root.querySelector('#shared-currency');
     if (currency) {
       currency.addEventListener('change', () => {
+        const previousPair = sharedPair(state.active, state.shared);
         state.shared.displayCurrency = currency.value;
+        const nextPair = sharedPair(state.active, state.shared);
+        if (previousPair.from !== nextPair.from || previousPair.to !== nextPair.to) {
+          state.shared.customFx = null;
+        }
+        updateSharedInputs();
         updateResults();
         syncUrlSoon();
       });
@@ -1107,6 +1191,50 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     if (out) {
       out.addEventListener('input', () => {
         state.shared.outPerTurnK = Math.max(0, numberOr(out.value, 0));
+        updateResults();
+        syncUrlSoon();
+      });
+    }
+    const start = root.querySelector('#shared-start');
+    if (start) {
+      start.addEventListener('input', () => {
+        state.shared.startContextK = start.value.trim() === '' ? null : Math.max(0, numberOr(start.value, 0));
+        updateResults();
+        syncUrlSoon();
+      });
+    }
+    const steps = root.querySelector('#shared-steps');
+    if (steps) {
+      steps.addEventListener('input', () => {
+        state.shared.steps = steps.value.trim() === '' ? null : Math.max(0, numberOr(steps.value, 0));
+        updateResults();
+        syncUrlSoon();
+      });
+    }
+    const fx = root.querySelector('#shared-fx');
+    if (fx) {
+      fx.addEventListener('input', () => {
+        const parsed = Number(fx.value);
+        const pair = sharedPair(state.active, state.shared);
+        const snapshotRate = rateBetween(pair.from, pair.to, FX_RATES);
+        if (Number.isFinite(parsed) && parsed > 0) {
+          state.shared.customFx = Math.abs(parsed - snapshotRate) > 1e-9 ? parsed : null;
+        }
+        const reset = root.querySelector('#shared-fx-reset');
+        if (reset) reset.hidden = !state.shared.customFx;
+        updateResults();
+        syncUrlSoon();
+      });
+    }
+    const fxReset = root.querySelector('#shared-fx-reset');
+    if (fxReset) {
+      fxReset.addEventListener('click', () => {
+        state.shared.customFx = null;
+        const pair = sharedPair(state.active, state.shared);
+        const snapshotRate = rateBetween(pair.from, pair.to, FX_RATES);
+        const input = root.querySelector('#shared-fx');
+        if (input) input.value = formatPairRate(snapshotRate);
+        fxReset.hidden = true;
         updateResults();
         syncUrlSoon();
       });
@@ -1209,7 +1337,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         syncUrl();
         try {
           await navigator.clipboard.writeText(location.href);
-          setStatus('Share URL copied. It includes the model, prices, context, hit rate, output, currency and metric.');
+          setStatus('Share URL copied. It includes the model, prices, context, start, steps, hit rate, output, currency, fx, mode and metric.');
         } catch {
           setStatus(location.href);
         }

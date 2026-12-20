@@ -507,6 +507,32 @@ describe("cfg= share links", () => {
     expect(calculatorSyncParams({ ...state, outUnit: "k", compare: [] }, "https://models.jixoai.com")?.get("unit")).toBeNull();
   });
 
+  it("round-trips start context, run steps and a local FX override in share params", () => {
+    const state: ShareUrlState = {
+      model: "deepseek/deepseek-flash",
+      cfg: null,
+      contextK: 722.862904,
+      hitRatePct: 99.112232,
+      outPerTurnK: 2.442087,
+      startContextK: 163.624904,
+      steps: 229,
+      displayCurrency: "USD",
+      fx: 0.15,
+      mode: "auto",
+    };
+    const params = calculatorSearchParams(state);
+    expect(params.get("start")).toBe("163.624904");
+    expect(params.get("steps")).toBe("229");
+    expect(params.get("fx")).toBe("0.15");
+    expect(params.get("ctx")).toBe("722.862904");
+    expect(calculatorHref(state)).toContain("steps=229");
+    expect(buildShareUrl("https://models.jixoai.com", state).url).toContain("fx=0.15");
+    const bare = calculatorSearchParams({ ...state, startContextK: 0, steps: 0, fx: undefined });
+    expect(bare.get("start")).toBeNull();
+    expect(bare.get("steps")).toBeNull();
+    expect(bare.get("fx")).toBeNull();
+  });
+
   it("drops cfg when the internal sync URL would exceed its budgets", () => {
     const model = makeModel({ id: "sync-model", displayName: "Sync model" });
     const cfg = encodeShareConfig(model);

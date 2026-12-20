@@ -17,6 +17,8 @@ import {
   normalizeModelConfig,
   RATES_DATE,
   rateBetween,
+  fxPairFor,
+  overrideRate,
   resolveTierLines,
   sampleSessionCurve,
   tierBoundaryRows,
@@ -579,13 +581,16 @@ describe("custom-model differential against the v1 kernel", () => {
     };
     const session = calcSessionCost(model, options);
     expect(session.steps).toBe(20);
+    expect(session.startContextK).toBe(0);
+    expect(session.endContextK).toBe(320);
+    expect(session.averageContextK).toBeCloseTo(152, 10);
     let directInput = 0;
     let directOutput = 0;
     let directTotal = 0;
     for (let step = 1; step <= session.steps; step += 1) {
       const perStep = calcModelCost(model, {
         ...options,
-        contextK: step * options.outPerTurnK,
+        contextK: (step - 1) * options.outPerTurnK,
       });
       directInput += perStep.metrics.inputCost;
       directOutput += perStep.metrics.outputCost;
@@ -596,9 +601,11 @@ describe("custom-model differential against the v1 kernel", () => {
     expect(session.totalCost).toBeCloseTo(directTotal, 10);
     expect(session.averagePerStep).toBeCloseTo(session.totalCost / 20, 10);
     expect(session.finalStepCost).toBeCloseTo(
-      calcModelCost(model, { ...options, contextK: 320 }).metrics.totalCost,
+      calcModelCost(model, { ...options, contextK: 304 }).metrics.totalCost,
       10,
     );
+    expect(session.averageContextK).toBeLessThan(session.endContextK);
+    expect(session.averageContextK).toBeGreaterThan(session.startContextK);
 
     // Convexity: doubling the filled context more than doubles cumulative cost
     // (input accumulates on a growing context), while remaining below 4x due
@@ -640,5 +647,72 @@ describe("custom-model differential against the v1 kernel", () => {
     }
     expect(calcSessionCost(model, { contextK: 0, outPerTurnK: 4 }).totalCost).toBe(0);
     expect(calcSessionCost(model, { contextK: 100, outPerTurnK: 0 }).steps).toBe(0);
+  });
+
+  it("reconciles explicit start context and steps against the screenshot totals", () => {
+    const model = normalizeModelConfig({
+      id: "deepseek-flash",
+      provider: "deepseek",
+      currency: "CNY",
+      input: 1,
+      output: 4,
+      cacheRead: 0.02,
+      maxContextTokens: 1_048_576,
+      timeTiers: [
+        { id: "off-peak", default: true, multiplier: 1, prices: { input: 1, output: 4, cacheRead: 0.02 } },
+        { id: "peak", default: false, multiplier: 2, prices: { input: 2, output: 8, cacheRead: 0.04 } },
+      ],
+    }, { custom: false }).model as NormalizedModel;
+    const steps = 229;
+    const outPerTurnK = 559_238 / 1000 / steps;
+    const hitRatePct = (100_324_608 / (100_324_608 + 898_627)) * 100;
+    const startContextK = (100_324_608 + 898_627) / 1000 / steps - (outPerTurnK * (steps - 1)) / 2;
+    const session = calcSessionCost(model, {
+      startContextK,
+      steps,
+      hitRatePct,
+      outPerTurnK,
+      displayCurrency: "CNY",
+    });
+    expect(session.totalCost).toBeCloseTo(5.14207116, 10);
+    expect(session.inputCost).toBeCloseTo(2.90511916, 10);
+    expect(session.outputCost).toBeCloseTo(2.236952, 10);
+    expect(session.averageContextK).toBeCloseTo(442.022860262, 8);
+    expect(session.endContextK).toBeCloseTo(722.86290393, 8);
+    // Peak doubles the bill; explicit start/steps wins over the target context.
+    const peak = calcSessionCost(model, {
+      startContextK,
+      steps,
+      hitRatePct,
+      outPerTurnK,
+      displayCurrency: "CNY",
+      timeTierId: "peak",
+      contextK: 100,
+    });
+    expect(peak.totalCost).toBeCloseTo(10.28414232, 10);
+    // Steps-only with a target end context walks back to the implied start.
+    const implied = calcSessionCost(model, {
+      contextK: 722.86290393,
+      steps,
+      hitRatePct,
+      outPerTurnK,
+      displayCurrency: "CNY",
+    });
+    expect(implied.startContextK).toBeCloseTo(startContextK, 8);
+    expect(implied.totalCost).toBeCloseTo(session.totalCost, 8);
+  });
+
+  it("overrides a single FX pair without mutating the snapshot", () => {
+    const cny = overrideRate(FX_RATES, "USD", "CNY", 7.2);
+    expect(FX_RATES.CNY).not.toBe(7.2);
+    expect(rateBetween("USD", "CNY", cny)).toBeCloseTo(7.2, 10);
+    expect(rateBetween("CNY", "USD", cny)).toBeCloseTo(1 / 7.2, 10);
+    expect(cny.EUR).toBe(FX_RATES.EUR);
+    const eur = overrideRate(FX_RATES, "CNY", "EUR", 8);
+    expect(rateBetween("CNY", "EUR", eur)).toBeCloseTo(8, 10);
+    expect(eur.USD).toBe(1);
+    expect(fxPairFor("CNY", "USD")).toEqual({ from: "CNY", to: "USD" });
+    expect(fxPairFor("CNY", "CNY")).toEqual({ from: "USD", to: "CNY" });
+    expect(fxPairFor("USD", "USD")).toEqual({ from: "USD", to: "CNY" });
   });
 });
