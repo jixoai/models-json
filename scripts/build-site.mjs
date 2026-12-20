@@ -92,6 +92,7 @@ export function baselineSummary(pricing) {
   const defaultTimeTier =
     timeTiers.find((tier) => tier && tier.default === true) || timeTiers[0] || null;
   return {
+    currency: pricing.currency === 'CNY' ? 'CNY' : 'USD',
     input: baseline.input ?? null,
     output: baseline.output ?? null,
     cacheRead: baseline.cacheRead ?? null,

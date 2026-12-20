@@ -87,7 +87,7 @@
         "officialProvider": { "const": "deepseek" },
         "homepage": { "type": "string", "pattern": "^https://" },
         "pricingUrl": {
-          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+          "const": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
         },
         "docsUrl": { "type": "string", "pattern": "^https://" }
       }
@@ -125,7 +125,7 @@
         "official": { "const": true },
         "api": { "const": "https://api.deepseek.com" },
         "doc": {
-          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+          "const": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
         },
         "npm": { "const": "@ai-sdk/openai-compatible" },
         "env": {
@@ -229,7 +229,7 @@
         },
         "source": { "const": "deepseek-official+models.dev" },
         "sourceUrl": {
-          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+          "const": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
         },
         "retrievedAt": {
           "type": "string",
@@ -309,7 +309,7 @@
         "sha256"
       ],
       "properties": {
-        "currency": { "const": "USD" },
+        "currency": { "enum": ["USD", "CNY"] },
         "unit": { "const": "per_1m_tokens" },
         "baseline": { "$ref": "#/$defs/priceLine" },
         "timeTiers": {
@@ -325,7 +325,7 @@
         },
         "source": { "const": "deepseek-official" },
         "sourceUrl": {
-          "const": "https://api-docs.deepseek.com/quick_start/pricing"
+          "const": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing"
         },
         "retrievedAt": {
           "type": "string",

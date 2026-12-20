@@ -72,6 +72,7 @@ export function ModelComparison({
   peers,
   loading,
   options,
+  steps,
   suggestions,
   addControl,
   onAdd,
@@ -83,6 +84,7 @@ export function ModelComparison({
   peers: NormalizedModel[];
   loading: boolean;
   options: CostOptions;
+  steps: number;
   suggestions: SearchIndexRow[];
   addControl?: ReactNode;
   onAdd: (key: string) => void;
@@ -200,6 +202,11 @@ export function ModelComparison({
                   <span className="price-figure text-sm font-semibold xl:text-base">
                     {formatCurrency(total, entry.result.displayCurrency)}
                   </span>
+                  {steps > 1 ? (
+                    <span className="block text-[0.55rem] text-muted-foreground">
+                      {t("calc.runTotal", { steps })} {formatCurrency(total * steps, entry.result.displayCurrency)}
+                    </span>
+                  ) : null}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
                   {formatCurrency(entry.result.metrics.inputCost, entry.result.displayCurrency)}

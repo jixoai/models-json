@@ -1,11 +1,11 @@
 {
-  "source": "DeepSeek official pricing page",
-  "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
-  "retrievedAt": "2026-12-17",
-  "officialPageSha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
-  "officialPageBytes": 29608,
-  "currency": "USD",
-  "currencyAssumption": "The official pricing page writes prices with a $ sign but no ISO currency code; this artifact records them as USD.",
+  "source": "DeepSeek official pricing page (Chinese, native CNY)",
+  "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+  "retrievedAt": "2026-12-20",
+  "officialPageSha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+  "officialPageBytes": 29764,
+  "currency": "CNY",
+  "currencyAssumption": "DeepSeek's Chinese official pricing page lists native CNY amounts (¥0.02 / ¥1 / ¥4 off-peak for deepseek-flash; ¥0.15 / ¥4.5 / ¥13.5 for deepseek-v4-pro). The English page shows rounded USD equivalents ($0.003 / $0.15 / $0.6) at an implicit ~7.2 fx; this record keeps the native CNY amounts so display conversion is exact.",
   "contextWindow": 1048576,
   "maxOutput": 393216,
   "officialLabels": {
@@ -42,16 +42,16 @@
       "toolCalls": true,
       "prices": {
         "cacheHit": {
-          "offPeak": 0.003,
-          "peak": 0.006
+          "offPeak": 0.02,
+          "peak": 0.04
         },
         "input": {
-          "offPeak": 0.15,
-          "peak": 0.3
+          "offPeak": 1,
+          "peak": 2
         },
         "output": {
-          "offPeak": 0.6,
-          "peak": 1.2
+          "offPeak": 4,
+          "peak": 8
         }
       }
     },
@@ -63,16 +63,16 @@
       "toolCalls": true,
       "prices": {
         "cacheHit": {
-          "offPeak": 0.022,
-          "peak": 0.044
+          "offPeak": 0.15,
+          "peak": 0.3
         },
         "input": {
-          "offPeak": 0.66,
-          "peak": 1.32
+          "offPeak": 4.5,
+          "peak": 9
         },
         "output": {
-          "offPeak": 1.98,
-          "peak": 3.96
+          "offPeak": 13.5,
+          "peak": 27
         }
       }
     }

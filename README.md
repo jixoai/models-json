@@ -25,7 +25,7 @@ This repository is a **producer of data**, not a runtime service:
 
 | Path | Purpose |
 | --- | --- |
-| `dist/models.json` | Generated creator-only catalog projection (schema v1 shape, ~0.5 MB: 32 creators / 541 models, no deployer gateways). Commit it; pin a commit or release as needed. |
+| `dist/models.json` | Generated creator-only catalog projection (schema v1 shape, ~0.5 MB: 32 creators / 526 models, no deployer gateways). Commit it; pin a commit or release as needed. |
 | `dist/models.lite.json` | Generated lite snapshot selected from the creator-only catalog: at most 3 newest dated models per provider (top-per-provider), with explicit selection counts. |
 | `dist/models.csv` | RFC 4180 CSV projection of `dist/models.json` (one row per model; creator-only). |
 | `dist/models.lite.csv` | RFC 4180 CSV projection of `dist/models.lite.json`. |
@@ -296,7 +296,7 @@ Column order (34 columns; also emitted in `dist/models.csv.columns.json` with
 | 19 | `capabilities.lastUpdated` | string / empty | Nullable |
 | 20 | `capabilities.status` | string / empty | Nullable |
 | 21 | `capabilities.supportedParameters` | JSON array / empty | Optional OpenRouter parameter list |
-| 22 | `pricing.currency` | string | Always `USD` |
+| 22 | `pricing.currency` | string | `USD` (creator listings and OpenRouter); `CNY` for official DeepSeek pricing (native Chinese page) |
 | 23 | `pricing.unit` | string | Always `per_1m_tokens` |
 | 24 | `pricing.baseline.input` | number / empty | Empty when baseline null or unspecified |
 | 25 | `pricing.baseline.output` | number / empty | Same |
@@ -397,10 +397,14 @@ silently.
 
 Pricing provenance is deliberate and two-tiered:
 
-- **DeepSeek**: prices come only from the official pricing page
-  (`https://api-docs.deepseek.com/quick_start/pricing`), off-peak is the
-  `baseline`, and peak is a 2x `timeTiers` entry with the UTC weekday windows
-  (01:00-04:00, 06:00-10:00, Monday-Friday) and the Chinese-holiday exclusion.
+- **DeepSeek**: prices come only from the official Chinese pricing page
+  (`https://api-docs.deepseek.com/zh-cn/quick_start/pricing`) in native CNY
+  (¥0.02 / ¥1 / ¥4 off-peak for `deepseek-flash`, ¥0.15 / ¥4.5 / ¥13.5 for
+  `deepseek-v4-pro`). Off-peak is the `baseline`; peak is a 2x `timeTiers` entry
+  with the UTC weekday windows (01:00-04:00, 06:00-10:00, Monday-Friday) and
+  the Chinese-holiday exclusion. The English page's rounded USD figures
+  ($0.003 / $0.15 / $0.6) are approximate conversions, so the catalog keeps the
+  native CNY prices and converts at display time with the user's fx rate.
   The official fixture is a **facts-only JSON**; the page markup/full text is
   not committed or redistributed.
 - **Other creators**: the price is the models.dev official-provider row cost,
@@ -841,9 +845,12 @@ The dedicated `/calculator/` page implements the Owner attachment
   also supported with the catalog schema's semantics: the highest tier with
   `contextTokens >= minContextTokens` applies, and omitted tier fields fall
   back to the baseline.
-- Currency: catalog prices are USD per 1M tokens; the calculator displays USD
-  or CNY using a user-set USD→CNY fx rate (default 7.2, minimum 0.0001 and
-  clamped like the attachment).
+- Currency: each catalog model stores prices in its native currency (`USD`, or
+  `CNY` for official DeepSeek pricing); the calculator defaults its display
+  currency to that native currency and converts to the other currency with a
+  user-set USD→CNY fx rate (default 7.2, minimum 0.0001 and clamped like the
+  attachment). Context size, hit rate and output per step are kept when the
+  current model is switched, so compared rows always share the same assumptions.
 - Missing prices degrade explicitly: missing `cacheRead` falls back to the
   uncached input price; missing input/output are treated as 0 with a visible
   warning; models with no baseline start at 0 so negotiated prices can be

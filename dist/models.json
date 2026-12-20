@@ -4,10 +4,10 @@
   "sources": [
     {
       "id": "deepseek-pricing",
-      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "status": "available",
-      "sha256": "010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2",
-      "bytes": 29608,
+      "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+      "bytes": 29764,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
     },
@@ -4462,108 +4462,6 @@
     },
     {
       "provider": "anthropic",
-      "id": "claude-fable-5.1",
-      "displayName": "Anthropic: Claude Fable 5.1",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-09-01",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 10,
-          "output": 50,
-          "cacheRead": 0.25,
-          "cacheWrite": 12.5
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
-      "id": "claude-fable-5.2",
-      "displayName": "Anthropic: Claude Fable 5.2",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-11-09",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 8,
-          "output": 40,
-          "cacheRead": 0.19999999999999998,
-          "cacheWrite": 10
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
       "id": "claude-haiku-4-5",
       "displayName": "Claude Haiku 4.5 (latest)",
       "family": "claude-haiku",
@@ -4666,57 +4564,6 @@
     },
     {
       "provider": "anthropic",
-      "id": "claude-haiku-4.5",
-      "displayName": "Anthropic: Claude Haiku 4.5",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 200000,
-        "maxOutput": 64000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2025-10-15",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 1,
-          "output": 5,
-          "cacheRead": 0.09999999999999999,
-          "cacheWrite": 1.25
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
       "id": "claude-haiku-5-5",
       "displayName": "Claude Haiku 5.5",
       "family": "claude-haiku",
@@ -4775,57 +4622,6 @@
       },
       "sources": [
         "models.dev"
-      ]
-    },
-    {
-      "provider": "anthropic",
-      "id": "claude-haiku-5.5",
-      "displayName": "Anthropic: Claude Haiku 5.5",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-10-07",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.09999999999999999,
-          "output": 0.5,
-          "cacheRead": 0.01,
-          "cacheWrite": 0.125
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
       ]
     },
     {
@@ -5238,159 +5034,6 @@
     },
     {
       "provider": "anthropic",
-      "id": "claude-opus-4.6",
-      "displayName": "Anthropic: Claude Opus 4.6",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-02-04",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 5,
-          "output": 25,
-          "cacheRead": 0.5,
-          "cacheWrite": 6.25
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
-      "id": "claude-opus-4.7",
-      "displayName": "Anthropic: Claude Opus 4.7",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-04-16",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 5,
-          "output": 25,
-          "cacheRead": 0.5,
-          "cacheWrite": 6.25
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
-      "id": "claude-opus-4.8",
-      "displayName": "Anthropic: Claude Opus 4.8",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-05-27",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 5,
-          "output": 25,
-          "cacheRead": 0.5,
-          "cacheWrite": 6.25
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
       "id": "claude-opus-5",
       "displayName": "Claude Opus 5",
       "family": "claude-opus",
@@ -5493,57 +5136,6 @@
     },
     {
       "provider": "anthropic",
-      "id": "claude-opus-5.5",
-      "displayName": "Anthropic: Claude Opus 5.5",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-09-22",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 4,
-          "output": 20,
-          "cacheRead": 0.19999999999999998,
-          "cacheWrite": 5
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
       "id": "claude-sonnet-4-6",
       "displayName": "Claude Sonnet 4.6",
       "family": "claude-sonnet",
@@ -5625,57 +5217,6 @@
         "openWeights": false,
         "knowledgeCutoff": "2025-01-31",
         "releaseDate": "2025-09-29",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "anthropic",
-      "id": "claude-sonnet-4.6",
-      "displayName": "Anthropic: Claude Sonnet 4.6",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-02-17",
         "lastUpdated": null,
         "status": null
       },
@@ -5795,57 +5336,6 @@
       },
       "sources": [
         "models.dev"
-      ]
-    },
-    {
-      "provider": "anthropic",
-      "id": "claude-sonnet-5.5",
-      "displayName": "Anthropic: Claude Sonnet 5.5",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-09-28",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.09999999999999999,
-          "cacheWrite": 2.5
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
       ]
     },
     {
@@ -6792,153 +6282,6 @@
           "input": 0.09999999999999999,
           "output": 0.19999999999999998,
           "cacheRead": 0.09999999999999999
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "bytedance-seed",
-      "id": "seed-2-1-turbo",
-      "displayName": "ByteDance Seed: Seed 2.1 Turbo",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 262144,
-        "maxOutput": 235929,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-08-12",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.5,
-          "output": 2.5
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "bytedance-seed",
-      "id": "seed-2.0-lite",
-      "displayName": "ByteDance Seed: Seed-2.0-Lite",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 262144,
-        "maxOutput": 131072,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-03-10",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.25,
-          "output": 2
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "bytedance-seed",
-      "id": "seed-2.0-mini",
-      "displayName": "ByteDance Seed: Seed-2.0-Mini",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 262144,
-        "maxOutput": 131072,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": false,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-02-26",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.09999999999999999,
-          "output": 0.39999999999999997
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -9354,15 +8697,15 @@
         "status": null
       },
       "pricing": {
-        "currency": "USD",
+        "currency": "CNY",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6,
-          "cacheRead": 0.003
+          "input": 1,
+          "output": 4,
+          "cacheRead": 0.02
         },
         "tiers": [],
-        "source": "models.dev"
+        "source": "deepseek-pricing"
       },
       "sources": [
         "models.dev",
@@ -9635,66 +8978,19 @@
         "status": null
       },
       "pricing": {
-        "currency": "USD",
+        "currency": "CNY",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.66,
-          "output": 1.98,
-          "cacheRead": 0.022
+          "input": 4.5,
+          "output": 13.5,
+          "cacheRead": 0.15
         },
         "tiers": [],
-        "source": "models.dev"
+        "source": "deepseek-pricing"
       },
       "sources": [
         "models.dev",
         "deepseek-pricing"
-      ]
-    },
-    {
-      "provider": "deepseek",
-      "id": "deepseek-v4-pro-0813",
-      "displayName": "DeepSeek: DeepSeek V4 Pro 0813",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 393216,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": false,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-08-12",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.66,
-          "output": 1.9800000000000002,
-          "cacheRead": 0.022
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
       ]
     },
     {
@@ -9787,55 +9083,6 @@
           "input": 0.09999999999999999,
           "output": 0.39999999999999997,
           "cacheRead": 0.002
-        },
-        "tiers": [],
-        "source": "openrouter-models-json"
-      },
-      "sources": [
-        "openrouter"
-      ]
-    },
-    {
-      "provider": "deepseek",
-      "id": "deepseek-v4.1-flash-1214",
-      "displayName": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "family": null,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 393216,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": true,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-12-14",
-        "lastUpdated": null,
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 0.034,
-          "output": 0.55,
-          "cacheRead": 0.0135
         },
         "tiers": [],
         "source": "openrouter-models-json"

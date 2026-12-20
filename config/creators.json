@@ -154,7 +154,7 @@
       ],
       "allowMissingCanonical": true,
       "homepage": "https://www.deepseek.com/",
-      "pricingFacts": "fixtures/creators/deepseek/deepseek-pricing-facts-2026-12-17.json"
+      "pricingFacts": "fixtures/creators/deepseek/deepseek-pricing-facts-2026-12-20.json"
     },
     {
       "id": "elevenlabs",

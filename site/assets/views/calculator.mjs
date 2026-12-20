@@ -345,11 +345,18 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
   state.mode = modeFromParams(params, initial);
 
   const requestedContext = params.has('ctx') ? numberOrNull(params.get('ctx')) : null;
+  const requestedCurrency = params.get('cur');
   state.shared = {
     contextK: requestedContext ?? defaultContextK(initial),
     hitRatePct: Math.max(0, Math.min(100, numberOr(params.get('hit'), 98))),
     outPerTurnK: Math.max(0, numberOr(params.get('out'), 4)),
-    displayCurrency: params.get('cur') === 'CNY' ? 'CNY' : 'USD',
+    displayCurrency: requestedCurrency === 'CNY'
+      ? 'CNY'
+      : requestedCurrency === 'USD'
+        ? 'USD'
+        : initial.currency === 'CNY'
+          ? 'CNY'
+          : 'USD',
     fxRate: normalizeFxRate(params.get('fx'), DEFAULT_FX_RATE),
   };
 
@@ -985,7 +992,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         <button type="button" class="picker-item ${index === state.picker.active ? 'is-active' : ''}" data-pick-provider="${escapeHtml(model.provider)}" data-pick-id="${escapeHtml(model.id)}" data-pick-source="${source}">
           <strong>${escapeHtml(model.displayName)}</strong>
           <span>${escapeHtml(model.provider)}/${escapeHtml(model.id)}${source === 'import' ? ' · imported' : ''}</span>
-          <span class="picker-price">${model.pricing ? escapeHtml(formatCurrency(model.pricing.input, 'USD')) + ' / ' + escapeHtml(formatCurrency(model.pricing.output, 'USD')) + ' per 1M' : 'unpriced'}</span>
+          <span class="picker-price">${model.pricing ? escapeHtml(formatCurrency(model.pricing.input, model.pricing.currency || 'USD')) + ' / ' + escapeHtml(formatCurrency(model.pricing.output, model.pricing.currency || 'USD')) + ' per 1M' : 'unpriced'}</span>
         </button>
       `;
         }).join('')

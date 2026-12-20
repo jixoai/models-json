@@ -449,5 +449,7 @@
   "icons.shapeSquare": "Quadrato",
   "icons.shapeSuperellipse": "Superellisse",
   "icons.cornerRadius": "Raggio degli angoli",
-  "icons.cornerRadiusAria": "Regola il raggio degli angoli"
+  "icons.cornerRadiusAria": "Regola il raggio degli angoli",
+  "calc.stepsLabel": "Passi",
+  "calc.runTotal": "Totale per {steps} passi"
 }

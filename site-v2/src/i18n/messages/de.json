@@ -447,5 +447,7 @@
   "icons.shapeSquare": "Quadrat",
   "icons.shapeSuperellipse": "Superellipse",
   "icons.cornerRadius": "Eckenradius",
-  "icons.cornerRadiusAria": "Eckenradius anpassen"
+  "icons.cornerRadiusAria": "Eckenradius anpassen",
+  "calc.stepsLabel": "Schritte",
+  "calc.runTotal": "Gesamt für {steps} Schritte"
 }

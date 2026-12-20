@@ -15,8 +15,9 @@ const PAGE_SIZE = 100;
 function resultHtml(model, providerNames) {
   const providerName = providerNames[model.provider] || model.provider;
   const pricing = model.pricing;
+  const currency = pricing?.currency || 'USD';
   const priceHtml = pricing
-    ? `<span class="price-pair">${formatCurrency(pricing.input, 'USD')} in · ${formatCurrency(pricing.output, 'USD')} out</span>` +
+    ? `<span class="price-pair">${formatCurrency(pricing.input, currency)} in · ${formatCurrency(pricing.output, currency)} out</span>` +
       `<span class="unit">per 1M tokens</span>`
     : '<span class="muted">No baseline price</span>';
   return `

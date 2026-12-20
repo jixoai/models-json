@@ -1664,6 +1664,19 @@ when only time tiers exist). The 2026-12-18 creator snapshot has no model with
 both context and time tiers, so the combo layering is covered by a dedicated
 pricing fixture test.
 
+Native-currency and dedupe follow-up (2026-12-20): official DeepSeek pricing is
+recorded in native CNY from the Chinese pricing page (`pricing.currency:
+"CNY"`, `¥0.02 / ¥1 / ¥4` off-peak) instead of the English page's rounded USD
+figures; search rows carry `pricing.currency`, v1 and v2 views format each model
+in its native currency, and the calculator defaults its display currency to the
+model's currency (showing the fx input only when converting). The creator
+catalog now drops OpenRouter rows whose normalized canonical id matches an
+official-provider row (`audit.dropped.duplicateCanonicalRows`), so duplicate
+Anthropic / ByteDance / DeepSeek rows with divergent prices do not coexist.
+The calculator also keeps context, hit rate and output assumptions when the
+current model is switched, shows the effective hit rate with meaningful
+precision, and offers a run `steps` count with a total-for-N-steps figure.
+
 ### 9.7 Brand icon implementation (2026-12-18)
 
 The brand icon slice is implemented in the `site-v2/` architecture:

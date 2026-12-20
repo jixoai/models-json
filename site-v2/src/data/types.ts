@@ -79,6 +79,7 @@ export interface CatalogModelDetail {
 }
 
 export interface SearchRowPricing {
+  currency?: string | null;
   input?: number | null;
   output?: number | null;
   cacheRead?: number | null;

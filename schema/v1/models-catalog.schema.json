@@ -546,7 +546,7 @@
       ],
       "properties": {
         "currency": {
-          "const": "USD"
+          "enum": ["USD", "CNY"]
         },
         "unit": {
           "const": "per_1m_tokens"
@@ -574,6 +574,7 @@
           "enum": [
             "models.dev",
             "openrouter-models-json",
+            "deepseek-pricing",
             null
           ]
         },

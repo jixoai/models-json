@@ -18,9 +18,10 @@ function formatBytes(bytes) {
 
 function priceCell(pricing) {
   if (!pricing) return '<span class="muted">No baseline price</span>';
+  const currency = pricing.currency || 'USD';
   return '<span class="price-pair">' +
-    formatCurrency(pricing.input, 'USD') + ' in · ' +
-    formatCurrency(pricing.output, 'USD') + ' out' +
+    formatCurrency(pricing.input, currency) + ' in · ' +
+    formatCurrency(pricing.output, currency) + ' out' +
     '</span><span class="unit">per 1M tokens</span>';
 }
 

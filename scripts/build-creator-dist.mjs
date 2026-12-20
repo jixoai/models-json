@@ -43,7 +43,7 @@ function projectModel(model) {
     status: model.capabilities.status ?? null,
   };
   const projectedPricing = {
-    currency: 'USD',
+    currency: pricing.currency === 'CNY' ? 'CNY' : 'USD',
     unit: 'per_1m_tokens',
     baseline,
     tiers: (pricing.tiers || []).map((tier) => ({
@@ -55,7 +55,9 @@ function projectModel(model) {
       ? null
       : pricing.source === 'openrouter'
         ? 'openrouter-models-json'
-        : 'models.dev',
+        : pricing.source === 'deepseek-official'
+          ? 'deepseek-pricing'
+          : 'models.dev',
   };
   return {
     provider: model.provider,

@@ -54,7 +54,7 @@ const OFFICIAL_FACTS_FIXTURE = path.join(
   'fixtures',
   'creators',
   'deepseek',
-  'deepseek-pricing-facts-2026-12-17.json',
+  'deepseek-pricing-facts-2026-12-20.json',
 );
 const MODELS_DEV_FIXTURE = path.join(
   ROOT,
@@ -75,9 +75,10 @@ const SCHEMA_URL =
   'https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json';
 const CREATOR_CATALOG_SCHEMA_URL =
   'https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v2/catalog.schema.json';
-const OFFICIAL_URL = 'https://api-docs.deepseek.com/quick_start/pricing';
+const OFFICIAL_URL = 'https://api-docs.deepseek.com/zh-cn/quick_start/pricing';
 const MODELS_DEV_URL = 'https://models.dev/api.json?type=all';
 const RETRIEVED_AT = '2026-12-17';
+const OFFICIAL_RETRIEVED_AT = '2026-12-20';
 const EXPECTED_MODEL_IDS = ['deepseek-flash', 'deepseek-v4-pro'];
 const EXPECTED_CANONICAL_IDS = {
   'deepseek-flash': 'deepseek/deepseek-v4.1-flash-1214',
@@ -90,8 +91,8 @@ const EXPECTED_ALIASES = {
 const EXPECTED_CONTEXT_WINDOW = 1048576;
 const EXPECTED_MAX_OUTPUT = 393216;
 const EXPECTED_OFFICIAL_PAGE_SHA256 =
-  '010e213044832f0eda419b594529e3e6562dc0751e433dee488c6f658c069ae2';
-const EXPECTED_OFFICIAL_PAGE_BYTES = 29608;
+  'c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b';
+const EXPECTED_OFFICIAL_PAGE_BYTES = 29764;
 const EXPECTED_VERSIONS = {
   'deepseek-flash': 'DeepSeek-V4.1-Flash-1214',
   'deepseek-v4-pro': 'DeepSeek-V4-Pro-0813',
@@ -142,7 +143,7 @@ function assertDeepEqual(actual, expected, label) {
 export function validateOfficialFacts(facts) {
   if (!facts || typeof facts !== 'object') throw new Error('official facts fixture is missing');
   assertEqual(facts.sourceUrl, OFFICIAL_URL, 'official sourceUrl');
-  assertEqual(facts.retrievedAt, RETRIEVED_AT, 'official retrievedAt');
+  assertEqual(facts.retrievedAt, OFFICIAL_RETRIEVED_AT, 'official retrievedAt');
   if (!/^[a-f0-9]{64}$/.test(facts.officialPageSha256)) {
     throw new Error('official facts fixture is missing the page sha256');
   }
@@ -151,7 +152,7 @@ export function validateOfficialFacts(facts) {
   }
   assertEqual(facts.officialPageSha256, EXPECTED_OFFICIAL_PAGE_SHA256, 'official page sha256');
   assertEqual(facts.officialPageBytes, EXPECTED_OFFICIAL_PAGE_BYTES, 'official page bytes');
-  assertEqual(facts.currency, 'USD', 'currency');
+  assertEqual(facts.currency, 'CNY', 'currency');
   assertEqual(facts.contextWindow, EXPECTED_CONTEXT_WINDOW, 'contextWindow');
   assertEqual(facts.maxOutput, EXPECTED_MAX_OUTPUT, 'maxOutput');
   if (typeof facts.currencyAssumption !== 'string' || facts.currencyAssumption.length === 0) {
@@ -272,12 +273,12 @@ function buildModel(canonicalId, rows, officialModel, provenance) {
     lastUpdated: active.last_updated,
     source: 'deepseek-official+models.dev',
     sourceUrl: OFFICIAL_URL,
-    retrievedAt: RETRIEVED_AT,
+    retrievedAt: provenance.official.retrievedAt,
     sha256: provenance.official.sha256,
   };
 
   const pricing = {
-    currency: 'USD',
+    currency: provenance.currency,
     unit: 'per_1m_tokens',
     baseline,
     timeTiers: [
@@ -297,7 +298,7 @@ function buildModel(canonicalId, rows, officialModel, provenance) {
     ],
     source: 'deepseek-official',
     sourceUrl: OFFICIAL_URL,
-    retrievedAt: RETRIEVED_AT,
+    retrievedAt: provenance.official.retrievedAt,
     sha256: provenance.official.sha256,
   };
 
@@ -342,7 +343,7 @@ export function buildDeepSeekArtifact({
     official: {
       sourceId: 'deepseek-pricing',
       url: OFFICIAL_URL,
-      retrievedAt: RETRIEVED_AT,
+      retrievedAt: facts.retrievedAt,
       sha256: facts.officialPageSha256,
       bytes: facts.officialPageBytes,
     },
@@ -354,6 +355,7 @@ export function buildDeepSeekArtifact({
       bytes: modelsDevBytes,
     },
     peakPolicy: facts.peakPolicy,
+    currency: facts.currency,
   };
 
   const models = [];
@@ -378,7 +380,7 @@ export function buildDeepSeekArtifact({
       name: modelsDev.provider.name,
       official: true,
       api: modelsDev.provider.api,
-      doc: modelsDev.provider.doc,
+      doc: OFFICIAL_URL,
       npm: modelsDev.provider.npm,
       env: modelsDev.provider.env.slice(),
     },
@@ -416,7 +418,7 @@ export function buildDeepSeekArtifact({
         id: 'deepseek-pricing',
         kind: 'official-pricing',
         url: OFFICIAL_URL,
-        retrievedAt: RETRIEVED_AT,
+        retrievedAt: facts.retrievedAt,
         sha256: facts.officialPageSha256,
         bytes: facts.officialPageBytes,
         license:
@@ -546,7 +548,7 @@ export function validateCreatorArtifact(artifact, schema) {
       if (value.sourceUrl !== OFFICIAL_URL) {
         push('/models/' + model.id + '/' + section + '/sourceUrl', 'must point at the official pricing page');
       }
-      if (value.retrievedAt !== RETRIEVED_AT) {
+      if (value.retrievedAt !== OFFICIAL_RETRIEVED_AT) {
         push('/models/' + model.id + '/' + section + '/retrievedAt', 'unexpected retrieval date');
       }
       if (!/^[a-f0-9]{64}$/.test(value.sha256)) {
@@ -890,12 +892,13 @@ function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) 
       );
     }
     const officialPricing = deepSeekOfficialPricing(officialModel, factsBundle.facts);
+    pricing.currency = factsBundle.facts.currency;
     pricing.baseline = officialPricing.baseline;
     pricing.tiers = [];
     pricing.timeTiers = officialPricing.timeTiers;
     pricing.source = 'deepseek-official';
     pricing.sourceUrl = OFFICIAL_URL;
-    pricing.retrievedAt = RETRIEVED_AT;
+    pricing.retrievedAt = factsBundle.facts.retrievedAt;
     pricing.sha256 = factsBundle.facts.officialPageSha256;
     pricing.status = 'official-time-tiers';
     capabilities.contextWindow = factsBundle.facts.contextWindow;
@@ -905,7 +908,7 @@ function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) 
     capabilities.structuredOutput = officialModel.jsonOutput;
     capabilities.source = 'deepseek-official+models.dev';
     capabilities.sourceUrl = OFFICIAL_URL;
-    capabilities.retrievedAt = RETRIEVED_AT;
+    capabilities.retrievedAt = factsBundle.facts.retrievedAt;
     capabilities.sha256 = factsBundle.facts.officialPageSha256;
     version = officialModel.version;
     sources.push('deepseek-pricing');
@@ -952,6 +955,10 @@ const OPENROUTER_OUTPUT_KIND = {
   audio: 'audio',
   rerank: 'systemone',
 };
+
+function normalizeCanonicalId(value) {
+  return String(value).toLowerCase().replace(/[._]+/g, '-');
+}
 
 function openRouterName(record) {
   return String(record.name || '') + ' ' + String(record.id || '').toLowerCase();
@@ -1171,7 +1178,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
         id: 'deepseek-pricing',
         kind: 'official-pricing',
         url: OFFICIAL_URL,
-        retrievedAt: RETRIEVED_AT,
+        retrievedAt: facts.retrievedAt,
         sha256: facts.officialPageSha256,
         bytes: facts.officialPageBytes,
         license: DEEPSEEK_PRICING_LICENSE,
@@ -1190,6 +1197,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       missingCanonicalIdRows: 0,
       malformedCanonicalIdRows: 0,
       deprecatedOnlyGroups: 0,
+      duplicateCanonicalRows: 0,
     };
     const missingOfficialProviders = [];
     let scannedRows = 0;
@@ -1261,12 +1269,28 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       providerOwners.set(chosen.provider, creator.id);
       models.push(built);
     }
-    const seenIds = new Set(models.flatMap((model) => [model.id.toLowerCase(), ...model.aliases.map((alias) => alias.toLowerCase())]));
+    const seenIds = new Set(models.flatMap((model) => [
+      model.id.toLowerCase(),
+      ...model.aliases.map((alias) => alias.toLowerCase()),
+    ]));
+    const seenCanonical = new Set(
+      models
+        .filter((model) => model.canonicalIdSource !== 'openrouter')
+        .map((model) => normalizeCanonicalId(model.canonicalId)),
+    );
     let openRouterAdded = 0;
     for (const rec of openRouterRows) {
       const modelId = rec.id.split('/').slice(1).join('/');
-      if (seenIds.has(modelId.toLowerCase())) continue;
+      const canonicalId = rec.provider + '/' + modelId;
+      const idDuplicate = seenIds.has(modelId.toLowerCase());
+      const canonicalDuplicate = seenCanonical.has(normalizeCanonicalId(canonicalId));
+      if (canonicalDuplicate) {
+        drops.duplicateCanonicalRows += 1;
+        continue;
+      }
+      if (idDuplicate) continue;
       seenIds.add(modelId.toLowerCase());
+      seenCanonical.add(normalizeCanonicalId(canonicalId));
       const built = buildOpenRouterModel({ creator, record: rec, provenance: openRouterProvenance });
       providerOwners.set(rec.provider, creator.id);
       models.push(built);
@@ -1370,6 +1394,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
     missingCanonicalIdRows: 0,
     malformedCanonicalIdRows: 0,
     deprecatedOnlyGroups: 0,
+    duplicateCanonicalRows: 0,
   };
   for (const creator of creators) {
     for (const key of Object.keys(sumDrops)) sumDrops[key] += creator.coverage.dropped[key] || 0;

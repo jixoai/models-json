@@ -445,5 +445,7 @@
   "icons.shapeSquare": "정사각형",
   "icons.shapeSuperellipse": "슈퍼타원",
   "icons.cornerRadius": "모서리 둥글기",
-  "icons.cornerRadiusAria": "모서리 둥글기 조정"
+  "icons.cornerRadiusAria": "모서리 둥글기 조정",
+  "calc.stepsLabel": "단계 수",
+  "calc.runTotal": "{steps}단계 합계"
 }

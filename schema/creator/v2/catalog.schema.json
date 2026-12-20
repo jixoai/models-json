@@ -260,7 +260,8 @@
         "otherCreatorNamespaceRows",
         "missingCanonicalIdRows",
         "malformedCanonicalIdRows",
-        "deprecatedOnlyGroups"
+        "deprecatedOnlyGroups",
+        "duplicateCanonicalRows"
       ],
       "properties": {
         "otherCreatorNamespaceRows": {
@@ -276,6 +277,10 @@
           "minimum": 0
         },
         "deprecatedOnlyGroups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicateCanonicalRows": {
           "type": "integer",
           "minimum": 0
         }
@@ -641,7 +646,7 @@
       ],
       "properties": {
         "currency": {
-          "const": "USD"
+          "enum": ["USD", "CNY"]
         },
         "unit": {
           "const": "per_1m_tokens"

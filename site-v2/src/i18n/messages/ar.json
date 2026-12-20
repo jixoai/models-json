@@ -455,5 +455,7 @@
   "icons.shapeSquare": "مربع",
   "icons.shapeSuperellipse": "قطع ناقص فائق",
   "icons.cornerRadius": "نصف قطر الزوايا",
-  "icons.cornerRadiusAria": "ضبط نصف قطر الزوايا"
+  "icons.cornerRadiusAria": "ضبط نصف قطر الزوايا",
+  "calc.stepsLabel": "الخطوات",
+  "calc.runTotal": "الإجمالي لـ {steps} خطوة"
 }

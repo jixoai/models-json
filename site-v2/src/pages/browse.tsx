@@ -11,6 +11,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { loadSearchIndex } from "@/data/catalog";
 import type { SearchIndexRow } from "@/data/types";
+import { DEFAULT_FX_RATE, toDisplayCurrency } from "@/pricing/pricing";
 import { useI18n } from "@/i18n";
 import { formatCount, formatTokens } from "@/lib/format";
 import { useAsyncData } from "@/lib/use-async-data";
@@ -110,10 +111,15 @@ function modalityKey(row: SearchIndexRow): string {
   return sortedModalities(outputModalities(row)).join("+") || "__unknown";
 }
 
+function priceInUsd(row: SearchIndexRow, value: number | null | undefined): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return toDisplayCurrency(value, row.pricing?.currency || "USD", "USD", DEFAULT_FX_RATE);
+}
+
 function pricedAt(row: SearchIndexRow): number | null {
   if (!row.pricing) return null;
-  const input = row.pricing.input;
-  const output = row.pricing.output;
+  const input = priceInUsd(row, row.pricing.input);
+  const output = priceInUsd(row, row.pricing.output);
   if (input == null && output == null) return null;
   return Math.max(input ?? 0, output ?? 0);
 }
@@ -195,10 +201,16 @@ function sortRows(rows: SearchIndexRow[], sort: SortMode): SearchIndexRow[] {
       return compareNullable(a.contextWindow, b.contextWindow) || byName(a, b);
     }
     if (sort === "input") {
-      return compareNullable(a.pricing?.input, b.pricing?.input) || byName(a, b);
+      return (
+        compareNullable(priceInUsd(a, a.pricing?.input), priceInUsd(b, b.pricing?.input)) ||
+        byName(a, b)
+      );
     }
     if (sort === "output") {
-      return compareNullable(a.pricing?.output, b.pricing?.output) || byName(a, b);
+      return (
+        compareNullable(priceInUsd(a, a.pricing?.output), priceInUsd(b, b.pricing?.output)) ||
+        byName(a, b)
+      );
     }
     if (sort === "newest" || sort === "oldest") {
       const left = a.releaseDate || "";
