@@ -850,6 +850,17 @@ describe("redesigned surfaces", () => {
     expect(screen.getByText(/exchangerate-api.com/)).toBeInTheDocument();
   });
 
+  it("selects DeepSeek Flash as the default model on the bare comparator route", async () => {
+    const { router } = renderApp("/calculator/");
+    await screen.findAllByText("Session total");
+    await waitFor(() =>
+      expect(router.state.location.search).toContain("model=deepseek%2Fdeepseek-flash"),
+    );
+    expect(screen.getByLabelText("Time-of-day pricing")).toHaveTextContent(/off-peak/);
+    const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
+    expect(within(effective).getByText("DeepSeek V4.1 Flash")).toBeInTheDocument();
+  });
+
   it("defaults to the model's native currency, shows symbolic currency options, and edits the FX rate with reset", async () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");

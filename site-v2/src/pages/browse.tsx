@@ -773,7 +773,7 @@ export function BrowsePage() {
                   aria-pressed={active}
                   onClick={() => update("kind", chip.value)}
                   className={
-                    "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors " +
+                    "inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors sm:h-8 " +
                     (active
                       ? "border-brand/50 bg-brand-muted text-foreground"
                       : "border-border/70 bg-background/40 text-muted-foreground hover:bg-muted/60 hover:text-foreground")
@@ -824,7 +824,7 @@ export function BrowsePage() {
                       onClick={() => jumpTo(group.id)}
                       aria-current={active ? "true" : undefined}
                       className={
-                        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors " +
+                        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-xs transition-colors sm:h-8 " +
                         (active
                           ? "bg-brand-muted text-foreground ring-1 ring-brand/40"
                           : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")

@@ -405,7 +405,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
             </CardTitle>
             <CardDescription className="mt-1">{t("model.explorerDesc")}</CardDescription>
           </div>
-          <Button type="button" variant="ghost" size="sm" onClick={reset}>
+          <Button type="button" variant="ghost" size="sm" className="h-9 sm:h-7" onClick={reset}>
             <RotateCcwIcon aria-hidden="true" />
             {t("model.explorerReset")}
           </Button>
@@ -430,7 +430,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       aria-pressed={metric === "step"}
                       onClick={() => setMetric("step")}
                       className={
-                        "h-5 rounded-md px-1.5 text-[0.62rem] font-medium transition-colors " +
+                        "h-8 rounded-md px-2 text-[0.68rem] font-medium transition-colors sm:h-5 sm:px-1.5 sm:text-[0.62rem] " +
                         (metric === "step"
                           ? "bg-card text-foreground shadow-sm"
                           : "text-muted-foreground hover:text-foreground")
@@ -443,7 +443,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       aria-pressed={metric === "session"}
                       onClick={() => setMetric("session")}
                       className={
-                        "h-5 rounded-md px-1.5 text-[0.62rem] font-medium transition-colors " +
+                        "h-8 rounded-md px-2 text-[0.68rem] font-medium transition-colors sm:h-5 sm:px-1.5 sm:text-[0.62rem] " +
                         (metric === "session"
                           ? "bg-card text-foreground shadow-sm"
                           : "text-muted-foreground hover:text-foreground")
@@ -736,7 +736,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     aria-pressed={outputUnit === "k"}
                     onClick={() => setOutputUnit("k")}
                     className={
-                      "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
+                      "h-8 rounded-md px-2.5 text-[0.68rem] font-medium transition-colors sm:h-6 sm:px-2 sm:text-[0.7rem] " +
                       (outputUnit === "k"
                         ? "bg-card text-foreground shadow-sm"
                         : "text-muted-foreground hover:text-foreground")
@@ -749,7 +749,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     aria-pressed={outputUnit === "steps"}
                     onClick={() => setOutputUnit("steps")}
                     className={
-                      "h-6 rounded-md px-2 text-[0.7rem] font-medium transition-colors " +
+                      "h-8 rounded-md px-2.5 text-[0.68rem] font-medium transition-colors sm:h-6 sm:px-2 sm:text-[0.7rem] " +
                       (outputUnit === "steps"
                         ? "bg-card text-foreground shadow-sm"
                         : "text-muted-foreground hover:text-foreground")
@@ -945,7 +945,7 @@ function RangeControl({
         <input
           type="range"
           aria-label={sliderLabel}
-          className="range-input h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="range-input h-9 w-full cursor-pointer appearance-none bg-transparent accent-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-50"
           min={rangeMin}
           max={rangeMax}
           step={rangeStep}

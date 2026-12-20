@@ -252,6 +252,7 @@ export function ModelComparison({
                       type="button"
                       size="icon-xs"
                       variant="ghost"
+                      className="size-9 sm:size-6"
                       title={t("calc.comparePromote", { name: entry.model.displayName })}
                       aria-label={t("calc.comparePromote", { name: entry.model.displayName })}
                       onClick={() => onPromote(entry.model)}
@@ -262,6 +263,7 @@ export function ModelComparison({
                       type="button"
                       size="icon-xs"
                       variant="ghost"
+                      className="size-9 sm:size-6"
                       title={t("calc.compareRemove", { name: entry.model.displayName })}
                       aria-label={t("calc.compareRemove", { name: entry.model.displayName })}
                       onClick={() => onRemove(modelKey(entry.model))}
@@ -301,7 +303,7 @@ export function ModelComparison({
                 type="button"
                 size="sm"
                 variant="outline"
-                className="h-8 rounded-full bg-background/55 px-2.5 text-[0.7rem]"
+                className="h-9 rounded-full bg-background/55 px-2.5 text-[0.7rem] sm:h-8"
                 onClick={() => onAdd(key)}
               >
                 <ModelIdentity model={suggestion} size={20} nameClassName="text-[0.7rem]" />
