@@ -1123,9 +1123,12 @@ function cacheHitConfig(configRaw) {
   if (!configRaw || typeof configRaw !== 'object' || Array.isArray(configRaw)) {
     throw new Error('cache-hit defaults must be a JSON object');
   }
-  if (configRaw.version !== 1) throw new Error('cache-hit defaults version must be 1');
+  if (configRaw.version !== 2) throw new Error('cache-hit defaults version must be 2');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(configRaw.asOf || ''))) {
     throw new Error('cache-hit defaults asOf must be a YYYY-MM-DD date');
+  }
+  if (configRaw.generationAdjustments !== undefined) {
+    throw new Error('cache-hit defaults no longer accept generationAdjustments; use per-creator baselines or modelOverrides');
   }
   const clampPct = (value) => {
     if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100) {
@@ -1138,23 +1141,11 @@ function cacheHitConfig(configRaw) {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
       throw new Error('cache-hit creator ' + creatorId + ' must be an object');
     }
+    if (!['session-measured', 'estimate'].includes(entry.basis)) {
+      throw new Error('cache-hit creator ' + creatorId + ' basis must be session-measured or estimate');
+    }
     creators[creatorId] = { ...entry, pct: clampPct(entry.pct) };
   }
-  const adjustments = Array.isArray(configRaw.generationAdjustments)
-    ? configRaw.generationAdjustments.map((entry) => {
-        if (!entry || typeof entry !== 'object') throw new Error('cache-hit generation adjustment must be an object');
-        if (typeof entry.delta !== 'number' || !Number.isFinite(entry.delta)) {
-          throw new Error('cache-hit generation adjustment delta must be finite');
-        }
-        if (entry.from !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(entry.from))) {
-          throw new Error('cache-hit generation adjustment from must be YYYY-MM-DD');
-        }
-        if (entry.before !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(entry.before))) {
-          throw new Error('cache-hit generation adjustment before must be YYYY-MM-DD');
-        }
-        return { ...entry, delta: entry.delta };
-      })
-    : [];
   const overrides = configRaw.modelOverrides || {};
   if (typeof overrides !== 'object' || Array.isArray(overrides)) {
     throw new Error('cache-hit modelOverrides must be an object');
@@ -1162,8 +1153,7 @@ function cacheHitConfig(configRaw) {
   return {
     asOf: configRaw.asOf,
     creators,
-    defaultCreatorPct: clampPct(configRaw.defaultCreatorPct ?? 60),
-    adjustments,
+    defaultCreatorPct: clampPct(configRaw.defaultCreatorPct ?? 80),
     modelOverrides: overrides,
   };
 }
@@ -1194,23 +1184,7 @@ function avgCacheHitRatePctFor(model, cacheConfig) {
   }
   const creatorEntry = cacheConfig.creators[model.creator] ?? null;
   const base = creatorEntry ? creatorEntry.pct : cacheConfig.defaultCreatorPct;
-  const releaseDate = typeof model.capabilities?.releaseDate === 'string'
-    ? model.capabilities.releaseDate.slice(0, 10)
-    : null;
-  let delta = 0;
-  if (releaseDate) {
-    for (const adjustment of cacheConfig.adjustments) {
-      if (adjustment.from !== undefined && releaseDate >= adjustment.from) {
-        delta = adjustment.delta;
-        break;
-      }
-      if (adjustment.before !== undefined && releaseDate < adjustment.before) {
-        delta = adjustment.delta;
-        break;
-      }
-    }
-  }
-  return Math.round(Math.max(0, Math.min(100, base + delta)) * 10) / 10;
+  return Math.round(Math.max(0, Math.min(100, base)) * 10) / 10;
 }
 
 /**

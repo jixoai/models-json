@@ -319,12 +319,18 @@ export function EffectivePricesCarousel({
                 {t("calc.modelDefaultHit", { rate: String(Number(modelDefaultHit.toFixed(1))) })}
               </button>
             ) : (
-              <span className="text-[0.62rem] text-muted-foreground">
+              <span
+                className="text-[0.62rem] text-muted-foreground"
+                title={t("calc.cacheHitEstimateNote")}
+              >
                 {t("calc.modelDefaultHit", { rate: String(Number(modelDefaultHit.toFixed(1))) })}
               </span>
             )}
           </div>
         </div>
+        <p className="-mt-1 text-[0.6rem] leading-relaxed text-muted-foreground">
+          {t("calc.cacheHitEstimateNote")}
+        </p>
         <div className="grid grid-cols-2 gap-2 text-sm">
           {[
             [t("calc.inputCost"), formatCurrency(activeInputCost, currency)],

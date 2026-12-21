@@ -717,9 +717,9 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                   type="button"
                   className="rounded-md border border-border/60 bg-background/40 px-1.5 py-0.5 text-[0.62rem] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
                   onClick={() => setHitRateDraft(String(Number(defaultHitRatePct.toFixed(1))))}
-                  title={t("calc.resetHitRate")}
+                  title={t("calc.cacheHitEstimateNote")}
                 >
-                  {t("calc.modelDefaultHit", { rate: percent(defaultHitRatePct) })}
+                  {t("calc.modelDefaultHit", { rate: String(Number(defaultHitRatePct.toFixed(1))) })}
                 </button>
               }
               display={
@@ -734,6 +734,9 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               rangeStep={0.1}
               onRangeChange={(value) => setHitRateDraft(String(Math.round(value * 10) / 10))}
             />
+            <p className="-mt-3 text-[0.65rem] leading-relaxed text-muted-foreground">
+              {t("calc.cacheHitEstimateNote")}
+            </p>
 
             <RangeControl
               id="explorer-output"

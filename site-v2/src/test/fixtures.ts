@@ -67,7 +67,7 @@ export const testModels: CatalogModelDetail[] = [
     id: "deepseek-flash",
     displayName: "DeepSeek V4.1 Flash",
     family: "deepseek-flash",
-    avgCacheHitRatePct: 90.7,
+    avgCacheHitRatePct: 99,
     kind: "llm",
     subcategories: ["chat", "reasoning"],
     capabilities: {
@@ -120,7 +120,7 @@ export const testModels: CatalogModelDetail[] = [
     id: "MiniMax-M3",
     displayName: "MiniMax-M3",
     family: "minimax-m",
-    avgCacheHitRatePct: 70,
+    avgCacheHitRatePct: 80,
     kind: "llm",
     subcategories: ["chat", "reasoning"],
     capabilities: {

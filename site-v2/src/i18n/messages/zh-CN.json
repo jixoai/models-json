@@ -460,7 +460,7 @@
   "calc.fxRateLabel": "{from} → {to} 汇率",
   "calc.fxReset": "重置汇率",
   "calc.resetHitRate": "恢复模型默认值",
-  "calc.modelDefaultHit": "模型默认：{rate}%",
+  "calc.modelDefaultHit": "模型默认：{rate}%（会话估算）",
   "calc.cacheHitRate": "缓存命中率 %",
   "calc.carouselPrev": "上一个模型",
   "calc.carouselNext": "下一个模型",
@@ -469,5 +469,6 @@
   "calc.hitRateForModel": "{name} 的缓存命中率（%）",
   "calc.setCurrentModel": "设为当前模型",
   "calc.cardPriceTiers": "卡片内价格选项",
-  "calc.avgCacheHitRate": "平均缓存命中率（%）"
+  "calc.avgCacheHitRate": "平均缓存命中率（%）",
+  "calc.cacheHitEstimateNote": "会话估算值，仅供比价，非 SLA；可按实际负载修改。"
 }

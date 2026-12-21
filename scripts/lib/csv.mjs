@@ -45,7 +45,7 @@ export const COLUMNS = [
     type: 'number',
     required: false,
     nullable: true,
-    description: 'Optional estimated typical prompt-cache hit rate (percent) for LLM rows with a published cache-read price; curated comparison default, not a provider SLA.',
+    description: 'Optional estimated typical session prompt-cache hit rate (percent) for LLM rows with a published cache-read price; curated comparison default, not a provider SLA.',
   },
   {
     name: 'kind',

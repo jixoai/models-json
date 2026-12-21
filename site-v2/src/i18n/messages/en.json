@@ -462,7 +462,7 @@
   "calc.fxRateLabel": "{from} → {to} rate",
   "calc.fxReset": "Reset exchange rate",
   "calc.resetHitRate": "Reset to model default",
-  "calc.modelDefaultHit": "Model default: {rate}%",
+  "calc.modelDefaultHit": "Model default: {rate}% (session estimate)",
   "calc.cacheHitRate": "Cache hit rate %",
   "calc.carouselPrev": "Previous model",
   "calc.carouselNext": "Next model",
@@ -471,5 +471,6 @@
   "calc.hitRateForModel": "Cache hit rate for {name} (%)",
   "calc.setCurrentModel": "Set as current model",
   "calc.cardPriceTiers": "Price tiers in this card",
-  "calc.avgCacheHitRate": "Typical cache hit rate (%)"
+  "calc.avgCacheHitRate": "Typical cache hit rate (%)",
+  "calc.cacheHitEstimateNote": "Session estimate for comparison, not an SLA. Edit for your workload."
 }

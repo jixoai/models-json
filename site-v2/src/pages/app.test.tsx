@@ -260,13 +260,13 @@ describe("site routes", () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
     await screen.findAllByText("Session total");
-    expect((await screen.findAllByText("¥1.345")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.946")).length).toBeGreaterThan(0);
 
     await user.click(screen.getByLabelText("Time-of-day pricing"));
     const peakOption = await screen.findByRole("option", { name: /Peak/ });
     await user.click(peakOption);
 
-    expect((await screen.findAllByText("¥2.689")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥1.892")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("tt=peak"));
   });
 
@@ -453,9 +453,9 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
     expect((await screen.findAllByText("Session total")).length).toBeGreaterThan(0);
-    expect((await screen.findAllByText("¥1.345")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.946")).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Per step" }));
-    expect((await screen.findAllByText("¥0.0382")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.0220")).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Single-step cost curve/ })).toBeInTheDocument();
     const library = openCalculatorLibrary();
     expect(await screen.findByText("Selected: deepseek/deepseek-flash")).toBeInTheDocument();
@@ -649,25 +649,25 @@ describe("redesigned surfaces", () => {
     const panel = explorer as HTMLElement;
     expect(within(panel).getByText("Interactive price explorer")).toBeInTheDocument();
     expect(within(panel).getByRole("img", { name: /Cumulative cost from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
-    expect(within(panel).getAllByText("¥0.140").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.131").length).toBeGreaterThan(0);
     const contextInput = within(panel).getByLabelText("Context (K tokens)");
     expect(contextInput).toHaveValue(32);
 
     fireEvent.change(within(panel).getByLabelText("Adjust Context (K tokens)"), { target: { value: "64" } });
     expect(contextInput).toHaveValue(64);
-    expect(within(panel).getAllByText("¥0.309").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.270").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByLabelText("Time-of-day pricing"));
     await user.click(await screen.findByRole("option", { name: /Peak/ }));
-    expect(within(panel).getAllByText("¥0.619").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.541").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByRole("button", { name: "Reset" }));
     expect(contextInput).toHaveValue(32);
-    expect(within(panel).getAllByText("¥0.140").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.131").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByRole("button", { name: "Per step" }));
     expect(within(panel).getByRole("img", { name: /Single-step cost curve from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
-    expect(within(panel).getAllByText("¥0.0196").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.0170").length).toBeGreaterThan(0);
 
     const output = within(panel).getByLabelText("Output per step");
     expect(output).toHaveValue(4);
@@ -713,9 +713,9 @@ describe("redesigned surfaces", () => {
     expect(output).toHaveValue(250);
     fireEvent.change(output, { target: { value: "100" } });
     expect(output).toHaveValue(100);
-    expect((await screen.findAllByText("¥1.011")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.857")).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Per step" }));
-    expect((await screen.findAllByText("¥0.0622")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.0460")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("unit=steps"));
   });
 
@@ -823,7 +823,7 @@ describe("redesigned surfaces", () => {
     );
     await screen.findAllByText("Session total");
     const deepseekHit = screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" });
-    expect(deepseekHit).toHaveValue(90.7);
+    expect(deepseekHit).toHaveValue(99);
     fireEvent.change(deepseekHit, { target: { value: "99.1" } });
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "442" } });
     await user.click(screen.getByRole("button", { name: "Steps / 1M out" }));
@@ -839,9 +839,9 @@ describe("redesigned surfaces", () => {
     expect(screen.getByLabelText("Output per step")).toHaveValue(410);
     // The newly current model gets its own catalog average, not DeepSeek's override.
     const minimaxHit = screen.getByRole("spinbutton", { name: "Cache hit rate for MiniMax-M3 (%)" });
-    expect(minimaxHit).toHaveValue(70);
+    expect(minimaxHit).toHaveValue(80);
     const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
-    expect(within(effective).getByText("70%")).toBeInTheDocument();
+    expect(within(effective).getByText("80%")).toBeInTheDocument();
     // Switching back restores DeepSeek's per-model override.
     const activeComparison = screen.getByRole("region", { name: "Model comparison" });
     await waitFor(() => {
@@ -904,25 +904,25 @@ describe("redesigned surfaces", () => {
     const rate = screen.getByLabelText("USD → CNY rate");
     expect(rate).toHaveValue(6.713517);
     expect(screen.getByText(/Daily reference rates 2026-12-20/)).toBeInTheDocument();
-    expect((await screen.findAllByText("¥1.345")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.946")).length).toBeGreaterThan(0);
 
     await user.click(screen.getByLabelText("Display currency"));
     await user.click(await screen.findByRole("option", { name: "$ USD" }));
-    expect((await screen.findAllByText("$0.200")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.141")).length).toBeGreaterThan(0);
     const pairRate = screen.getByLabelText("CNY → USD rate");
     expect(pairRate).toHaveValue(0.1489532238);
     fireEvent.change(pairRate, { target: { value: "0.15" } });
-    expect((await screen.findAllByText("$0.202")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.142")).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "Reset exchange rate" })).toBeInTheDocument();
     await waitFor(() => expect(router.state.location.search).toContain("fx=0.15"));
 
     await user.click(screen.getByRole("button", { name: "Reset exchange rate" }));
-    expect((await screen.findAllByText("$0.200")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.141")).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("CNY → USD rate")).toHaveValue(0.1489532238);
 
     await user.click(screen.getByLabelText("Display currency"));
     await user.click(await screen.findByRole("option", { name: "€ EUR" }));
-    expect((await screen.findAllByText("€0.187")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("€0.132")).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Display currency")).toHaveTextContent("€ EUR");
     expect(screen.getByLabelText("CNY → EUR rate")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Reset exchange rate" })).not.toBeInTheDocument();
@@ -941,7 +941,7 @@ describe("redesigned surfaces", () => {
     await user.click(within(card).getByRole("button", { name: "Next model" }));
     expect(within(card).getAllByText("MiniMax-M3").length).toBeGreaterThan(0);
     expect(within(card).getByText("2/2")).toBeInTheDocument();
-    expect(within(card).getByRole("spinbutton", { name: "Cache hit rate for MiniMax-M3 (%)" })).toHaveValue(70);
+    expect(within(card).getByRole("spinbutton", { name: "Cache hit rate for MiniMax-M3 (%)" })).toHaveValue(80);
     // Card time-tier toggle switches the active model's tier.
     await user.click(within(card).getByRole("tab", { name: /DeepSeek V4.1 Flash/ }));
     const peakToggle = within(card).getByRole("button", { name: /Peak/ });
@@ -950,21 +950,21 @@ describe("redesigned surfaces", () => {
     expect(within(card).getByRole("button", { name: /Peak/ })).toHaveAttribute("aria-pressed", "true");
     // Card-level hit rate is independent per model and resets to model default.
     const hit = within(card).getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" });
-    expect(hit).toHaveValue(90.7);
+    expect(hit).toHaveValue(99);
     fireEvent.change(hit, { target: { value: "75" } });
     expect(within(card).getByText("75%")).toBeInTheDocument();
     expect(hit).toHaveValue(75);
     await user.click(within(card).getByRole("button", { name: "Reset to model default" }));
-    expect(hit).toHaveValue(90.7);
+    expect(hit).toHaveValue(99);
   });
 
   it("uses each model's avgCacheHitRatePct as its default cache hit rate", async () => {
     renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
     await screen.findAllByText("Session total");
-    expect(screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" })).toHaveValue(90.7);
+    expect(screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" })).toHaveValue(99);
     const comparison = screen.getByRole("region", { name: "Model comparison" });
     const minimaxRow = within(comparison).getByText("MiniMax-M3").closest("li") as HTMLElement;
-    expect(within(minimaxRow).getAllByText("70%").length).toBeGreaterThan(0);
+    expect(within(minimaxRow).getAllByText("80%").length).toBeGreaterThan(0);
     expect(within(minimaxRow).getByText("Cache hit rate %")).toBeInTheDocument();
   });
 

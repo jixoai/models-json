@@ -281,7 +281,7 @@ Column order (35 columns; also emitted in `dist/models.csv.columns.json` with
 | 4 | `family` | string / empty | Empty when null |
 | 5 | `kind` | string | One of the seven Keel kinds |
 | 6 | `subcategories` | JSON array | First-class subcategory tokens |
-| 7 | `avgCacheHitRatePct` | number / empty | Optional estimated typical cache hit rate (%) for LLM rows with a published cache-read price (curated default, not a provider SLA) |
+| 7 | `avgCacheHitRatePct` | number / empty | Optional estimated typical session cache hit rate (%) for LLM rows with a published cache-read price (curated comparison default, not a provider SLA) |
 | 8 | `capabilities.modalities.input` | JSON array | Input modalities |
 | 9 | `capabilities.modalities.output` | JSON array | Output modalities |
 | 10 | `capabilities.contextWindow` | integer / empty | Nullable |
@@ -870,13 +870,15 @@ The dedicated `/calculator/` page implements the Owner attachment
   DeepSeek model), falling back to the first featured row; a saved custom model
   still takes precedence as in v1.
 - Cache hit rate: each LLM row with a published cache-read price may carry
-  optional `avgCacheHitRatePct` (0–100), curated per creator/generation in
-  `config/cache-hit-defaults.json` and embedded in `dist/models.json`,
-  detail/search payloads and the `avgCacheHitRatePct` CSV column. Measured
-  baselines come from Requesty's November 2026 production gateway report
-  (DeepSeek 85.68%, Anthropic 80.41%, OpenAI 76.06%, Mistral 77.93%, Vertex
-  Gemini 45.21%; CC BY 4.0) with small generation adjustments and conservative
-  estimates for other creators; rows without a cache-read price get no default.
+  optional `avgCacheHitRatePct` (0–100), curated per creator in
+  `config/cache-hit-defaults.json` (version 2) and embedded in `dist/models.json`,
+  detail/search payloads and the `avgCacheHitRatePct` CSV column. Baselines are
+  session-level estimates for multi-turn coding-agent/chat workloads: where
+  public session telemetry exists, values are anchored to measured production
+  sessions (OpenAI 96%, DeepSeek 99%, Anthropic 98%, MiniMax 80%, plus Qwen,
+  Moonshot, Gemini and other mechanism-based estimates); they are comparison
+  defaults, not provider SLAs and not gateway-wide traffic averages. Rows
+  without a cache-read price get no default.
   The comparator and detail explorer initialize each model independently from
   this value (falling back to 98% when absent); editing a model's hit rate
   stores a per-model override in the session and the effective prices carousel

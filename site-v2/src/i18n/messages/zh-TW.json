@@ -460,7 +460,7 @@
   "calc.fxRateLabel": "{from} → {to} 匯率",
   "calc.fxReset": "重設匯率",
   "calc.resetHitRate": "恢復模型預設值",
-  "calc.modelDefaultHit": "模型預設：{rate}%",
+  "calc.modelDefaultHit": "模型預設：{rate}%（工作階段估算）",
   "calc.cacheHitRate": "快取命中率 %",
   "calc.carouselPrev": "上一個模型",
   "calc.carouselNext": "下一個模型",
@@ -469,5 +469,6 @@
   "calc.hitRateForModel": "{name} 的快取命中率（%）",
   "calc.setCurrentModel": "設為目前模型",
   "calc.cardPriceTiers": "卡片內價格選項",
-  "calc.avgCacheHitRate": "平均快取命中率（%）"
+  "calc.avgCacheHitRate": "平均快取命中率（%）",
+  "calc.cacheHitEstimateNote": "工作階段估算值，僅供比價，非 SLA；可依實際負載修改。"
 }

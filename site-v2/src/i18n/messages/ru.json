@@ -466,7 +466,7 @@
   "calc.fxRateLabel": "Курс {from} → {to}",
   "calc.fxReset": "Сбросить курс",
   "calc.resetHitRate": "Сбросить к значению модели",
-  "calc.modelDefaultHit": "Значение модели: {rate}%",
+  "calc.modelDefaultHit": "Значение модели: {rate}% (оценка сеанса)",
   "calc.cacheHitRate": "Доля кэша %",
   "calc.carouselPrev": "Предыдущая модель",
   "calc.carouselNext": "Следующая модель",
@@ -475,5 +475,6 @@
   "calc.hitRateForModel": "Доля кэша для {name} (%)",
   "calc.setCurrentModel": "Сделать текущей моделью",
   "calc.cardPriceTiers": "Варианты цен в карточке",
-  "calc.avgCacheHitRate": "Средняя доля кэша (%)"
+  "calc.avgCacheHitRate": "Средняя доля кэша (%)",
+  "calc.cacheHitEstimateNote": "Оценка сеанса для сравнения, не SLA. Можно изменить под свою нагрузку."
 }

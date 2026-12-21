@@ -1690,11 +1690,13 @@ V4.1 Flash when it is featured (or the first featured DeepSeek model), falling
 back to the first featured row; saved custom models still take precedence.
 Cache-hit defaults and effective-prices carousel (2026-12-21): optional
 `avgCacheHitRatePct` (0–100) is curated in `config/cache-hit-defaults.json`
-(measured provider baselines from Requesty Nov 2026 production telemetry plus
-conservative generation-adjusted estimates) and populated only for LLM rows
-with a cache-read price (210 of 292 LLM rows in the 2026-12-18 snapshot; e.g.
-DeepSeek Flash 90.7%, MiniMax-M3 70%). Both kernels default `hitRatePct` to the
-model's value (98% fallback when absent). The comparator's Effective prices
+(version 2: session-level estimates for multi-turn coding-agent/chat workloads,
+anchored to public session telemetry where available—OpenAI 96%, DeepSeek 99%,
+Anthropic 98%, MiniMax 80%—plus mechanism-based creator estimates) and populated
+only for LLM rows with a cache-read price (210 of 292 LLM rows in the 2026-12-18
+snapshot; e.g. DeepSeek Flash 99%, MiniMax-M3 80%). Both kernels default
+`hitRatePct` to the model's value (98% fallback when absent); the UI labels it
+as an editable session estimate, not a provider SLA. The comparator's Effective prices
 card is a carousel over the current + compared models with previous/next and
 model tabs, plus in-card time-of-day tier toggles (active model tier updates the
 share URL; peer slides keep local tiers and can be promoted). Cache hit rate is

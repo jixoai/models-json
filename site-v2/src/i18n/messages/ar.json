@@ -470,7 +470,7 @@
   "calc.fxRateLabel": "سعر {from} → {to}",
   "calc.fxReset": "إعادة تعيين سعر الصرف",
   "calc.resetHitRate": "إعادة التعيين إلى افتراضي النموذج",
-  "calc.modelDefaultHit": "افتراضي النموذج: {rate}%",
+  "calc.modelDefaultHit": "افتراضي النموذج: {rate}% (تقدير الجلسة)",
   "calc.cacheHitRate": "نسبة إصابة الذاكرة المؤقتة %",
   "calc.carouselPrev": "النموذج السابق",
   "calc.carouselNext": "النموذج التالي",
@@ -479,5 +479,6 @@
   "calc.hitRateForModel": "نسبة إصابة ذاكرة التخزين المؤقت لـ {name} (%)",
   "calc.setCurrentModel": "تعيين كنموذج حالي",
   "calc.cardPriceTiers": "خيارات الأسعار في البطاقة",
-  "calc.avgCacheHitRate": "متوسط نسبة إصابة الذاكرة المؤقتة (%)"
+  "calc.avgCacheHitRate": "متوسط نسبة إصابة الذاكرة المؤقتة (%)",
+  "calc.cacheHitEstimateNote": "تقدير جلسة للمقارنة وليس اتفاقية مستوى خدمة. يمكن تعديله حسب حملك."
 }
