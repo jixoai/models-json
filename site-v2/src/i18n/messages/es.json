@@ -462,5 +462,16 @@
   "calc.auto": "Automático",
   "calc.sessionSpan": "Contexto {start} → {end} · prom. {avg}",
   "calc.fxRateLabel": "Tasa {from} → {to}",
-  "calc.fxReset": "Restablecer tipo de cambio"
+  "calc.fxReset": "Restablecer tipo de cambio",
+  "calc.resetHitRate": "Restablecer valor predeterminado del modelo",
+  "calc.modelDefaultHit": "Predeterminado del modelo: {rate}%",
+  "calc.cacheHitRate": "Tasa de caché %",
+  "calc.carouselPrev": "Modelo anterior",
+  "calc.carouselNext": "Modelo siguiente",
+  "calc.carouselModels": "Modelos en la tarjeta de precios efectivos",
+  "calc.showModelPrices": "Mostrar precios efectivos de {name}",
+  "calc.hitRateForModel": "Tasa de caché de {name} (%)",
+  "calc.setCurrentModel": "Establecer como modelo actual",
+  "calc.cardPriceTiers": "Opciones de precio en la tarjeta",
+  "calc.avgCacheHitRate": "Tasa de caché típica (%)"
 }

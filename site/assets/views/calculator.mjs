@@ -101,6 +101,26 @@ function formatPairRate(value) {
   return String(Number(Number(value).toPrecision(10)));
 }
 
+function defaultHitRatePct(model) {
+  return typeof model?.avgCacheHitRatePct === 'number' && Number.isFinite(model.avgCacheHitRatePct)
+    ? Math.max(0, Math.min(100, model.avgCacheHitRatePct))
+    : 98;
+}
+
+function hitRateForModel(model, state) {
+  const override = state.hitOverrides.get(model.key);
+  if (override !== undefined) return Math.max(0, Math.min(100, override));
+  return defaultHitRatePct(model);
+}
+
+function resolvedTimeTierId(model, shared) {
+  const tiers = model?.timeTiers || [];
+  if (!tiers.length) return undefined;
+  return tiers.some((tier) => tier.id === shared.timeTierId)
+    ? shared.timeTierId
+    : (tiers.find((tier) => tier.default) || tiers[0]).id;
+}
+
 function sharedPair(model, shared) {
   return fxPairFor(model?.currency || 'USD', shared.displayCurrency);
 }
@@ -182,12 +202,17 @@ function warningMessages(result, model) {
 
 function appliedTierLabel(result) {
   const tier = result.prices.appliedTier;
-  if (!tier) return 'Baseline';
-  if (tier.kind === 'catalog-tier') return '≥ ' + formatTokens(tier.minContextTokens) + ' tokens tier';
-  if (tier.kind === 'multiplier') {
-    return '> ' + formatTokens(tier.minContextTokens) + ' tokens · ×' + tier.inputMultiplier + ' input / ×' + tier.outputMultiplier + ' output';
-  }
-  return 'Baseline';
+  const timeTier = result.prices.appliedTimeTier;
+  const timeLabel = timeTier
+    ? timeTier.id + (timeTier.multiplier && timeTier.multiplier !== 1 ? ' ×' + timeTier.multiplier : '')
+    : '';
+  if (!tier) return timeLabel || 'Baseline';
+  let base;
+  if (tier.kind === 'catalog-tier') base = '≥ ' + formatTokens(tier.minContextTokens) + ' tokens tier';
+  else if (tier.kind === 'multiplier') {
+    base = '> ' + formatTokens(tier.minContextTokens) + ' tokens · ×' + tier.inputMultiplier + ' input / ×' + tier.outputMultiplier + ' output';
+  } else base = 'Baseline';
+  return timeLabel ? timeLabel + ' · ' + base : base;
 }
 
 function chartSvg(result, model, shared, activeTotal, calcOptions, displayContextK) {
@@ -200,6 +225,7 @@ function chartSvg(result, model, shared, activeTotal, calcOptions, displayContex
     displayCurrency: result.displayCurrency,
     mode: result.mode,
     rates: calcOptions?.rates,
+    timeTierId: calcOptions?.timeTierId,
     startContextK: calcOptions?.startContextK,
   };
   const points = isSession
@@ -282,10 +308,12 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     shared: {
       contextK: 200,
       hitRatePct: 98,
+      hitRateIsOverride: false,
       outPerTurnK: 4,
       displayCurrency: 'USD',
       metric: 'session',
     },
+    hitOverrides: new Map(),
     mode: 'base',
     picker: { results: [], active: -1, visible: false },
     importedCatalog: [],
@@ -378,9 +406,14 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
   const requestedStart = params.has('start') ? numberOrNull(params.get('start')) : null;
   const requestedSteps = params.has('steps') ? numberOrNull(params.get('steps')) : null;
   const requestedFx = params.has('fx') ? numberOrNull(params.get('fx')) : null;
+  const initialDefaultHit = defaultHitRatePct(initial);
+  const requestedHit = params.has('hit')
+    ? Math.max(0, Math.min(100, numberOr(params.get('hit'), initialDefaultHit)))
+    : null;
   state.shared = {
     contextK: requestedContext ?? defaultContextK(initial),
-    hitRatePct: Math.max(0, Math.min(100, numberOr(params.get('hit'), 98))),
+    hitRatePct: requestedHit ?? initialDefaultHit,
+    hitRateIsOverride: requestedHit !== null && Math.abs(requestedHit - initialDefaultHit) > 1e-9,
     outPerTurnK: Math.max(0, numberOr(params.get('out'), 4)),
     displayCurrency: DISPLAY_CURRENCIES.includes(requestedCurrency)
       ? requestedCurrency
@@ -388,10 +421,12 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         ? initial.currency
         : 'USD',
     metric: params.get('metric') === 'step' ? 'step' : 'session',
+    timeTierId: params.get('tt') || null,
     startContextK: requestedStart,
     steps: requestedSteps,
     customFx: requestedFx && requestedFx > 0 ? requestedFx : null,
   };
+  if (requestedHit !== null) state.hitOverrides.set(initial.key, requestedHit);
 
   renderPage();
   if (!isCurrent()) return;
@@ -472,8 +507,13 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
                 <label class="field">Run steps (optional)
                   <input id="shared-steps" type="number" min="0" step="1" placeholder="Auto" value="${escapeHtml(state.shared.steps ?? '')}">
                 </label>
-                <label class="field">Cache hit rate (%)
-                  <input id="shared-hit" type="number" min="0" max="100" step="0.1" value="${escapeHtml(state.shared.hitRatePct)}">
+                ${state.active?.timeTiers?.length ? `<label class="field">Time-of-day pricing
+                  <select id="shared-time-tier">
+                    ${state.active.timeTiers.map((tier) => `<option value="${escapeHtml(tier.id)}" ${resolvedTimeTierId(state.active, state.shared) === tier.id ? 'selected' : ''}>${escapeHtml(tier.id + (tier.multiplier && tier.multiplier !== 1 ? ' ×' + tier.multiplier : '') + (tier.default ? ' (default)' : ''))}</option>`).join('')}
+                  </select>
+                </label>` : ''}
+                <label class="field">Cache hit rate (%) · model default ${escapeHtml(String(Number(defaultHitRatePct(state.active).toFixed(1))))}%
+                  <input id="shared-hit" type="number" min="0" max="100" step="0.1" value="${escapeHtml(String(Number(state.shared.hitRatePct.toFixed(1))))}" placeholder="${escapeHtml(String(Number(defaultHitRatePct(state.active).toFixed(1))))}">
                 </label>
                 <label class="field">Output per step (K)
                   <input id="shared-out" type="number" min="0" step="0.5" value="${escapeHtml(state.shared.outPerTurnK)}">
@@ -778,6 +818,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       outPerTurnK: state.shared.outPerTurnK,
       displayCurrency: state.shared.displayCurrency,
       mode: state.mode,
+      timeTierId: resolvedTimeTierId(state.active, state.shared),
       rates: sharedRates(state.active, state.shared),
       ...(state.shared.startContextK !== null && state.shared.startContextK !== undefined
         ? { startContextK: state.shared.startContextK }
@@ -849,12 +890,13 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     const snapshotRate = rateBetween(pair.from, pair.to, FX_RATES);
     const query = {
       ctx: state.shared.contextK,
-      hit: state.shared.hitRatePct,
       out: state.shared.outPerTurnK,
       cur: state.shared.displayCurrency,
       mode: state.mode,
     };
     if (state.shared.metric === 'step') query.metric = 'step';
+    if (state.shared.timeTierId) query.tt = state.shared.timeTierId;
+    if (state.shared.hitRateIsOverride) query.hit = Number(state.shared.hitRatePct.toFixed(4));
     if (state.shared.startContextK > 0) query.start = state.shared.startContextK;
     if (state.shared.steps > 0) query.steps = state.shared.steps;
     if (state.shared.customFx > 0 && Math.abs(state.shared.customFx - snapshotRate) > 1e-9) {
@@ -884,6 +926,11 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     state.urlTimer = setTimeout(syncUrl, 200);
   }
 
+  function syncActiveHit(model) {
+    state.shared.hitRatePct = hitRateForModel(model, state);
+    state.shared.hitRateIsOverride = state.hitOverrides.has(model.key);
+  }
+
   function setActive(model, type) {
     if (!model) return;
     if (state.activeType === 'custom' && state.active && state.persistTimer) {
@@ -900,6 +947,7 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     state.mode = defaultMode(model);
     const max = maxContextK(model);
     if (max !== null && state.shared.contextK > max) state.shared.contextK = max;
+    syncActiveHit(model);
     renderSelected();
     renderEditor();
     renderCustomList();
@@ -918,12 +966,14 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
     const steps = root.querySelector('#shared-steps');
     const hit = root.querySelector('#shared-hit');
     const out = root.querySelector('#shared-out');
+    const timeTier = root.querySelector('#shared-time-tier');
+    if (timeTier && state.active) timeTier.value = resolvedTimeTierId(state.active, state.shared) || '';
     if (metric) metric.value = state.shared.metric;
     if (currency) currency.value = state.shared.displayCurrency;
     if (context) context.value = state.shared.contextK;
     if (start) start.value = state.shared.startContextK ?? '';
     if (steps) steps.value = state.shared.steps ?? '';
-    if (hit) hit.value = state.shared.hitRatePct;
+    if (hit) hit.value = String(Number((state.shared.hitRatePct ?? defaultHitRatePct(state.active)).toFixed(1)));
     if (out) out.value = state.shared.outPerTurnK;
     const pair = sharedPair(state.active, state.shared);
     const snapshotRate = rateBetween(pair.from, pair.to, FX_RATES);
@@ -1005,6 +1055,9 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
       displayName: state.active.displayName + ' (custom)',
       provider: state.active.provider,
       currency: state.active.currency,
+      ...(typeof state.active.avgCacheHitRatePct === 'number'
+        ? { avgCacheHitRatePct: state.active.avgCacheHitRatePct }
+        : {}),
       input: state.active.input,
       output: state.active.output,
       cacheRead: state.active.cacheRead,
@@ -1179,10 +1232,21 @@ export async function renderCalculator({ root, route, meta, navigate, isCurrent 
         syncUrlSoon();
       });
     }
+    const timeTier = root.querySelector('#shared-time-tier');
+    if (timeTier) {
+      timeTier.addEventListener('change', () => {
+        state.shared.timeTierId = timeTier.value;
+        updateResults();
+        syncUrlSoon();
+      });
+    }
     const hit = root.querySelector('#shared-hit');
     if (hit) {
       hit.addEventListener('input', () => {
-        state.shared.hitRatePct = Math.max(0, Math.min(100, numberOr(hit.value, 0)));
+        const next = Math.max(0, Math.min(100, numberOr(hit.value, 0)));
+        state.shared.hitRatePct = next;
+        state.shared.hitRateIsOverride = true;
+        if (state.active) state.hitOverrides.set(state.active.key, next);
         updateResults();
         syncUrlSoon();
       });

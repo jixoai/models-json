@@ -655,3 +655,20 @@ describe("comparator default model", () => {
     expect(defaultCalculatorModelKey(undefined)).toBe("");
   });
 });
+
+describe("avgCacheHitRatePct contract", () => {
+  it("keeps the optional average cache hit rate through export, import and cfg round-trips", () => {
+    const model = makeModel({
+      id: "cache-roundtrip",
+      displayName: "Cache roundtrip",
+      avgCacheHitRatePct: 72.5,
+    });
+    expect(customModelToExport(model).avgCacheHitRatePct).toBe(72.5);
+    const decoded = decodeShareConfig(encodeShareConfig(model));
+    expect(decoded.model?.avgCacheHitRatePct).toBe(72.5);
+    const imported = importJsonText(JSON.stringify(customModelToExport(model))).imported[0];
+    expect(imported.avgCacheHitRatePct).toBe(72.5);
+    const plain = makeModel({ id: "without-cache-meta", displayName: "No meta" });
+    expect(Object.prototype.hasOwnProperty.call(customModelToExport(plain), "avgCacheHitRatePct")).toBe(false);
+  });
+});

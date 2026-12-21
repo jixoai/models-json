@@ -40,6 +40,14 @@ export const COLUMNS = [
     description: 'Model family, or empty when upstream publishes none.',
   },
   {
+    name: 'avgCacheHitRatePct',
+    sourcePath: 'avgCacheHitRatePct',
+    type: 'number',
+    required: false,
+    nullable: true,
+    description: 'Optional estimated typical prompt-cache hit rate (percent) for LLM rows with a published cache-read price; curated comparison default, not a provider SLA.',
+  },
+  {
     name: 'kind',
     sourcePath: 'kind',
     type: 'string',

@@ -64,6 +64,9 @@ function projectModel(model) {
     id: model.id,
     displayName: model.displayName,
     family: model.family ?? null,
+    ...(typeof model.avgCacheHitRatePct === 'number'
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
     kind: model.kind,
     subcategories: model.subcategories || [],
     capabilities,

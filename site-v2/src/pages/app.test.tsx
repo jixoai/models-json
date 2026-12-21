@@ -260,13 +260,13 @@ describe("site routes", () => {
     const user = userEvent.setup();
     const { router } = renderApp("/calculator/?model=deepseek/deepseek-flash");
     await screen.findAllByText("Session total");
-    expect((await screen.findAllByText("¥0.994")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥1.345")).length).toBeGreaterThan(0);
 
     await user.click(screen.getByLabelText("Time-of-day pricing"));
     const peakOption = await screen.findByRole("option", { name: /Peak/ });
     await user.click(peakOption);
 
-    expect((await screen.findAllByText("¥1.988")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥2.689")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("tt=peak"));
   });
 
@@ -453,9 +453,9 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/calculator/?model=deepseek/deepseek-flash");
     expect((await screen.findAllByText("Session total")).length).toBeGreaterThan(0);
-    expect((await screen.findAllByText("¥0.994")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥1.345")).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Per step" }));
-    expect((await screen.findAllByText("¥0.0239")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.0382")).length).toBeGreaterThan(0);
     expect(screen.getByRole("img", { name: /Single-step cost curve/ })).toBeInTheDocument();
     const library = openCalculatorLibrary();
     expect(await screen.findByText("Selected: deepseek/deepseek-flash")).toBeInTheDocument();
@@ -649,25 +649,25 @@ describe("redesigned surfaces", () => {
     const panel = explorer as HTMLElement;
     expect(within(panel).getByText("Interactive price explorer")).toBeInTheDocument();
     expect(within(panel).getByRole("img", { name: /Cumulative cost from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
-    expect(within(panel).getAllByText("¥0.132").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.140").length).toBeGreaterThan(0);
     const contextInput = within(panel).getByLabelText("Context (K tokens)");
     expect(contextInput).toHaveValue(32);
 
     fireEvent.change(within(panel).getByLabelText("Adjust Context (K tokens)"), { target: { value: "64" } });
     expect(contextInput).toHaveValue(64);
-    expect(within(panel).getAllByText("¥0.275").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.309").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByLabelText("Time-of-day pricing"));
     await user.click(await screen.findByRole("option", { name: /Peak/ }));
-    expect(within(panel).getAllByText("¥0.550").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.619").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByRole("button", { name: "Reset" }));
     expect(contextInput).toHaveValue(32);
-    expect(within(panel).getAllByText("¥0.132").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.140").length).toBeGreaterThan(0);
 
     await user.click(within(panel).getByRole("button", { name: "Per step" }));
     expect(within(panel).getByRole("img", { name: /Single-step cost curve from 0 to 1\.0M context tokens in CNY/ })).toBeInTheDocument();
-    expect(within(panel).getAllByText("¥0.0173").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText("¥0.0196").length).toBeGreaterThan(0);
 
     const output = within(panel).getByLabelText("Output per step");
     expect(output).toHaveValue(4);
@@ -713,9 +713,9 @@ describe("redesigned surfaces", () => {
     expect(output).toHaveValue(250);
     fireEvent.change(output, { target: { value: "100" } });
     expect(output).toHaveValue(100);
-    expect((await screen.findAllByText("¥0.875")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥1.011")).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Per step" }));
-    expect((await screen.findAllByText("¥0.0479")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥0.0622")).length).toBeGreaterThan(0);
     await waitFor(() => expect(router.state.location.search).toContain("unit=steps"));
   });
 
@@ -777,7 +777,7 @@ describe("redesigned surfaces", () => {
     await screen.findAllByText("Session total");
     const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
     expect(effective.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/deepseek/");
-    expect(within(effective).getByText("DeepSeek V4.1 Flash")).toBeInTheDocument();
+    expect(within(effective).getAllByText("DeepSeek V4.1 Flash").length).toBeGreaterThan(0);
 
     const comparison = screen.getByRole("region", { name: "Model comparison" });
     const row = within(comparison).getByText("MiniMax-M3").closest("li") as HTMLElement;
@@ -796,8 +796,8 @@ describe("redesigned surfaces", () => {
       ]);
     });
     await waitFor(() => {
-      const card = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
-      expect(within(card).getByText("MiniMax-M3")).toBeInTheDocument();
+      const card = screen.getByTestId("effective-prices-carousel");
+      expect(within(card).getAllByText("MiniMax-M3").length).toBeGreaterThan(0);
       expect(card.querySelector('picture.model-icon img')?.getAttribute("src")).toContain("/icons/minimax/");
     });
     await waitFor(() => {
@@ -816,14 +816,16 @@ describe("redesigned surfaces", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps context, hit rate and output assumptions when switching the current model", async () => {
+  it("keeps context and output assumptions while each model keeps its own cache hit rate", async () => {
     const user = userEvent.setup();
     const { router } = renderApp(
       "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3",
     );
     await screen.findAllByText("Session total");
+    const deepseekHit = screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" });
+    expect(deepseekHit).toHaveValue(90.7);
+    fireEvent.change(deepseekHit, { target: { value: "99.1" } });
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "442" } });
-    fireEvent.change(screen.getByLabelText("Cache hit rate (%)"), { target: { value: "99.1" } });
     await user.click(screen.getByRole("button", { name: "Steps / 1M out" }));
     fireEvent.change(screen.getByLabelText("Output per step"), { target: { value: "410" } });
 
@@ -834,10 +836,23 @@ describe("redesigned surfaces", () => {
       expect(router.state.location.search).toContain("model=minimax%2FMiniMax-M3"),
     );
     expect(screen.getByLabelText("Context (K tokens)")).toHaveValue(442);
-    expect(screen.getByLabelText("Cache hit rate (%)")).toHaveValue(99.1);
     expect(screen.getByLabelText("Output per step")).toHaveValue(410);
+    // The newly current model gets its own catalog average, not DeepSeek's override.
+    const minimaxHit = screen.getByRole("spinbutton", { name: "Cache hit rate for MiniMax-M3 (%)" });
+    expect(minimaxHit).toHaveValue(70);
     const effective = screen.getByText("Effective prices").closest('[data-slot="card"]') as HTMLElement;
-    expect(within(effective).getByText("99.1%")).toBeInTheDocument();
+    expect(within(effective).getByText("70%")).toBeInTheDocument();
+    // Switching back restores DeepSeek's per-model override.
+    const activeComparison = screen.getByRole("region", { name: "Model comparison" });
+    await waitFor(() => {
+      expect(within(activeComparison).getByText("DeepSeek V4.1 Flash")).toBeInTheDocument();
+    });
+    const deepseekRow = within(activeComparison).getByText("DeepSeek V4.1 Flash").closest("li") as HTMLElement;
+    await user.click(deepseekRow);
+    await waitFor(() =>
+      expect(router.state.location.search).toContain("model=deepseek%2Fdeepseek-flash"),
+    );
+    expect(screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" })).toHaveValue(99.1);
   });
 
   it("reconciles the 229-step off-peak screenshot totals and round-trips start/steps through the URL", async () => {
@@ -847,12 +862,15 @@ describe("redesigned surfaces", () => {
     fireEvent.change(screen.getByLabelText("Context (K tokens)"), { target: { value: "722.862904" } });
     fireEvent.change(screen.getByLabelText("Start context (K)"), { target: { value: "163.624904" } });
     fireEvent.change(screen.getByLabelText("Run steps"), { target: { value: "229" } });
-    fireEvent.change(screen.getByLabelText("Cache hit rate (%)"), { target: { value: "99.112232" } });
+    fireEvent.change(
+      screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" }),
+      { target: { value: "99.112232" } },
+    );
     fireEvent.change(screen.getByLabelText("Output per step"), { target: { value: "2.442087" } });
     expect((await screen.findAllByText(/over 229 steps/)).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("¥5.142")).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("Context 163.6K → 722.9K · avg 442.0K")).length).toBeGreaterThan(0);
-    expect(screen.getByText("99.11%")).toBeInTheDocument();
+    expect(screen.getAllByText("99.11%").length).toBeGreaterThan(0);
     await waitFor(() => {
       const search = new URLSearchParams(router.state.location.search);
       expect(search.get("start")).toBe("163.624904");
@@ -886,28 +904,68 @@ describe("redesigned surfaces", () => {
     const rate = screen.getByLabelText("USD → CNY rate");
     expect(rate).toHaveValue(6.713517);
     expect(screen.getByText(/Daily reference rates 2026-12-20/)).toBeInTheDocument();
-    expect((await screen.findAllByText("¥0.994")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("¥1.345")).length).toBeGreaterThan(0);
 
     await user.click(screen.getByLabelText("Display currency"));
     await user.click(await screen.findByRole("option", { name: "$ USD" }));
-    expect((await screen.findAllByText("$0.148")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.200")).length).toBeGreaterThan(0);
     const pairRate = screen.getByLabelText("CNY → USD rate");
     expect(pairRate).toHaveValue(0.1489532238);
     fireEvent.change(pairRate, { target: { value: "0.15" } });
-    expect((await screen.findAllByText("$0.149")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.202")).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "Reset exchange rate" })).toBeInTheDocument();
     await waitFor(() => expect(router.state.location.search).toContain("fx=0.15"));
 
     await user.click(screen.getByRole("button", { name: "Reset exchange rate" }));
-    expect((await screen.findAllByText("$0.148")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("$0.200")).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("CNY → USD rate")).toHaveValue(0.1489532238);
 
     await user.click(screen.getByLabelText("Display currency"));
     await user.click(await screen.findByRole("option", { name: "€ EUR" }));
-    expect((await screen.findAllByText("€0.139")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("€0.187")).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Display currency")).toHaveTextContent("€ EUR");
     expect(screen.getByLabelText("CNY → EUR rate")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Reset exchange rate" })).not.toBeInTheDocument();
+  });
+
+  it("switches models and time-of-day tiers inside the effective prices carousel", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp(
+      "/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3",
+    );
+    await screen.findAllByText("Session total");
+    const card = screen.getByTestId("effective-prices-carousel");
+    expect(within(card).getAllByText("DeepSeek V4.1 Flash").length).toBeGreaterThan(0);
+    expect(within(card).getByText("1/2")).toBeInTheDocument();
+    // Carousel next advances to the compared peer.
+    await user.click(within(card).getByRole("button", { name: "Next model" }));
+    expect(within(card).getAllByText("MiniMax-M3").length).toBeGreaterThan(0);
+    expect(within(card).getByText("2/2")).toBeInTheDocument();
+    expect(within(card).getByRole("spinbutton", { name: "Cache hit rate for MiniMax-M3 (%)" })).toHaveValue(70);
+    // Card time-tier toggle switches the active model's tier.
+    await user.click(within(card).getByRole("tab", { name: /DeepSeek V4.1 Flash/ }));
+    const peakToggle = within(card).getByRole("button", { name: /Peak/ });
+    await user.click(peakToggle);
+    await waitFor(() => expect(router.state.location.search).toContain("tt=peak"));
+    expect(within(card).getByRole("button", { name: /Peak/ })).toHaveAttribute("aria-pressed", "true");
+    // Card-level hit rate is independent per model and resets to model default.
+    const hit = within(card).getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" });
+    expect(hit).toHaveValue(90.7);
+    fireEvent.change(hit, { target: { value: "75" } });
+    expect(within(card).getByText("75%")).toBeInTheDocument();
+    expect(hit).toHaveValue(75);
+    await user.click(within(card).getByRole("button", { name: "Reset to model default" }));
+    expect(hit).toHaveValue(90.7);
+  });
+
+  it("uses each model's avgCacheHitRatePct as its default cache hit rate", async () => {
+    renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
+    await screen.findAllByText("Session total");
+    expect(screen.getByRole("spinbutton", { name: "Cache hit rate for DeepSeek V4.1 Flash (%)" })).toHaveValue(90.7);
+    const comparison = screen.getByRole("region", { name: "Model comparison" });
+    const minimaxRow = within(comparison).getByText("MiniMax-M3").closest("li") as HTMLElement;
+    expect(within(minimaxRow).getAllByText("70%").length).toBeGreaterThan(0);
+    expect(within(minimaxRow).getByText("Cache hit rate %")).toBeInTheDocument();
   });
 
   it("draws both official DeepSeek time-of-day price lines and highlights the selected tier", async () => {

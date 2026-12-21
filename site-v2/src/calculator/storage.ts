@@ -77,6 +77,7 @@ export interface CustomModelExport {
   // Preserve the v1-compatible optional default context when present; omitted
   // for ordinary custom models so the v1 export shape stays byte-identical.
   defaultContextK?: number | null;
+  avgCacheHitRatePct?: number | null;
   vendor?: string;
   iconName?: string;
 }
@@ -185,6 +186,9 @@ export function customModelToExport(model: NormalizedModel): CustomModelExport {
     contextWindow: model.contextWindow ?? null,
     maxContextTokens: model.maxContextTokens ?? null,
     ...(model.defaultContextK != null ? { defaultContextK: model.defaultContextK } : {}),
+    ...(typeof model.avgCacheHitRatePct === "number" && Number.isFinite(model.avgCacheHitRatePct)
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
     ...(model.vendor ? { vendor: model.vendor } : {}),
     ...(model.iconName ? { iconName: model.iconName } : {}),
   };

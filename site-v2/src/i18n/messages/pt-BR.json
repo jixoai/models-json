@@ -462,5 +462,16 @@
   "calc.auto": "Automático",
   "calc.sessionSpan": "Contexto {start} → {end} · méd. {avg}",
   "calc.fxRateLabel": "Taxa {from} → {to}",
-  "calc.fxReset": "Redefinir taxa de câmbio"
+  "calc.fxReset": "Redefinir taxa de câmbio",
+  "calc.resetHitRate": "Redefinir para o padrão do modelo",
+  "calc.modelDefaultHit": "Padrão do modelo: {rate}%",
+  "calc.cacheHitRate": "Taxa de cache %",
+  "calc.carouselPrev": "Modelo anterior",
+  "calc.carouselNext": "Próximo modelo",
+  "calc.carouselModels": "Modelos no cartão de preços efetivos",
+  "calc.showModelPrices": "Mostrar preços efetivos de {name}",
+  "calc.hitRateForModel": "Taxa de cache de {name} (%)",
+  "calc.setCurrentModel": "Definir como modelo atual",
+  "calc.cardPriceTiers": "Opções de preço no cartão",
+  "calc.avgCacheHitRate": "Taxa média de cache (%)"
 }

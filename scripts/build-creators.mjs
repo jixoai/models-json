@@ -70,6 +70,7 @@ const CATALOG_SCAN_FIXTURE = path.join(
   'deepseek',
   'catalog-scan-2026-12-17.json',
 );
+const CACHE_HIT_DEFAULTS_PATH = path.join(ROOT, 'config', 'cache-hit-defaults.json');
 
 const SCHEMA_URL =
   'https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json';
@@ -219,7 +220,7 @@ function groupModelsDevModels(modelsDev) {
   return groups;
 }
 
-function buildModel(canonicalId, rows, officialModel, provenance) {
+function buildModel(canonicalId, rows, officialModel, provenance, avgCacheHitRatePct = null) {
   const activeRows = rows.filter((model) => model.status !== 'deprecated');
   if (activeRows.length !== 1) {
     throw new Error('canonical group ' + canonicalId + ' must have exactly one active row');
@@ -309,6 +310,7 @@ function buildModel(canonicalId, rows, officialModel, provenance) {
     version: officialModel.version,
     aliases,
     family: active.family,
+    ...(avgCacheHitRatePct !== null ? { avgCacheHitRatePct } : {}),
     kind: 'llm',
     subcategories: ['chat', 'reasoning', ...(officialModel.vision ? ['vision'] : [])],
     status: 'active',
@@ -328,6 +330,7 @@ export function buildDeepSeekArtifact({
   modelsDevSha256,
   modelsDevBytes,
   catalogScan,
+  cacheHitDefaults = {},
 }) {
   const facts = validateOfficialFacts(officialFacts);
   const groups = groupModelsDevModels(modelsDev);
@@ -364,7 +367,15 @@ export function buildDeepSeekArtifact({
     if (!active || !EXPECTED_MODEL_IDS.includes(active.id)) continue;
     const officialModel = officialById.get(active.id);
     if (!officialModel) throw new Error('official page has no column for ' + active.id);
-    models.push(buildModel(canonicalId, rows, officialModel, provenance));
+    models.push(
+      buildModel(
+        canonicalId,
+        rows,
+        officialModel,
+        provenance,
+        typeof cacheHitDefaults[active.id] === 'number' ? cacheHitDefaults[active.id] : null,
+      ),
+    );
   }
   models.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   assertEqual(models.length, 2, 'creator model count');
@@ -1108,19 +1119,115 @@ function buildOpenRouterModel({ creator, record, provenance }) {
   };
 }
 
+function cacheHitConfig(configRaw) {
+  if (!configRaw || typeof configRaw !== 'object' || Array.isArray(configRaw)) {
+    throw new Error('cache-hit defaults must be a JSON object');
+  }
+  if (configRaw.version !== 1) throw new Error('cache-hit defaults version must be 1');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(configRaw.asOf || ''))) {
+    throw new Error('cache-hit defaults asOf must be a YYYY-MM-DD date');
+  }
+  const clampPct = (value) => {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100) {
+      throw new Error('cache-hit default percent must be a number within 0..100');
+    }
+    return value;
+  };
+  const creators = {};
+  for (const [creatorId, entry] of Object.entries(configRaw.creators || {})) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      throw new Error('cache-hit creator ' + creatorId + ' must be an object');
+    }
+    creators[creatorId] = { ...entry, pct: clampPct(entry.pct) };
+  }
+  const adjustments = Array.isArray(configRaw.generationAdjustments)
+    ? configRaw.generationAdjustments.map((entry) => {
+        if (!entry || typeof entry !== 'object') throw new Error('cache-hit generation adjustment must be an object');
+        if (typeof entry.delta !== 'number' || !Number.isFinite(entry.delta)) {
+          throw new Error('cache-hit generation adjustment delta must be finite');
+        }
+        if (entry.from !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(entry.from))) {
+          throw new Error('cache-hit generation adjustment from must be YYYY-MM-DD');
+        }
+        if (entry.before !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(entry.before))) {
+          throw new Error('cache-hit generation adjustment before must be YYYY-MM-DD');
+        }
+        return { ...entry, delta: entry.delta };
+      })
+    : [];
+  const overrides = configRaw.modelOverrides || {};
+  if (typeof overrides !== 'object' || Array.isArray(overrides)) {
+    throw new Error('cache-hit modelOverrides must be an object');
+  }
+  return {
+    asOf: configRaw.asOf,
+    creators,
+    defaultCreatorPct: clampPct(configRaw.defaultCreatorPct ?? 60),
+    adjustments,
+    modelOverrides: overrides,
+  };
+}
+
+function rowHasCacheReadPrice(pricing) {
+  const line = pricing?.baseline;
+  if (line && typeof line.cacheRead === 'number' && line.cacheRead > 0) return true;
+  for (const tier of pricing?.tiers || []) {
+    if (typeof tier?.baseline?.cacheRead === 'number' && tier.baseline.cacheRead > 0) return true;
+  }
+  for (const tier of pricing?.timeTiers || []) {
+    if (typeof tier?.prices?.cacheRead === 'number' && tier.prices.cacheRead > 0) return true;
+  }
+  return false;
+}
+
+function avgCacheHitRatePctFor(model, cacheConfig) {
+  if (!cacheConfig || model.kind !== 'llm') return null;
+  if (!rowHasCacheReadPrice(model.pricing)) return null;
+  const key = model.provider + '/' + model.id;
+  const direct = cacheConfig.modelOverrides[key] ?? cacheConfig.modelOverrides[model.id];
+  if (direct !== undefined) {
+    const value = typeof direct === 'number' ? direct : direct?.pct;
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      throw new Error('cache-hit model override for ' + key + ' must be a number or {pct}');
+    }
+    return Math.round(Math.max(0, Math.min(100, value)) * 10) / 10;
+  }
+  const creatorEntry = cacheConfig.creators[model.creator] ?? null;
+  const base = creatorEntry ? creatorEntry.pct : cacheConfig.defaultCreatorPct;
+  const releaseDate = typeof model.capabilities?.releaseDate === 'string'
+    ? model.capabilities.releaseDate.slice(0, 10)
+    : null;
+  let delta = 0;
+  if (releaseDate) {
+    for (const adjustment of cacheConfig.adjustments) {
+      if (adjustment.from !== undefined && releaseDate >= adjustment.from) {
+        delta = adjustment.delta;
+        break;
+      }
+      if (adjustment.before !== undefined && releaseDate < adjustment.before) {
+        delta = adjustment.delta;
+        break;
+      }
+    }
+  }
+  return Math.round(Math.max(0, Math.min(100, base + delta)) * 10) / 10;
+}
+
 /**
  * Build the aggregate creator-only catalog from the committed models.dev
  * official-provider fixture, the creator registry and the catalog scan.
  */
 export async function buildCreatorCatalog({ root = ROOT } = {}) {
-  const [configRaw, fixtureRaw, openRouterRaw, scanRaw, schemaText] = await Promise.all([
+  const [configRaw, fixtureRaw, openRouterRaw, scanRaw, schemaText, cacheHitRaw] = await Promise.all([
     readFile(path.join(root, path.relative(ROOT, CREATORS_CONFIG_PATH)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, OFFICIAL_PROVIDERS_FIXTURE)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, OPENROUTER_FIXTURE)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, CREATOR_CATALOG_SCAN_FIXTURE)), 'utf8'),
     readFile(path.join(root, path.relative(ROOT, CREATOR_CATALOG_SCHEMA_PATH)), 'utf8'),
+    readFile(path.join(root, path.relative(ROOT, CACHE_HIT_DEFAULTS_PATH)), 'utf8'),
   ]);
   const config = parseCreatorConfig(JSON.parse(configRaw));
+  const cacheConfig = cacheHitConfig(JSON.parse(cacheHitRaw));
   const fixture = JSON.parse(fixtureRaw.toString('utf8'));
   const openRouterFixture = JSON.parse(openRouterRaw.toString('utf8'));
   const scan = JSON.parse(scanRaw);
@@ -1297,6 +1404,9 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       openRouterAdded += 1;
     }
     models.sort((a, b) => compareStrings(a.provider, b.provider) || compareStrings(a.id, b.id));
+    for (const model of models) {
+      model.avgCacheHitRatePct = avgCacheHitRatePctFor(model, cacheConfig);
+    }
 
     if (factsBundles.has(creator.id)) {
       const factsBundle = factsBundles.get(creator.id);
@@ -1608,22 +1718,56 @@ export async function buildCreatorArtifact({ root = ROOT } = {}) {
   const modelsDevPath = path.join(root, path.relative(ROOT, MODELS_DEV_FIXTURE));
   const catalogScanPath = path.join(root, path.relative(ROOT, CATALOG_SCAN_FIXTURE));
   const schemaPath = path.join(root, path.relative(ROOT, SCHEMA_PATH));
-  const [officialRaw, modelsDevRaw, catalogScanRaw, schemaText] = await Promise.all([
+  const [officialRaw, modelsDevRaw, catalogScanRaw, schemaText, cacheHitRaw] = await Promise.all([
     readFile(officialPath),
     readFile(modelsDevPath),
     readFile(catalogScanPath),
     readFile(schemaPath, 'utf8'),
+    readFile(path.join(root, path.relative(ROOT, CACHE_HIT_DEFAULTS_PATH)), 'utf8'),
   ]);
   const officialFacts = JSON.parse(officialRaw.toString('utf8'));
   const modelsDev = JSON.parse(modelsDevRaw.toString('utf8'));
   const catalogScan = JSON.parse(catalogScanRaw.toString('utf8'));
   const schema = JSON.parse(schemaText);
+  const cacheConfig = cacheHitConfig(JSON.parse(cacheHitRaw));
   const artifact = buildDeepSeekArtifact({
     officialFacts,
     modelsDev,
     modelsDevSha256: createHash('sha256').update(modelsDevRaw).digest('hex'),
     modelsDevBytes: modelsDevRaw.length,
     catalogScan,
+    cacheHitDefaults: {
+      'deepseek-flash': avgCacheHitRatePctFor(
+        {
+          provider: 'deepseek',
+          id: 'deepseek-flash',
+          kind: 'llm',
+          creator: 'deepseek',
+          capabilities: { releaseDate: '2026-12-14' },
+          pricing: {
+            baseline: { input: 1, output: 4, cacheRead: 0.02 },
+            tiers: [],
+            timeTiers: [{ id: 'off-peak', prices: { input: 1, output: 4, cacheRead: 0.02 } }],
+          },
+        },
+        cacheConfig,
+      ),
+      'deepseek-v4-pro': avgCacheHitRatePctFor(
+        {
+          provider: 'deepseek',
+          id: 'deepseek-v4-pro',
+          kind: 'llm',
+          creator: 'deepseek',
+          capabilities: { releaseDate: '2026-08-13' },
+          pricing: {
+            baseline: { input: 4.5, output: 13.5, cacheRead: 0.15 },
+            tiers: [],
+            timeTiers: [{ id: 'off-peak', prices: { input: 4.5, output: 13.5, cacheRead: 0.15 } }],
+          },
+        },
+        cacheConfig,
+      ),
+    },
   });
   const errors = validateCreatorArtifact(artifact, schema);
   if (errors.length > 0) {

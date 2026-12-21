@@ -468,5 +468,16 @@
   "calc.auto": "تلقائي",
   "calc.sessionSpan": "السياق {start} → {end} · المتوسط {avg}",
   "calc.fxRateLabel": "سعر {from} → {to}",
-  "calc.fxReset": "إعادة تعيين سعر الصرف"
+  "calc.fxReset": "إعادة تعيين سعر الصرف",
+  "calc.resetHitRate": "إعادة التعيين إلى افتراضي النموذج",
+  "calc.modelDefaultHit": "افتراضي النموذج: {rate}%",
+  "calc.cacheHitRate": "نسبة إصابة الذاكرة المؤقتة %",
+  "calc.carouselPrev": "النموذج السابق",
+  "calc.carouselNext": "النموذج التالي",
+  "calc.carouselModels": "النماذج في بطاقة الأسعار الفعلية",
+  "calc.showModelPrices": "عرض الأسعار الفعلية لـ {name}",
+  "calc.hitRateForModel": "نسبة إصابة ذاكرة التخزين المؤقت لـ {name} (%)",
+  "calc.setCurrentModel": "تعيين كنموذج حالي",
+  "calc.cardPriceTiers": "خيارات الأسعار في البطاقة",
+  "calc.avgCacheHitRate": "متوسط نسبة إصابة الذاكرة المؤقتة (%)"
 }

@@ -157,8 +157,12 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     return Math.min(maxContextK, maxContextK >= 32 ? 32 : Math.max(1, maxContextK / 2));
   }, [maxContextK, model.defaultContextK]);
 
+  const defaultHitRatePct =
+    typeof model.avgCacheHitRatePct === "number" && Number.isFinite(model.avgCacheHitRatePct)
+      ? clamp(model.avgCacheHitRatePct, 0, 100)
+      : 98;
   const [contextDraft, setContextDraft] = useState(() => roundDraft(initialContextK));
-  const [hitRateDraft, setHitRateDraft] = useState("98");
+  const [hitRateDraft, setHitRateDraft] = useState(() => String(Number(defaultHitRatePct.toFixed(1))));
   const [outputDraft, setOutputDraft] = useState("4");
   const [outputUnit, setOutputUnit] = useState<"k" | "steps">("k");
   const [displayCurrency, setDisplayCurrency] = useState<string>(() =>
@@ -176,7 +180,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const safeContextK = maxContextK
     ? clamp(parseDraft(contextDraft, 0), 0, maxContextK)
     : Math.max(0, parseDraft(contextDraft, 0));
-  const hitRatePct = clamp(parseDraft(hitRateDraft, 98), 0, 100);
+  const hitRatePct = clamp(parseDraft(hitRateDraft, defaultHitRatePct), 0, 100);
   const outPerTurnK = Math.max(0, parseDraft(outputDraft, 4));
   const stepsPerM = outPerTurnK > 0 ? 1000 / outPerTurnK : 0;
   const stepsPerMDraft = outPerTurnK > 0 ? String(Number(stepsPerM.toPrecision(6))) : "0";
@@ -373,7 +377,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
 
   const reset = () => {
     setContextDraft(roundDraft(initialContextK));
-    setHitRateDraft("98");
+    setHitRateDraft(String(Number(defaultHitRatePct.toFixed(1))));
     setOutputDraft("4");
     setDisplayCurrency(
       (DISPLAY_CURRENCIES as readonly string[]).includes(model.currency) ? model.currency : "USD",
@@ -708,6 +712,16 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               id="explorer-hit"
               label={t("calc.hitRate")}
               sliderLabel={t("model.sliderAria", { label: t("calc.hitRate") })}
+              action={
+                <button
+                  type="button"
+                  className="rounded-md border border-border/60 bg-background/40 px-1.5 py-0.5 text-[0.62rem] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+                  onClick={() => setHitRateDraft(String(Number(defaultHitRatePct.toFixed(1))))}
+                  title={t("calc.resetHitRate")}
+                >
+                  {t("calc.modelDefaultHit", { rate: percent(defaultHitRatePct) })}
+                </button>
+              }
               display={
                 percent(hitRatePct)
               }

@@ -1688,6 +1688,24 @@ metric assumptions when the current model is switched, and shows the effective
 hit rate with meaningful precision. A bare `/calculator/` defaults to DeepSeek
 V4.1 Flash when it is featured (or the first featured DeepSeek model), falling
 back to the first featured row; saved custom models still take precedence.
+Cache-hit defaults and effective-prices carousel (2026-12-21): optional
+`avgCacheHitRatePct` (0–100) is curated in `config/cache-hit-defaults.json`
+(measured provider baselines from Requesty Nov 2026 production telemetry plus
+conservative generation-adjusted estimates) and populated only for LLM rows
+with a cache-read price (210 of 292 LLM rows in the 2026-12-18 snapshot; e.g.
+DeepSeek Flash 90.7%, MiniMax-M3 70%). Both kernels default `hitRatePct` to the
+model's value (98% fallback when absent). The comparator's Effective prices
+card is a carousel over the current + compared models with previous/next and
+model tabs, plus in-card time-of-day tier toggles (active model tier updates the
+share URL; peer slides keep local tiers and can be promoted). Cache hit rate is
+edited per model from the card with a reset-to-model-default control; switching
+models restores that model's override or catalog default instead of carrying a
+single global hit rate across providers. The detail Price Explorer starts from
+the model's catalog default and exposes the same reset. Custom models can carry
+`avgCacheHitRatePct` in exports/imports; share URLs keep `hit=` only for an
+explicit active-model override. Catalog detail/search payloads and the CSV
+`avgCacheHitRatePct` column carry the optional field.
+
 Mobile polish (2026-12-20): below the `sm` breakpoint the comparator
 assumptions render as a two-column form with labels above full-width controls,
 a full-width segmented metric toggle, 36-40px touch targets and an internally

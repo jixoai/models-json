@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { SearchIndexRow } from "@/data/types";
 import { useI18n } from "@/i18n";
-import { formatCurrency, formatTokens } from "@/lib/format";
+import { formatCurrency, formatTokens, percent } from "@/lib/format";
 import {
   calcModelCost,
   calcSessionCost,
@@ -31,12 +31,17 @@ function modeAvailable(model: NormalizedModel, mode: PricingMode | undefined): m
   return model.multiplier.enabled;
 }
 
-export function optionsForModel(model: NormalizedModel, options: CostOptions): CostOptions {
+export function optionsForModel(
+  model: NormalizedModel,
+  options: CostOptions,
+  hitRatePct?: number,
+): CostOptions {
   const mode = modeAvailable(model, options.mode) ? options.mode : "auto";
   const timeTierId = (model.timeTiers ?? []).some((tier) => tier.id === options.timeTierId)
     ? options.timeTierId
     : undefined;
-  return { ...options, mode, timeTierId };
+  const hitRate = typeof hitRatePct === "number" && Number.isFinite(hitRatePct) ? hitRatePct : options.hitRatePct;
+  return { ...options, mode, timeTierId, ...(hitRate !== undefined ? { hitRatePct: hitRate } : {}) };
 }
 
 export function comparisonColor(index: number): string {
@@ -68,13 +73,14 @@ function modelKey(model: NormalizedModel): string {
 }
 
 const XL_GRID =
-  "xl:grid-cols-[minmax(0,2.1fr)_minmax(5.5rem,0.7fr)_repeat(3,minmax(0,0.65fr))_minmax(0,0.9fr)_4.5rem]";
+  "xl:grid-cols-[minmax(0,1.9fr)_minmax(5.5rem,0.7fr)_repeat(3,minmax(0,0.65fr))_minmax(0,4.5rem)_minmax(0,0.9fr)_4.5rem]";
 
 export function ModelComparison({
   activeModel,
   peers,
   loading,
   options,
+  hitRates,
   metric,
   suggestions,
   addControl,
@@ -87,6 +93,7 @@ export function ModelComparison({
   peers: NormalizedModel[];
   loading: boolean;
   options: CostOptions;
+  hitRates?: Record<string, number>;
   metric: CurveMetric;
   suggestions: SearchIndexRow[];
   addControl?: ReactNode;
@@ -97,7 +104,7 @@ export function ModelComparison({
 }) {
   const { t } = useI18n();
   const entries: CompareEntry[] = [activeModel, ...peers].map((model, index) => {
-    const modelOptions = optionsForModel(model, options);
+    const modelOptions = optionsForModel(model, options, hitRates?.[model.key]);
     const session = calcSessionCost(model, modelOptions);
     const resultOptions =
       metric === "session" && Math.abs(session.endContextK - (modelOptions.contextK ?? 0)) > 1e-9
@@ -147,6 +154,7 @@ export function ModelComparison({
           <span className="text-end">{t("calc.inputCost")}</span>
           <span className="text-end">{t("calc.outputCost")}</span>
           <span className="text-end">{t("calc.mixedInput")}</span>
+          <span className="text-end">{t("calc.cacheHitRate")}</span>
           <span className="text-end">{t("calc.appliedTier")}</span>
           <span />
         </div>
@@ -236,6 +244,7 @@ export function ModelComparison({
                     [t("calc.inputCost"), formatCurrency(inputCost, currency)],
                     [t("calc.outputCost"), formatCurrency(outputCost, currency)],
                     [t("calc.mixedInput"), formatCurrency(mixedInput, currency)],
+                    [t("calc.cacheHitRate"), percent(entry.result.metrics.hitRate * 100)],
                     [t("calc.appliedTier"), tier],
                   ].map(([label, value]) => (
                     <span
@@ -264,6 +273,9 @@ export function ModelComparison({
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
                   {formatCurrency(mixedInput, currency)}
+                </div>
+                <div className="price-figure hidden text-end text-xs xl:block">
+                  {percent(entry.result.metrics.hitRate * 100)}
                 </div>
                 <div
                   className="hidden min-w-0 text-end text-[0.65rem] text-muted-foreground xl:block"
