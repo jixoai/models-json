@@ -1692,9 +1692,14 @@ Mobile polish (2026-12-20): below the `sm` breakpoint the comparator
 assumptions render as a two-column form with labels above full-width controls,
 a full-width segmented metric toggle, 36-40px touch targets and an internally
 scrollable inputs pane; the explorer metric/unit toggles, FX reset and range
-sliders also enlarge to 32-36px touch targets. `check-mobile-polish.mjs` asserts
-these layouts and touch targets at 320/360/390/1280 alongside the table and
-heading checks.
+sliders also enlarge to 32-36px touch targets. Below `xl`, comparison rows
+switch from the desktop grid to stacked cards: model identity/badges on top,
+total cost right-aligned on its own summary line, input/output/mixed input/applied
+tier as wrapping chips below, and row action buttons anchored top-right so text
+keeps the full card width (fixes the wrapped one-character-per-line mobile
+column seen at 320–390px). `check-mobile-polish.mjs` asserts these layouts,
+comparison card heights/wrapping/clipping, default model and touch targets at
+320/360/390/1280 alongside the table and heading checks.
 Models with multiple time-of-day tiers (DeepSeek off-peak/peak) draw one
 price line per tier in both the comparator cost curve and the detail Price
 Explorer: the selected tier is the solid active line, other tiers are dashed

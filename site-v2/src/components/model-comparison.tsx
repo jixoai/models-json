@@ -158,9 +158,19 @@ export function ModelComparison({
               metric === "session" ? entry.session.inputCost : entry.result.metrics.inputCost;
             const outputCost =
               metric === "session" ? entry.session.outputCost : entry.result.metrics.outputCost;
+            const mixedInput = entry.result.metrics.mixedInputPricePer1M;
             const lowest = total <= lowestTotal + 1e-12;
             const tier = appliedTierLabel(entry.result, t);
             const seriesColor = comparisonColor(index);
+            const sessionSteps =
+              metric === "session"
+                ? t("calc.sessionSteps", {
+                    steps: String(Number(entry.session.steps.toFixed(1))),
+                  })
+                : "";
+            const currency = entry.result.displayCurrency;
+            const activeClass = entry.active ? " bg-brand-muted/25" : " cursor-pointer hover:bg-muted/25";
+            const interactiveClass = entry.active ? "" : " pe-11 xl:pe-0";
             return (
               <li
                 key={modelKey(entry.model)}
@@ -173,12 +183,12 @@ export function ModelComparison({
                   onPromote(entry.model);
                 }}
                 className={
-                  "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 transition-colors xl:grid xl:items-center xl:gap-3 xl:py-2 " +
+                  "relative flex flex-col gap-2 px-3 py-2.5 transition-colors xl:grid xl:items-center xl:gap-3 xl:py-2 " +
                   XL_GRID +
-                  (entry.active ? " bg-brand-muted/25" : " cursor-pointer hover:bg-muted/25")
+                  activeClass
                 }
               >
-                <div className="flex min-w-0 flex-1 items-start gap-2 xl:items-center">
+                <div className={"flex min-w-0 items-start gap-2 xl:items-center " + interactiveClass}>
                   <span
                     className="mt-0.5 h-7 w-1 shrink-0 rounded-full xl:mt-0"
                     style={{ backgroundColor: seriesColor }}
@@ -204,41 +214,56 @@ export function ModelComparison({
                         </Badge>
                       ) : null}
                     </ModelIdentity>
-                    <p className="mt-1 text-[0.62rem] leading-relaxed text-muted-foreground xl:hidden">
-                      {t("calc.inputCost")} {formatCurrency(inputCost, entry.result.displayCurrency)}
-                      {" · "}
-                      {t("calc.outputCost")} {formatCurrency(outputCost, entry.result.displayCurrency)}
-                      {" · "}
-                      {t("calc.mixedInput")} {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
-                      {" · "}
-                      {tier}
-                    </p>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 flex-col items-end xl:block xl:text-end">
-                  <span className="block text-[0.55rem] uppercase tracking-wide text-muted-foreground xl:hidden">
-                    {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
-                  </span>
-                  <span className="price-figure text-sm font-semibold xl:text-base">
-                    {formatCurrency(total, entry.result.displayCurrency)}
-                  </span>
-                  {metric === "session" ? (
-                    <span className="block text-[0.55rem] text-muted-foreground">
-                      {t("calc.sessionSteps", {
-                        steps: String(Number(entry.session.steps.toFixed(1))),
-                      })}
+                <div className="min-w-0 space-y-0.5 ps-3 xl:hidden">
+                  <div className="flex min-w-0 items-baseline justify-between gap-2">
+                    <span className="block text-[0.55rem] uppercase tracking-wide text-muted-foreground">
+                      {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
                     </span>
+                    <span className="price-figure shrink-0 text-base font-semibold">
+                      {formatCurrency(total, currency)}
+                    </span>
+                  </div>
+                  {sessionSteps ? (
+                    <p className="text-[0.62rem] leading-snug text-muted-foreground">{sessionSteps}</p>
+                  ) : null}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 ps-3 xl:hidden" data-testid="comparison-mobile-details">
+                  {[
+                    [t("calc.inputCost"), formatCurrency(inputCost, currency)],
+                    [t("calc.outputCost"), formatCurrency(outputCost, currency)],
+                    [t("calc.mixedInput"), formatCurrency(mixedInput, currency)],
+                    [t("calc.appliedTier"), tier],
+                  ].map(([label, value]) => (
+                    <span
+                      key={label}
+                      className="inline-flex max-w-full items-baseline gap-1 rounded-md border border-border/60 bg-background/40 px-1.5 py-0.5 text-[0.62rem] leading-tight"
+                    >
+                      <span className="shrink-0 text-muted-foreground">{label}</span>
+                      <span className="price-figure truncate font-medium">{value}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="hidden shrink-0 flex-col items-end xl:block xl:text-end">
+                  <span className="price-figure text-sm font-semibold xl:text-base">
+                    {formatCurrency(total, currency)}
+                  </span>
+                  {sessionSteps ? (
+                    <span className="block text-[0.55rem] text-muted-foreground">{sessionSteps}</span>
                   ) : null}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
-                  {formatCurrency(inputCost, entry.result.displayCurrency)}
+                  {formatCurrency(inputCost, currency)}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
-                  {formatCurrency(outputCost, entry.result.displayCurrency)}
+                  {formatCurrency(outputCost, currency)}
                 </div>
                 <div className="price-figure hidden text-end text-xs xl:block">
-                  {formatCurrency(entry.result.metrics.mixedInputPricePer1M, entry.result.displayCurrency)}
+                  {formatCurrency(mixedInput, currency)}
                 </div>
                 <div
                   className="hidden min-w-0 text-end text-[0.65rem] text-muted-foreground xl:block"
@@ -247,7 +272,7 @@ export function ModelComparison({
                   <span className="block truncate">{tier}</span>
                 </div>
                 {entry.active ? null : (
-                  <div className="flex shrink-0 items-center justify-end gap-0.5">
+                  <div className="absolute end-2 top-1.5 flex shrink-0 items-center justify-end gap-0.5 xl:static xl:end-auto xl:top-auto">
                     <Button
                       type="button"
                       size="icon-xs"

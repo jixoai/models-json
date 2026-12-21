@@ -752,6 +752,23 @@ describe("redesigned surfaces", () => {
     expect(within(comparison).getByRole("button", { name: "Use MiniMax-M3 as current model" })).toBeInTheDocument();
   });
 
+  it("keeps mobile comparison details in a flexible block instead of a squeezed column", async () => {
+    renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
+    await screen.findAllByText("Session total");
+    const comparison = screen.getByRole("region", { name: "Model comparison" });
+    const rows = within(comparison).getAllByRole("listitem").filter((row) => row.querySelector("picture.model-icon"));
+    expect(rows.length).toBeGreaterThanOrEqual(2);
+    for (const row of rows) {
+      const details = within(row).getByTestId("comparison-mobile-details");
+      expect(details.className).toContain("flex-wrap");
+      expect(details.className).toContain("xl:hidden");
+      // The mobile summary no longer contains the old squeezed bottom-left
+      // metrics paragraph; details are chips inside the wrapping row.
+      expect(details.querySelectorAll("span").length).toBeGreaterThanOrEqual(4);
+      expect(row.querySelector("p.mt-1")).toBeNull();
+    }
+  });
+
   it("switches the current model by clicking a comparison row while keeping the other models compared", async () => {
     const user = userEvent.setup();
     const { router } = renderApp(
