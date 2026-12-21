@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import { buildCreatorSiteData, buildReleaseInfo, searchNamesText } from "./build-site-v2-data.mjs";
+import { buildLlmsFullText, buildLlmsText } from "./build-llms.mjs";
 import { SITE_ORIGIN, shardName } from "./build-site.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -54,6 +55,14 @@ const ROUTES = [
     description:
       "Browse creator and vendor brand marks, inspect the static SVG/PNG/WebP/AVIF matrix, and copy, download or ZIP icons in the browser.",
     canonical: SITE_ORIGIN + "/icons/",
+    alternates: true,
+  },
+  {
+    rel: "docs/index.html",
+    title: "Docs — JixoAI Models",
+    description:
+      "Catalog artifacts, pricing semantics, data sources, icon service and agent integration for JixoAI Models.",
+    canonical: SITE_ORIGIN + "/docs/",
     alternates: true,
   },
   {
@@ -568,6 +577,8 @@ export async function buildSiteV2({
   const hosting = await writeHostingFiles(resolvedOut);
 
   const { data, meta } = await writeSiteData(resolvedOut, creatorCatalog);
+  await writeFile(path.join(resolvedOut, "llms.txt"), buildLlmsText(creatorCatalog), "utf8");
+  await writeFile(path.join(resolvedOut, "llms-full.txt"), buildLlmsFullText(creatorCatalog), "utf8");
   const searchIndex = data.searchIndex;
   const details = indexModelDetails(data.chunks);
   const shells = await writeShells(resolvedOut, template, searchIndex.models, {

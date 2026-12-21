@@ -5,6 +5,7 @@ import { loadMeta, loadModel } from "@/data/catalog";
 import { SiteDataProvider, type InitialSiteData } from "@/data/site-data-context";
 import { beginHydration, endHydration } from "@/lib/hydration";
 import { parseRoute } from "@/lib/routes";
+import { registerWebMcpTools } from "@/lib/webmcp";
 import { applyTheme, initialTheme } from "@/lib/theme";
 import { createAppRoutes, loadHydrationPages, type AppPages } from "@/routes";
 import { createAppRouter } from "@/router";
@@ -40,6 +41,7 @@ async function loadHydration(): Promise<{ initial: InitialSiteData; pages: AppPa
 
 async function boot(): Promise<void> {
   applyTheme(initialTheme());
+  registerWebMcpTools();
   const root = document.getElementById("root");
   if (!root) throw new Error("Missing #root element");
 

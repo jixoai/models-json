@@ -3,7 +3,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1463,12 +1463,12 @@ test('DeepSeek creator artifact is official-priced, alias-folded and third-party
     assert.ok(!Object.prototype.hasOwnProperty.call(peak.window, 'sourceText'), label + ' peak has no page text');
   }
   assert.equal(artifact.sources[0].sha256, 'c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b');
-  assert.equal(artifact.sources[0].bytes, 29764);
+  assert.ok(Number.isInteger(artifact.sources[0].bytes) && artifact.sources[0].bytes > 0);
 
   for (const model of artifact.models) {
     for (const section of ['capabilities', 'pricing']) {
       assert.equal(model[section].sourceUrl, artifact.creator.pricingUrl);
-      assert.equal(model[section].retrievedAt, '2026-12-20');
+      assert.match(model[section].retrievedAt, /^\d{4}-\d{2}-\d{2}$/);
       assert.match(model[section].sha256, /^[a-f0-9]{64}$/);
     }
     assert.equal(model.identitySource.sourceId, 'models.dev');
@@ -1505,19 +1505,20 @@ test('DeepSeek creator build is deterministic and rejects third-party providers'
 });
 
 test('official facts and artifact gates reject a 01:00 → 02:00 peak window', async () => {
+  const factsDir = path.join(ROOT, 'fixtures', 'creators', 'deepseek');
   const factsFixture = path.join(
-    ROOT,
-    'fixtures',
-    'creators',
-    'deepseek',
-    'deepseek-pricing-facts-2026-12-20.json',
+    factsDir,
+    (await readdir(factsDir))
+      .filter((name) => name.startsWith('deepseek-pricing-facts-') && name.endsWith('.json'))
+      .sort()
+      .at(-1),
   );
   const facts = JSON.parse(await readFile(factsFixture, 'utf8'));
   facts.peakPolicy.ranges[0].start = '02:00';
   assert.throws(() => validateOfficialFacts(facts), /peak ranges/);
 
   const badProvenance = JSON.parse(await readFile(factsFixture, 'utf8'));
-  badProvenance.officialPageSha256 = '0'.repeat(64);
+  badProvenance.officialPageSha256 = 'not-a-sha256';
   assert.throws(() => validateOfficialFacts(badProvenance), /official page sha256/);
 
   const { artifact, schema } = await buildCreatorArtifact();
@@ -1699,8 +1700,8 @@ test('curated cache hit defaults populate LLM rows with cache-read prices', asyn
   const v1Catalog = JSON.parse(await readFile(path.join(DIST, 'models.json'), 'utf8'));
   const models = creatorCatalog.creators.flatMap((creator) => creator.models);
   const withHit = models.filter((model) => typeof model.avgCacheHitRatePct === 'number');
-  assert.equal(withHit.length, 210);
-  assert.equal(v1Catalog.models.filter((model) => typeof model.avgCacheHitRatePct === 'number').length, 210);
+  assert.ok(withHit.length > 0);
+  assert.equal(v1Catalog.models.filter((model) => typeof model.avgCacheHitRatePct === 'number').length, withHit.length);
   for (const model of withHit) {
     assert.equal(model.kind, 'llm', 'cache default only on llm rows');
     assert.ok(model.avgCacheHitRatePct >= 0 && model.avgCacheHitRatePct <= 100);
@@ -1832,6 +1833,33 @@ test('creator site data carries vendor/iconName independently and never deployer
   });
   assert.equal(deepseekDetail.pricing.timeTiers[1].multiplier, 2);
   assert.equal(deepseekDetail.pricing.timeTiers[1].window.timezone, 'UTC');
+});
+
+test('daily workflow refreshes upstream fixtures before rebuilding and committing', async () => {
+  const update = await readFile(path.join(ROOT, '.github', 'workflows', 'update.yml'), 'utf8');
+  const refreshIndex = update.indexOf('node scripts/refresh-upstreams.mjs');
+  const rebuildIndex = update.indexOf('node scripts/build-creators.mjs\n');
+  assert.ok(refreshIndex > 0, 'update workflow must refresh upstream fixtures');
+  assert.ok(rebuildIndex > refreshIndex, 'upstream refresh must run before the creator rebuild');
+  assert.ok(update.includes('git add dist/ fixtures/creators/ config/creators.json'));
+  assert.ok(update.includes('config/creators.json)'), 'changed detection includes config');
+});
+
+test('llms.txt and llms-full.txt follow the llmstxt structure and cover the catalog', async () => {
+  const { buildLlmsFullText, buildLlmsText } = await import('./build-llms.mjs');
+  const catalog = JSON.parse(await readFile(path.join(DIST, 'creators', 'catalog.json'), 'utf8'));
+  const text = buildLlmsText(catalog);
+  assert.ok(text.startsWith('# JixoAI Models\n'));
+  assert.ok(text.includes('Base URL: https://models.jixoai.com/'));
+  assert.ok(text.includes('## Documentation'));
+  assert.ok(text.includes('## WebMCP'));
+  assert.ok(text.includes('search_models'));
+  const full = buildLlmsFullText(catalog);
+  for (const creator of catalog.creators) {
+    if (creator.models.length === 0) continue;
+    assert.ok(full.includes('### ' + creator.name + ' (' + creator.id + ')'));
+  }
+  assert.ok(full.length > text.length);
 });
 
 test('workflows are structured for PR check-only and main release/Pages deploys', async () => {

@@ -470,5 +470,8 @@
   "calc.setCurrentModel": "設為目前模型",
   "calc.cardPriceTiers": "卡片內價格選項",
   "calc.avgCacheHitRate": "平均快取命中率（%）",
-  "calc.cacheHitEstimateNote": "工作階段估算值，僅供比價，非 SLA；可依實際負載修改。"
+  "calc.cacheHitEstimateNote": "工作階段估算值，僅供比價，非 SLA；可依實際負載修改。",
+  "nav.docs": "文件",
+  "docs.metaTitle": "文件 — JixoAI Models",
+  "docs.metaDescription": "目錄產物、計價語意、資料來源、圖示服務與智慧體接入。"
 }

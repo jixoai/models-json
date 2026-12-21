@@ -124,6 +124,8 @@ jobs:
           node -e 'import("./scripts/lib/lite.mjs").then((m) => { if (!m.isValidIsoDate(process.argv[1])) { console.error("invalid as_of: " + process.argv[1]); process.exit(1); } })' "$AS_OF"
           echo "value=$AS_OF" >> "$GITHUB_OUTPUT"
           echo "Using explicit asOf: $AS_OF"
+      - name: Refresh upstream fixtures
+        run: node scripts/refresh-upstreams.mjs --as-of "${{ steps.asof.outputs.value }}"
       - name: Rebuild creator-only catalog and schema-v1 projection
         run: |
           node scripts/build-creators.mjs
@@ -143,7 +145,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -n "$(git status --porcelain -- dist/)" ]; then
+          if [ -n "$(git status --porcelain -- dist/ fixtures/creators/ config/creators.json)" ]; then
             CHANGED=true
           else
             CHANGED=false
@@ -157,7 +159,7 @@ jobs:
           set -euo pipefail
           git config user.name "jixoai-models-bot"
           git config user.email "jixoai-models-bot@users.noreply.github.com"
-          git add dist/
+          git add dist/ fixtures/creators/ config/creators.json
           git commit -m "chore(catalog): daily snapshot refresh (asOf ${{ steps.asof.outputs.value }}) 🤖jixoai/keel@quarry49⌨️"
           git push origin HEAD:main
       - name: Decide whether a release is needed

@@ -474,5 +474,8 @@
   "calc.setCurrentModel": "Imposta come modello corrente",
   "calc.cardPriceTiers": "Opzioni di prezzo nella scheda",
   "calc.avgCacheHitRate": "Tasso medio di cache (%)",
-  "calc.cacheHitEstimateNote": "Stima di sessione per confronto, non è un SLA. Modificabile in base al carico."
+  "calc.cacheHitEstimateNote": "Stima di sessione per confronto, non è un SLA. Modificabile in base al carico.",
+  "nav.docs": "Docs",
+  "docs.metaTitle": "Documentazione — JixoAI Models",
+  "docs.metaDescription": "Artefatti del catalogo, calcolo prezzi, fonti dei dati, servizio icone e accesso agenti."
 }

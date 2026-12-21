@@ -470,5 +470,8 @@
   "calc.setCurrentModel": "現在のモデルに設定",
   "calc.cardPriceTiers": "カード内の価格階層",
   "calc.avgCacheHitRate": "平均キャッシュヒット率（%）",
-  "calc.cacheHitEstimateNote": "比較用のセッション推定値で、SLA ではありません。実際の負荷に合わせて編集できます。"
+  "calc.cacheHitEstimateNote": "比較用のセッション推定値で、SLA ではありません。実際の負荷に合わせて編集できます。",
+  "nav.docs": "ドキュメント",
+  "docs.metaTitle": "ドキュメント — JixoAI Models",
+  "docs.metaDescription": "カタログ成果物、価格計算、データソース、アイコンサービス、エージェント連携。"
 }

@@ -958,6 +958,15 @@ describe("redesigned surfaces", () => {
     expect(hit).toHaveValue(99);
   });
 
+  it("renders the localized docs page with artifact links, creator marks and WebMCP section", async () => {
+    renderApp("/docs/?lang=zh-CN");
+    expect(await screen.findByRole("heading", { level: 1, name: "文档" })).toBeInTheDocument();
+    expect(screen.getByText("常用链接")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /models\.json/ }).length).toBeGreaterThan(0);
+    expect(screen.getByText("search_models")).toBeInTheDocument();
+    expect(document.querySelectorAll("#docs-marks .model-icon").length).toBeGreaterThan(0);
+  });
+
   it("uses each model's avgCacheHitRatePct as its default cache hit rate", async () => {
     renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
     await screen.findAllByText("Session total");

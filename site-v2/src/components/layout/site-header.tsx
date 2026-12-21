@@ -22,6 +22,7 @@ export function SiteHeader() {
     { to: "/models/", label: t("nav.models") },
     { to: "/calculator/", label: t("nav.calculator") },
     { to: "/icons/", label: t("nav.icons") },
+    { to: "/docs/", label: t("nav.docs") },
   ];
   return (
     <header className="site-header">
@@ -69,7 +70,9 @@ export function SiteHeader() {
           <NavLink
             key={item.to}
             to={item.to}
-            className={({ isActive }) => cn(navLinkClass(isActive), "flex-1 justify-center")}
+            className={({ isActive }) =>
+              cn(navLinkClass(isActive), "min-w-0 flex-1 justify-center px-1.5 text-xs sm:px-2 sm:text-sm")
+            }
           >
             {item.label}
           </NavLink>
