@@ -408,7 +408,7 @@
           ],
           "minimum": 0,
           "maximum": 100,
-          "description": "Optional estimated typical prompt-cache hit rate (percent) for default comparison assumptions; only emitted for LLM rows with a published cache-read price. Curated estimates, not provider SLAs."
+          "description": "Optional estimated typical session prompt-cache hit rate (percent) for default comparison assumptions; only emitted for LLM rows with a published cache-read price. Curated estimates, not provider SLAs."
         },
         "kind": {
           "enum": [

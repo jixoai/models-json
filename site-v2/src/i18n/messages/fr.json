@@ -464,7 +464,7 @@
   "calc.fxRateLabel": "Taux {from} → {to}",
   "calc.fxReset": "Réinitialiser le taux de change",
   "calc.resetHitRate": "Rétablir la valeur par défaut du modèle",
-  "calc.modelDefaultHit": "Défaut du modèle : {rate}%",
+  "calc.modelDefaultHit": "Défaut du modèle : {rate}% (estimation de session)",
   "calc.cacheHitRate": "Taux de cache %",
   "calc.carouselPrev": "Modèle précédent",
   "calc.carouselNext": "Modèle suivant",
@@ -473,5 +473,6 @@
   "calc.hitRateForModel": "Taux de cache de {name} (%)",
   "calc.setCurrentModel": "Définir comme modèle actuel",
   "calc.cardPriceTiers": "Options tarifaires dans la carte",
-  "calc.avgCacheHitRate": "Taux de cache moyen (%)"
+  "calc.avgCacheHitRate": "Taux de cache moyen (%)",
+  "calc.cacheHitEstimateNote": "Estimation de session pour comparaison, pas un SLA. Modifiable selon votre charge."
 }

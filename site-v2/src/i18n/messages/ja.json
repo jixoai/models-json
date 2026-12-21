@@ -460,7 +460,7 @@
   "calc.fxRateLabel": "{from} → {to} レート",
   "calc.fxReset": "為替レートをリセット",
   "calc.resetHitRate": "モデル既定値に戻す",
-  "calc.modelDefaultHit": "モデル既定：{rate}%",
+  "calc.modelDefaultHit": "モデル既定：{rate}%（セッション推定）",
   "calc.cacheHitRate": "キャッシュヒット率 %",
   "calc.carouselPrev": "前のモデル",
   "calc.carouselNext": "次のモデル",
@@ -469,5 +469,6 @@
   "calc.hitRateForModel": "{name} のキャッシュヒット率（%）",
   "calc.setCurrentModel": "現在のモデルに設定",
   "calc.cardPriceTiers": "カード内の価格階層",
-  "calc.avgCacheHitRate": "平均キャッシュヒット率（%）"
+  "calc.avgCacheHitRate": "平均キャッシュヒット率（%）",
+  "calc.cacheHitEstimateNote": "比較用のセッション推定値で、SLA ではありません。実際の負荷に合わせて編集できます。"
 }

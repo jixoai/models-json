@@ -460,7 +460,7 @@
   "calc.fxRateLabel": "{from} → {to} 환율",
   "calc.fxReset": "환율 초기화",
   "calc.resetHitRate": "모델 기본값으로 재설정",
-  "calc.modelDefaultHit": "모델 기본값: {rate}%",
+  "calc.modelDefaultHit": "모델 기본값: {rate}% (세션 추정치)",
   "calc.cacheHitRate": "캐시 적중률 %",
   "calc.carouselPrev": "이전 모델",
   "calc.carouselNext": "다음 모델",
@@ -469,5 +469,6 @@
   "calc.hitRateForModel": "{name}의 캐시 적중률(%)",
   "calc.setCurrentModel": "현재 모델로 설정",
   "calc.cardPriceTiers": "카드 내 가격 옵션",
-  "calc.avgCacheHitRate": "평균 캐시 적중률(%)"
+  "calc.avgCacheHitRate": "평균 캐시 적중률(%)",
+  "calc.cacheHitEstimateNote": "비교용 세션 추정치이며 SLA가 아닙니다. 실제 워크로드에 맞게 수정할 수 있습니다."
 }

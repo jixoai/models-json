@@ -462,7 +462,7 @@
   "calc.fxRateLabel": "Kurs {from} → {to}",
   "calc.fxReset": "Wechselkurs zurücksetzen",
   "calc.resetHitRate": "Auf Modellstandard zurücksetzen",
-  "calc.modelDefaultHit": "Modellstandard: {rate}%",
+  "calc.modelDefaultHit": "Modellstandard: {rate}% (Sitzungsschätzung)",
   "calc.cacheHitRate": "Cache-Trefferrate %",
   "calc.carouselPrev": "Vorheriges Modell",
   "calc.carouselNext": "Nächstes Modell",
@@ -471,5 +471,6 @@
   "calc.hitRateForModel": "Cache-Trefferrate für {name} (%)",
   "calc.setCurrentModel": "Als aktuelles Modell festlegen",
   "calc.cardPriceTiers": "Preisoptionen in dieser Karte",
-  "calc.avgCacheHitRate": "Typische Cache-Trefferrate (%)"
+  "calc.avgCacheHitRate": "Typische Cache-Trefferrate (%)",
+  "calc.cacheHitEstimateNote": "Sitzungsschätzung für Vergleiche, kein SLA. Für eigene Last anpassbar."
 }

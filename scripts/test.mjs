@@ -1693,7 +1693,7 @@ test('creator catalog keeps only each creator identity and folds aliases', async
 
 test('curated cache hit defaults populate LLM rows with cache-read prices', async () => {
   const config = JSON.parse(await readFile(path.join(ROOT, 'config', 'cache-hit-defaults.json'), 'utf8'));
-  assert.equal(config.version, 1);
+  assert.equal(config.version, 2);
   assert.match(config.asOf, /^\d{4}-\d{2}-\d{2}$/);
   const creatorCatalog = JSON.parse(await readFile(path.join(DIST, 'creators', 'catalog.json'), 'utf8'));
   const v1Catalog = JSON.parse(await readFile(path.join(DIST, 'models.json'), 'utf8'));
@@ -1716,14 +1716,21 @@ test('curated cache hit defaults populate LLM rows with cache-read prices', asyn
   }
   const deepseek = creatorCatalog.creators.find((creator) => creator.id === 'deepseek');
   const flash = deepseek.models.find((model) => model.id === 'deepseek-flash');
-  assert.equal(flash.avgCacheHitRatePct, 90.7);
-  assert.equal(config.creators.deepseek.basis, 'measured');
-  assert.equal(config.creators.deepseek.pct, 85.7);
+  assert.equal(flash.avgCacheHitRatePct, 99);
+  assert.equal(config.creators.deepseek.basis, 'session-measured');
+  assert.equal(config.creators.deepseek.pct, 99);
+  assert.equal(config.creators.openai.pct, 96);
+  assert.equal(config.creators.anthropic.pct, 98);
+  assert.equal(config.defaultCreatorPct, 80);
+  assert.equal(config.generationAdjustments, undefined, 'v2 drops generation adjustments');
+  for (const entry of Object.values(config.creators)) {
+    assert.ok(['session-measured', 'estimate'].includes(entry.basis));
+  }
   // Kernel fallback uses model metadata when hitRatePct is omitted.
   const normalized = normalizeModelConfig(flash, { custom: false }).model;
   const cost = calcModelCost(normalized, { contextK: 200, outPerTurnK: 4, displayCurrency: 'CNY' });
-  assert.equal(cost.hitRatePct, 90.7);
-  assertClose(cost.metrics.totalCost, 0.03822832, 9);
+  assert.equal(cost.hitRatePct, 99);
+  assertClose(cost.metrics.totalCost, 0.02196, 9);
   const explicit = calcModelCost(normalized, { contextK: 200, outPerTurnK: 4, displayCurrency: 'CNY', hitRatePct: 99.112232 });
   assert.equal(explicit.hitRatePct, 99.112232);
   // CSV carries the optional column in the documented position.
@@ -1731,7 +1738,7 @@ test('curated cache hit defaults populate LLM rows with cache-read prices', asyn
   const hitIndex = COLUMN_NAMES.indexOf('avgCacheHitRatePct');
   assert.ok(hitIndex > 0);
   const flashRow = parsed.slice(1).find((row) => row[0] === 'deepseek' && row[1] === 'deepseek-flash');
-  assert.equal(Number(flashRow[hitIndex]), 90.7);
+  assert.equal(Number(flashRow[hitIndex]), 99);
 });
 
 test('creator site data carries vendor/iconName independently and never deployers', async () => {

@@ -381,7 +381,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen-mt-flash",
@@ -670,7 +670,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen-plus-character-ja",
@@ -743,7 +743,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen-vl-ocr",
@@ -1212,7 +1212,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.6-plus",
@@ -1301,7 +1301,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.7-flash",
@@ -1400,7 +1400,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.7-max",
@@ -1475,7 +1475,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.7-plus",
@@ -1564,7 +1564,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.8-flash",
@@ -1642,7 +1642,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.8-max",
@@ -1721,7 +1721,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.8-omni-flash",
@@ -1799,7 +1799,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen4-35b-a3b",
@@ -1877,7 +1877,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen4-max",
@@ -1956,7 +1956,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "wan-3.0",
@@ -3287,7 +3287,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen2.5-vl-72b-instruct",
@@ -3360,7 +3360,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-14b",
@@ -3643,7 +3643,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-32b",
@@ -3919,7 +3919,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-coder-30b-a3b-instruct",
@@ -4061,7 +4061,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-coder-next",
@@ -4132,7 +4132,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-next-80b-a3b-instruct",
@@ -4203,7 +4203,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-reranker-0.6b",
@@ -4479,7 +4479,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3-vl-30b-a3b-instruct",
@@ -4624,7 +4624,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.5-122b-a10b",
@@ -4847,7 +4847,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.5-397b-a17b",
@@ -4922,7 +4922,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.5-9b",
@@ -4997,7 +4997,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.5-flash-02-23",
@@ -5292,7 +5292,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.8-27b",
@@ -5367,7 +5367,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.8-max-0902",
@@ -5443,7 +5443,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         },
         {
           "id": "qwen3.8-max-prime",
@@ -5518,7 +5518,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 90
         }
       ],
       "coverage": {
@@ -5632,7 +5632,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "Ling-3.0-flash-VL",
@@ -5709,7 +5709,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "Ling-3.0-tiny",
@@ -5853,7 +5853,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "Ling-3.2-flash",
@@ -6000,7 +6000,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "lingsante-3.1-air-vl",
@@ -6074,7 +6074,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         }
       ],
       "coverage": {
@@ -6190,7 +6190,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-fable-5-1",
@@ -6268,7 +6268,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-fable-5-2",
@@ -6346,7 +6346,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-haiku-4-5",
@@ -6424,7 +6424,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 80.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-haiku-4-5-20251001",
@@ -6502,7 +6502,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 80.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-haiku-5-5",
@@ -6591,7 +6591,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-mythos-5",
@@ -6667,7 +6667,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-mythos-5.1",
@@ -6743,7 +6743,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-mythos-5.2",
@@ -6819,7 +6819,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-4-6",
@@ -6897,7 +6897,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-4-7",
@@ -6975,7 +6975,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-4-8",
@@ -7053,7 +7053,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-4.1",
@@ -7129,7 +7129,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 80.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-4.5",
@@ -7205,7 +7205,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 80.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-5",
@@ -7283,7 +7283,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-opus-5-5",
@@ -7361,7 +7361,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-sonnet-4-6",
@@ -7439,7 +7439,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-sonnet-4.5",
@@ -7515,7 +7515,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 80.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-sonnet-5",
@@ -7593,7 +7593,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         },
         {
           "id": "claude-sonnet-5-5",
@@ -7671,7 +7671,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 85.4
+          "avgCacheHitRatePct": 98
         }
       ],
       "coverage": {
@@ -9263,7 +9263,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "seed-audio-1-0",
@@ -9903,7 +9903,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "seed-2-0-code-preview-260328",
@@ -9990,7 +9990,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "seed-2-0-lite-260428",
@@ -10080,7 +10080,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "seed-2-0-mini-260428",
@@ -10170,7 +10170,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "seed-2-0-pro-260328",
@@ -10259,7 +10259,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "doubao-seed-2-1-lite-260915",
@@ -10338,7 +10338,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "doubao-seed-2-1-pro-260628",
@@ -10418,7 +10418,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "doubao-seed-2-2-turbo-261215",
@@ -10497,7 +10497,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "doubao-seed-character-260628",
@@ -10585,7 +10585,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "doubao-seed-evolving",
@@ -10664,7 +10664,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "doubao-seed-translation-250915",
@@ -11135,7 +11135,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 75
         },
         {
           "id": "command-a-plus-05-2026",
@@ -13094,7 +13094,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 85.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-flash",
@@ -13220,7 +13220,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 90.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-r1-0528",
@@ -13292,7 +13292,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 80.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-v3.1-terminus",
@@ -13435,7 +13435,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 85.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-v3.2-exp",
@@ -13578,7 +13578,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 90.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-v4-pro",
@@ -13699,7 +13699,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 90.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-v4.1-flash",
@@ -13773,7 +13773,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 90.7
+          "avgCacheHitRatePct": 99
         },
         {
           "id": "deepseek-v4.1-flash-1017",
@@ -13847,7 +13847,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 90.7
+          "avgCacheHitRatePct": 99
         }
       ],
       "coverage": {
@@ -15512,7 +15512,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 47.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "deep-research-preview-04-2026",
@@ -15602,7 +15602,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 47.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-2.5-flash-image",
@@ -15756,7 +15756,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 45.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-2.5-flash-tts",
@@ -16052,7 +16052,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 45.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-3-pro-image",
@@ -16740,7 +16740,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 47.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-3.1-pro-preview-customtools",
@@ -16829,7 +16829,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 47.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-3.5-flash",
@@ -16982,7 +16982,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-3.5-live-translate-preview",
@@ -17276,7 +17276,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-3.7-flash",
@@ -17429,7 +17429,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-3.8-flash-lite-tts",
@@ -17872,7 +17872,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-4-hydrogen",
@@ -17951,7 +17951,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-4-neon",
@@ -18030,7 +18030,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-embedding-2",
@@ -18183,7 +18183,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-flash-lite-latest",
@@ -18262,7 +18262,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 50.2
+          "avgCacheHitRatePct": 70
         },
         {
           "id": "gemini-live-1",
@@ -21069,7 +21069,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "muse-ember-1.1",
@@ -21148,7 +21148,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "muse-glimmer-30b",
@@ -21222,7 +21222,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "muse-image",
@@ -21514,7 +21514,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "muse-spark-1.2",
@@ -21593,7 +21593,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "muse-spark-1.3",
@@ -21672,7 +21672,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "muse-spark-open",
@@ -22035,7 +22035,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 85
         }
       ],
       "coverage": {
@@ -23229,7 +23229,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "MiniMax-M3.1-Flash",
@@ -23306,7 +23306,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "MiniMax-M4",
@@ -23383,7 +23383,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "MiniMax-M4-Highspeed",
@@ -23460,7 +23460,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 70
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "hailuo-2.3",
@@ -23885,7 +23885,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 67
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "minimax-m2.7",
@@ -24208,7 +24208,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "ministral-3b-2512",
@@ -24286,7 +24286,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "ministral-8b-2512",
@@ -24364,7 +24364,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-5-flash",
@@ -24441,7 +24441,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-5-nano",
@@ -24518,7 +24518,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-embed",
@@ -24670,7 +24670,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 82.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-small-2603",
@@ -24747,7 +24747,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 79.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-small-latest",
@@ -24824,7 +24824,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 79.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "voxtral-mini-3b-2507",
@@ -25106,7 +25106,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "voxtral-small-latest",
@@ -25181,7 +25181,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "voxtral-small-transcribe-3-0",
@@ -25322,7 +25322,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-large-2512",
@@ -25396,7 +25396,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 77.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-large-4-0",
@@ -25470,7 +25470,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 82.9
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "mistral-medium-3-5",
@@ -26084,7 +26084,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 77
+          "avgCacheHitRatePct": 95
         },
         {
           "id": "kimi-k2.6",
@@ -26158,7 +26158,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 77
+          "avgCacheHitRatePct": 95
         },
         {
           "id": "kimi-k2.7-code",
@@ -26232,7 +26232,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 80
+          "avgCacheHitRatePct": 95
         },
         {
           "id": "kimi-k3",
@@ -26310,7 +26310,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 80
+          "avgCacheHitRatePct": 95
         },
         {
           "id": "kimi-k3.1-pro",
@@ -26388,7 +26388,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 80
+          "avgCacheHitRatePct": 95
         },
         {
           "id": "kimi-k3.1-pro-highspeed",
@@ -26466,7 +26466,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 80
+          "avgCacheHitRatePct": 95
         }
       ],
       "coverage": {
@@ -26749,7 +26749,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4.1-mini",
@@ -26823,7 +26823,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4.1-nano",
@@ -26897,7 +26897,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4o",
@@ -26971,7 +26971,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4o-2024-05-13",
@@ -27118,7 +27118,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4o-2024-11-20",
@@ -27192,7 +27192,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4o-mini",
@@ -27266,7 +27266,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-4o-mini-2024-07-18",
@@ -27340,7 +27340,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 71.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5",
@@ -27415,7 +27415,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5-mini",
@@ -27490,7 +27490,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5-nano",
@@ -27565,7 +27565,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.1",
@@ -27640,7 +27640,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.1-codex",
@@ -27714,7 +27714,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.1-codex-max",
@@ -27788,7 +27788,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.1-codex-mini",
@@ -27862,7 +27862,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.2",
@@ -27938,7 +27938,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.2-chat",
@@ -28012,7 +28012,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.2-codex",
@@ -28086,7 +28086,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.2-pro",
@@ -28236,7 +28236,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.4",
@@ -28323,7 +28323,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.4-image-2",
@@ -28474,7 +28474,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.4-nano",
@@ -28549,7 +28549,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.4-pro",
@@ -28720,7 +28720,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.5-pro",
@@ -28897,7 +28897,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.6-cyber",
@@ -28972,7 +28972,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.6-luna",
@@ -29061,7 +29061,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.6-luna-pro",
@@ -29137,7 +29137,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.6-sol-pro",
@@ -29213,7 +29213,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.6-terra",
@@ -29302,7 +29302,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-5.6-terra-pro",
@@ -29378,7 +29378,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-astra",
@@ -29467,7 +29467,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-astra-healthcare",
@@ -29554,7 +29554,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-astra-pro",
@@ -29630,7 +29630,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-luna",
@@ -29719,7 +29719,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-luna-healthcare",
@@ -29808,7 +29808,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-luna-pro",
@@ -29884,7 +29884,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-sol",
@@ -29973,7 +29973,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6-sol-pro",
@@ -30049,7 +30049,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.1-sol",
@@ -30138,7 +30138,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.1-sol-healthcare",
@@ -30225,7 +30225,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.1-sol-pro",
@@ -30301,7 +30301,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.1-terra",
@@ -30390,7 +30390,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.1-terra-healthcare",
@@ -30479,7 +30479,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.1-terra-pro",
@@ -30555,7 +30555,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.2-astra",
@@ -30644,7 +30644,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.2-astra-healthcare",
@@ -30733,7 +30733,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.2-astra-pro",
@@ -30809,7 +30809,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.2-sol",
@@ -30898,7 +30898,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.2-sol-healthcare",
@@ -30987,7 +30987,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.2-sol-pro",
@@ -31063,7 +31063,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.3-astra",
@@ -31153,7 +31153,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-6.3-astra-healthcare",
@@ -31243,7 +31243,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 81.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-audio",
@@ -31461,7 +31461,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 78.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-image-2",
@@ -32115,7 +32115,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-oss-safeguard-20b",
@@ -32187,7 +32187,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 76.1
+          "avgCacheHitRatePct": 96
         },
         {
           "id": "gpt-realtime-1.5",
@@ -35791,7 +35791,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 55
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "step-3.5-flash",
@@ -35865,7 +35865,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "step-3.5-flash-2603",
@@ -35939,7 +35939,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "step-3.7-flash",
@@ -36016,7 +36016,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "step-5",
@@ -36093,7 +36093,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "step-5-preview",
@@ -36170,7 +36170,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "stepaudio-2.5-asr",
@@ -36313,7 +36313,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "stepaudio-2.5-tts",
@@ -36846,7 +36846,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 75
         },
         {
           "id": "hy4-flash",
@@ -36922,7 +36922,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 75
         }
       ],
       "coverage": {
@@ -37036,7 +37036,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 72
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.20-multi-agent",
@@ -37111,7 +37111,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 72
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-imagine-image-2.0",
@@ -37539,7 +37539,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 72
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.20-0309-reasoning",
@@ -37626,7 +37626,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 72
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.20-multi-agent-0309",
@@ -37713,7 +37713,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 72
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.3",
@@ -37800,7 +37800,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 72
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.5",
@@ -37887,7 +37887,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 75
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.6",
@@ -37974,7 +37974,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 75
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-4.7",
@@ -38061,7 +38061,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 75
+          "avgCacheHitRatePct": 85
         },
         {
           "id": "grok-imagine-image",
@@ -38597,7 +38597,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.3-prime",
@@ -38669,7 +38669,7 @@
             "sha256": "bb579774095aecac6fa7265d314dd2dc70173a8746f5fa3fd619d0194aa1b3d4",
             "bytes": 590702
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.5",
@@ -38744,7 +38744,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.5-air",
@@ -38830,7 +38830,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.5-flash",
@@ -38994,7 +38994,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.6",
@@ -39069,7 +39069,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.6v",
@@ -39158,7 +39158,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.6v-flash",
@@ -39322,7 +39322,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 60
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-4.7-flash",
@@ -39472,7 +39472,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5",
@@ -39558,7 +39558,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.1",
@@ -39644,7 +39644,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.2",
@@ -39719,7 +39719,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.3",
@@ -39794,7 +39794,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.3-flash",
@@ -39873,7 +39873,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.3-flashx",
@@ -39952,7 +39952,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.3-flashx-legal",
@@ -40031,7 +40031,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5.4",
@@ -40110,7 +40110,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 65
+          "avgCacheHitRatePct": 80
         },
         {
           "id": "glm-5v-turbo",
@@ -40200,7 +40200,7 @@
             "sourceSha256": "d29db338eba61a388b8fec312e026641f05bd1401855dfa75918f89b325a13d2",
             "sourceBytes": 7136906
           },
-          "avgCacheHitRatePct": 62
+          "avgCacheHitRatePct": 80
         }
       ],
       "coverage": {
