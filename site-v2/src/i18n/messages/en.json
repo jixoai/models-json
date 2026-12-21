@@ -472,5 +472,8 @@
   "calc.setCurrentModel": "Set as current model",
   "calc.cardPriceTiers": "Price tiers in this card",
   "calc.avgCacheHitRate": "Typical cache hit rate (%)",
-  "calc.cacheHitEstimateNote": "Session estimate for comparison, not an SLA. Edit for your workload."
+  "calc.cacheHitEstimateNote": "Session estimate for comparison, not an SLA. Edit for your workload.",
+  "nav.docs": "Docs",
+  "docs.metaTitle": "Docs — JixoAI Models",
+  "docs.metaDescription": "Catalog artifacts, pricing semantics, data sources, icon service and agent integration."
 }

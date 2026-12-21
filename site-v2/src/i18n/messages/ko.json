@@ -470,5 +470,8 @@
   "calc.setCurrentModel": "현재 모델로 설정",
   "calc.cardPriceTiers": "카드 내 가격 옵션",
   "calc.avgCacheHitRate": "평균 캐시 적중률(%)",
-  "calc.cacheHitEstimateNote": "비교용 세션 추정치이며 SLA가 아닙니다. 실제 워크로드에 맞게 수정할 수 있습니다."
+  "calc.cacheHitEstimateNote": "비교용 세션 추정치이며 SLA가 아닙니다. 실제 워크로드에 맞게 수정할 수 있습니다.",
+  "nav.docs": "문서",
+  "docs.metaTitle": "문서 — JixoAI Models",
+  "docs.metaDescription": "카탈로그 산출물, 가격 계산, 데이터 소스, 아이콘 서비스, 에이전트 연동."
 }

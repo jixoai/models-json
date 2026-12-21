@@ -476,5 +476,8 @@
   "calc.setCurrentModel": "Сделать текущей моделью",
   "calc.cardPriceTiers": "Варианты цен в карточке",
   "calc.avgCacheHitRate": "Средняя доля кэша (%)",
-  "calc.cacheHitEstimateNote": "Оценка сеанса для сравнения, не SLA. Можно изменить под свою нагрузку."
+  "calc.cacheHitEstimateNote": "Оценка сеанса для сравнения, не SLA. Можно изменить под свою нагрузку.",
+  "nav.docs": "Документы",
+  "docs.metaTitle": "Документация — JixoAI Models",
+  "docs.metaDescription": "Артефакты каталога, расчёт цен, источники данных, сервис иконок и доступ агентов."
 }

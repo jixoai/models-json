@@ -480,5 +480,8 @@
   "calc.setCurrentModel": "تعيين كنموذج حالي",
   "calc.cardPriceTiers": "خيارات الأسعار في البطاقة",
   "calc.avgCacheHitRate": "متوسط نسبة إصابة الذاكرة المؤقتة (%)",
-  "calc.cacheHitEstimateNote": "تقدير جلسة للمقارنة وليس اتفاقية مستوى خدمة. يمكن تعديله حسب حملك."
+  "calc.cacheHitEstimateNote": "تقدير جلسة للمقارنة وليس اتفاقية مستوى خدمة. يمكن تعديله حسب حملك.",
+  "nav.docs": "الوثائق",
+  "docs.metaTitle": "الوثائق — JixoAI Models",
+  "docs.metaDescription": "مخرجات الفهرس، حساب الأسعار، مصادر البيانات، خدمة الأيقونات وتكامل الوكلاء."
 }

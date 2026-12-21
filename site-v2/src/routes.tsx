@@ -11,6 +11,7 @@ export interface AppPages {
   ModelPage: PageComponent;
   ComparatorPage: PageComponent;
   IconsPage: PageComponent;
+  DocsPage: PageComponent;
   SearchAliasPage: PageComponent;
   NotFoundPage: PageComponent;
 }
@@ -30,6 +31,7 @@ export const lazyPages: AppPages = {
   ModelPage: lazyPage(() => import("@/pages/model"), "ModelPage"),
   ComparatorPage: lazyPage(() => import("@/pages/calculator"), "ComparatorPage"),
   IconsPage: lazyPage(() => import("@/pages/icons"), "IconsPage"),
+  DocsPage: lazyPage(() => import("@/pages/docs"), "DocsPage"),
   SearchAliasPage: lazyPage(() => import("@/pages/search-alias"), "SearchAliasPage"),
   NotFoundPage: lazyPage(() => import("@/pages/not-found"), "NotFoundPage"),
 };
@@ -45,6 +47,7 @@ export function createAppRoutes(pages: AppPages = lazyPages): RouteObject[] {
         { path: "models/*", element: <pages.ModelPage /> },
         { path: "calculator", element: <pages.ComparatorPage /> },
         { path: "icons", element: <pages.IconsPage /> },
+        { path: "docs", element: <pages.DocsPage /> },
         { path: "search", element: <pages.SearchAliasPage /> },
         { path: "*", element: <pages.NotFoundPage /> },
       ],

@@ -472,5 +472,8 @@
   "calc.setCurrentModel": "Als aktuelles Modell festlegen",
   "calc.cardPriceTiers": "Preisoptionen in dieser Karte",
   "calc.avgCacheHitRate": "Typische Cache-Trefferrate (%)",
-  "calc.cacheHitEstimateNote": "Sitzungsschätzung für Vergleiche, kein SLA. Für eigene Last anpassbar."
+  "calc.cacheHitEstimateNote": "Sitzungsschätzung für Vergleiche, kein SLA. Für eigene Last anpassbar.",
+  "nav.docs": "Doku",
+  "docs.metaTitle": "Dokumentation — JixoAI Models",
+  "docs.metaDescription": "Katalogartefakte, Preislogik, Datenquellen, Icon-Service und Agent-Zugriff."
 }

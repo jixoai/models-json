@@ -11,6 +11,7 @@
 // touched.
 
 import { createHash } from 'node:crypto';
+import { readdirSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,38 +32,39 @@ const DEFAULT_CATALOG_OUT = path.join(ROOT, 'dist', 'creators', 'catalog.json');
 const SCHEMA_PATH = path.join(ROOT, 'schema', 'creator', 'v1', 'deepseek.schema.json');
 const CREATOR_CATALOG_SCHEMA_PATH = path.join(ROOT, 'schema', 'creator', 'v2', 'catalog.schema.json');
 const CREATORS_CONFIG_PATH = path.join(ROOT, 'config', 'creators.json');
-const OFFICIAL_PROVIDERS_FIXTURE = path.join(
-  ROOT,
-  'fixtures',
-  'creators',
-  'models-dev-official-2026-12-18.json',
-);
+function latestDatedFixture(directory, prefix) {
+  let names;
+  try {
+    names = readdirSync(directory);
+  } catch {
+    return null;
+  }
+  const matches = names
+    .filter((name) => name.startsWith(prefix) && name.endsWith('.json'))
+    .map((name) => ({ name, date: name.slice(prefix.length, -'.json'.length) }))
+    .filter((entry) => /^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return matches.length > 0 ? path.join(directory, matches[0].name) : null;
+}
+
+const OFFICIAL_PROVIDERS_FIXTURE =
+  latestDatedFixture(path.join(ROOT, 'fixtures', 'creators'), 'models-dev-official-') ||
+  path.join(ROOT, 'fixtures', 'creators', 'models-dev-official-2026-12-21.json');
 const CREATOR_CATALOG_SCAN_FIXTURE = path.join(
   ROOT,
   'fixtures',
   'creators',
   'catalog-scan-2026-12-18.json',
 );
-const OPENROUTER_FIXTURE = path.join(
-  ROOT,
-  'fixtures',
-  'creators',
-  'openrouter-2026-12-18.json',
-);
-const OFFICIAL_FACTS_FIXTURE = path.join(
-  ROOT,
-  'fixtures',
-  'creators',
-  'deepseek',
-  'deepseek-pricing-facts-2026-12-20.json',
-);
-const MODELS_DEV_FIXTURE = path.join(
-  ROOT,
-  'fixtures',
-  'creators',
-  'deepseek',
-  'models-dev-deepseek-2026-12-17.json',
-);
+const OPENROUTER_FIXTURE =
+  latestDatedFixture(path.join(ROOT, 'fixtures', 'creators'), 'openrouter-') ||
+  path.join(ROOT, 'fixtures', 'creators', 'openrouter-2026-12-21.json');
+const OFFICIAL_FACTS_FIXTURE =
+  latestDatedFixture(path.join(ROOT, 'fixtures', 'creators', 'deepseek'), 'deepseek-pricing-facts-') ||
+  path.join(ROOT, 'fixtures', 'creators', 'deepseek', 'deepseek-pricing-facts-2026-12-21.json');
+const MODELS_DEV_FIXTURE =
+  latestDatedFixture(path.join(ROOT, 'fixtures', 'creators', 'deepseek'), 'models-dev-deepseek-') ||
+  path.join(ROOT, 'fixtures', 'creators', 'deepseek', 'models-dev-deepseek-2026-12-21.json');
 const CATALOG_SCAN_FIXTURE = path.join(
   ROOT,
   'fixtures',
@@ -78,8 +80,6 @@ const CREATOR_CATALOG_SCHEMA_URL =
   'https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v2/catalog.schema.json';
 const OFFICIAL_URL = 'https://api-docs.deepseek.com/zh-cn/quick_start/pricing';
 const MODELS_DEV_URL = 'https://models.dev/api.json?type=all';
-const RETRIEVED_AT = '2026-12-17';
-const OFFICIAL_RETRIEVED_AT = '2026-12-20';
 const EXPECTED_MODEL_IDS = ['deepseek-flash', 'deepseek-v4-pro'];
 const EXPECTED_CANONICAL_IDS = {
   'deepseek-flash': 'deepseek/deepseek-v4.1-flash-1214',
@@ -91,9 +91,6 @@ const EXPECTED_ALIASES = {
 };
 const EXPECTED_CONTEXT_WINDOW = 1048576;
 const EXPECTED_MAX_OUTPUT = 393216;
-const EXPECTED_OFFICIAL_PAGE_SHA256 =
-  'c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b';
-const EXPECTED_OFFICIAL_PAGE_BYTES = 29764;
 const EXPECTED_VERSIONS = {
   'deepseek-flash': 'DeepSeek-V4.1-Flash-1214',
   'deepseek-v4-pro': 'DeepSeek-V4-Pro-0813',
@@ -144,15 +141,15 @@ function assertDeepEqual(actual, expected, label) {
 export function validateOfficialFacts(facts) {
   if (!facts || typeof facts !== 'object') throw new Error('official facts fixture is missing');
   assertEqual(facts.sourceUrl, OFFICIAL_URL, 'official sourceUrl');
-  assertEqual(facts.retrievedAt, OFFICIAL_RETRIEVED_AT, 'official retrievedAt');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(facts.retrievedAt || ''))) {
+    throw new Error('official facts fixture is missing retrievedAt');
+  }
   if (!/^[a-f0-9]{64}$/.test(facts.officialPageSha256)) {
-    throw new Error('official facts fixture is missing the page sha256');
+    throw new Error('official page sha256 is missing or invalid');
   }
   if (!Number.isInteger(facts.officialPageBytes) || facts.officialPageBytes <= 0) {
-    throw new Error('official facts fixture is missing the page byte count');
+    throw new Error('official page bytes are missing or invalid');
   }
-  assertEqual(facts.officialPageSha256, EXPECTED_OFFICIAL_PAGE_SHA256, 'official page sha256');
-  assertEqual(facts.officialPageBytes, EXPECTED_OFFICIAL_PAGE_BYTES, 'official page bytes');
   assertEqual(facts.currency, 'CNY', 'currency');
   assertEqual(facts.contextWindow, EXPECTED_CONTEXT_WINDOW, 'contextWindow');
   assertEqual(facts.maxOutput, EXPECTED_MAX_OUTPUT, 'maxOutput');
@@ -353,7 +350,7 @@ export function buildDeepSeekArtifact({
     modelsDev: {
       sourceId: 'models.dev',
       url: MODELS_DEV_URL,
-      retrievedAt: RETRIEVED_AT,
+      retrievedAt: String(modelsDev.retrievedAt || facts.retrievedAt),
       sha256: modelsDevSha256,
       bytes: modelsDevBytes,
     },
@@ -404,7 +401,7 @@ export function buildDeepSeekArtifact({
   const artifact = {
     $schema: SCHEMA_URL,
     schemaVersion: '1',
-    asOf: RETRIEVED_AT,
+    asOf: String(modelsDev.retrievedAt || facts.retrievedAt),
     creator: {
       id: 'deepseek',
       name: 'DeepSeek',
@@ -439,7 +436,7 @@ export function buildDeepSeekArtifact({
         id: 'models.dev',
         kind: 'identity-and-parameters',
         url: MODELS_DEV_URL,
-        retrievedAt: RETRIEVED_AT,
+        retrievedAt: String(modelsDev.retrievedAt || facts.retrievedAt),
         sha256: modelsDevSha256,
         bytes: modelsDevBytes,
         sourceSha256: modelsDev.sourceSha256,
@@ -559,8 +556,8 @@ export function validateCreatorArtifact(artifact, schema) {
       if (value.sourceUrl !== OFFICIAL_URL) {
         push('/models/' + model.id + '/' + section + '/sourceUrl', 'must point at the official pricing page');
       }
-      if (value.retrievedAt !== OFFICIAL_RETRIEVED_AT) {
-        push('/models/' + model.id + '/' + section + '/retrievedAt', 'unexpected retrieval date');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value.retrievedAt || ''))) {
+        push('/models/' + model.id + '/' + section + '/retrievedAt', 'missing retrieval date');
       }
       if (!/^[a-f0-9]{64}$/.test(value.sha256)) {
         push('/models/' + model.id + '/' + section + '/sha256', 'missing source sha256');

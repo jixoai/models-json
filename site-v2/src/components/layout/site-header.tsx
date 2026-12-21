@@ -22,6 +22,7 @@ export function SiteHeader() {
     { to: "/models/", label: t("nav.models") },
     { to: "/calculator/", label: t("nav.calculator") },
     { to: "/icons/", label: t("nav.icons") },
+    { to: "/docs/", label: t("nav.docs") },
   ];
   return (
     <header className="site-header">

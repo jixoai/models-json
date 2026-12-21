@@ -26,6 +26,7 @@ const ROUTES = [
   { page: "models/index.html", canonical: SITE_ORIGIN + "/models/" },
   { page: "calculator/index.html", canonical: SITE_ORIGIN + "/calculator/" },
   { page: "icons/index.html", canonical: SITE_ORIGIN + "/icons/" },
+  { page: "docs/index.html", canonical: SITE_ORIGIN + "/docs/" },
   { page: "search/index.html", canonical: SITE_ORIGIN + "/models/" },
   { page: "404.html", canonical: SITE_ORIGIN + "/404.html" },
 ];
@@ -88,6 +89,11 @@ async function main() {
   const cname = (await readFile(path.join(dir, "CNAME"), "utf8")).trim();
   if (cname !== CUSTOM_DOMAIN) throw new Error("CNAME " + JSON.stringify(cname) + " != " + CUSTOM_DOMAIN);
   if (!(await pathExists(path.join(dir, ".nojekyll")))) throw new Error("missing .nojekyll");
+  for (const file of ["llms.txt", "llms-full.txt"]) {
+    const text = await readFile(path.join(dir, file), "utf8");
+    if (!text.startsWith("# ")) throw new Error(file + " must start with an H1 heading");
+    if (!text.includes("Base URL:")) throw new Error(file + " is missing the Base URL line");
+  }
 
   for (const route of ROUTES) {
     const html = await readFile(path.join(dir, route.page), "utf8");
@@ -265,16 +271,19 @@ async function main() {
     "SHA256SUMS.txt",
   ];
   let releaseBundle = null;
-  for (const entry of await readdir(path.join(dir, "assets"))) {
+  let sawReleaseBase = false;
+  for (const entry of (await readdir(path.join(dir, "assets"))).sort()) {
     if (!entry.endsWith(".js")) continue;
     const text = await readFile(path.join(dir, "assets", entry), "utf8");
-    if (text.includes(releaseBase)) {
-      releaseBundle = entry;
-      for (const asset of releaseAssets) {
-        if (!text.includes(asset)) throw new Error("bundle " + entry + " is missing release asset " + asset);
-      }
-      break;
-    }
+    if (!text.includes(releaseBase)) continue;
+    sawReleaseBase = true;
+    const missing = releaseAssets.filter((asset) => !text.includes(asset));
+    if (missing.length > 0) continue;
+    releaseBundle = entry;
+    break;
+  }
+  if (!releaseBundle && sawReleaseBase) {
+    throw new Error("no client bundle carries every release asset reference");
   }
   if (!releaseBundle) throw new Error("no client bundle references " + releaseBase);
 

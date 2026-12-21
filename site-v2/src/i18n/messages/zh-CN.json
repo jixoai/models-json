@@ -470,5 +470,8 @@
   "calc.setCurrentModel": "设为当前模型",
   "calc.cardPriceTiers": "卡片内价格选项",
   "calc.avgCacheHitRate": "平均缓存命中率（%）",
-  "calc.cacheHitEstimateNote": "会话估算值，仅供比价，非 SLA；可按实际负载修改。"
+  "calc.cacheHitEstimateNote": "会话估算值，仅供比价，非 SLA；可按实际负载修改。",
+  "nav.docs": "文档",
+  "docs.metaTitle": "文档 — JixoAI Models",
+  "docs.metaDescription": "目录产物、计价语义、数据来源、图标服务与智能体接入。"
 }

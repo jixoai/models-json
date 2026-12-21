@@ -28,6 +28,7 @@ export function SiteFooter() {
           <Link className="block text-muted-foreground hover:text-foreground" to="/models/">{t("footer.browse")}</Link>
           <Link className="block text-muted-foreground hover:text-foreground" to="/calculator/">{t("footer.calculator")}</Link>
           <Link className="block text-muted-foreground hover:text-foreground" to="/icons/">{t("nav.icons")}</Link>
+          <Link className="block text-muted-foreground hover:text-foreground" to="/docs/">{t("nav.docs")}</Link>
           <a className="block text-muted-foreground hover:text-foreground" href={GITHUB_URL}>
             {t("footer.repository")}
           </a>
