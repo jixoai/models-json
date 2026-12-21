@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-20T18:30:02.931Z",
+  "generatedAt": "2026-12-21T03:24:29.215Z",
   "checks": [
     {
       "width": 320,
@@ -174,6 +174,41 @@
     },
     {
       "width": 320,
+      "name": "comparison region exists with model rows",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "comparison rows: no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "comparison rows on mobile are stacked cards under 240px tall",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "comparison row metrics/text are not squeezed into narrow vertical columns",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "comparison row content stays inside the row",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "comparison row action buttons meet mobile touch height",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "comparison rows: no console errors",
+      "pass": true
+    },
+    {
+      "width": 320,
       "name": "price explorer exists for touch-target measurement",
       "pass": true
     },
@@ -384,6 +419,41 @@
     },
     {
       "width": 360,
+      "name": "comparison region exists with model rows",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "comparison rows: no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "comparison rows on mobile are stacked cards under 240px tall",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "comparison row metrics/text are not squeezed into narrow vertical columns",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "comparison row content stays inside the row",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "comparison row action buttons meet mobile touch height",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "comparison rows: no console errors",
+      "pass": true
+    },
+    {
+      "width": 360,
       "name": "price explorer exists for touch-target measurement",
       "pass": true
     },
@@ -590,6 +660,41 @@
     {
       "width": 390,
       "name": "calculator default model: no console errors",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison region exists with model rows",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison rows: no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison rows on mobile are stacked cards under 240px tall",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison row metrics/text are not squeezed into narrow vertical columns",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison row content stays inside the row",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison row action buttons meet mobile touch height",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "comparison rows: no console errors",
       "pass": true
     },
     {
@@ -785,6 +890,26 @@
     {
       "width": 1280,
       "name": "calculator default model: no console errors",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "comparison region exists with model rows",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "comparison rows: no horizontal page overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "comparison rows stay compact on desktop",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "comparison rows: no console errors",
       "pass": true
     },
     {
@@ -1316,6 +1441,269 @@
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
         "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=CNY&mode=auto&tt=off-peak"
+      },
+      "comparison": {
+        "missing": false,
+        "pageOverflow": 0,
+        "rows": [
+          {
+            "height": 195.234375,
+            "width": 262,
+            "left": 29,
+            "right": 291,
+            "leaves": [
+              {
+                "text": "DeepSeek V4.1 Flash 1214",
+                "width": 168.453125,
+                "height": 20,
+                "top": 1404.90625,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "当前",
+                "width": 29.609375,
+                "height": 20,
+                "top": 1430.90625,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "最低",
+                "width": 29.609375,
+                "height": 20,
+                "top": 1430.90625,
+                "left": 120.609375,
+                "visible": true
+              },
+              {
+                "text": "deepseek/deepseek-flash",
+                "width": 194,
+                "height": 14.171875,
+                "top": 1452.90625,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "会话累计成本",
+                "width": 54.125,
+                "height": 12.5625,
+                "top": 1484.078125,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "¥5.142",
+                "width": 56.03125,
+                "height": 24,
+                "top": 1475.078125,
+                "left": 222.96875,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 226,
+                "height": 27.28125,
+                "top": 1501.078125,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "输入成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1539.359375,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥2.905",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1539.359375,
+                "left": 103.6875,
+                "visible": true
+              },
+              {
+                "text": "输出成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1539.359375,
+                "left": 159.453125,
+                "visible": true
+              },
+              {
+                "text": "¥2.237",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1539.359375,
+                "left": 203.140625,
+                "visible": true
+              },
+              {
+                "text": "混合输入 / 1M",
+                "width": 62.171875,
+                "height": 12.390625,
+                "top": 1563.75,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥0.0287",
+                "width": 42.28125,
+                "height": 12.390625,
+                "top": 1563.75,
+                "left": 126.171875,
+                "visible": true
+              },
+              {
+                "text": "生效阶梯",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1563.75,
+                "left": 188.453125,
+                "visible": true
+              },
+              {
+                "text": "非高峰",
+                "width": 29.765625,
+                "height": 12.390625,
+                "top": 1563.75,
+                "left": 232.140625,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": []
+          },
+          {
+            "height": 192.625,
+            "width": 262,
+            "left": 29,
+            "right": 291,
+            "leaves": [
+              {
+                "text": "MiniMax-M3",
+                "width": 80.46875,
+                "height": 20,
+                "top": 1600.140625,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "minimax/MiniMax-M3",
+                "width": 150,
+                "height": 14.171875,
+                "top": 1622.140625,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "会话累计成本",
+                "width": 54.125,
+                "height": 12.5625,
+                "top": 1653.3125,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "¥70.54",
+                "width": 56.03125,
+                "height": 24,
+                "top": 1644.3125,
+                "left": 222.96875,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 226,
+                "height": 27.28125,
+                "top": 1670.3125,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "输入成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1708.59375,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥64.34",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1708.59375,
+                "left": 103.6875,
+                "visible": true
+              },
+              {
+                "text": "输出成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1708.59375,
+                "left": 159.453125,
+                "visible": true
+              },
+              {
+                "text": "¥6.197",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1708.59375,
+                "left": 203.140625,
+                "visible": true
+              },
+              {
+                "text": "混合输入 / 1M",
+                "width": 62.171875,
+                "height": 12.390625,
+                "top": 1732.984375,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥0.834",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1732.984375,
+                "left": 126.171875,
+                "visible": true
+              },
+              {
+                "text": "生效阶梯",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1757.375,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "≥ 512K tokens 阶梯",
+                "width": 93.9375,
+                "height": 12.390625,
+                "top": 1757.375,
+                "left": 103.6875,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": [
+              {
+                "label": "将 MiniMax-M3 设为当前模型",
+                "width": 36,
+                "height": 36
+              },
+              {
+                "label": "从对比中移除 MiniMax-M3",
+                "width": 36,
+                "height": 36
+              }
+            ]
+          }
+        ]
       },
       "touchTargets": {
         "missing": false,
@@ -1854,6 +2242,269 @@
         "label": "Model: DeepSeek V4.1 Flash 1214",
         "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=CNY&mode=auto&tt=off-peak"
       },
+      "comparison": {
+        "missing": false,
+        "pageOverflow": 0,
+        "rows": [
+          {
+            "height": 181.59375,
+            "width": 302,
+            "left": 29,
+            "right": 331,
+            "leaves": [
+              {
+                "text": "DeepSeek V4.1 Flash 1214",
+                "width": 168.453125,
+                "height": 20,
+                "top": 1372.984375,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "当前",
+                "width": 29.609375,
+                "height": 20,
+                "top": 1372.984375,
+                "left": 259.453125,
+                "visible": true
+              },
+              {
+                "text": "最低",
+                "width": 29.609375,
+                "height": 20,
+                "top": 1398.984375,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "deepseek/deepseek-flash",
+                "width": 234,
+                "height": 14.171875,
+                "top": 1420.984375,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "会话累计成本",
+                "width": 54.125,
+                "height": 12.5625,
+                "top": 1452.15625,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "¥5.142",
+                "width": 56.03125,
+                "height": 24,
+                "top": 1443.15625,
+                "left": 262.96875,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 266,
+                "height": 13.640625,
+                "top": 1469.15625,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "输入成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1493.796875,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥2.905",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1493.796875,
+                "left": 103.6875,
+                "visible": true
+              },
+              {
+                "text": "输出成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1493.796875,
+                "left": 159.453125,
+                "visible": true
+              },
+              {
+                "text": "¥2.237",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1493.796875,
+                "left": 203.140625,
+                "visible": true
+              },
+              {
+                "text": "混合输入 / 1M",
+                "width": 62.171875,
+                "height": 12.390625,
+                "top": 1518.1875,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥0.0287",
+                "width": 42.28125,
+                "height": 12.390625,
+                "top": 1518.1875,
+                "left": 126.171875,
+                "visible": true
+              },
+              {
+                "text": "生效阶梯",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1518.1875,
+                "left": 188.453125,
+                "visible": true
+              },
+              {
+                "text": "非高峰",
+                "width": 29.765625,
+                "height": 12.390625,
+                "top": 1518.1875,
+                "left": 232.140625,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": []
+          },
+          {
+            "height": 178.984375,
+            "width": 302,
+            "left": 29,
+            "right": 331,
+            "leaves": [
+              {
+                "text": "MiniMax-M3",
+                "width": 80.46875,
+                "height": 20,
+                "top": 1554.578125,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "minimax/MiniMax-M3",
+                "width": 190,
+                "height": 14.171875,
+                "top": 1576.578125,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "会话累计成本",
+                "width": 54.125,
+                "height": 12.5625,
+                "top": 1607.75,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "¥70.54",
+                "width": 56.03125,
+                "height": 24,
+                "top": 1598.75,
+                "left": 262.96875,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 266,
+                "height": 13.640625,
+                "top": 1624.75,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "输入成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1649.390625,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥64.34",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1649.390625,
+                "left": 103.6875,
+                "visible": true
+              },
+              {
+                "text": "输出成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1649.390625,
+                "left": 159.453125,
+                "visible": true
+              },
+              {
+                "text": "¥6.197",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1649.390625,
+                "left": 203.140625,
+                "visible": true
+              },
+              {
+                "text": "混合输入 / 1M",
+                "width": 62.171875,
+                "height": 12.390625,
+                "top": 1673.78125,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥0.834",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1673.78125,
+                "left": 126.171875,
+                "visible": true
+              },
+              {
+                "text": "生效阶梯",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1698.171875,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "≥ 512K tokens 阶梯",
+                "width": 93.9375,
+                "height": 12.390625,
+                "top": 1698.171875,
+                "left": 103.6875,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": [
+              {
+                "label": "将 MiniMax-M3 设为当前模型",
+                "width": 36,
+                "height": 36
+              },
+              {
+                "label": "从对比中移除 MiniMax-M3",
+                "width": 36,
+                "height": 36
+              }
+            ]
+          }
+        ]
+      },
       "touchTargets": {
         "missing": false,
         "metric": [
@@ -2198,7 +2849,7 @@
             "visible": true
           },
           {
-            "id": "base-ui-_r_a_-hidden-input",
+            "id": "base-ui-_r_b_-hidden-input",
             "left": 0,
             "right": 1,
             "top": 0,
@@ -2218,7 +2869,7 @@
             "visible": true
           },
           {
-            "id": "base-ui-_r_d_-hidden-input",
+            "id": "base-ui-_r_e_-hidden-input",
             "left": 0,
             "right": 1,
             "top": 0,
@@ -2248,7 +2899,7 @@
             "visible": true
           },
           {
-            "id": "base-ui-_r_i_-hidden-input",
+            "id": "base-ui-_r_j_-hidden-input",
             "left": 0,
             "right": 1,
             "top": 0,
@@ -2390,6 +3041,269 @@
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
         "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=CNY&mode=auto&tt=off-peak"
+      },
+      "comparison": {
+        "missing": false,
+        "pageOverflow": 0,
+        "rows": [
+          {
+            "height": 155.59375,
+            "width": 332,
+            "left": 29,
+            "right": 361,
+            "leaves": [
+              {
+                "text": "DeepSeek V4.1 Flash 1214",
+                "width": 168.453125,
+                "height": 20,
+                "top": 1346.984375,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "当前",
+                "width": 29.609375,
+                "height": 20,
+                "top": 1346.984375,
+                "left": 259.453125,
+                "visible": true
+              },
+              {
+                "text": "最低",
+                "width": 29.609375,
+                "height": 20,
+                "top": 1346.984375,
+                "left": 295.0625,
+                "visible": true
+              },
+              {
+                "text": "deepseek/deepseek-flash",
+                "width": 264,
+                "height": 14.171875,
+                "top": 1368.984375,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "会话累计成本",
+                "width": 54.125,
+                "height": 12.5625,
+                "top": 1400.15625,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "¥5.142",
+                "width": 56.03125,
+                "height": 24,
+                "top": 1391.15625,
+                "left": 292.96875,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 296,
+                "height": 13.640625,
+                "top": 1417.15625,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "输入成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1441.796875,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥2.905",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1441.796875,
+                "left": 103.6875,
+                "visible": true
+              },
+              {
+                "text": "输出成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1441.796875,
+                "left": 159.453125,
+                "visible": true
+              },
+              {
+                "text": "¥2.237",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1441.796875,
+                "left": 203.140625,
+                "visible": true
+              },
+              {
+                "text": "混合输入 / 1M",
+                "width": 62.171875,
+                "height": 12.390625,
+                "top": 1466.1875,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥0.0287",
+                "width": 42.28125,
+                "height": 12.390625,
+                "top": 1466.1875,
+                "left": 126.171875,
+                "visible": true
+              },
+              {
+                "text": "生效阶梯",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1466.1875,
+                "left": 188.453125,
+                "visible": true
+              },
+              {
+                "text": "非高峰",
+                "width": 29.765625,
+                "height": 12.390625,
+                "top": 1466.1875,
+                "left": 232.140625,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": []
+          },
+          {
+            "height": 154.59375,
+            "width": 332,
+            "left": 29,
+            "right": 361,
+            "leaves": [
+              {
+                "text": "MiniMax-M3",
+                "width": 80.46875,
+                "height": 20,
+                "top": 1502.578125,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "minimax/MiniMax-M3",
+                "width": 220,
+                "height": 14.171875,
+                "top": 1524.578125,
+                "left": 85,
+                "visible": true
+              },
+              {
+                "text": "会话累计成本",
+                "width": 54.125,
+                "height": 12.5625,
+                "top": 1555.75,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "¥70.54",
+                "width": 56.03125,
+                "height": 24,
+                "top": 1546.75,
+                "left": 292.96875,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 296,
+                "height": 13.640625,
+                "top": 1572.75,
+                "left": 53,
+                "visible": true
+              },
+              {
+                "text": "输入成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1597.390625,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥64.34",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1597.390625,
+                "left": 103.6875,
+                "visible": true
+              },
+              {
+                "text": "输出成本",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1597.390625,
+                "left": 159.453125,
+                "visible": true
+              },
+              {
+                "text": "¥6.197",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1597.390625,
+                "left": 203.140625,
+                "visible": true
+              },
+              {
+                "text": "混合输入 / 1M",
+                "width": 62.171875,
+                "height": 12.390625,
+                "top": 1621.78125,
+                "left": 60,
+                "visible": true
+              },
+              {
+                "text": "¥0.834",
+                "width": 35.765625,
+                "height": 12.390625,
+                "top": 1621.78125,
+                "left": 126.171875,
+                "visible": true
+              },
+              {
+                "text": "生效阶梯",
+                "width": 39.6875,
+                "height": 12.390625,
+                "top": 1621.78125,
+                "left": 181.9375,
+                "visible": true
+              },
+              {
+                "text": "≥ 512K tokens 阶梯",
+                "width": 93.9375,
+                "height": 12.390625,
+                "top": 1621.78125,
+                "left": 225.625,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": [
+              {
+                "label": "将 MiniMax-M3 设为当前模型",
+                "width": 36,
+                "height": 36
+              },
+              {
+                "label": "从对比中移除 MiniMax-M3",
+                "width": 36,
+                "height": 36
+              }
+            ]
+          }
+        ]
       },
       "touchTargets": {
         "missing": false,
@@ -2927,6 +3841,189 @@
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
         "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=98&out=4&cur=CNY&mode=auto&tt=off-peak"
+      },
+      "comparison": {
+        "missing": false,
+        "pageOverflow": 0,
+        "rows": [
+          {
+            "height": 66.125,
+            "width": 1214,
+            "left": 33,
+            "right": 1247,
+            "leaves": [
+              {
+                "text": "DeepSeek V4.1 Flash 1214",
+                "width": 168.453125,
+                "height": 20,
+                "top": 889.015625,
+                "left": 89,
+                "visible": true
+              },
+              {
+                "text": "当前",
+                "width": 29.609375,
+                "height": 20,
+                "top": 889.015625,
+                "left": 263.453125,
+                "visible": true
+              },
+              {
+                "text": "最低",
+                "width": 29.609375,
+                "height": 20,
+                "top": 889.015625,
+                "left": 299.0625,
+                "visible": true
+              },
+              {
+                "text": "deepseek/deepseek-flash",
+                "width": 344.765625,
+                "height": 14.171875,
+                "top": 911.015625,
+                "left": 89,
+                "visible": true
+              },
+              {
+                "text": "¥5.142",
+                "width": 56.03125,
+                "height": 18,
+                "top": 885.546875,
+                "left": 519.328125,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 129.59375,
+                "height": 25.125,
+                "top": 906.546875,
+                "left": 445.765625,
+                "visible": true
+              },
+              {
+                "text": "¥2.905",
+                "width": 120.34375,
+                "height": 16,
+                "top": 899.109375,
+                "left": 587.359375,
+                "visible": true
+              },
+              {
+                "text": "¥2.237",
+                "width": 120.328125,
+                "height": 16,
+                "top": 899.109375,
+                "left": 719.703125,
+                "visible": true
+              },
+              {
+                "text": "¥0.0287",
+                "width": 120.34375,
+                "height": 16,
+                "top": 899.109375,
+                "left": 852.03125,
+                "visible": true
+              },
+              {
+                "text": "非高峰",
+                "width": 166.609375,
+                "height": 14.859375,
+                "top": 899.671875,
+                "left": 984.375,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": []
+          },
+          {
+            "height": 65.125,
+            "width": 1214,
+            "left": 33,
+            "right": 1247,
+            "leaves": [
+              {
+                "text": "MiniMax-M3",
+                "width": 80.46875,
+                "height": 20,
+                "top": 955.140625,
+                "left": 89,
+                "visible": true
+              },
+              {
+                "text": "minimax/MiniMax-M3",
+                "width": 344.765625,
+                "height": 14.171875,
+                "top": 977.140625,
+                "left": 89,
+                "visible": true
+              },
+              {
+                "text": "¥70.54",
+                "width": 56.03125,
+                "height": 18,
+                "top": 951.671875,
+                "left": 519.328125,
+                "visible": true
+              },
+              {
+                "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
+                "width": 129.59375,
+                "height": 25.125,
+                "top": 972.671875,
+                "left": 445.765625,
+                "visible": true
+              },
+              {
+                "text": "¥64.34",
+                "width": 120.34375,
+                "height": 16,
+                "top": 965.234375,
+                "left": 587.359375,
+                "visible": true
+              },
+              {
+                "text": "¥6.197",
+                "width": 120.328125,
+                "height": 16,
+                "top": 965.234375,
+                "left": 719.703125,
+                "visible": true
+              },
+              {
+                "text": "¥0.834",
+                "width": 120.34375,
+                "height": 16,
+                "top": 965.234375,
+                "left": 852.03125,
+                "visible": true
+              },
+              {
+                "text": "≥ 512K tokens 阶梯",
+                "width": 166.609375,
+                "height": 14.859375,
+                "top": 965.796875,
+                "left": 984.375,
+                "visible": true
+              }
+            ],
+            "badlyWrapped": [],
+            "clipped": [],
+            "buttons": [
+              {
+                "label": "将 MiniMax-M3 设为当前模型",
+                "width": 24,
+                "height": 24
+              },
+              {
+                "label": "从对比中移除 MiniMax-M3",
+                "width": 24,
+                "height": 24
+              }
+            ]
+          }
+        ]
       },
       "touchTargets": {
         "missing": false,

@@ -397,6 +397,89 @@ async function measureMobileTouchTargets(page, width, pushCheck) {
   return data;
 }
 
+async function measureComparisonRow(page, width, pushCheck) {
+  await page.goto(
+    BASE_URL +
+      "/calculator/?lang=zh-CN&model=deepseek%2Fdeepseek-flash&ctx=722.862904&hit=99.112232&out=2.442087&start=163.624904&steps=229&cur=CNY&mode=auto&tt=off-peak&cmp=minimax%2FMiniMax-M3",
+    { waitUntil: "networkidle" },
+  );
+  await page.waitForSelector('[aria-label="模型对比"] li [data-testid="comparison-mobile-details"]', {
+    state: "attached",
+    timeout: 30000,
+  });
+  const data = await page.evaluate(() => {
+    const region = document.querySelector('[aria-label="模型对比"]');
+    if (!region) return { missing: true };
+    const flatChildren = (root) =>
+      [...root.querySelectorAll("*")]
+        .filter((el) => el.children.length === 0 && (el.textContent || "").trim())
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            text: (el.textContent || "").trim(),
+            width: r.width,
+            height: r.height,
+            top: r.top,
+            left: r.left,
+            visible: r.width > 0 && r.height > 0,
+          };
+        });
+    const rows = [...region.querySelectorAll("li")].filter((li) => li.querySelector("picture.model-icon"));
+    return {
+      missing: false,
+      pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      rows: rows.map((li) => {
+        const r = li.getBoundingClientRect();
+        const leaves = flatChildren(li).filter((leaf) => leaf.visible);
+        return {
+          height: r.height,
+          width: r.width,
+          left: r.left,
+          right: r.right,
+          leaves,
+          // A squeezed single-word column wraps into a tall narrow block
+          // (the previous regression produced a 21px-wide, 226px-tall paragraph).
+          badlyWrapped: leaves.filter((leaf) => leaf.height > 28),
+          clipped: leaves.filter(
+            (leaf) => leaf.left < r.left - 0.5 || leaf.left + leaf.width > r.right + 0.5,
+          ),
+          buttons: [...li.querySelectorAll("button")].map((button) => {
+            const b = button.getBoundingClientRect();
+            return { label: button.getAttribute("aria-label") || "", width: b.width, height: b.height };
+          }),
+        };
+      }),
+    };
+  });
+  pushCheck("comparison region exists with model rows", !data.missing && data.rows.length >= 1);
+  if (data.missing) return data;
+  pushCheck("comparison rows: no horizontal page overflow", data.pageOverflow <= 0);
+  if (width < 1280) {
+    pushCheck(
+      "comparison rows on mobile are stacked cards under 240px tall",
+      data.rows.every((row) => row.height <= 240 && row.height >= 70),
+    );
+    pushCheck(
+      "comparison row metrics/text are not squeezed into narrow vertical columns",
+      data.rows.every((row) => row.badlyWrapped.length === 0),
+    );
+    pushCheck(
+      "comparison row content stays inside the row",
+      data.rows.every((row) => row.clipped.length === 0),
+    );
+    pushCheck(
+      "comparison row action buttons meet mobile touch height",
+      data.rows.every((row) => row.buttons.every((button) => button.height >= 36 && button.width >= 36)),
+    );
+  } else {
+    pushCheck(
+      "comparison rows stay compact on desktop",
+      data.rows.every((row) => row.height <= 120),
+    );
+  }
+  return data;
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: chromePath() });
@@ -445,6 +528,10 @@ async function main() {
       pushCheck("calculator default model: no console errors", consoleErrors.length === 0);
 
       consoleErrors.length = 0;
+      const comparison = await measureComparisonRow(page, width, pushCheck);
+      pushCheck("comparison rows: no console errors", consoleErrors.length === 0);
+
+      consoleErrors.length = 0;
       const touchTargets = await measureMobileTouchTargets(page, width, pushCheck);
       pushCheck("price explorer touch targets: no console errors", consoleErrors.length === 0);
 
@@ -480,6 +567,7 @@ async function main() {
         heading,
         assumptions,
         defaultModel,
+        comparison,
         touchTargets,
         consoleErrors,
         screenshots: { heading: headingScreenshot },
