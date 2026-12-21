@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "asOf": "2026-12-20",
+  "description": "Optional estimated typical prompt-cache hit rate (percent, 0-100) per creator and model generation. Values are curated estimates for default comparison assumptions, not provider SLAs. Measured provider baselines are from Requesty's November 2026 production gateway report (cached input tokens / input tokens; CC BY 4.0); other creators use conservative mechanism-based estimates. Values apply only to LLM rows that publish a cache-read price; a small generation adjustment adds newer-model caching gains and discounts older generations.",
+  "sources": {
+    "requesty2026_11": {
+      "url": "https://www.requesty.ai/data/provider-cache-hit-rate/2026-11/data.md",
+      "license": "CC BY 4.0",
+      "period": "2026-11-01..2026-11-30",
+      "note": "Production gateway hit rates: DeepSeek 85.68%, Anthropic 80.41%, Mistral 77.93%, OpenAI 76.06%, Vertex Gemini 45.21%, Bedrock 87.15%, Azure 72.63%."
+    }
+  },
+  "creators": {
+    "deepseek": {
+      "pct": 85.7,
+      "basis": "measured",
+      "source": "requesty2026_11",
+      "note": "DeepSeek automatic disk cache; Requesty Nov 2026 85.68%."
+    },
+    "anthropic": {
+      "pct": 80.4,
+      "basis": "measured",
+      "source": "requesty2026_11",
+      "note": "Anthropic explicit cache_control; Requesty Nov 2026 80.41%."
+    },
+    "openai": {
+      "pct": 76.1,
+      "basis": "measured",
+      "source": "requesty2026_11",
+      "note": "OpenAI automatic prompt caching; Requesty Nov 2026 76.06%."
+    },
+    "mistral": {
+      "pct": 77.9,
+      "basis": "measured",
+      "source": "requesty2026_11",
+      "note": "Mistral prefix cache; Requesty Nov 2026 77.93%."
+    },
+    "google": {
+      "pct": 45.2,
+      "basis": "measured",
+      "source": "requesty2026_11",
+      "note": "Vertex Gemini implicit caching; Requesty Nov 2026 45.21% (volatile 11-53% across 2026 months)."
+    },
+    "xai": {
+      "pct": 70.0,
+      "basis": "estimate",
+      "note": "Curated estimate; no public production hit-rate row."
+    },
+    "alibaba": {
+      "pct": 65.0,
+      "basis": "estimate",
+      "note": "Qwen implicit/explicit caching; curated estimate reflecting mixed reliability."
+    },
+    "moonshot": {
+      "pct": 75.0,
+      "basis": "estimate",
+      "note": "Kimi automatic context caching; hot-cache probes show high reuse."
+    },
+    "zhipu": {
+      "pct": 60.0,
+      "basis": "estimate",
+      "note": "GLM context caching; curated estimate."
+    },
+    "minimax": {
+      "pct": 65.0,
+      "basis": "estimate",
+      "note": "MiniMax context caching; curated estimate."
+    },
+    "bytedance": {
+      "pct": 65.0,
+      "basis": "estimate",
+      "note": "Doubao/Seed context caching; curated estimate."
+    },
+    "tencent": {
+      "pct": 55.0,
+      "basis": "estimate",
+      "note": "Hunyuan context caching; curated estimate."
+    },
+    "ant": {
+      "pct": 60.0,
+      "basis": "estimate",
+      "note": "Ling context caching; curated estimate."
+    },
+    "cohere": {
+      "pct": 55.0,
+      "basis": "estimate",
+      "note": "Command context caching; curated estimate."
+    },
+    "stepfun": {
+      "pct": 60.0,
+      "basis": "estimate",
+      "note": "StepFun context caching; curated estimate."
+    },
+    "meta": {
+      "pct": 65.0,
+      "basis": "estimate",
+      "note": "Meta API context caching; curated estimate."
+    },
+    "microsoft": {
+      "pct": 55.0,
+      "basis": "estimate",
+      "note": "Microsoft model caching; curated estimate."
+    },
+    "perplexity": {
+      "pct": 55.0,
+      "basis": "estimate",
+      "note": "Perplexity models; curated estimate."
+    }
+  },
+  "defaultCreatorPct": 60.0,
+  "generationAdjustments": [
+    {
+      "from": "2026-06-01",
+      "delta": 5,
+      "note": "2026 H2 models: newer cache infrastructure and longer cache TTL support."
+    },
+    {
+      "from": "2026-01-01",
+      "delta": 2,
+      "note": "2026 H1 models: modest cache gains."
+    },
+    {
+      "before": "2025-07-01",
+      "delta": -5,
+      "note": "2025 H1 and older models: smaller prefix caches / less cache-friendly serving."
+    }
+  ],
+  "modelOverrides": {}
+}

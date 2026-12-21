@@ -460,5 +460,16 @@
   "calc.auto": "Automatisch",
   "calc.sessionSpan": "Kontext {start} → {end} · Ø {avg}",
   "calc.fxRateLabel": "Kurs {from} → {to}",
-  "calc.fxReset": "Wechselkurs zurücksetzen"
+  "calc.fxReset": "Wechselkurs zurücksetzen",
+  "calc.resetHitRate": "Auf Modellstandard zurücksetzen",
+  "calc.modelDefaultHit": "Modellstandard: {rate}%",
+  "calc.cacheHitRate": "Cache-Trefferrate %",
+  "calc.carouselPrev": "Vorheriges Modell",
+  "calc.carouselNext": "Nächstes Modell",
+  "calc.carouselModels": "Modelle in der Karte „Effektive Preise“",
+  "calc.showModelPrices": "Effektive Preise für {name} anzeigen",
+  "calc.hitRateForModel": "Cache-Trefferrate für {name} (%)",
+  "calc.setCurrentModel": "Als aktuelles Modell festlegen",
+  "calc.cardPriceTiers": "Preisoptionen in dieser Karte",
+  "calc.avgCacheHitRate": "Typische Cache-Trefferrate (%)"
 }

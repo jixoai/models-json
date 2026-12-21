@@ -47,6 +47,7 @@
         "deepseek-v4-flash-vision-exp"
       ],
       "family": "deepseek-flash",
+      "avgCacheHitRatePct": 90.7,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -155,6 +156,7 @@
       "version": "DeepSeek-V4-Pro-0813",
       "aliases": [],
       "family": "deepseek-pro",
+      "avgCacheHitRatePct": 90.7,
       "kind": "llm",
       "subcategories": [
         "chat",

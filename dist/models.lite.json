@@ -484,6 +484,7 @@
       "id": "qwen4-35b-a3b",
       "displayName": "Qwen4 35B-A3B",
       "family": "qwen",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -629,6 +630,7 @@
       "id": "qwen3.8-max-prime",
       "displayName": "Qwen: Qwen3.8 Max Prime",
       "family": null,
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -679,6 +681,7 @@
       "id": "Ling-3.0-flash-VL",
       "displayName": "Ling 3.0 Flash VL",
       "family": "ling-flash",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -729,6 +732,7 @@
       "id": "Ling-3.1-flash",
       "displayName": "Ling 3.1 Flash",
       "family": "ling-flash",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -822,6 +826,7 @@
       "id": "ling-3.2-air",
       "displayName": "inclusionAI: Ling 3.2 Air",
       "family": null,
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -871,6 +876,7 @@
       "id": "lingsante-3.1-air-vl",
       "displayName": "inclusionAI: LingSante 3.1 Air VL",
       "family": null,
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -920,6 +926,7 @@
       "id": "claude-fable-5-2",
       "displayName": "Claude Fable 5.2",
       "family": "claude-fable",
+      "avgCacheHitRatePct": 85.4,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -971,6 +978,7 @@
       "id": "claude-mythos-5",
       "displayName": "Anthropic: Claude Mythos 5",
       "family": null,
+      "avgCacheHitRatePct": 85.4,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1022,6 +1030,7 @@
       "id": "claude-mythos-5.2",
       "displayName": "Anthropic: Claude Mythos 5.2",
       "family": null,
+      "avgCacheHitRatePct": 85.4,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1492,6 +1501,7 @@
       "id": "dola-seed-2-1-turbo-260628",
       "displayName": "Seed 2.1 Turbo",
       "family": "seed-turbo",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1542,6 +1552,7 @@
       "id": "seed-2-0-code-preview-260328",
       "displayName": "Seed 2.0 Code",
       "family": "seed-code",
+      "avgCacheHitRatePct": 67,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1602,6 +1613,7 @@
       "id": "seed-2-0-lite-260428",
       "displayName": "Seed 2.0 Lite",
       "family": "seed-lite",
+      "avgCacheHitRatePct": 67,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1663,6 +1675,7 @@
       "id": "doubao-seed-2-1-lite-260915",
       "displayName": "Seed 2.1 Lite",
       "family": "seed-lite",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1715,6 +1728,7 @@
       "id": "doubao-seed-2-1-pro-260628",
       "displayName": "Seed 2.1 Pro",
       "family": "seed-pro",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1766,6 +1780,7 @@
       "id": "doubao-seed-2-2-turbo-261215",
       "displayName": "Seed 2.2 Turbo",
       "family": "seed-turbo",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1818,6 +1833,7 @@
       "id": "command-a-plus",
       "displayName": "Cohere: Command A+",
       "family": null,
+      "avgCacheHitRatePct": 60,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -1953,6 +1969,7 @@
       "id": "deepseek-flash",
       "displayName": "DeepSeek V4.1 Flash 1214",
       "family": "deepseek-flash",
+      "avgCacheHitRatePct": 90.7,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2003,6 +2020,7 @@
       "id": "deepseek-v4.1-flash",
       "displayName": "DeepSeek: DeepSeek V4.1 Flash",
       "family": null,
+      "avgCacheHitRatePct": 90.7,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2052,6 +2070,7 @@
       "id": "deepseek-v4.1-flash-1017",
       "displayName": "DeepSeek: DeepSeek V4.1 Flash 1017",
       "family": null,
+      "avgCacheHitRatePct": 90.7,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2101,6 +2120,7 @@
       "id": "gemini-4-neon",
       "displayName": "Gemini 4 Neon",
       "family": "gemini",
+      "avgCacheHitRatePct": 50.2,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2522,6 +2542,7 @@
       "id": "muse-ember-1.1",
       "displayName": "Muse Ember 1.1",
       "family": "muse-ember",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2808,6 +2829,7 @@
       "id": "MiniMax-M4",
       "displayName": "MiniMax-M4",
       "family": "minimax-m",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2858,6 +2880,7 @@
       "id": "MiniMax-M4-Highspeed",
       "displayName": "MiniMax-M4-Highspeed",
       "family": "minimax-m",
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -2955,6 +2978,7 @@
       "id": "mistral-5-flash",
       "displayName": "Mistral 5 Flash",
       "family": "mistral-flash",
+      "avgCacheHitRatePct": 82.9,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3005,6 +3029,7 @@
       "id": "mistral-5-nano",
       "displayName": "Mistral 5 Nano",
       "family": "mistral-nano",
+      "avgCacheHitRatePct": 82.9,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3097,6 +3122,7 @@
       "id": "mistral-large-4-0",
       "displayName": "Mistral: Mistral Large 4",
       "family": null,
+      "avgCacheHitRatePct": 82.9,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3242,6 +3268,7 @@
       "id": "kimi-k3",
       "displayName": "Kimi K3",
       "family": "kimi",
+      "avgCacheHitRatePct": 80,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3293,6 +3320,7 @@
       "id": "kimi-k3.1-pro",
       "displayName": "Kimi K3.1 Pro",
       "family": "kimi-pro",
+      "avgCacheHitRatePct": 80,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3344,6 +3372,7 @@
       "id": "kimi-k3.1-pro-highspeed",
       "displayName": "Kimi K3.1 Pro Highspeed",
       "family": "kimi-pro",
+      "avgCacheHitRatePct": 80,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3395,6 +3424,7 @@
       "id": "gpt-6-luna-healthcare",
       "displayName": "GPT-6 Luna Healthcare",
       "family": "gpt-luna",
+      "avgCacheHitRatePct": 81.1,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3457,6 +3487,7 @@
       "id": "gpt-6.1-terra-healthcare",
       "displayName": "GPT-6.1 Terra Healthcare",
       "family": "gpt-terra",
+      "avgCacheHitRatePct": 81.1,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -3519,6 +3550,7 @@
       "id": "gpt-6.3-astra",
       "displayName": "GPT-6.3 Astra",
       "family": "gpt-astra",
+      "avgCacheHitRatePct": 81.1,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4088,6 +4120,7 @@
       "id": "step-3.7-flash",
       "displayName": "Step 3.7 Flash",
       "family": "step-flash",
+      "avgCacheHitRatePct": 62,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4138,6 +4171,7 @@
       "id": "step-5",
       "displayName": "Step 5",
       "family": "step",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4188,6 +4222,7 @@
       "id": "step-5-preview",
       "displayName": "Step 5 Preview",
       "family": "step",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4373,6 +4408,7 @@
       "id": "grok-4.20",
       "displayName": "SpaceXSI: Grok 4.20",
       "family": null,
+      "avgCacheHitRatePct": 72,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4423,6 +4459,7 @@
       "id": "grok-4.20-multi-agent",
       "displayName": "SpaceXSI: Grok 4.20 Multi-Agent",
       "family": null,
+      "avgCacheHitRatePct": 72,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4520,6 +4557,7 @@
       "id": "grok-4.7",
       "displayName": "Grok 4.7",
       "family": "grok",
+      "avgCacheHitRatePct": 75,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4666,6 +4704,7 @@
       "id": "glm-5-turbo",
       "displayName": "Z.ai: GLM 5 Turbo",
       "family": null,
+      "avgCacheHitRatePct": 62,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4713,6 +4752,7 @@
       "id": "glm-5.3-prime",
       "displayName": "Z.ai: GLM 5.3 Prime",
       "family": null,
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4760,6 +4800,7 @@
       "id": "glm-5.3-flashx",
       "displayName": "GLM-5.3-FlashX",
       "family": "glm-flash",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4812,6 +4853,7 @@
       "id": "glm-5.3-flashx-legal",
       "displayName": "GLM-5.3-FlashX-Legal",
       "family": "glm-flash-legal",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4864,6 +4906,7 @@
       "id": "glm-5.4",
       "displayName": "GLM-5.4",
       "family": "glm",
+      "avgCacheHitRatePct": 65,
       "kind": "llm",
       "subcategories": [
         "chat",

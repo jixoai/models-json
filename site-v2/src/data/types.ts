@@ -66,6 +66,7 @@ export interface CatalogModelDetail {
   id: string;
   displayName: string;
   family: string | null;
+  avgCacheHitRatePct?: number | null;
   kind: string;
   subcategories?: string[];
   capabilities: CatalogCapabilities;
@@ -101,6 +102,7 @@ export interface SearchIndexRow {
   displayName: string;
   kind: string;
   family: string | null;
+  avgCacheHitRatePct?: number | null;
   contextWindow: number | null;
   releaseDate: string | null;
   modalities?: {

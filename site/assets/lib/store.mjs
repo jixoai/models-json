@@ -28,6 +28,9 @@ export function customModelToExport(model) {
       cacheRead: tier.cacheRead,
       cacheWrite: tier.cacheWrite,
     })),
+    ...(model.timeTiers && model.timeTiers.length > 0
+      ? { timeTiers: model.timeTiers.map((tier) => ({ ...tier })) }
+      : {}),
     multiplier: {
       enabled: Boolean(model.multiplier?.enabled),
       thresholdTokens: model.multiplier?.thresholdTokens ?? 272000,
@@ -36,6 +39,9 @@ export function customModelToExport(model) {
     },
     contextWindow: model.contextWindow ?? null,
     maxContextTokens: model.maxContextTokens ?? null,
+    ...(typeof model.avgCacheHitRatePct === 'number' && Number.isFinite(model.avgCacheHitRatePct)
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
   };
 }
 

@@ -113,6 +113,8 @@ export interface NormalizedModel {
   contextWindow: number | null;
   maxContextTokens: number | null;
   defaultContextK: number | null;
+  /** Estimated typical cache hit ratio (%) from catalog metadata, when known. */
+  avgCacheHitRatePct?: number | null;
   custom: boolean;
   sourceLabel: string;
   /** Creator identity metadata, carried through the calculator/model UI for ModelIcon. */
@@ -587,7 +589,7 @@ export function calcTurnCost({ hit, miss, out, contextK, hitRatePct, outPerTurnK
 
 export function calcModelCost(model: NormalizedModel, options: CostOptions = {}): ModelCost {
   const contextK = options.contextK ?? model.defaultContextK ?? 0;
-  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const hitRatePct = clampHitRate(options.hitRatePct ?? model.avgCacheHitRatePct ?? 98);
   const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
     ? Math.max(0, Number(options.outPerTurnK))
     : 4;
@@ -638,7 +640,7 @@ export function calcSessionCost(model: NormalizedModel, options: CostOptions = {
   const targetContextK = Number.isFinite(Number(options.contextK ?? model.defaultContextK ?? 0))
     ? Math.max(0, Number(options.contextK ?? model.defaultContextK ?? 0))
     : 0;
-  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const hitRatePct = clampHitRate(options.hitRatePct ?? model.avgCacheHitRatePct ?? 98);
   const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
     ? Math.max(0, Number(options.outPerTurnK))
     : 4;
@@ -1061,6 +1063,11 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
   if (input === null && output === null && cacheRead === null) {
     errors.push("No token prices found. The calculator will start at 0 until you add prices.");
   }
+  const defaultCacheHitRaw = record.avgCacheHitRatePct ?? pricing.avgCacheHitRatePct;
+  const defaultCacheHitNumber =
+    typeof defaultCacheHitRaw === "number" && Number.isFinite(defaultCacheHitRaw)
+      ? Math.max(0, Math.min(100, defaultCacheHitRaw))
+      : null;
 
   const model: NormalizedModel = {
     key: provider + "/" + id,
@@ -1082,6 +1089,7 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     contextWindow,
     maxContextTokens,
     defaultContextK: (record.defaultContextK ?? null) as number | null,
+    ...(defaultCacheHitNumber !== null ? { avgCacheHitRatePct: defaultCacheHitNumber } : {}),
     custom: options.custom ?? Boolean(record.custom),
     sourceLabel: String(
       record.sourceLabel ?? options.sourceLabel ?? (record.provider ? "Catalog · " + record.provider : "Custom"),

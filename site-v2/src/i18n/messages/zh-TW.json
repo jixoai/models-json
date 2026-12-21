@@ -458,5 +458,16 @@
   "calc.auto": "自動",
   "calc.sessionSpan": "上下文 {start} → {end} · 平均 {avg}",
   "calc.fxRateLabel": "{from} → {to} 匯率",
-  "calc.fxReset": "重設匯率"
+  "calc.fxReset": "重設匯率",
+  "calc.resetHitRate": "恢復模型預設值",
+  "calc.modelDefaultHit": "模型預設：{rate}%",
+  "calc.cacheHitRate": "快取命中率 %",
+  "calc.carouselPrev": "上一個模型",
+  "calc.carouselNext": "下一個模型",
+  "calc.carouselModels": "生效價格卡片中的模型",
+  "calc.showModelPrices": "顯示 {name} 的生效價格",
+  "calc.hitRateForModel": "{name} 的快取命中率（%）",
+  "calc.setCurrentModel": "設為目前模型",
+  "calc.cardPriceTiers": "卡片內價格選項",
+  "calc.avgCacheHitRate": "平均快取命中率（%）"
 }

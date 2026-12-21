@@ -462,5 +462,16 @@
   "calc.auto": "Auto",
   "calc.sessionSpan": "Contexte {start} → {end} · moy. {avg}",
   "calc.fxRateLabel": "Taux {from} → {to}",
-  "calc.fxReset": "Réinitialiser le taux de change"
+  "calc.fxReset": "Réinitialiser le taux de change",
+  "calc.resetHitRate": "Rétablir la valeur par défaut du modèle",
+  "calc.modelDefaultHit": "Défaut du modèle : {rate}%",
+  "calc.cacheHitRate": "Taux de cache %",
+  "calc.carouselPrev": "Modèle précédent",
+  "calc.carouselNext": "Modèle suivant",
+  "calc.carouselModels": "Modèles de la carte des prix effectifs",
+  "calc.showModelPrices": "Afficher les prix effectifs pour {name}",
+  "calc.hitRateForModel": "Taux de cache de {name} (%)",
+  "calc.setCurrentModel": "Définir comme modèle actuel",
+  "calc.cardPriceTiers": "Options tarifaires dans la carte",
+  "calc.avgCacheHitRate": "Taux de cache moyen (%)"
 }

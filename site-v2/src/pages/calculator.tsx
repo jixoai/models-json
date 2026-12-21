@@ -16,6 +16,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CostCurve } from "@/components/cost-curve";
+import { EffectivePricesCarousel } from "@/components/effective-prices-carousel";
 import { FxRateInput } from "@/components/fx-rate-input";
 import { ModelCompareCombobox } from "@/components/model-compare-combobox";
 import { ModelComparison, comparisonColor, optionsForModel } from "@/components/model-comparison";
@@ -78,7 +79,7 @@ import {
 import { loadMeta, loadModel, loadSearchIndex } from "@/data/catalog";
 import { useI18n } from "@/i18n";
 import type { SearchIndexRow } from "@/data/types";
-import { currencyLabel, formatCurrency, formatTimeTierWindow, formatTokens, percent } from "@/lib/format";
+import { currencyLabel, formatCurrency, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { modelPath } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -217,6 +218,7 @@ interface CustomPatch {
   cacheWrite?: number | null;
   contextWindow?: number | null;
   maxContextTokens?: number | null;
+  avgCacheHitRatePct?: number | null;
   multiplier?: Partial<NormalizedModel["multiplier"]>;
   tiers?: CustomTierExport[];
 }
@@ -298,10 +300,11 @@ export function ComparatorPage() {
   const [contextK, setContextK] = useState(() =>
     initialContext !== null ? String(initialContext) : "200",
   );
-  const [hitRatePct, setHitRatePct] = useState(() => {
-    const value = params.get("hit");
-    return value === null ? "98" : String(Math.max(0, Math.min(100, numberOr(value, 98))));
-  });
+  const initialHitParam = params.get("hit");
+  const initialHitNumber =
+    initialHitParam === null ? null : Math.max(0, Math.min(100, numberOr(initialHitParam, 98)));
+  const pendingUrlHitRef = useRef<number | null>(initialHitNumber);
+  const [hitOverrides, setHitOverrides] = useState<Record<string, string>>({});
   const [outPerTurnK, setOutPerTurnK] = useState(() => {
     const value = params.get("out");
     return value === null ? "4" : String(Math.max(0, numberOr(value, 4)));
@@ -384,6 +387,22 @@ export function ComparatorPage() {
       ? "custom:" + activeCustom.id
       : ""
     : modelKey;
+  const defaultModelHitRatePct = (model: NormalizedModel | null): number => {
+    if (model && typeof model.avgCacheHitRatePct === "number" && Number.isFinite(model.avgCacheHitRatePct)) {
+      return Math.max(0, Math.min(100, model.avgCacheHitRatePct));
+    }
+    return 98;
+  };
+  const hitRateForModel = (model: NormalizedModel, overrides: Record<string, string>): number => {
+    const override = overrides[model.key];
+    const parsed = override !== undefined && override.trim() !== "" ? Number(override) : NaN;
+    return Number.isFinite(parsed)
+      ? Math.max(0, Math.min(100, parsed))
+      : defaultModelHitRatePct(model);
+  };
+  const activeHitRatePct = activeModel
+    ? hitRateForModel(activeModel, hitOverrides)
+    : 98;
 
   const peerKeys = useMemo(
     () => compareKeys.filter((key) => key !== modelKey).slice(0, 3),
@@ -559,6 +578,19 @@ export function ComparatorPage() {
     if (!allowed.includes(mode)) setMode("auto");
   }, [activeModel, mode]);
 
+  useEffect(() => {
+    if (!activeModel || pendingUrlHitRef.current === null) return;
+    const value = pendingUrlHitRef.current;
+    pendingUrlHitRef.current = null;
+    const modelDefault = defaultModelHitRatePct(activeModel);
+    setHitOverrides((previous) => {
+      const next = { ...previous };
+      if (Math.abs(value - modelDefault) > 1e-9) next[activeModel.key] = String(value);
+      else delete next[activeModel.key];
+      return next;
+    });
+  }, [activeModel, activeSelectionKey]);
+
   const fxPair = fxPairFor(activeModel?.currency ?? "USD", displayCurrency);
   const fxSnapshotRate = rateBetween(fxPair.from, fxPair.to, FX_RATES);
   const parsedCustomFx = Number(customFx);
@@ -576,7 +608,7 @@ export function ComparatorPage() {
   const options = useMemo(
     () => ({
       contextK: Math.max(0, numberValue(contextK, 0)),
-      hitRatePct: numberValue(hitRatePct, 98),
+      hitRatePct: activeHitRatePct,
       outPerTurnK: Math.max(0, numberValue(outPerTurnK, 4)),
       displayCurrency,
       rates: fxRates,
@@ -585,8 +617,14 @@ export function ComparatorPage() {
       ...(startContextValue !== undefined ? { startContextK: startContextValue } : {}),
       ...(stepsValue !== undefined ? { steps: stepsValue } : {}),
     }),
-    [contextK, hitRatePct, outPerTurnK, displayCurrency, fxRates, mode, timeTierId, startContextValue, stepsValue],
+    [contextK, activeHitRatePct, outPerTurnK, displayCurrency, fxRates, mode, timeTierId, startContextValue, stepsValue],
   );
+  const hitRates = useMemo(() => {
+    const map: Record<string, number> = {};
+    if (activeModel) map[activeModel.key] = hitRateForModel(activeModel, hitOverrides);
+    for (const model of peerModels) map[model.key] = hitRateForModel(model, hitOverrides);
+    return map;
+  }, [activeModel, peerModels, hitOverrides]);
   const session = activeModel ? calcSessionCost(activeModel, options) : null;
   const resultOptions =
     metric === "session" &&
@@ -597,14 +635,10 @@ export function ComparatorPage() {
       : options;
   const result = activeModel ? calcModelCost(activeModel, resultOptions) : null;
   const activeTotal = session && metric === "session" ? session.totalCost : result?.metrics.totalCost ?? 0;
-  const activeInputCost =
-    session && metric === "session" ? session.inputCost : result?.metrics.inputCost ?? 0;
-  const activeOutputCost =
-    session && metric === "session" ? session.outputCost : result?.metrics.outputCost ?? 0;
   const curveSeries = useMemo(() => {
     if (!activeModel) return [];
     return [activeModel, ...peerModels].flatMap((model, index) => {
-      const modelOptions = optionsForModel(model, options);
+      const modelOptions = optionsForModel(model, options, hitRates[model.key]);
       const tiers = model.timeTiers ?? [];
       const color = comparisonColor(index);
       if (tiers.length > 1) {
@@ -631,7 +665,7 @@ export function ComparatorPage() {
         },
       ];
     });
-  }, [activeModel, peerModels, options, t]);
+  }, [activeModel, peerModels, options, hitRates, t]);
   const rows = activeModel && result ? tierBoundaryRows(activeModel, options) : [];
   const maxK = maxContextK(activeModel);
   const contextExceedsMax = Boolean(maxK && options.contextK > maxK);
@@ -1030,6 +1064,9 @@ export function ComparatorPage() {
         },
         contextWindow: activeModel.contextWindow,
         maxContextTokens: activeModel.maxContextTokens,
+        ...(typeof activeModel.avgCacheHitRatePct === "number"
+          ? { avgCacheHitRatePct: activeModel.avgCacheHitRatePct }
+          : {}),
       },
       customModelsRef.current,
     );
@@ -1429,6 +1466,14 @@ export function ComparatorPage() {
                             label={t("calc.maxContextFact")}
                             value={maxK ? formatTokens(maxK * 1000) + " " + t("model.tokensUnit") : "—"}
                           />
+                          <ReadOnlyFact
+                            label={t("calc.avgCacheHitRate")}
+                            value={
+                              typeof activeModel.avgCacheHitRatePct === "number"
+                                ? Number(activeModel.avgCacheHitRatePct.toFixed(1)) + "%"
+                                : "—"
+                            }
+                          />
                           {timeTiers.map((tier) => (
                             <ReadOnlyFact
                               key={tier.id}
@@ -1537,6 +1582,20 @@ export function ComparatorPage() {
                               const value = numberOrNull(event.target.value);
                               applyCustomPatch({ maxContextTokens: value === null ? null : value * 1000 });
                             }}
+                          />
+                        </Field>
+                        <Field label={t("calc.avgCacheHitRate")} htmlFor="custom-avg-cache-hit">
+                          <Input
+                            id="custom-avg-cache-hit"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            placeholder={t("calc.auto")}
+                            value={editableNumber(activeCustom?.avgCacheHitRatePct)}
+                            onChange={(event) =>
+                              applyCustomPatch({ avgCacheHitRatePct: numberOrNull(event.target.value) })
+                            }
                           />
                         </Field>
                       </div>
@@ -1972,24 +2031,6 @@ export function ComparatorPage() {
                         className="price-figure h-9 w-full min-w-0 px-2 sm:h-8 sm:w-16 sm:shrink-0"
                       />
                     </div>
-                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-1.5">
-                      <Label
-                        htmlFor="hit-rate"
-                        className="whitespace-nowrap text-[0.65rem] text-muted-foreground sm:text-[0.7rem]"
-                      >
-                        {t("calc.hitRate")}
-                      </Label>
-                      <Input
-                        id="hit-rate"
-                        type="number"
-                        min="0"
-                        max="100"
-                        step="0.1"
-                        value={hitRatePct}
-                        onChange={(event) => setHitRatePct(event.target.value)}
-                        className="price-figure h-9 w-full min-w-0 px-2 sm:h-8 sm:w-16 sm:shrink-0"
-                      />
-                    </div>
                     <div className="col-span-2 flex min-w-0 flex-col gap-1 sm:col-auto sm:flex-row sm:items-center sm:gap-1.5">
                       <Label
                         htmlFor="out-per-turn"
@@ -2324,93 +2365,25 @@ export function ComparatorPage() {
                       </CardContent>
                     </Card>
 
-                    <Card className="min-w-0 border-border/60 bg-card/60 shadow-none">
-                      <CardHeader className="pb-2">
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
-                              <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
-                              <Badge
-                                variant="outline"
-                                className="shrink-0 text-[0.6rem] uppercase tracking-wide"
-                              >
-                                {activeModel.kind}
-                              </Badge>
-                            </div>
-                            <ModelIdentity
-                              model={activeModel}
-                              size={24}
-                              className="mt-1.5 min-w-0"
-                              nameClassName="text-sm font-semibold"
-                            />
-                            <CardDescription className="mt-1 text-xs">
-                              {t("calc.effectivePricesDesc")}
-                            </CardDescription>
-                          </div>
-                        </div>
-                      </CardHeader>
-                      <CardContent className="space-y-3">
-                        <div className="flex flex-wrap items-end justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2">
-                          <div className="min-w-0">
-                            <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                              {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
-                            </p>
-                            <p className="price-figure mt-0.5 text-2xl font-semibold leading-tight tracking-tight">
-                              {formatCurrency(activeTotal, result.displayCurrency)}
-                            </p>
-                            {metric === "session" && session ? (
-                              <div className="mt-0.5 space-y-0.5 text-[0.65rem] text-muted-foreground">
-                                <p>
-                                  {t("calc.sessionSteps", {
-                                    steps: String(Number(session.steps.toFixed(1))),
-                                  })}
-                                </p>
-                                <p>
-                                  {t("calc.sessionSpan", {
-                                    start: formatTokens(session.startContextK * 1000),
-                                    end: formatTokens(session.endContextK * 1000),
-                                    avg: formatTokens(session.averageContextK * 1000),
-                                  })}
-                                </p>
-                              </div>
-                            ) : null}
-                          </div>
-                          <p
-                            className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
-                            title={appliedTierLabel(result, t)}
-                          >
-                            {appliedTierLabel(result, t)}
-                          </p>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 text-sm">
-                          {[
-                            [t("calc.inputCost"), formatCurrency(activeInputCost, result.displayCurrency)],
-                            [t("calc.outputCost"), formatCurrency(activeOutputCost, result.displayCurrency)],
-                            [t("calc.cacheHit"), formatCurrency(result.money.hit, result.displayCurrency)],
-                            [t("calc.inputMiss"), formatCurrency(result.money.miss, result.displayCurrency)],
-                            [t("calc.output"), formatCurrency(result.money.out, result.displayCurrency)],
-                            [t("calc.per1mEquivalent"), formatCurrency(result.metrics.per1mEquivalent, result.displayCurrency)],
-                            [t("calc.effectiveHitRate"), percent(result.metrics.hitRate * 100)],
-                            [
-                              t("calc.maxContextFact"),
-                              activeModel.maxContextTokens
-                                ? formatTokens(activeModel.maxContextTokens) + " " + t("model.tokensUnit")
-                                : "—",
-                            ],
-                          ].map(([label, value]) => (
-                            <div
-                              key={label}
-                              className="min-w-0 rounded-lg border border-border/60 bg-background/35 px-2.5 py-1.5"
-                            >
-                              <p className="truncate text-[0.62rem] text-muted-foreground">{label}</p>
-                              <p className="price-figure mt-0.5 truncate text-xs font-medium" title={value}>
-                                {value}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <EffectivePricesCarousel
+                      models={[activeModel, ...peerModels]}
+                      activeModel={activeModel}
+                      options={options}
+                      hitRates={hitRates}
+                      hitOverrides={hitOverrides}
+                      metric={metric}
+                      timeTierId={timeTierId}
+                      onTierSelect={(nextTier) => setTimeTierId(nextTier || defaultTimeTierId(activeModel))}
+                      onHitRateChange={(modelKey, value) => {
+                        setHitOverrides((previous) => {
+                          const copy = { ...previous };
+                          if (value.trim() === "") delete copy[modelKey];
+                          else copy[modelKey] = value;
+                          return copy;
+                        });
+                      }}
+                      onPromote={promoteModel}
+                    />
                   </div>
 
                   <Card className="border-border/60 bg-card/60 shadow-none">
@@ -2420,6 +2393,7 @@ export function ComparatorPage() {
                         peers={peerModels}
                         loading={peerModelsState.status === "loading" && peerKeys.length > 0}
                         options={options}
+                        hitRates={hitRates}
                         metric={metric}
                         suggestions={compareSuggestions}
                         onAdd={addCompare}

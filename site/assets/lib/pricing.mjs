@@ -204,7 +204,7 @@ export function resolveTierLines(model) {
  *   'multiplier' -> attachment semantics (contextK > thresholdK, scaled)
  *   'base'       -> baseline only
  */
-export function effectivePriceLine(model, contextK, mode = 'auto') {
+export function effectivePriceLine(model, contextK, mode = 'auto', timeTierId) {
   const context = Number.isFinite(Number(contextK)) ? Math.max(0, Number(contextK)) : 0;
   const contextTokens = context * 1000;
   let line = {
@@ -253,7 +253,36 @@ export function effectivePriceLine(model, contextK, mode = 'auto') {
     }
   }
 
-  return { line, appliedTier, mode: usedMode };
+  let appliedTimeTier = null;
+  if (Array.isArray(model.timeTiers) && model.timeTiers.length > 0) {
+    const tier =
+      model.timeTiers.find((entry) => entry.id === timeTierId) ||
+      model.timeTiers.find((entry) => entry.default) ||
+      model.timeTiers[0];
+    if (tier) {
+      const next = { ...line };
+      for (const key of PRICE_KEYS) {
+        const explicit = tier[key];
+        if (explicit !== null && explicit !== undefined) next[key] = explicit;
+        else if (tier.multiplier !== 1 && next[key] !== null) next[key] = next[key] * tier.multiplier;
+      }
+      line = next;
+      appliedTimeTier = {
+        id: tier.id,
+        default: tier.default,
+        multiplier: tier.multiplier,
+        line: { ...next },
+        ...(tier.window ? { window: tier.window } : {}),
+      };
+    }
+  }
+
+  return {
+    line,
+    appliedTier,
+    mode: usedMode,
+    ...(appliedTimeTier ? { appliedTimeTier } : {}),
+  };
 }
 
 /**
@@ -261,8 +290,8 @@ export function effectivePriceLine(model, contextK, mode = 'auto') {
  * uncached input price (no fabricated cache discount); missing input/output
  * are treated as 0 with explicit warnings so the UI can stay useful.
  */
-export function effectivePrices(model, contextK, mode = 'auto') {
-  const resolved = effectivePriceLine(model, contextK, mode);
+export function effectivePrices(model, contextK, mode = 'auto', timeTierId) {
+  const resolved = effectivePriceLine(model, contextK, mode, timeTierId);
   const input = finiteNonNegative(resolved.line.input);
   const output = finiteNonNegative(resolved.line.output);
   const cacheRead = finiteNonNegative(resolved.line.cacheRead);
@@ -283,6 +312,7 @@ export function effectivePrices(model, contextK, mode = 'auto') {
     },
     line: resolved.line,
     appliedTier: resolved.appliedTier,
+    ...(resolved.appliedTimeTier ? { appliedTimeTier: resolved.appliedTimeTier } : {}),
     mode: resolved.mode,
     warnings,
   };
@@ -324,7 +354,7 @@ export function calcTurnCost({ hit, miss, out, contextK, hitRatePct, outPerTurnK
  */
 export function calcModelCost(model, options = {}) {
   const contextK = options.contextK ?? model.defaultContextK ?? 0;
-  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const hitRatePct = clampHitRate(options.hitRatePct ?? model.avgCacheHitRatePct ?? 98);
   const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
     ? Math.max(0, Number(options.outPerTurnK))
     : 4;
@@ -333,7 +363,7 @@ export function calcModelCost(model, options = {}) {
   const mode = options.mode || 'auto';
   const fromCurrency = model.currency || 'USD';
 
-  const prices = effectivePrices(model, contextK, mode);
+  const prices = effectivePrices(model, contextK, mode, options.timeTierId);
   const rates = options.rates ?? (options.fxRate === undefined ? FX_RATES : undefined);
   const money = {
     hit: toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate, rates),
@@ -357,6 +387,7 @@ export function calcModelCost(model, options = {}) {
     sourceCurrency: fromCurrency,
     mode: prices.mode,
     prices,
+    ...(prices.appliedTimeTier ? { timeTier: prices.appliedTimeTier } : {}),
     money,
     metrics,
     warnings: prices.warnings,
@@ -372,7 +403,7 @@ export function calcSessionCost(model, options = {}) {
   const targetContextK = Number.isFinite(Number(options.contextK ?? model.defaultContextK ?? 0))
     ? Math.max(0, Number(options.contextK ?? model.defaultContextK ?? 0))
     : 0;
-  const hitRatePct = clampHitRate(options.hitRatePct ?? 98);
+  const hitRatePct = clampHitRate(options.hitRatePct ?? model.avgCacheHitRatePct ?? 98);
   const outPerTurnK = Number.isFinite(Number(options.outPerTurnK))
     ? Math.max(0, Number(options.outPerTurnK))
     : 4;
@@ -450,7 +481,7 @@ export function calcSessionCost(model, options = {}) {
   const h = hitRatePct / 100;
   const rates = options.rates ?? (options.fxRate === undefined ? FX_RATES : undefined);
   const lineAt = (context) => {
-    const prices = effectivePrices(model, context, mode);
+    const prices = effectivePrices(model, context, mode, options.timeTierId);
     const hit = toDisplayCurrency(prices.hit, fromCurrency, displayCurrency, fxRate, rates);
     const miss = toDisplayCurrency(prices.miss, fromCurrency, displayCurrency, fxRate, rates);
     const out = toDisplayCurrency(prices.out, fromCurrency, displayCurrency, fxRate, rates);
@@ -679,6 +710,53 @@ export function normalizeModelConfig(raw, options = {}) {
   }
   tiers.sort((a, b) => a.minContextTokens - b.minContextTokens);
 
+  const timeTiersSource = Array.isArray(pricing.timeTiers)
+    ? pricing.timeTiers
+    : Array.isArray(raw.timeTiers)
+      ? raw.timeTiers
+      : [];
+  const timeTiers = [];
+  for (let index = 0; index < timeTiersSource.length; index += 1) {
+    const entry = timeTiersSource[index];
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push('Time tier ' + (index + 1) + ' is not an object and was skipped.');
+      continue;
+    }
+    const id = String(entry.id ?? 'time-tier-' + (index + 1)).trim() || 'time-tier-' + (index + 1);
+    const priceSource = entry.prices && typeof entry.prices === 'object'
+      ? entry.prices
+      : entry.baseline && typeof entry.baseline === 'object'
+        ? entry.baseline
+        : entry;
+    const windowSource = entry.window && typeof entry.window === 'object' ? entry.window : null;
+    const ranges = windowSource && Array.isArray(windowSource.ranges)
+      ? windowSource.ranges.filter((range) => range && typeof range === 'object').map((range) => ({
+          start: String(range.start ?? ''),
+          end: String(range.end ?? ''),
+        }))
+      : [];
+    const window = windowSource
+      ? {
+          timezone: String(windowSource.timezone ?? ''),
+          days: Array.isArray(windowSource.days)
+            ? windowSource.days.filter((day) => typeof day === 'string')
+            : [],
+          ranges,
+          excludes: String(windowSource.excludes ?? ''),
+        }
+      : undefined;
+    timeTiers.push({
+      id,
+      default: entry.default === true,
+      multiplier: finiteNonNegative(entry.multiplier) ?? 1,
+      input: finiteNonNegative(priceSource.input),
+      output: finiteNonNegative(priceSource.output),
+      cacheRead: finiteNonNegative(priceSource.cacheRead ?? priceSource.cache_read),
+      cacheWrite: finiteNonNegative(priceSource.cacheWrite ?? priceSource.cache_write),
+      ...(window ? { window } : {}),
+    });
+  }
+
   const multiplierSource = raw.multiplier && typeof raw.multiplier === 'object' ? raw.multiplier : {};
   const attachmentThresholdK = firstPrice(raw.longThreshold, raw.longThresholdK);
   const thresholdTokens = firstPrice(
@@ -730,6 +808,11 @@ export function normalizeModelConfig(raw, options = {}) {
   if (input === null && output === null && cacheRead === null) {
     errors.push('No token prices found. The calculator will start at 0 until you add prices.');
   }
+  const defaultCacheHitRaw = raw.avgCacheHitRatePct ?? pricing.avgCacheHitRatePct;
+  const defaultCacheHitNumber =
+    typeof defaultCacheHitRaw === 'number' && Number.isFinite(defaultCacheHitRaw)
+      ? Math.max(0, Math.min(100, defaultCacheHitRaw))
+      : null;
 
   const model = {
     key: provider + '/' + id,
@@ -744,10 +827,12 @@ export function normalizeModelConfig(raw, options = {}) {
     cacheRead,
     cacheWrite,
     tiers,
+    ...(timeTiers.length > 0 ? { timeTiers } : {}),
     multiplier,
     contextWindow,
     maxContextTokens,
     defaultContextK: raw.defaultContextK ?? null,
+    ...(defaultCacheHitNumber !== null ? { avgCacheHitRatePct: defaultCacheHitNumber } : {}),
     custom: options.custom ?? Boolean(raw.custom),
     sourceLabel: String(
       raw.sourceLabel

@@ -270,7 +270,7 @@ model in the same order as `models[]` in the corresponding JSON catalog:
   above applies identically to `dist/models.lite.csv` against
   `models.lite.json`.
 
-Column order (34 columns; also emitted in `dist/models.csv.columns.json` with
+Column order (35 columns; also emitted in `dist/models.csv.columns.json` with
 `sourcePath`, type, nullability, and description):
 
 | # | Column | Kind | Notes |
@@ -281,34 +281,35 @@ Column order (34 columns; also emitted in `dist/models.csv.columns.json` with
 | 4 | `family` | string / empty | Empty when null |
 | 5 | `kind` | string | One of the seven Keel kinds |
 | 6 | `subcategories` | JSON array | First-class subcategory tokens |
-| 7 | `capabilities.modalities.input` | JSON array | Input modalities |
-| 8 | `capabilities.modalities.output` | JSON array | Output modalities |
-| 9 | `capabilities.contextWindow` | integer / empty | Nullable |
-| 10 | `capabilities.maxOutput` | integer / empty | Nullable; embedding upstream uses vector dimensions |
-| 11 | `capabilities.reasoning` | boolean / empty | Absent when unknown |
-| 12 | `capabilities.toolCall` | boolean / empty | Absent when unknown |
-| 13 | `capabilities.structuredOutput` | boolean / empty | Absent when unknown |
-| 14 | `capabilities.attachment` | boolean / empty | Absent when unknown |
-| 15 | `capabilities.temperature` | boolean / empty | Absent when unknown |
-| 16 | `capabilities.openWeights` | boolean / empty | Absent when unknown |
-| 17 | `capabilities.knowledgeCutoff` | string / empty | Nullable |
-| 18 | `capabilities.releaseDate` | string / empty | Nullable |
-| 19 | `capabilities.lastUpdated` | string / empty | Nullable |
-| 20 | `capabilities.status` | string / empty | Nullable |
-| 21 | `capabilities.supportedParameters` | JSON array / empty | Optional OpenRouter parameter list |
-| 22 | `pricing.currency` | string | `USD` (creator listings and OpenRouter); `CNY` for official DeepSeek pricing (native Chinese page) |
-| 23 | `pricing.unit` | string | Always `per_1m_tokens` |
-| 24 | `pricing.baseline.input` | number / empty | Empty when baseline null or unspecified |
-| 25 | `pricing.baseline.output` | number / empty | Same |
-| 26 | `pricing.baseline.cacheRead` | number / empty | Same |
-| 27 | `pricing.baseline.cacheWrite` | number / empty | Same |
-| 28 | `pricing.baseline.reasoning` | number / empty | Same |
-| 29 | `pricing.baseline.inputAudio` | number / empty | Same |
-| 30 | `pricing.baseline.outputAudio` | number / empty | Same |
-| 31 | `pricing.tiers` | JSON array | Context-size tiers (empty array text when none) |
-| 32 | `pricing.source` | string / empty | Nullable; empty when baseline null |
-| 33 | `pricing.raw` | JSON object / empty | Unmodified upstream pricing; empty when absent |
-| 34 | `sources` | JSON array | Provenance source ids |
+| 7 | `avgCacheHitRatePct` | number / empty | Optional estimated typical cache hit rate (%) for LLM rows with a published cache-read price (curated default, not a provider SLA) |
+| 8 | `capabilities.modalities.input` | JSON array | Input modalities |
+| 9 | `capabilities.modalities.output` | JSON array | Output modalities |
+| 10 | `capabilities.contextWindow` | integer / empty | Nullable |
+| 11 | `capabilities.maxOutput` | integer / empty | Nullable; embedding upstream uses vector dimensions |
+| 12 | `capabilities.reasoning` | boolean / empty | Absent when unknown |
+| 13 | `capabilities.toolCall` | boolean / empty | Absent when unknown |
+| 14 | `capabilities.structuredOutput` | boolean / empty | Absent when unknown |
+| 15 | `capabilities.attachment` | boolean / empty | Absent when unknown |
+| 16 | `capabilities.temperature` | boolean / empty | Absent when unknown |
+| 17 | `capabilities.openWeights` | boolean / empty | Absent when unknown |
+| 18 | `capabilities.knowledgeCutoff` | string / empty | Nullable |
+| 19 | `capabilities.releaseDate` | string / empty | Nullable |
+| 20 | `capabilities.lastUpdated` | string / empty | Nullable |
+| 21 | `capabilities.status` | string / empty | Nullable |
+| 22 | `capabilities.supportedParameters` | JSON array / empty | Optional OpenRouter parameter list |
+| 23 | `pricing.currency` | string | `USD` (creator listings and OpenRouter); `CNY` for official DeepSeek pricing (native Chinese page) |
+| 24 | `pricing.unit` | string | Always `per_1m_tokens` |
+| 25 | `pricing.baseline.input` | number / empty | Empty when baseline null or unspecified |
+| 26 | `pricing.baseline.output` | number / empty | Same |
+| 27 | `pricing.baseline.cacheRead` | number / empty | Same |
+| 28 | `pricing.baseline.cacheWrite` | number / empty | Same |
+| 29 | `pricing.baseline.reasoning` | number / empty | Same |
+| 30 | `pricing.baseline.inputAudio` | number / empty | Same |
+| 31 | `pricing.baseline.outputAudio` | number / empty | Same |
+| 32 | `pricing.tiers` | JSON array | Context-size tiers (empty array text when none) |
+| 33 | `pricing.source` | string / empty | Nullable; empty when baseline null |
+| 34 | `pricing.raw` | JSON object / empty | Unmodified upstream pricing; empty when absent |
+| 35 | `sources` | JSON array | Provenance source ids |
 
 Validation checks (in `scripts/validate.mjs` and tests):
 
@@ -868,6 +869,20 @@ The dedicated `/calculator/` page implements the Owner attachment
   DeepSeek V4.1 Flash when it is in the featured list (or the first featured
   DeepSeek model), falling back to the first featured row; a saved custom model
   still takes precedence as in v1.
+- Cache hit rate: each LLM row with a published cache-read price may carry
+  optional `avgCacheHitRatePct` (0–100), curated per creator/generation in
+  `config/cache-hit-defaults.json` and embedded in `dist/models.json`,
+  detail/search payloads and the `avgCacheHitRatePct` CSV column. Measured
+  baselines come from Requesty's November 2026 production gateway report
+  (DeepSeek 85.68%, Anthropic 80.41%, OpenAI 76.06%, Mistral 77.93%, Vertex
+  Gemini 45.21%; CC BY 4.0) with small generation adjustments and conservative
+  estimates for other creators; rows without a cache-read price get no default.
+  The comparator and detail explorer initialize each model independently from
+  this value (falling back to 98% when absent); editing a model's hit rate
+  stores a per-model override in the session and the effective prices carousel
+  offers a one-click reset to the model default. Compared rows no longer share
+  a single global hit rate; share URLs store only the active model's explicit
+  override (`hit=` when it differs from its catalog default).
 - Cost metrics: the default **Session total** metric models a growing context.
   Every step reads the context before it emits its output. By default the span
   starts at 0 and fills `contextK` in `contextK / outPerTurnK` steps; step `i`
@@ -895,7 +910,11 @@ The dedicated `/calculator/` page implements the Owner attachment
   compression does not change the billed total computed from actual tokens.
 - Time-of-day tiers draw one price line per tier where they exist (selected tier
   solid, others dashed) in both the comparator and the detail explorer;
-  selecting another tier flips which line is solid.
+  selecting another tier flips which line is solid. The comparator's **Effective
+  prices** card is a carousel across the current + compared models (previous/next
+  buttons and model tabs) with in-card time-of-day tier buttons; non-current
+  slides show that model's prices without changing the current model and offer
+  a "Set as current model" action.
 - Missing prices degrade explicitly: missing `cacheRead` falls back to the
   uncached input price; missing input/output are treated as 0 with a visible
   warning; models with no baseline start at 0 so negotiated prices can be

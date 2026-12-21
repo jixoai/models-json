@@ -618,6 +618,15 @@
             "null"
           ]
         },
+        "avgCacheHitRatePct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Optional estimated typical prompt-cache hit rate (percent) for LLM rows with a published cache-read price; curated comparison default, not a provider SLA."
+        },
         "kind": {
           "$ref": "#/$defs/kind"
         },

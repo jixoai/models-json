@@ -464,5 +464,16 @@
   "calc.auto": "Авто",
   "calc.sessionSpan": "Контекст {start} → {end} · сред. {avg}",
   "calc.fxRateLabel": "Курс {from} → {to}",
-  "calc.fxReset": "Сбросить курс"
+  "calc.fxReset": "Сбросить курс",
+  "calc.resetHitRate": "Сбросить к значению модели",
+  "calc.modelDefaultHit": "Значение модели: {rate}%",
+  "calc.cacheHitRate": "Доля кэша %",
+  "calc.carouselPrev": "Предыдущая модель",
+  "calc.carouselNext": "Следующая модель",
+  "calc.carouselModels": "Модели в карточке действующих цен",
+  "calc.showModelPrices": "Показать действующие цены для {name}",
+  "calc.hitRateForModel": "Доля кэша для {name} (%)",
+  "calc.setCurrentModel": "Сделать текущей моделью",
+  "calc.cardPriceTiers": "Варианты цен в карточке",
+  "calc.avgCacheHitRate": "Средняя доля кэша (%)"
 }

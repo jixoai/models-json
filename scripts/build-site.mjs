@@ -153,6 +153,9 @@ export function buildSearchIndex(catalog, source = 'dist/models.json') {
     pricing: baselineSummary(model.pricing),
     ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
     ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
+    ...(typeof model.avgCacheHitRatePct === 'number'
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
   }));
   return {
     schemaVersion: 1,
@@ -185,6 +188,9 @@ export function buildDetailModel(model) {
           ...(model.pricing.status ? { status: model.pricing.status } : {}),
         }
       : model.pricing,
+    ...(typeof model.avgCacheHitRatePct === 'number'
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
     sources: model.sources,
     ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
     ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
@@ -251,6 +257,9 @@ export function selectFeatured(catalog, limit = 6) {
     pricing: baselineSummary(model.pricing),
     ...(Object.prototype.hasOwnProperty.call(model, 'vendor') ? { vendor: model.vendor ?? null } : {}),
     ...(Object.prototype.hasOwnProperty.call(model, 'iconName') ? { iconName: model.iconName ?? null } : {}),
+    ...(typeof model.avgCacheHitRatePct === 'number'
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
   }));
 }
 

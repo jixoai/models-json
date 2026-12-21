@@ -460,5 +460,16 @@
   "calc.auto": "Auto",
   "calc.sessionSpan": "Context {start} → {end} · avg {avg}",
   "calc.fxRateLabel": "{from} → {to} rate",
-  "calc.fxReset": "Reset exchange rate"
+  "calc.fxReset": "Reset exchange rate",
+  "calc.resetHitRate": "Reset to model default",
+  "calc.modelDefaultHit": "Model default: {rate}%",
+  "calc.cacheHitRate": "Cache hit rate %",
+  "calc.carouselPrev": "Previous model",
+  "calc.carouselNext": "Next model",
+  "calc.carouselModels": "Models in effective prices card",
+  "calc.showModelPrices": "Show effective prices for {name}",
+  "calc.hitRateForModel": "Cache hit rate for {name} (%)",
+  "calc.setCurrentModel": "Set as current model",
+  "calc.cardPriceTiers": "Price tiers in this card",
+  "calc.avgCacheHitRate": "Typical cache hit rate (%)"
 }

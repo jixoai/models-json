@@ -458,5 +458,16 @@
   "calc.auto": "自動",
   "calc.sessionSpan": "コンテキスト {start} → {end} · 平均 {avg}",
   "calc.fxRateLabel": "{from} → {to} レート",
-  "calc.fxReset": "為替レートをリセット"
+  "calc.fxReset": "為替レートをリセット",
+  "calc.resetHitRate": "モデル既定値に戻す",
+  "calc.modelDefaultHit": "モデル既定：{rate}%",
+  "calc.cacheHitRate": "キャッシュヒット率 %",
+  "calc.carouselPrev": "前のモデル",
+  "calc.carouselNext": "次のモデル",
+  "calc.carouselModels": "適用価格カードのモデル",
+  "calc.showModelPrices": "{name} の適用価格を表示",
+  "calc.hitRateForModel": "{name} のキャッシュヒット率（%）",
+  "calc.setCurrentModel": "現在のモデルに設定",
+  "calc.cardPriceTiers": "カード内の価格階層",
+  "calc.avgCacheHitRate": "平均キャッシュヒット率（%）"
 }

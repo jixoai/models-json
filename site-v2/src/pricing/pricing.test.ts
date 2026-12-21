@@ -702,6 +702,36 @@ describe("custom-model differential against the v1 kernel", () => {
     expect(implied.totalCost).toBeCloseTo(session.totalCost, 8);
   });
 
+  it("uses the model's avgCacheHitRatePct by default and honors explicit overrides", () => {
+    const model = normalizeModelConfig({
+      id: "cache-default",
+      provider: "paper",
+      input: 10,
+      output: 20,
+      cacheRead: 2,
+      avgCacheHitRatePct: 75,
+    }).model as NormalizedModel;
+    expect(model.avgCacheHitRatePct).toBe(75);
+    const byDefault = calcModelCost(model, { contextK: 100, outPerTurnK: 0 });
+    expect(byDefault.hitRatePct).toBe(75);
+    expect(byDefault.metrics.mixedInputPricePer1M).toBeCloseTo(0.75 * 2 + 0.25 * 10, 10);
+    const explicit = calcModelCost(model, { contextK: 100, hitRatePct: 40, outPerTurnK: 0 });
+    expect(explicit.hitRatePct).toBe(40);
+    expect(explicit.metrics.mixedInputPricePer1M).toBeCloseTo(0.4 * 2 + 0.6 * 10, 10);
+    const noMeta = normalizeModelConfig({ id: "no-cache-meta", provider: "paper", input: 1, output: 4 }).model as NormalizedModel;
+    expect(noMeta.avgCacheHitRatePct).toBeUndefined();
+    expect(calcModelCost(noMeta, { contextK: 10, outPerTurnK: 0 }).hitRatePct).toBe(98);
+    // Out-of-range metadata is clamped on normalize.
+    const clamped = normalizeModelConfig({
+      id: "clamped-cache",
+      provider: "paper",
+      input: 1,
+      output: 4,
+      avgCacheHitRatePct: 140,
+    }).model as NormalizedModel;
+    expect(clamped.avgCacheHitRatePct).toBe(100);
+  });
+
   it("overrides a single FX pair without mutating the snapshot", () => {
     const cny = overrideRate(FX_RATES, "USD", "CNY", 7.2);
     expect(FX_RATES.CNY).not.toBe(7.2);

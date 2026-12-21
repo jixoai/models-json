@@ -14,6 +14,9 @@ function searchRow(model: CatalogModelDetail): SearchIndexRow {
     kind: model.kind,
     family: model.family,
     contextWindow: model.capabilities.contextWindow ?? null,
+    ...(typeof model.avgCacheHitRatePct === "number"
+      ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+      : {}),
     releaseDate: model.capabilities.releaseDate ?? null,
     modalities: {
       input: model.capabilities.modalities?.input ?? ["text"],
@@ -64,6 +67,7 @@ export const testModels: CatalogModelDetail[] = [
     id: "deepseek-flash",
     displayName: "DeepSeek V4.1 Flash",
     family: "deepseek-flash",
+    avgCacheHitRatePct: 90.7,
     kind: "llm",
     subcategories: ["chat", "reasoning"],
     capabilities: {
@@ -116,6 +120,7 @@ export const testModels: CatalogModelDetail[] = [
     id: "MiniMax-M3",
     displayName: "MiniMax-M3",
     family: "minimax-m",
+    avgCacheHitRatePct: 70,
     kind: "llm",
     subcategories: ["chat", "reasoning"],
     capabilities: {

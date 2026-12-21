@@ -1691,6 +1691,49 @@ test('creator catalog keeps only each creator identity and folds aliases', async
   }
 });
 
+test('curated cache hit defaults populate LLM rows with cache-read prices', async () => {
+  const config = JSON.parse(await readFile(path.join(ROOT, 'config', 'cache-hit-defaults.json'), 'utf8'));
+  assert.equal(config.version, 1);
+  assert.match(config.asOf, /^\d{4}-\d{2}-\d{2}$/);
+  const creatorCatalog = JSON.parse(await readFile(path.join(DIST, 'creators', 'catalog.json'), 'utf8'));
+  const v1Catalog = JSON.parse(await readFile(path.join(DIST, 'models.json'), 'utf8'));
+  const models = creatorCatalog.creators.flatMap((creator) => creator.models);
+  const withHit = models.filter((model) => typeof model.avgCacheHitRatePct === 'number');
+  assert.equal(withHit.length, 210);
+  assert.equal(v1Catalog.models.filter((model) => typeof model.avgCacheHitRatePct === 'number').length, 210);
+  for (const model of withHit) {
+    assert.equal(model.kind, 'llm', 'cache default only on llm rows');
+    assert.ok(model.avgCacheHitRatePct >= 0 && model.avgCacheHitRatePct <= 100);
+    const hasCacheLine = (model.pricing.baseline && model.pricing.baseline.cacheRead > 0)
+      || (model.pricing.tiers || []).some((tier) => tier.baseline && tier.baseline.cacheRead > 0)
+      || (model.pricing.timeTiers || []).some((tier) => tier.prices && tier.prices.cacheRead > 0);
+    assert.ok(hasCacheLine, 'cache default requires a published cache-read price for ' + model.id);
+  }
+  for (const model of models) {
+    if (withHit.includes(model)) continue;
+    assert.ok(!Object.prototype.hasOwnProperty.call(model, 'avgCacheHitRatePct')
+      || model.avgCacheHitRatePct === null, 'no cache default for rows without cache pricing ' + model.id);
+  }
+  const deepseek = creatorCatalog.creators.find((creator) => creator.id === 'deepseek');
+  const flash = deepseek.models.find((model) => model.id === 'deepseek-flash');
+  assert.equal(flash.avgCacheHitRatePct, 90.7);
+  assert.equal(config.creators.deepseek.basis, 'measured');
+  assert.equal(config.creators.deepseek.pct, 85.7);
+  // Kernel fallback uses model metadata when hitRatePct is omitted.
+  const normalized = normalizeModelConfig(flash, { custom: false }).model;
+  const cost = calcModelCost(normalized, { contextK: 200, outPerTurnK: 4, displayCurrency: 'CNY' });
+  assert.equal(cost.hitRatePct, 90.7);
+  assertClose(cost.metrics.totalCost, 0.03822832, 9);
+  const explicit = calcModelCost(normalized, { contextK: 200, outPerTurnK: 4, displayCurrency: 'CNY', hitRatePct: 99.112232 });
+  assert.equal(explicit.hitRatePct, 99.112232);
+  // CSV carries the optional column in the documented position.
+  const parsed = parseCsv(FULL_CSV);
+  const hitIndex = COLUMN_NAMES.indexOf('avgCacheHitRatePct');
+  assert.ok(hitIndex > 0);
+  const flashRow = parsed.slice(1).find((row) => row[0] === 'deepseek' && row[1] === 'deepseek-flash');
+  assert.equal(Number(flashRow[hitIndex]), 90.7);
+});
+
 test('creator site data carries vendor/iconName independently and never deployers', async () => {
   const { artifact } = await buildCreatorCatalog();
   const siteCatalog = buildCreatorSiteCatalog(artifact);

@@ -103,6 +103,9 @@ export function buildCreatorSiteCatalog(creatorCatalog) {
       vendor: model.vendor,
       iconName: model.iconName,
       creator: model.creator,
+      ...(typeof model.avgCacheHitRatePct === 'number'
+        ? { avgCacheHitRatePct: model.avgCacheHitRatePct }
+        : {}),
     })),
   );
   return {
