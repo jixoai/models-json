@@ -1277,6 +1277,7 @@ test('site data has full coverage, bounded payloads and no raw pricing in detail
   assert.equal(data.meta.counts.withBaseline, FULL.models.filter((model) => model.pricing.baseline !== null).length);
   assert.equal(data.meta.counts.withTiers, FULL.models.filter((model) => model.pricing.tiers.length > 0).length);
   assert.equal(data.meta.featured.length, 6);
+  assert.deepEqual(data.meta.defaultModel, { provider: 'deepseek', id: 'deepseek-flash' });
   assert.ok(data.meta.featured.every((model) => model.pricing && model.pricing.input !== null));
 
   assert.equal(data.chunks.length, 32);
@@ -1833,6 +1834,100 @@ test('creator site data carries vendor/iconName independently and never deployer
   });
   assert.equal(deepseekDetail.pricing.timeTiers[1].multiplier, 2);
   assert.equal(deepseekDetail.pricing.timeTiers[1].window.timezone, 'UTC');
+});
+
+test('OpenRouter refresh follows author slug redirects and preserves previous creator models', async () => {
+  const { refreshOpenRouter } = await import('./refresh-upstreams.mjs');
+  const config = {
+    creators: [
+      { id: 'inworld-ai', officialProviders: ['inworld-ai'] },
+    ],
+  };
+  const previous = {
+    sourceUrl: 'https://openrouter.ai/api/v1/models',
+    providers: {
+      'inworld-ai': { id: 'inworld-ai', name: 'Inworld AI', doc: 'https://openrouter.ai/inworld-ai' },
+    },
+    models: [
+      {
+        id: 'inworld-ai/inworld-stt-1',
+        provider: 'inworld-ai',
+        creator: 'inworld-ai',
+        name: 'Inworld AI: Inworld STT-1',
+        inputModalities: ['audio'],
+        outputModalities: ['text'],
+        pricing: {},
+      },
+      {
+        id: 'inworld-ai/legacy-only',
+        provider: 'inworld-ai',
+        creator: 'inworld-ai',
+        name: 'Inworld AI: Legacy Only',
+        inputModalities: ['text'],
+        outputModalities: ['audio'],
+        pricing: {},
+      },
+    ],
+  };
+  const pages = {
+    'https://openrouter.ai/models': [],
+    'https://openrouter.ai/models?output_modalities=image': [],
+    'https://openrouter.ai/models?output_modalities=video': [],
+    'https://openrouter.ai/models?output_modalities=audio': [],
+    'https://openrouter.ai/models?output_modalities=rerank': [],
+    'https://openrouter.ai/models?input_modalities=audio': [],
+    'https://openrouter.ai/api/v1/models': [],
+    'https://openrouter.ai/api/v1/models?output_modalities=image': [],
+    'https://openrouter.ai/api/v1/models?output_modalities=video': [],
+    'https://openrouter.ai/api/v1/models?output_modalities=audio': [],
+    'https://openrouter.ai/api/v1/models?output_modalities=rerank': [],
+    'https://openrouter.ai/api/v1/models?input_modalities=audio': [],
+    'https://openrouter.ai/api/v1/images/models': [],
+    'https://openrouter.ai/api/v1/videos/models': [],
+  };
+  const fetchImpl = async (url) => {
+    if (url === 'https://openrouter.ai/inworld-ai') {
+      return {
+        ok: true,
+        url: 'https://openrouter.ai/inworld',
+        arrayBuffer: async () => Buffer.from(JSON.stringify({
+          '@type': 'ItemList',
+          itemListElement: [
+            { name: 'Inworld: TTS-2', item: 'https://openrouter.ai/inworld/inworld-tts-2' },
+          ],
+        })),
+      };
+    }
+    const body = pages[url] ?? [];
+    return {
+      ok: true,
+      url,
+      arrayBuffer: async () => Buffer.from(JSON.stringify({ data: body })),
+    };
+  };
+  // JSON-LD script must be embedded in HTML for the author page parser.
+  const fetchImplHtml = async (url, options) => {
+    if (url.startsWith('https://openrouter.ai/inworld')) {
+      const html = '<script type="application/ld+json">' + JSON.stringify({
+        '@type': 'ItemList',
+        itemListElement: [
+          { name: 'Inworld: TTS-2', item: 'https://openrouter.ai/inworld/inworld-tts-2' },
+        ],
+      }) + '</script>';
+      return {
+        ok: true,
+        url: 'https://openrouter.ai/inworld',
+        arrayBuffer: async () => Buffer.from(html),
+      };
+    }
+    return fetchImpl(url, options);
+  };
+  const refreshed = await refreshOpenRouter(previous, config, '2026-12-23', fetchImplHtml);
+  const ids = refreshed.models.map((model) => model.id);
+  assert.ok(ids.includes('inworld-ai/inworld-tts-2'), 'redirected author page model is kept under the configured provider slug');
+  assert.ok(ids.includes('inworld-ai/inworld-stt-1'), 'previous public model is preserved');
+  assert.ok(ids.includes('inworld-ai/legacy-only'), 'previous author-only model is preserved when page listing is empty');
+  assert.ok(refreshed.providers['inworld-ai'], 'provider record stays present');
 });
 
 test('daily workflow refreshes upstream fixtures before rebuilding and committing', async () => {

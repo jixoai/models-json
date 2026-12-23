@@ -43,11 +43,11 @@ function sha256(buffer) {
   return createHash('sha256').update(buffer).digest('hex');
 }
 
-async function fetchBuffer(url, { attempts = 3, timeoutMs = 60000 } = {}) {
+async function fetchBufferWith(fetchImpl, url, { attempts = 3, timeoutMs = 60000 } = {}) {
   let lastError = null;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const response = await fetch(url, {
+      const response = await fetchImpl(url, {
         headers: { 'user-agent': 'jixoai-models-json-refresh/1' },
         redirect: 'follow',
         signal: AbortSignal.timeout(timeoutMs),
@@ -62,6 +62,10 @@ async function fetchBuffer(url, { attempts = 3, timeoutMs = 60000 } = {}) {
     }
   }
   throw lastError;
+}
+
+async function fetchBuffer(url, options) {
+  return fetchBufferWith(globalThis.fetch, url, options);
 }
 
 async function fetchJson(url, options) {
@@ -148,7 +152,20 @@ export function buildModelsDevOfficialFixture(live, previous, config, retrievedA
 
   for (const providerId of [...officialIds].sort()) {
     const liveProvider = live[providerId];
-    if (!liveProvider) continue;
+    const previousProvider = previousProviders[providerId];
+    if (!liveProvider) {
+      // Preserve a previously published official provider row when models.dev
+      // temporarily omits it, so the deterministic builder never fails on a
+      // missing configured provider after an upstream reshuffle.
+      if (previousProvider) {
+        providers[providerId] = {
+          ...previousProvider,
+          models: { ...(previousProvider.models || {}) },
+        };
+        supplemental.push({ providerId, preservedFromPrevious: true });
+      }
+      continue;
+    }
     const models = {};
     for (const [modelId, model] of Object.entries(liveProvider.models || {})) {
       models[modelId] = { ...model, id: modelId };
@@ -496,40 +513,8 @@ function inferAuthorModalities(name, provider) {
   return { input: ['text'], output: ['text'] };
 }
 
-async function fetchOpenRouterAuthorModels(slugs) {
-  const listings = new Map();
-  for (const slug of slugs) {
-    try {
-      const buffer = await fetchBuffer(OPENROUTER_PAGES + '/' + encodeURIComponent(slug), { attempts: 2, timeoutMs: 30000 });
-      const html = buffer.toString('utf8');
-      const entries = [];
-      for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-        try {
-          const parsed = JSON.parse(match[1]);
-          const items = parsed?.itemListElement;
-          if (Array.isArray(items)) {
-            for (const item of items) {
-              const url = typeof item?.item === 'string' ? item.item : '';
-              const prefix = OPENROUTER_PAGES + '/' + slug + '/';
-              if (!url.startsWith(prefix)) continue;
-              const modelId = decodeURIComponent(url.slice(prefix.length).split(/[?#]/)[0]);
-              if (!modelId) continue;
-              entries.push({ id: slug + '/' + modelId, name: item.name || slug + ' ' + modelId });
-            }
-          }
-        } catch {
-          // ignore malformed JSON-LD blocks
-        }
-      }
-      listings.set(slug, entries);
-    } catch {
-      listings.set(slug, []);
-    }
-  }
-  return listings;
-}
 
-export async function refreshOpenRouter(previous, config, retrievedAt) {
+export async function refreshOpenRouter(previous, config, retrievedAt, fetchImpl = globalThis.fetch) {
   const officialSlugs = new Set();
   const creatorByProvider = new Map();
   for (const creator of config.creators || []) {
@@ -545,9 +530,52 @@ export async function refreshOpenRouter(previous, config, retrievedAt) {
   for (const slug of Object.keys(previous?.providers || {})) officialSlugs.add(slug);
 
   const records = new Map();
+  const fetchJsonWith = async (url) => {
+    const buffer = await fetchBufferWith(fetchImpl, url);
+    return { payload: JSON.parse(buffer.toString('utf8')) };
+  };
+  const fetchAuthorPages = async (slugs) => {
+    const listings = new Map();
+    for (const slug of slugs) {
+      try {
+        const response = await fetchImpl(OPENROUTER_PAGES + '/' + encodeURIComponent(slug), {
+          headers: { 'user-agent': 'jixoai-models-json-refresh/1' },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(30000),
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const html = Buffer.from(await response.arrayBuffer()).toString('utf8');
+        const pageUrl = new URL(response.url || OPENROUTER_PAGES + '/' + slug);
+        const canonicalSlug = decodeURIComponent(pageUrl.pathname.split('/').filter(Boolean)[0] || slug);
+        const prefix = OPENROUTER_PAGES + '/' + canonicalSlug + '/';
+        const entries = [];
+        for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+          try {
+            const parsed = JSON.parse(match[1]);
+            const items = parsed?.itemListElement;
+            if (Array.isArray(items)) {
+              for (const item of items) {
+                const url = typeof item?.item === 'string' ? item.item : '';
+                if (!url.startsWith(prefix)) continue;
+                const modelId = decodeURIComponent(url.slice(prefix.length).split(/[?#]/)[0]);
+                if (!modelId) continue;
+                entries.push({ id: slug + '/' + modelId, name: item.name || slug + ' ' + modelId });
+              }
+            }
+          } catch {
+            // ignore malformed JSON-LD blocks
+          }
+        }
+        listings.set(slug, entries);
+      } catch {
+        listings.set(slug, []);
+      }
+    }
+    return listings;
+  };
   for (const query of OPENROUTER_QUERIES) {
     const url = OPENROUTER_API + '/models' + query;
-    const { payload } = await fetchJson(url);
+    const { payload } = await fetchJsonWith(url);
     for (const raw of Array.isArray(payload.data) ? payload.data : []) {
       if (typeof raw.id !== 'string') continue;
       const provider = raw.id.split('/')[0];
@@ -558,7 +586,7 @@ export async function refreshOpenRouter(previous, config, retrievedAt) {
     }
   }
   for (const endpoint of ['/images/models', '/videos/models']) {
-    const { payload } = await fetchJson(OPENROUTER_API + endpoint);
+    const { payload } = await fetchJsonWith(OPENROUTER_API + endpoint);
     for (const raw of Array.isArray(payload.data) ? payload.data : []) {
       if (typeof raw.id !== 'string') continue;
       const provider = raw.id.split('/')[0];
@@ -570,7 +598,7 @@ export async function refreshOpenRouter(previous, config, retrievedAt) {
 
   // Merge author-page listings for audio/realtime/rerank models.
   const slugsWithPages = [...officialSlugs].sort();
-  const authorListings = await fetchOpenRouterAuthorModels(slugsWithPages);
+  const authorListings = await fetchAuthorPages(slugsWithPages);
   const authorIds = new Set();
   for (const entries of authorListings.values()) {
     for (const entry of entries) authorIds.add(entry.id);
@@ -607,6 +635,20 @@ export async function refreshOpenRouter(previous, config, retrievedAt) {
         expirationDate: null,
       });
     }
+  }
+
+  // Preserve previous creator models when an upstream author page or endpoint
+  // temporarily stops listing a provider, so the catalog never loses a creator
+  // and the deterministic builder never fails on a missing official provider.
+  for (const [id, model] of previousById) {
+    if (records.has(id)) continue;
+    const provider = model.provider || id.split('/')[0];
+    if (!officialSlugs.has(provider)) continue;
+    records.set(id, {
+      ...model,
+      provider,
+      creator: model.creator || creatorByProvider.get(provider) || provider,
+    });
   }
 
   // Keep only providers that still have at least one record.

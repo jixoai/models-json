@@ -275,6 +275,14 @@ export function payloadSizes(searchText, chunkTexts, metaText = '') {
   };
 }
 
+export function defaultCatalogModel(catalog) {
+  const models = catalog.models || [];
+  const flash = models.find((model) => model.provider === 'deepseek' && model.id === 'deepseek-flash');
+  const deepseek = flash || models.find((model) => model.provider === 'deepseek');
+  const fallback = deepseek || selectFeatured(catalog, 1)[0];
+  return fallback ? { provider: fallback.provider, id: fallback.id } : null;
+}
+
 export function buildCatalogMeta(catalog, lite, options = {}) {
   const shardCount = options.shardCount ?? SHARD_COUNT;
   const payloads = options.payloads ?? {};
@@ -300,6 +308,7 @@ export function buildCatalogMeta(catalog, lite, options = {}) {
     providers: catalog.providers,
     sources: catalog.sources,
     featured: selectFeatured(catalog),
+    defaultModel: defaultCatalogModel(catalog),
     ...(options.release ? { release: options.release } : {}),
     shards: {
       count: shardCount,

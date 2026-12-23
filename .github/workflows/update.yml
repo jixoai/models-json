@@ -2,7 +2,10 @@ name: Update model catalog
 
 on:
   schedule:
+    # GitHub Actions scheduled runs can be delayed by hours; two UTC windows
+    # keep the daily snapshot/release from slipping a day when one is queued.
     - cron: "17 4 * * *"
+    - cron: "17 16 * * *"
   workflow_dispatch:
     inputs:
       force_release:
