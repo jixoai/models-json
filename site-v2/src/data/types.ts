@@ -171,6 +171,7 @@ export interface CatalogMeta {
   providers: CatalogProvider[];
   sources: CatalogSource[];
   featured: SearchIndexRow[];
+  defaultModel?: { provider: string; id: string } | null;
   release?: {
     updatedAt: string;
     assets: Array<{ name: string; bytes: number }>;

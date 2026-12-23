@@ -262,6 +262,7 @@ export const testMeta: CatalogMeta = {
     { id: "openrouter-models-json", url: "https://example.com/openrouter.json", status: "available" },
   ],
   featured: testSearchRows.slice(0, 3),
+  defaultModel: { provider: "deepseek", id: "deepseek-flash" },
   release: {
     updatedAt: "2026-12-19T00:08:02+08:00",
     assets: [

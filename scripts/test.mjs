@@ -1277,6 +1277,7 @@ test('site data has full coverage, bounded payloads and no raw pricing in detail
   assert.equal(data.meta.counts.withBaseline, FULL.models.filter((model) => model.pricing.baseline !== null).length);
   assert.equal(data.meta.counts.withTiers, FULL.models.filter((model) => model.pricing.tiers.length > 0).length);
   assert.equal(data.meta.featured.length, 6);
+  assert.deepEqual(data.meta.defaultModel, { provider: 'deepseek', id: 'deepseek-flash' });
   assert.ok(data.meta.featured.every((model) => model.pricing && model.pricing.input !== null));
 
   assert.equal(data.chunks.length, 32);

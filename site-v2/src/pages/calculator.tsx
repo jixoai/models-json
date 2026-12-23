@@ -353,10 +353,11 @@ export function ComparatorPage() {
     () => (pickerRequested ? loadSearchIndex() : Promise.resolve(null)),
     [pickerRequested],
   );
-  const defaultKey = useMemo(
-    () => defaultCalculatorModelKey(metaState.data?.featured),
-    [metaState.data],
-  );
+  const defaultKey = useMemo(() => {
+    const metaDefault = metaState.data?.defaultModel;
+    if (metaDefault?.provider && metaDefault.id) return metaDefault.provider + "/" + metaDefault.id;
+    return defaultCalculatorModelKey(metaState.data?.featured);
+  }, [metaState.data]);
 
   const isCustomKey = modelKey.startsWith("custom:");
   const customId = isCustomKey ? modelKey.slice("custom:".length) : "";
