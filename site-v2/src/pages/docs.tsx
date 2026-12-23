@@ -9,6 +9,7 @@ import { GITHUB_URL } from "@/lib/constants";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 const CREATOR_MARKS = ["openai", "anthropic", "deepseek", "google", "mistral", "qwen", "minimax", "moonshotai", "x-ai", "z-ai", "meta", "nvidia"];
+const AGENT_MARKS = ["claudecode", "codex", "geminicli", "cursor", "opencode", "githubcopilot", "cline", "antigravity", "amp", "kimi", "minimax", "zai", "pi", "hermesagent", "qwen", "kiro"];
 
 export function DocsPage() {
   const { t, locale } = useI18n();
@@ -97,6 +98,30 @@ export function DocsPage() {
               ? "圖示來自 LobeHub Icons（MIT），完整矩陣與 ZIP 匯出在圖示服務中選擇。"
               : "Marks are from LobeHub Icons (MIT); choose sizes, formats and a ZIP export in the icon service."}
         </p>
+        <section id="docs-agents" className="space-y-2 pt-2 scroll-mt-24">
+        <h3 className="text-base font-semibold tracking-tight">
+          {locale === "zh-CN" ? "主流 Agent 图标" : locale === "zh-TW" ? "主流 Agent 圖示" : "Agent marks"}
+        </h3>
+        <div className="flex flex-wrap gap-2">
+          {AGENT_MARKS.map((mark) => (
+            <Link
+              key={mark}
+              to={"/icons/?icon=" + mark}
+              className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+            >
+              <ModelIcon iconName={mark} vendorId={mark} name={mark} size={20} decorative />
+              <span className="font-mono">{mark}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {locale === "zh-CN"
+            ? "Agent 清单对齐 OpenSpec 支持的 tools，Logo 覆盖与元数据见 agents.json / agents.lite.json。"
+            : locale === "zh-TW"
+              ? "Agent 清單對齊 OpenSpec 支援的 tools，Logo 覆蓋與中繼資料見 agents.json / agents.lite.json。"
+              : "The agent list follows OpenSpec supported tools; logo coverage and metadata ship in agents.json / agents.lite.json."}
+        </p>
+        </section>
       </section>
 
       <section id="webmcp" className="space-y-3 scroll-mt-24">

@@ -31,7 +31,7 @@ function escapeCell(value) {
   return String(value).replaceAll('|', '\\|').replaceAll('\r', ' ').replaceAll('\n', ' ');
 }
 
-export function buildReleaseNotes({ catalog, lite, tag, assets = [] }) {
+export function buildReleaseNotes({ catalog, lite, agents = null, agentsLite = null, tag, assets = [] }) {
   if (!catalog || !Array.isArray(catalog.models)) throw new Error('catalog is required');
   if (!lite || !Array.isArray(lite.models)) throw new Error('lite catalog is required');
   if (typeof tag !== 'string' || tag === '') throw new Error('tag is required');
@@ -76,6 +76,21 @@ export function buildReleaseNotes({ catalog, lite, tag, assets = [] }) {
     );
   }
   lines.push('- CSV: `models.csv` ' + catalog.models.length + ' rows, `models.lite.csv` ' + lite.models.length + ' rows');
+  if (agents) {
+    const coverage = agents.counts?.coverage || (agents.counts?.withLogo + '/' + agents.counts?.total);
+    lines.push('- Agents: `agents.json` ' + agents.counts.total + ' OpenSpec agents, logo coverage **' + coverage + '**, ' + agents.counts.missingLogo + ' missing');
+    const added = agents.changesSincePrevious?.added || [];
+    const removed = agents.changesSincePrevious?.removed || [];
+    if (added.length > 0 || removed.length > 0) {
+      lines.push('- OpenSpec agent list changes: added ' + (added.length ? added.join(', ') : 'none') + '; removed ' + (removed.length ? removed.join(', ') : 'none'));
+    }
+    if (agents.logoCoverage?.missing?.length > 0) {
+      lines.push('- Missing agent logos: ' + agents.logoCoverage.missing.map((entry) => entry.id).join(', '));
+    }
+  }
+  if (agentsLite) {
+    lines.push('- Agents lite: `agents.lite.json` ' + agentsLite.counts.total + ' frontier agents, logo coverage ' + agentsLite.counts.coverage);
+  }
   lines.push('');
   lines.push('## Source revisions');
   lines.push('');
@@ -101,7 +116,7 @@ export function buildReleaseNotes({ catalog, lite, tag, assets = [] }) {
     }
   }
   lines.push('');
-  lines.push('Assets include the full and lite JSON/CSV artifacts, the CSV column sidecar, schema v1 files, and `SHA256SUMS.txt`.');
+  lines.push('Assets include the full and lite JSON/CSV artifacts, agent catalogs (`agents.json`, `agents.lite.json`), schemas, and `SHA256SUMS.txt`.');
   lines.push('');
   return lines.join('\n');
 }
@@ -125,6 +140,8 @@ function parseArgs(argv) {
   const defaults = {
     catalog: path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'dist', 'models.json'),
     lite: path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'dist', 'models.lite.json'),
+    agents: path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'dist', 'agents.json'),
+    agentsLite: path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'dist', 'agents.lite.json'),
     tag: null,
     releaseDir: null,
     out: null,
@@ -133,12 +150,14 @@ function parseArgs(argv) {
   const args = { ...defaults };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
-    if (arg === '--catalog' || arg === '--lite' || arg === '--tag' || arg === '--release-dir' || arg === '--out') {
+    if (arg === '--catalog' || arg === '--lite' || arg === '--agents' || arg === '--agents-lite' || arg === '--tag' || arg === '--release-dir' || arg === '--out') {
       index += 1;
       if (!argv[index]) throw new Error(arg + ' requires a value');
       const key = {
         '--catalog': 'catalog',
         '--lite': 'lite',
+        '--agents': 'agents',
+        '--agents-lite': 'agentsLite',
         '--tag': 'tag',
         '--release-dir': 'releaseDir',
         '--out': 'out',
@@ -158,15 +177,17 @@ async function main() {
   if (args.help) {
     console.log(
       'Usage: node scripts/release-notes.mjs --tag <tag> [--catalog <path>] [--lite <path>] ' +
-      '[--release-dir <dir>] [--out <path>]',
+      '[--agents <path>] [--agents-lite <path>] [--release-dir <dir>] [--out <path>]',
     );
     return;
   }
   if (!args.tag) throw new Error('--tag is required');
   const catalog = JSON.parse(await readFile(args.catalog, 'utf8'));
   const lite = JSON.parse(await readFile(args.lite, 'utf8'));
+  const agents = args.agents ? JSON.parse(await readFile(args.agents, 'utf8').catch(() => 'null')) : null;
+  const agentsLite = args.agentsLite ? JSON.parse(await readFile(args.agentsLite, 'utf8').catch(() => 'null')) : null;
   const assets = args.releaseDir ? await collectReleaseAssets(args.releaseDir) : [];
-  const notes = buildReleaseNotes({ catalog, lite, tag: args.tag, assets });
+  const notes = buildReleaseNotes({ catalog, lite, agents, agentsLite, tag: args.tag, assets });
   if (args.out) await writeFile(args.out, notes, 'utf8');
   else process.stdout.write(notes);
 }

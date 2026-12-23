@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "iconName": "grok",
+  "displayName": "Grok Build",
+  "vendorIds": [
+    "grok",
+    "xai"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "322f7e76",
+  "sourceSha256": "322f7e7628bdcfcf177bdd5bd1708d23ba062217d946707efd78baac943188f1",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/grok.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Grok and xAI are trademarks of xAI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/grok/322f7e76/vector.svg",
+      "stablePath": "/icons/grok/vector.svg",
+      "bytes": 681,
+      "sha256": "322f7e7628bdcfcf177bdd5bd1708d23ba062217d946707efd78baac943188f1"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/grok/322f7e76/32.png",
+      "stablePath": "/icons/grok/32.png",
+      "bytes": 1190,
+      "sha256": "94a6539d04218d65b447a4077d7757049df4b6b7dddc6e5020d2fe29ba7bb227"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/grok/322f7e76/48.png",
+      "stablePath": "/icons/grok/48.png",
+      "bytes": 1683,
+      "sha256": "cfa39966a66531d05430cba8c216b8f67e03b494f319fe358e8bf1d61c609154"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/grok/322f7e76/64.png",
+      "stablePath": "/icons/grok/64.png",
+      "bytes": 2316,
+      "sha256": "7c386dfef4cca93148ecc412c24b7e1a82d89d2790ad371ac18945cfe2b81077"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/grok/322f7e76/96.png",
+      "stablePath": "/icons/grok/96.png",
+      "bytes": 3397,
+      "sha256": "0e1f1607cf9a8e597ed329f5d0478990b2b0a12d61572f62d33c659a69fe138b"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/grok/322f7e76/128.png",
+      "stablePath": "/icons/grok/128.png",
+      "bytes": 4677,
+      "sha256": "59016e7ad27f70ef860cbd2d446b61353882d01797f2e85b4cb9485f57b287d2"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/grok/322f7e76/192.png",
+      "stablePath": "/icons/grok/192.png",
+      "bytes": 7141,
+      "sha256": "ad821f53b774fc01595f55dbc90854e89dda2c7b2a7c9112f684e16f293fa98a"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/grok/322f7e76/256.png",
+      "stablePath": "/icons/grok/256.png",
+      "bytes": 9820,
+      "sha256": "07aaaae20abe2a270ce2358f8f0091a76acbd408b92cdbb9cf47ccc7c20acaea"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/grok/322f7e76/512.png",
+      "stablePath": "/icons/grok/512.png",
+      "bytes": 21409,
+      "sha256": "b170c83ec7cfdd18de07e614b5df8a5ed15eb410f8474169408ec5e766e7e5a4"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/grok/322f7e76/32.webp",
+      "stablePath": "/icons/grok/32.webp",
+      "bytes": 616,
+      "sha256": "6304a5ab21639679b1ec849eaaafcb6fb91bb8055d89874c3e3d9f575bcdb77c"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/grok/322f7e76/48.webp",
+      "stablePath": "/icons/grok/48.webp",
+      "bytes": 846,
+      "sha256": "20a6d81a348e4a0dc1cc3f8f929a0fa600278d6fde1bbda716ef4a37057f3db7"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/grok/322f7e76/64.webp",
+      "stablePath": "/icons/grok/64.webp",
+      "bytes": 1088,
+      "sha256": "dfc75204d010b93a24bf014ea2206f9ddc28132054a06b5d4c5c70d8f1364bb4"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/grok/322f7e76/96.webp",
+      "stablePath": "/icons/grok/96.webp",
+      "bytes": 1532,
+      "sha256": "7fc9fb7dd1834e7e669aebf2ea441741563ebf23ad1cb9d0cf5353c836cd96ae"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/grok/322f7e76/128.webp",
+      "stablePath": "/icons/grok/128.webp",
+      "bytes": 2008,
+      "sha256": "64d7220f88033e479472d2bf5435749d39a5d496d8bebc952be0daf77f132dfa"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/grok/322f7e76/192.webp",
+      "stablePath": "/icons/grok/192.webp",
+      "bytes": 2940,
+      "sha256": "3becc84fcaaed77b866a86ebf92d49fa73b65bbfd5db3dc970e0a16107deb4bc"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/grok/322f7e76/256.webp",
+      "stablePath": "/icons/grok/256.webp",
+      "bytes": 3924,
+      "sha256": "2e82dcf4bfcba131c500445b1e84e5edddab7cb40bca187417585a3696e1aba3"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/grok/322f7e76/512.webp",
+      "stablePath": "/icons/grok/512.webp",
+      "bytes": 7774,
+      "sha256": "f3566776dbbbe39833cdb7b188aea113de92491fd5c516c2dc575f343b215b38"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/grok/322f7e76/32.avif",
+      "stablePath": "/icons/grok/32.avif",
+      "bytes": 1749,
+      "sha256": "afffe33943eaa801b5d3790fd426072de65ff66cb27eaea663382f9c4a27dc41"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/grok/322f7e76/48.avif",
+      "stablePath": "/icons/grok/48.avif",
+      "bytes": 2465,
+      "sha256": "467ef6583e909e455aafcfd11d7158df9f494ca60b6ce19763182b7fdaa4f920"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/grok/322f7e76/64.avif",
+      "stablePath": "/icons/grok/64.avif",
+      "bytes": 3305,
+      "sha256": "a8accbf0e3bd2d2ad94a71166e5b64036044310292208852ebc4d1d25661001c"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/grok/322f7e76/96.avif",
+      "stablePath": "/icons/grok/96.avif",
+      "bytes": 4674,
+      "sha256": "84d7fa4eb9dd6b2d7d86d7dc16e36705572bd5006d3a40838828e08bb11a7ec9"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/grok/322f7e76/128.avif",
+      "stablePath": "/icons/grok/128.avif",
+      "bytes": 6314,
+      "sha256": "9b261406982d93fc180c4c66da787e6cb5329dd474dc428df3276795e803dfe4"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/grok/322f7e76/192.avif",
+      "stablePath": "/icons/grok/192.avif",
+      "bytes": 9404,
+      "sha256": "23161fa5fb1c8e383c169bb4b0f91935e5b4653501532939e17079f21f704ff9"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/grok/322f7e76/256.avif",
+      "stablePath": "/icons/grok/256.avif",
+      "bytes": 12465,
+      "sha256": "5b8c6e57a8f6767162fc446d4c387c4ee7ad3a9495038bbbd8b006e4dd3c7ae3"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/grok/322f7e76/512.avif",
+      "stablePath": "/icons/grok/512.avif",
+      "bytes": 24012,
+      "sha256": "1e7150490ae6f44c945e8ec8e092bae920df4c0a5bada430eeff32fb9cac5135"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/grok/322f7e76/32-q60.avif",
+      "stablePath": "/icons/grok/32-q60.avif",
+      "bytes": 801,
+      "sha256": "c512d16d2b37e5fdc8578c2cd864e336088f6acec509311d2b70876735c3fa23"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/grok/322f7e76/48-q60.avif",
+      "stablePath": "/icons/grok/48-q60.avif",
+      "bytes": 992,
+      "sha256": "3f33e66e5a242cba37e1d31e9abf9f505069179149664eb4c1544feae2633c2f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/grok/322f7e76/64-q60.avif",
+      "stablePath": "/icons/grok/64-q60.avif",
+      "bytes": 1200,
+      "sha256": "0db3f3bc2d30ac8ee7f3e7796d4ea6071e26a0be87a5d06d86ee3d639c7ab189"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/grok/322f7e76/96-q60.avif",
+      "stablePath": "/icons/grok/96-q60.avif",
+      "bytes": 1565,
+      "sha256": "b9ce9e174a8d2859bc54b8dff06e0bd49449791ee4572fe3384670935a001078"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/grok/322f7e76/128-q60.avif",
+      "stablePath": "/icons/grok/128-q60.avif",
+      "bytes": 1972,
+      "sha256": "9cd946e5bc23c36cc0b86b4e67f0af1dea7127be89adeb5f98aaab13dd884e3f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/grok/322f7e76/192-q60.avif",
+      "stablePath": "/icons/grok/192-q60.avif",
+      "bytes": 2755,
+      "sha256": "f1cc2524280c1e51cf19b2808ed8da4dc0653ee8032330da99eeaf801b515eb5"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/grok/322f7e76/256-q60.avif",
+      "stablePath": "/icons/grok/256-q60.avif",
+      "bytes": 3539,
+      "sha256": "8e5abc91c148b0cfe2944d82e3516081662bdd9cd2c77024a874504f6fc71ec0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/grok/322f7e76/512-q60.avif",
+      "stablePath": "/icons/grok/512-q60.avif",
+      "bytes": 6832,
+      "sha256": "a6473d517fa80c97dd1323a5c5c977c59a854a4f44e273973a473827ab0bca7b"
+    }
+  ]
+}

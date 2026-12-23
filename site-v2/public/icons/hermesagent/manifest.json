@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "hermesagent",
+  "displayName": "Hermes Agent",
+  "vendorIds": [
+    "hermes"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "4763287e",
+  "sourceSha256": "4763287e7ba4d4949384dc4aff3cf6a59d2a3ed758b87257531ad08958ada23b",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/hermesagent.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Hermes Agent is a trademark of its owner; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/hermesagent/4763287e/vector.svg",
+      "stablePath": "/icons/hermesagent/vector.svg",
+      "bytes": 19703,
+      "sha256": "4763287e7ba4d4949384dc4aff3cf6a59d2a3ed758b87257531ad08958ada23b"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/hermesagent/4763287e/32.png",
+      "stablePath": "/icons/hermesagent/32.png",
+      "bytes": 1686,
+      "sha256": "ca69ff4e865256f2858d3acfe9480443ebe2a43ca1f6000babaa9032ac7fbdc7"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/hermesagent/4763287e/48.png",
+      "stablePath": "/icons/hermesagent/48.png",
+      "bytes": 2815,
+      "sha256": "1b5eb07e7531bb0b27a5d86ffd8e06a71e8c40dcae41c86a8f2feb7e1c655be0"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/hermesagent/4763287e/64.png",
+      "stablePath": "/icons/hermesagent/64.png",
+      "bytes": 4017,
+      "sha256": "1f7bd69eb33f2e7574cd19e9ad41ef0640d079cb9aa34b78d4e7b41996752352"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/hermesagent/4763287e/96.png",
+      "stablePath": "/icons/hermesagent/96.png",
+      "bytes": 6564,
+      "sha256": "df45cb68ea5928c8953f0335c79ea1fbc7bbe9774882b0086fa1d377d23f14c4"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/hermesagent/4763287e/128.png",
+      "stablePath": "/icons/hermesagent/128.png",
+      "bytes": 9543,
+      "sha256": "d2f6a59d6a1952030054c9c1f1ad406cd0ccca000138d38b2477ee4b7d682c32"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/hermesagent/4763287e/192.png",
+      "stablePath": "/icons/hermesagent/192.png",
+      "bytes": 15501,
+      "sha256": "dc7611f037351cd04befa476bb4c088c8a5749b4775f46b98bfd81acd9dde44f"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/hermesagent/4763287e/256.png",
+      "stablePath": "/icons/hermesagent/256.png",
+      "bytes": 22076,
+      "sha256": "7b994e1a36830393ea2dde81072f804b27d7a08f7af1c3e207f55919d6a2326f"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/hermesagent/4763287e/512.png",
+      "stablePath": "/icons/hermesagent/512.png",
+      "bytes": 49382,
+      "sha256": "d0e180d8b47e8a93e3acca6c7604077ceaf5d13b507c4f95d19a81e208898b79"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/hermesagent/4763287e/32.webp",
+      "stablePath": "/icons/hermesagent/32.webp",
+      "bytes": 842,
+      "sha256": "8bd544cd18e16b9067eea49d4d1062d9c7e9af210d453c26b269f38414dd9a85"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/hermesagent/4763287e/48.webp",
+      "stablePath": "/icons/hermesagent/48.webp",
+      "bytes": 1296,
+      "sha256": "da0cd74a8efbc39e8b519448f816ba1fc556d3da6b94957197c35358f5381d84"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/hermesagent/4763287e/64.webp",
+      "stablePath": "/icons/hermesagent/64.webp",
+      "bytes": 1748,
+      "sha256": "ecbca60ecb2d8034363725dee6c2ad0df5fece411bcf0d592700250a68a099b2"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/hermesagent/4763287e/96.webp",
+      "stablePath": "/icons/hermesagent/96.webp",
+      "bytes": 2752,
+      "sha256": "653d18b94fc04fd25acccc0416004328f94aa51f3bf986864aefed684b14b64c"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/hermesagent/4763287e/128.webp",
+      "stablePath": "/icons/hermesagent/128.webp",
+      "bytes": 3806,
+      "sha256": "c5fc9482c6fbb848951121a0f2bb2449d88a010c74fba2950ab7add48e73f621"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/hermesagent/4763287e/192.webp",
+      "stablePath": "/icons/hermesagent/192.webp",
+      "bytes": 6028,
+      "sha256": "f46944130ea24706423371b92c623a1dc25ee2537433e2656e8a4a328bc4c849"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/hermesagent/4763287e/256.webp",
+      "stablePath": "/icons/hermesagent/256.webp",
+      "bytes": 8332,
+      "sha256": "8d5ca4301e1d50827902fc62f057fee06a7ed18365263d509c5487e071bcb6ef"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/hermesagent/4763287e/512.webp",
+      "stablePath": "/icons/hermesagent/512.webp",
+      "bytes": 17998,
+      "sha256": "595e04904aeda19e0845302107b087058d1d7bfdf1bd19f377020de1180d8fbb"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/hermesagent/4763287e/32.avif",
+      "stablePath": "/icons/hermesagent/32.avif",
+      "bytes": 2294,
+      "sha256": "c003b1c3ba061efde597706bd2546f65e5ab0fd71d202d8f8e75d9b198b56ffe"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/hermesagent/4763287e/48.avif",
+      "stablePath": "/icons/hermesagent/48.avif",
+      "bytes": 3846,
+      "sha256": "6df271f78bdaffedf09aa231aa99e8a1a032dcf9472d588a443aca3963cd4e64"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/hermesagent/4763287e/64.avif",
+      "stablePath": "/icons/hermesagent/64.avif",
+      "bytes": 4746,
+      "sha256": "caddfa6f6eb733db03b90b92f62acfd992a1036efe5f73e3ad170c5b5b3afbe6"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/hermesagent/4763287e/96.avif",
+      "stablePath": "/icons/hermesagent/96.avif",
+      "bytes": 7925,
+      "sha256": "7e17dcbc7705b79a699b150da3cbbf0d79507e96056aaa630527bc55b34e1add"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/hermesagent/4763287e/128.avif",
+      "stablePath": "/icons/hermesagent/128.avif",
+      "bytes": 11252,
+      "sha256": "9f18e6e889e61a0780b494926f9146c24badfd7fa611ffce05cc2e157cde8987"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/hermesagent/4763287e/192.avif",
+      "stablePath": "/icons/hermesagent/192.avif",
+      "bytes": 18308,
+      "sha256": "85c237885d284481765937f8b7816c3b15153e2e215323723b2cefce12bcf418"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/hermesagent/4763287e/256.avif",
+      "stablePath": "/icons/hermesagent/256.avif",
+      "bytes": 25683,
+      "sha256": "7e58376adf20c42bac94b2d3836d9d4dd1adc734ee84ba83827aac44370feb07"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/hermesagent/4763287e/512.avif",
+      "stablePath": "/icons/hermesagent/512.avif",
+      "bytes": 55583,
+      "sha256": "1f87923c00e3c412d11a4009464d15d2dae524c2e2dc8d3531006dafb3fb88a3"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/hermesagent/4763287e/32-q60.avif",
+      "stablePath": "/icons/hermesagent/32-q60.avif",
+      "bytes": 922,
+      "sha256": "931aede379f2a575394bf37a772d269dbd57cc078c7115d67b77d6435c9b4393"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/hermesagent/4763287e/48-q60.avif",
+      "stablePath": "/icons/hermesagent/48-q60.avif",
+      "bytes": 1287,
+      "sha256": "595a1dc2e882eb0381a2ff7d05debcd2e30320f7ebfee9567272c6e98b0e759d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/hermesagent/4763287e/64-q60.avif",
+      "stablePath": "/icons/hermesagent/64-q60.avif",
+      "bytes": 1615,
+      "sha256": "23e150f4bc0b225e59cea11d8af0dfd80a049038d3ee39fa9db9e4f47decf9e2"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/hermesagent/4763287e/96-q60.avif",
+      "stablePath": "/icons/hermesagent/96-q60.avif",
+      "bytes": 2511,
+      "sha256": "a2743b7b8fb575cac49eb5b475d39e05e2c29a440bed9d4d8c8b280e188ef358"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/hermesagent/4763287e/128-q60.avif",
+      "stablePath": "/icons/hermesagent/128-q60.avif",
+      "bytes": 3402,
+      "sha256": "68a9770c70fb354d471a4435398fe2453339cc327538fabab4942e1a4211fb10"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/hermesagent/4763287e/192-q60.avif",
+      "stablePath": "/icons/hermesagent/192-q60.avif",
+      "bytes": 5300,
+      "sha256": "c677353f8f23cd138d82282a7732d2841fa155a21e1b19de280d31dda8903144"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/hermesagent/4763287e/256-q60.avif",
+      "stablePath": "/icons/hermesagent/256-q60.avif",
+      "bytes": 7220,
+      "sha256": "5865ee199e5f8252cb598f0e0d487b059ef65905a1e03a072a98fee59f349871"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/hermesagent/4763287e/512-q60.avif",
+      "stablePath": "/icons/hermesagent/512-q60.avif",
+      "bytes": 14742,
+      "sha256": "3089d074cda2f1f93107577a34bf1b615e7bbec64bb39586d532c948595ac571"
+    }
+  ]
+}

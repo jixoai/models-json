@@ -1,0 +1,631 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/agents.schema.json",
+  "schemaVersion": "1",
+  "asOf": "2026-12-23",
+  "kind": "lite",
+  "selection": {
+    "policy": "frontier-curated-plus-ranked",
+    "max": 20,
+    "count": 16,
+    "source": "dist/agents.json"
+  },
+  "counts": {
+    "total": 16,
+    "withLogo": 16,
+    "missingLogo": 0,
+    "coverage": "16/16"
+  },
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "displayName": "Claude Code",
+      "skillsDir": ".claude",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".claude"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.claude/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.claude/commands/opsx/<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "claudecode",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "claude-code",
+        "label": "Claude Code",
+        "version": null,
+        "logo": "logos/claude.ai.png",
+        "ecosystem": "anthropic",
+        "metrics": {
+          "generatedAt": "2026-08-22T16:04:57.538734+00:00",
+          "passRate": 0.6333333333333333,
+          "costPerSuccess": 4.5796623157894745,
+          "medianCostPerSuccess": 0.2879886,
+          "effectiveCostPerPass": 18.33683390526316,
+          "medianDurationSeconds": 577.971591,
+          "cacheHitRateTypical": 0.677949269665246,
+          "meanTurns": 49.26315789473684,
+          "successful": 19,
+          "completed": 30
+        }
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "displayName": "Codex",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [
+        ".codex"
+      ],
+      "detectionPaths": [
+        ".agents/skills",
+        ".codex/skills"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.agents/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (skills-only; use `$openspec-*`)",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "codex",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "codex",
+        "label": "Codex CLI",
+        "version": null,
+        "logo": "logos/openai.com.png",
+        "ecosystem": "openai",
+        "metrics": {
+          "generatedAt": "2026-08-22T16:04:57.538734+00:00",
+          "passRate": 0.6666666666666666,
+          "costPerSuccess": 1.778323635,
+          "medianCostPerSuccess": 0.12425444999999999,
+          "effectiveCostPerPass": 3.468296325,
+          "medianDurationSeconds": 403.3207145,
+          "cacheHitRateTypical": 0.8796567078512081,
+          "meanTurns": 62.35,
+          "successful": 20,
+          "completed": 30
+        }
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "displayName": "Gemini CLI",
+      "skillsDir": ".gemini",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".gemini"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.gemini/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.gemini/commands/opsx/<id>.toml`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "geminicli",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": null,
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "displayName": "OpenCode",
+      "skillsDir": ".opencode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".opencode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.opencode/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.opencode/commands/opsx-<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "opencode",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "opencode",
+        "label": "OpenCode 1.19.4",
+        "version": null,
+        "logo": "logos/opencode.ai.png",
+        "ecosystem": null,
+        "metrics": {
+          "generatedAt": "2026-08-22T16:04:57.538734+00:00",
+          "passRate": 0.5,
+          "costPerSuccess": 0.11694735999999999,
+          "medianCostPerSuccess": 0.0614517,
+          "effectiveCostPerPass": 3.24434552,
+          "medianDurationSeconds": 387.253527,
+          "cacheHitRateTypical": 0.7841402195184208,
+          "meanTurns": 11.2,
+          "successful": 15,
+          "completed": 30
+        }
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "displayName": "GitHub Copilot",
+      "skillsDir": ".github",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".github/copilot-instructions.md",
+        ".github/instructions",
+        ".github/workflows/copilot-setup-steps.yml",
+        ".github/prompts",
+        ".github/agents",
+        ".github/skills",
+        ".github/.mcp.json"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.github/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.github/prompts/opsx-<id>.prompt.md`**",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "githubcopilot",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "copilot-cli",
+        "label": "GitHub Copilot CLI",
+        "version": null,
+        "logo": "logos/gh-github.png",
+        "ecosystem": null,
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "displayName": "Cursor",
+      "skillsDir": ".cursor",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".cursor"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.cursor/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.cursor/commands/opsx-<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "cursor",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": null,
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "displayName": "Cline",
+      "skillsDir": ".cline",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".cline"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.cline/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.clinerules/workflows/opsx-<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "cline",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "cline-cli",
+        "label": "Cline CLI",
+        "version": null,
+        "logo": "logos/cline.bot.png",
+        "ecosystem": null,
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "displayName": "Antigravity",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [
+        ".agent"
+      ],
+      "detectionPaths": [
+        ".agent",
+        ".agents/workflows"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.agent/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.agent/workflows/opsx-<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "antigravity",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "antigravity-cli",
+        "label": "Antigravity CLI",
+        "version": null,
+        "logo": "logos/antigravity.google.png",
+        "ecosystem": null,
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "displayName": "Grok Build",
+      "skillsDir": ".grok",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".grok"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".grok/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "grok",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "grok-build",
+        "label": "Grok Build",
+        "version": null,
+        "logo": "logos/grok.com.png",
+        "ecosystem": "xai",
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "zcode",
+      "name": "ZCode",
+      "displayName": "ZCode",
+      "skillsDir": ".zcode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".zcode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.zcode/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.zcode/commands/opsx/<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "zai",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "zcode",
+        "label": "ZCode",
+        "version": null,
+        "logo": "logos/z.ai.png",
+        "ecosystem": "zhipu",
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Code",
+      "displayName": "Kimi Code",
+      "skillsDir": ".kimi-code",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".kimi-code",
+        ".kimi"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.kimi-code/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/skill:openspec-*` invocations)",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "kimi",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "kimi-code",
+        "label": "KimiCode",
+        "version": null,
+        "logo": "logos/kimi.com.jpg",
+        "ecosystem": "moonshot",
+        "metrics": {
+          "generatedAt": "2026-08-22T16:04:57.538734+00:00",
+          "passRate": 0.5666666666666667,
+          "costPerSuccess": 1.3381292823529412,
+          "medianCostPerSuccess": 0.18175319999999998,
+          "effectiveCostPerPass": 3.6470870647058824,
+          "medianDurationSeconds": 475.880631,
+          "cacheHitRateTypical": 0.8802864677647251,
+          "meanTurns": 39.88235294117647,
+          "successful": 17,
+          "completed": 30
+        }
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "minimax-code",
+      "name": "MiniMax Code",
+      "displayName": "MiniMax Code",
+      "skillsDir": ".minimax",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".minimax"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`~/.minimax/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use MiniMax Code skills)",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "minimax",
+        "iconKind": "brand",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "minimax-code",
+        "label": "MiniMax Code",
+        "version": null,
+        "logo": "logos/minimax.io.png",
+        "ecosystem": "minimax",
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness",
+      "displayName": "DeepSeek Harness",
+      "skillsDir": ".dsh",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".dsh"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".dsh/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "deepseek",
+        "iconKind": "brand",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "deepseek-code",
+        "label": "DeepSeek Harness: Code",
+        "version": null,
+        "logo": "logos/deepseek.com.png",
+        "ecosystem": "deepseek",
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "displayName": "Pi",
+      "skillsDir": ".pi",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".pi"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.pi/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.pi/prompts/opsx-<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "pi",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "pi",
+        "label": "Pi",
+        "version": null,
+        "logo": "logos/pi.dev.png",
+        "ecosystem": null,
+        "metrics": null
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "oh-my-pi",
+      "name": "Oh My Pi",
+      "displayName": "Oh My Pi",
+      "skillsDir": ".omp",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".omp"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.omp/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.omp/commands/opsx-<id>.md`",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "pi",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "oh-my-pi",
+        "label": "Oh My Pi",
+        "version": null,
+        "logo": "logos/omp.sh.png",
+        "ecosystem": null,
+        "metrics": {
+          "generatedAt": "2026-08-22T16:04:57.538734+00:00",
+          "passRate": 0.5666666666666667,
+          "costPerSuccess": 0.8183768647058823,
+          "medianCostPerSuccess": 0.1353654,
+          "effectiveCostPerPass": 4.745542235294117,
+          "medianDurationSeconds": 406.40901,
+          "cacheHitRateTypical": 0.8215358636533213,
+          "meanTurns": 26.58823529411765,
+          "successful": 17,
+          "completed": 30
+        }
+      },
+      "sources": [
+        "openspec"
+      ]
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent",
+      "displayName": "Hermes Agent",
+      "skillsDir": ".hermes",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".hermes",
+        "HERMES.md",
+        ".hermes.md"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.hermes/skills/openspec-*/SKILL.md`***",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/openspec-*` invocations)",
+      "logo": {
+        "available": true,
+        "source": "lobehub",
+        "iconName": "hermesagent",
+        "iconKind": "agent",
+        "iconLicense": "MIT",
+        "frontierHarnessId": null,
+        "frontierLogoFile": null,
+        "frontierLogoUrl": null
+      },
+      "frontierHarness": {
+        "id": "hermes",
+        "label": "Hermes Agent",
+        "version": null,
+        "logo": "logos/nousresearch.com.png",
+        "ecosystem": null,
+        "metrics": {
+          "generatedAt": "2026-08-22T16:04:57.538734+00:00",
+          "passRate": 0.5,
+          "costPerSuccess": 0.76843384,
+          "medianCostPerSuccess": 0.174564,
+          "effectiveCostPerPass": 2.9043034800000003,
+          "medianDurationSeconds": 417.767917,
+          "cacheHitRateTypical": 0.8591308757616211,
+          "meanTurns": 25.933333333333334,
+          "successful": 15,
+          "completed": 30
+        }
+      },
+      "sources": [
+        "openspec"
+      ]
+    }
+  ]
+}

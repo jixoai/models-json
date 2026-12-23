@@ -519,6 +519,783 @@
         512
       ],
       "manifest": "/icons/zhipu/manifest.json"
+    },
+    {
+      "iconName": "claudecode",
+      "displayName": "Claude Code",
+      "vendorIds": [
+        "claude-code",
+        "claude"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "9e12dd95",
+      "sourceSha256": "9e12dd953f784502699ca7f9c6b0c3734efa1e80d15e9439d282c2c0ead44a93",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/claudecode/manifest.json"
+    },
+    {
+      "iconName": "codex",
+      "displayName": "Codex CLI",
+      "vendorIds": [
+        "codex"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "b33b6c00",
+      "sourceSha256": "b33b6c002ecdcad81cb70882732ba024926912185de2aa2bd3a5d50467010784",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/codex/manifest.json"
+    },
+    {
+      "iconName": "geminicli",
+      "displayName": "Gemini CLI",
+      "vendorIds": [
+        "gemini"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "5cf64ca3",
+      "sourceSha256": "5cf64ca3dfbc6cb403f374765417a9dc3249c6b099e825943b65923b04520801",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/geminicli/manifest.json"
+    },
+    {
+      "iconName": "cursor",
+      "displayName": "Cursor",
+      "vendorIds": [
+        "cursor"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "1122dfe5",
+      "sourceSha256": "1122dfe59df8122541fa326ecdb8f080fdb226153f05d2744452ed381b3280de",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/cursor/manifest.json"
+    },
+    {
+      "iconName": "opencode",
+      "displayName": "OpenCode",
+      "vendorIds": [
+        "opencode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "85147dce",
+      "sourceSha256": "85147dcec9b62195bb2dd69e9f8e83798e0e0d1d3b495ea5dd4585ec247f795e",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/opencode/manifest.json"
+    },
+    {
+      "iconName": "githubcopilot",
+      "displayName": "GitHub Copilot CLI",
+      "vendorIds": [
+        "github-copilot"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "ea0e7526",
+      "sourceSha256": "ea0e7526b9e2924d9bc2152f6d31cec355a65f6df2e2f7228cb6ce90e902d6bf",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/githubcopilot/manifest.json"
+    },
+    {
+      "iconName": "cline",
+      "displayName": "Cline",
+      "vendorIds": [
+        "cline"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "00e9ff82",
+      "sourceSha256": "00e9ff82c32468fe79b3db4467de0747a39bb923449bef1f99f1a0c6f86101b5",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/cline/manifest.json"
+    },
+    {
+      "iconName": "devin",
+      "displayName": "Devin Desktop",
+      "vendorIds": [
+        "devin"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "1b605ca2",
+      "sourceSha256": "1b605ca21e4cc9759b6844ca10c7a594a66c2668050808ae233355b88cf3125c",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/devin/manifest.json"
+    },
+    {
+      "iconName": "windsurf",
+      "displayName": "Windsurf",
+      "vendorIds": [
+        "windsurf"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "54ca9395",
+      "sourceSha256": "54ca939511b005a0fb6b872e0fd66407e676a56922eb1af48661411707b2a7b9",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/windsurf/manifest.json"
+    },
+    {
+      "iconName": "amp",
+      "displayName": "Amp",
+      "vendorIds": [
+        "amp"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "8d39eb14",
+      "sourceSha256": "8d39eb14ab6ba4a471c2e8c37cc3db12527b1ee420e83ba1af31236ed86c6e06",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/amp/manifest.json"
+    },
+    {
+      "iconName": "antigravity",
+      "displayName": "Antigravity",
+      "vendorIds": [
+        "antigravity"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "5f36c424",
+      "sourceSha256": "5f36c4240a42c1d9df333b1b8dfa3d056941a3a327a495663a80bb4925f505e3",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/antigravity/manifest.json"
+    },
+    {
+      "iconName": "kimi",
+      "displayName": "Kimi Code",
+      "vendorIds": [
+        "kimi"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "f342a642",
+      "sourceSha256": "f342a642ba5f4a34bd29d2866609117999650d62d6a97b1f0575754235c13e50",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/kimi/manifest.json"
+    },
+    {
+      "iconName": "kilocode",
+      "displayName": "Kilo Code",
+      "vendorIds": [
+        "kilocode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "c98e7979",
+      "sourceSha256": "c98e7979b649ff9fee25ce9070493d57892af2c29c44257318c8a6e592cc5ac2",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/kilocode/manifest.json"
+    },
+    {
+      "iconName": "kiro",
+      "displayName": "Kiro",
+      "vendorIds": [
+        "kiro"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "f32f8b08",
+      "sourceSha256": "f32f8b0851adabc224ac4c127b6a08468a2625698e87113ab0dd716964c29e6e",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/kiro/manifest.json"
+    },
+    {
+      "iconName": "qoder",
+      "displayName": "Qoder",
+      "vendorIds": [
+        "qoder"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "0a685096",
+      "sourceSha256": "0a685096db07b500a8bed9863e6eb61634b23fb65e0dfec6b8b92ff955dd75a6",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/qoder/manifest.json"
+    },
+    {
+      "iconName": "qwen",
+      "displayName": "Qwen Code",
+      "vendorIds": [
+        "qwen"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "85476841",
+      "sourceSha256": "8547684107120230b671627b702043ad7ef51cb332b154de3149d06ac1737f29",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/qwen/manifest.json"
+    },
+    {
+      "iconName": "roocode",
+      "displayName": "Zoo Code",
+      "vendorIds": [
+        "roocode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "6b286405",
+      "sourceSha256": "6b28640575efcbdc7f0020f49a88a7280c56ce0f783f1b589b03bb0cb7385fc0",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/roocode/manifest.json"
+    },
+    {
+      "iconName": "trae",
+      "displayName": "Trae",
+      "vendorIds": [
+        "trae"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "c34f6790",
+      "sourceSha256": "c34f6790bf880f822d532b06b8ab0e0279a89568491697d7d296317b21f0cbb7",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/trae/manifest.json"
+    },
+    {
+      "iconName": "junie",
+      "displayName": "Junie",
+      "vendorIds": [
+        "junie"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "8e777f71",
+      "sourceSha256": "8e777f7101357cc3e510b95acc4a0b9b80bc1db407e66960b7d05cdcaf98d953",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/junie/manifest.json"
+    },
+    {
+      "iconName": "commandcode",
+      "displayName": "Command Code",
+      "vendorIds": [
+        "command-code"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "9da8cdb4",
+      "sourceSha256": "9da8cdb42c530937ae977903d3cd7d85c49df37a42fc3ac5e17193dae6906255",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/commandcode/manifest.json"
+    },
+    {
+      "iconName": "codebuddy",
+      "displayName": "CodeBuddy",
+      "vendorIds": [
+        "codebuddy"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "a07994a1",
+      "sourceSha256": "a07994a173bf0ed03cc0e55d5f9bc6e9727587e5e83a1841e6d849e84f6f4a6b",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/codebuddy/manifest.json"
+    },
+    {
+      "iconName": "hermesagent",
+      "displayName": "Hermes Agent",
+      "vendorIds": [
+        "hermes"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "4763287e",
+      "sourceSha256": "4763287e7ba4d4949384dc4aff3cf6a59d2a3ed758b87257531ad08958ada23b",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/hermesagent/manifest.json"
+    },
+    {
+      "iconName": "pi",
+      "displayName": "Pi",
+      "vendorIds": [
+        "pi"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "e5d729b3",
+      "sourceSha256": "e5d729b3703232e9dcfbe75d2b643c86df12d039725340eed6e98083f5774c9e",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/pi/manifest.json"
+    },
+    {
+      "iconName": "zai",
+      "displayName": "Z.ai / ZCode",
+      "vendorIds": [
+        "zcode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "bacaf894",
+      "sourceSha256": "bacaf89455597adc50ed0117456c1f75af3868c6045f3a15cc966a173eea8419",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/zai/manifest.json"
+    },
+    {
+      "iconName": "grok",
+      "displayName": "Grok Build",
+      "vendorIds": [
+        "grok",
+        "xai"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "viewBox": "0 0 24 24",
+      "sourceHash": "322f7e76",
+      "sourceSha256": "322f7e7628bdcfcf177bdd5bd1708d23ba062217d946707efd78baac943188f1",
+      "formats": [
+        "svg",
+        "png",
+        "webp",
+        "avif",
+        "avif-q60"
+      ],
+      "sizes": [
+        32,
+        48,
+        64,
+        96,
+        128,
+        192,
+        256,
+        512
+      ],
+      "manifest": "/icons/grok/manifest.json"
     }
   ]
 }

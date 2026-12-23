@@ -1,0 +1,785 @@
+{
+  "source": "OpenSpec supported tools",
+  "sourceUrl": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/docs/supported-tools.md",
+  "configSourceUrl": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/src/core/config.ts",
+  "repository": "https://github.com/Fission-AI/OpenSpec",
+  "license": "MIT",
+  "retrievedAt": "2026-12-23",
+  "docsSha256": "f8c7a2d30976ba1e925ebe6546d7df50081eaea7455c93a0e7829371c4350faf",
+  "docsBytes": 18232,
+  "configSha256": "700338cf08230aa5dad9c784f22da0fa65611b0abac8629ff1b15fa2f3742ab5",
+  "configBytes": 14469,
+  "tools": [
+    {
+      "id": "amp",
+      "name": "Amp",
+      "displayName": "Amp",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".amp",
+        ".agents/skills"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".agents/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": [
+        "amp"
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "displayName": "Antigravity",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [
+        ".agent"
+      ],
+      "detectionPaths": [
+        ".agent",
+        ".agents/workflows"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.agent/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.agent/workflows/opsx-<id>.md`",
+      "iconNames": [
+        "antigravity"
+      ]
+    },
+    {
+      "id": "atomcode",
+      "name": "AtomCode",
+      "displayName": "AtomCode",
+      "skillsDir": ".atomcode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".atomcode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".atomcode/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "auggie",
+      "name": "Auggie (Augment CLI)",
+      "displayName": "Auggie",
+      "skillsDir": ".augment",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".augment"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.augment/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.augment/commands/opsx-<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "bob",
+      "name": "IBM Bob",
+      "displayName": "IBM Bob",
+      "skillsDir": ".bob",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".bob"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.bob/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.bob/commands/opsx-<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "displayName": "Claude Code",
+      "skillsDir": ".claude",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".claude"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.claude/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.claude/commands/opsx/<id>.md`",
+      "iconNames": [
+        "claudecode"
+      ]
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "displayName": "Cline",
+      "skillsDir": ".cline",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".cline"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.cline/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.clinerules/workflows/opsx-<id>.md`",
+      "iconNames": [
+        "cline"
+      ]
+    },
+    {
+      "id": "command-code",
+      "name": "Command Code",
+      "displayName": "Command Code",
+      "skillsDir": ".commandcode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".commandcode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.commandcode/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.commandcode/commands/opsx-<id>.md`",
+      "iconNames": [
+        "commandcode"
+      ]
+    },
+    {
+      "id": "codeartsagent",
+      "name": "CodeArts",
+      "displayName": "CodeArts",
+      "skillsDir": ".codeartsdoer",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".codeartsdoer"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.codeartsdoer/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/openspec-*` invocations)",
+      "iconNames": []
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "displayName": "Codex",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [
+        ".codex"
+      ],
+      "detectionPaths": [
+        ".agents/skills",
+        ".codex/skills"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.agents/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (skills-only; use `$openspec-*`)",
+      "iconNames": [
+        "codex"
+      ]
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness",
+      "displayName": "DeepSeek Harness",
+      "skillsDir": ".dsh",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".dsh"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".dsh/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": [
+        "deepseek"
+      ]
+    },
+    {
+      "id": "devin",
+      "name": "Devin Desktop (formerly Windsurf)",
+      "displayName": "Devin Desktop",
+      "skillsDir": ".devin",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".devin",
+        ".windsurf"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.devin/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.devin/workflows/opsx-<id>.md`****",
+      "iconNames": [
+        "devin",
+        "windsurf"
+      ]
+    },
+    {
+      "id": "forgecode",
+      "name": "ForgeCode",
+      "displayName": "ForgeCode",
+      "skillsDir": ".forge",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".forge"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.forge/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/openspec-*` invocations)",
+      "iconNames": []
+    },
+    {
+      "id": "codebuddy",
+      "name": "CodeBuddy Code (CLI)",
+      "displayName": "CodeBuddy Code",
+      "skillsDir": ".codebuddy",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".codebuddy"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.codebuddy/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.codebuddy/commands/opsx/<id>.md`",
+      "iconNames": [
+        "codebuddy"
+      ]
+    },
+    {
+      "id": "codestudio",
+      "name": "Code Studio",
+      "displayName": "Code Studio",
+      "skillsDir": ".codestudio",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".codestudio"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": ".codestudio/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "continue",
+      "name": "Continue",
+      "displayName": "Continue (VS Code / JetBrains / Cli)",
+      "skillsDir": ".continue",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".continue"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.continue/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.continue/prompts/opsx-<id>.prompt`",
+      "iconNames": []
+    },
+    {
+      "id": "costrict",
+      "name": "CoStrict",
+      "displayName": "CoStrict",
+      "skillsDir": ".cospec",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".cospec"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.cospec/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.cospec/openspec/commands/opsx-<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "displayName": "Crush",
+      "skillsDir": ".crush",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".crush"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.crush/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.crush/commands/opsx/<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "displayName": "Cursor",
+      "skillsDir": ".cursor",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".cursor"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.cursor/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.cursor/commands/opsx-<id>.md`",
+      "iconNames": [
+        "cursor"
+      ]
+    },
+    {
+      "id": "easycode",
+      "name": "EasyCode",
+      "displayName": "EasyCode",
+      "skillsDir": ".easycode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".easycode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".easycode/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "factory",
+      "name": "Factory Droid",
+      "displayName": "Factory Droid",
+      "skillsDir": ".factory",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".factory"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.factory/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.factory/commands/opsx-<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "displayName": "Gemini CLI",
+      "skillsDir": ".gemini",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".gemini"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.gemini/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.gemini/commands/opsx/<id>.toml`",
+      "iconNames": [
+        "geminicli"
+      ]
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "displayName": "GitHub Copilot",
+      "skillsDir": ".github",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".github/copilot-instructions.md",
+        ".github/instructions",
+        ".github/workflows/copilot-setup-steps.yml",
+        ".github/prompts",
+        ".github/agents",
+        ".github/skills",
+        ".github/.mcp.json"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.github/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.github/prompts/opsx-<id>.prompt.md`**",
+      "iconNames": [
+        "githubcopilot"
+      ]
+    },
+    {
+      "id": "gigacode",
+      "name": "GigaCode",
+      "displayName": "GigaCode",
+      "skillsDir": ".gigacode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".gigacode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".gigacode/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "displayName": "Grok Build",
+      "skillsDir": ".grok",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".grok"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".grok/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": [
+        "grok"
+      ]
+    },
+    {
+      "id": "gsd",
+      "name": "GSD",
+      "displayName": "GSD",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".gsd"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".agents/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent",
+      "displayName": "Hermes Agent",
+      "skillsDir": ".hermes",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".hermes",
+        "HERMES.md",
+        ".hermes.md"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.hermes/skills/openspec-*/SKILL.md`***",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/openspec-*` invocations)",
+      "iconNames": [
+        "hermesagent"
+      ]
+    },
+    {
+      "id": "iflow",
+      "name": "iFlow",
+      "displayName": "iFlow",
+      "skillsDir": ".iflow",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".iflow"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.iflow/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.iflow/commands/opsx-<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "junie",
+      "name": "Junie",
+      "displayName": "Junie",
+      "skillsDir": ".junie",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".junie"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.junie/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.junie/commands/opsx-<id>.md`",
+      "iconNames": [
+        "junie"
+      ]
+    },
+    {
+      "id": "kilocode",
+      "name": "Kilo Code",
+      "displayName": "Kilo Code",
+      "skillsDir": ".kilocode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".kilocode"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.kilocode/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.kilo/command/opsx-<id>.md`",
+      "iconNames": [
+        "kilocode"
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Code",
+      "displayName": "Kimi Code",
+      "skillsDir": ".kimi-code",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".kimi-code",
+        ".kimi"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.kimi-code/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/skill:openspec-*` invocations)",
+      "iconNames": [
+        "kimi"
+      ]
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "displayName": "Kiro",
+      "skillsDir": ".kiro",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".kiro"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.kiro/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.kiro/prompts/opsx-<id>.prompt.md`",
+      "iconNames": [
+        "kiro"
+      ]
+    },
+    {
+      "id": "lingma",
+      "name": "Lingma",
+      "displayName": "Lingma",
+      "skillsDir": ".lingma",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".lingma"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.lingma/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.lingma/commands/opsx/<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "minimax-code",
+      "name": "MiniMax Code",
+      "displayName": "MiniMax Code",
+      "skillsDir": ".minimax",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".minimax"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`~/.minimax/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use MiniMax Code skills)",
+      "iconNames": [
+        "minimax"
+      ]
+    },
+    {
+      "id": "vibe",
+      "name": "Mistral Vibe",
+      "displayName": "Mistral Vibe",
+      "skillsDir": ".vibe",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".vibe"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.vibe/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (no command adapter; use skill-based `/openspec-*` invocations)",
+      "iconNames": [
+        "mistral"
+      ]
+    },
+    {
+      "id": "oh-my-pi",
+      "name": "Oh My Pi",
+      "displayName": "Oh My Pi",
+      "skillsDir": ".omp",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".omp"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.omp/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.omp/commands/opsx-<id>.md`",
+      "iconNames": [
+        "pi"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "displayName": "OpenCode",
+      "skillsDir": ".opencode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".opencode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.opencode/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.opencode/commands/opsx-<id>.md`",
+      "iconNames": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "displayName": "Pi",
+      "skillsDir": ".pi",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".pi"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.pi/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.pi/prompts/opsx-<id>.md`",
+      "iconNames": [
+        "pi"
+      ]
+    },
+    {
+      "id": "codeassistant",
+      "name": "SourceCraft Code Assistant",
+      "displayName": "SourceCraft Code Assistant",
+      "skillsDir": ".codeassistant",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".codeassistant"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.codeassistant/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.codeassistant/commands/opsx-<id>.md`",
+      "iconNames": []
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "displayName": "Qoder",
+      "skillsDir": ".qoder",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".qoder"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.qoder/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.qoder/commands/opsx/<id>.md`",
+      "iconNames": [
+        "qoder"
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen Code",
+      "displayName": "Qwen Code",
+      "skillsDir": ".qwen",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".qwen"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.qwen/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.qwen/commands/opsx-<id>.md`",
+      "iconNames": [
+        "qwen"
+      ]
+    },
+    {
+      "id": "rovodev",
+      "name": "Rovo Dev CLI",
+      "displayName": "Rovo Dev CLI",
+      "skillsDir": ".rovodev",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".rovodev/skills",
+        ".rovodev"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.rovodev/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated. Rovo has no slash-command surface — it matches skills automatically or by prompt (e.g. \"use the openspec-propose skill\"); `/skills` only manages them. Generated content references skills by name, never as `/openspec-*` commands.",
+      "iconNames": []
+    },
+    {
+      "id": "roocode",
+      "name": "Zoo Code",
+      "displayName": "Zoo Code",
+      "skillsDir": ".roo",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".roo"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.roo/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.roo/commands/opsx-<id>.md`",
+      "iconNames": [
+        "roocode"
+      ]
+    },
+    {
+      "id": "trae",
+      "name": "Trae",
+      "displayName": "Trae",
+      "skillsDir": ".trae",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".trae"
+      ],
+      "requiresIdeRestart": true,
+      "skillsPath": "`.trae/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.trae/commands/opsx-<id>.md`",
+      "iconNames": [
+        "trae"
+      ]
+    },
+    {
+      "id": "veai",
+      "name": "Veai",
+      "displayName": "Veai",
+      "skillsDir": ".veai",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".veai"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".veai/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "displayName": "Warp",
+      "skillsDir": ".warp",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".warp",
+        "WARP.md"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": ".warp/skills/openspec-*/SKILL.md",
+      "commandsPath": null,
+      "iconNames": []
+    },
+    {
+      "id": "zed",
+      "name": "Zed Agent",
+      "displayName": "Zed Agent",
+      "skillsDir": ".agents",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".zed",
+        ".agents/skills"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.agents/skills/openspec-*/SKILL.md`",
+      "commandsPath": "Not generated (skills-only; use `/openspec-*` or `@openspec-*`)",
+      "iconNames": []
+    },
+    {
+      "id": "zcode",
+      "name": "ZCode",
+      "displayName": "ZCode",
+      "skillsDir": ".zcode",
+      "legacySkillsDirs": [],
+      "detectionPaths": [
+        ".zcode"
+      ],
+      "requiresIdeRestart": false,
+      "skillsPath": "`.zcode/skills/openspec-*/SKILL.md`",
+      "commandsPath": "`.zcode/commands/opsx/<id>.md`",
+      "iconNames": [
+        "zai",
+        "zhipu"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "amazon-q",
+      "name": "Amazon Q Developer",
+      "folder": ".amazonq",
+      "reason": "it can't load skills, and AWS is retiring it in favor of Kiro",
+      "successor": "kiro",
+      "successorName": "Kiro"
+    }
+  ],
+  "universal": {
+    "id": "agents",
+    "name": "Shared .agents skills",
+    "skillsPath": "`.agents/skills/openspec-*/SKILL.md`",
+    "commandsPath": "Not generated (no command adapter; use skill-based `/openspec-*` invocations)"
+  },
+  "docsCount": 40,
+  "changesSincePrevious": {
+    "added": [],
+    "removed": []
+  }
+}

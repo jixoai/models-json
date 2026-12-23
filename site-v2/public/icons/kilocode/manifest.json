@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "kilocode",
+  "displayName": "Kilo Code",
+  "vendorIds": [
+    "kilocode"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "c98e7979",
+  "sourceSha256": "c98e7979b649ff9fee25ce9070493d57892af2c29c44257318c8a6e592cc5ac2",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/kilocode.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Kilo Code is a trademark of its owner; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/kilocode/c98e7979/vector.svg",
+      "stablePath": "/icons/kilocode/vector.svg",
+      "bytes": 572,
+      "sha256": "c98e7979b649ff9fee25ce9070493d57892af2c29c44257318c8a6e592cc5ac2"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/kilocode/c98e7979/32.png",
+      "stablePath": "/icons/kilocode/32.png",
+      "bytes": 721,
+      "sha256": "037f1a1615a9ee6a4cda0b692600cb41196ff86cd493d23c5b8700ff0467a9b6"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/kilocode/c98e7979/48.png",
+      "stablePath": "/icons/kilocode/48.png",
+      "bytes": 872,
+      "sha256": "5882ca00a5641e39c79becfe1a76fdd3680d087036acb48ef44c4681f2a14e08"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/kilocode/c98e7979/64.png",
+      "stablePath": "/icons/kilocode/64.png",
+      "bytes": 938,
+      "sha256": "9d0800f5f175df3b3308e904b067512f597d7874ffe41779a79078fbaf734b31"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/kilocode/c98e7979/96.png",
+      "stablePath": "/icons/kilocode/96.png",
+      "bytes": 1016,
+      "sha256": "117a2b59994e6d0235d1b29c6179ef612273ab4ed95d3806d0651b8438dafb9d"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/kilocode/c98e7979/128.png",
+      "stablePath": "/icons/kilocode/128.png",
+      "bytes": 1320,
+      "sha256": "85256b4a0182d11d14441a13428b20e745043dfe8b7a22fdfc4de76e43e9ec8f"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/kilocode/c98e7979/192.png",
+      "stablePath": "/icons/kilocode/192.png",
+      "bytes": 1356,
+      "sha256": "9edf7e7239c819422f0c39a0c6e22479b8799c1cc21d7f361c815137167319e8"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/kilocode/c98e7979/256.png",
+      "stablePath": "/icons/kilocode/256.png",
+      "bytes": 1815,
+      "sha256": "abdcfb217a7f6107d2b8e88acddb5f05b84017d517ce91744249a0b4291c681b"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/kilocode/c98e7979/512.png",
+      "stablePath": "/icons/kilocode/512.png",
+      "bytes": 3117,
+      "sha256": "520e9d85b20d7eb6bd636198709cdba514e540b5775f4509fdf9ec085d39241f"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/kilocode/c98e7979/32.webp",
+      "stablePath": "/icons/kilocode/32.webp",
+      "bytes": 344,
+      "sha256": "c241d3ec6198b583ef52ca6a8d44fca6e076268a7736406eb8185266dd270e8d"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/kilocode/c98e7979/48.webp",
+      "stablePath": "/icons/kilocode/48.webp",
+      "bytes": 386,
+      "sha256": "c37c2b58024224c0fab6270de3a9021763d242dca184f310f69ce4bf97af0255"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/kilocode/c98e7979/64.webp",
+      "stablePath": "/icons/kilocode/64.webp",
+      "bytes": 416,
+      "sha256": "1b76fe4add045c24c73f01650b8b3c0d50da0193285db30b649befbcd576483e"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/kilocode/c98e7979/96.webp",
+      "stablePath": "/icons/kilocode/96.webp",
+      "bytes": 416,
+      "sha256": "e749f9b419ff1b3a60136a8d0410bc833d9ebda3ceb657a9193f690aa3095dd8"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/kilocode/c98e7979/128.webp",
+      "stablePath": "/icons/kilocode/128.webp",
+      "bytes": 512,
+      "sha256": "3674afcb7a02d16bd45a1541b8460b280a2e040e4a381a5388454ab8b2a75bd9"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/kilocode/c98e7979/192.webp",
+      "stablePath": "/icons/kilocode/192.webp",
+      "bytes": 540,
+      "sha256": "445cc8848cf42b4e3f17ff577824c919122d20252601829beb82a7e666a6f291"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/kilocode/c98e7979/256.webp",
+      "stablePath": "/icons/kilocode/256.webp",
+      "bytes": 664,
+      "sha256": "a8cff4d6a461de21fc530a6f57e4c35a1801deb55e701004cea4a4f0d94fc38b"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/kilocode/c98e7979/512.webp",
+      "stablePath": "/icons/kilocode/512.webp",
+      "bytes": 956,
+      "sha256": "419042c15a0e0be49549628742657d19dabc6062db166567595b831e914e8aa2"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/kilocode/c98e7979/32.avif",
+      "stablePath": "/icons/kilocode/32.avif",
+      "bytes": 1138,
+      "sha256": "8ae7566bf01b505bd756d0b7a14d34612c7ed5be57b4eca8589320ab906aad65"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/kilocode/c98e7979/48.avif",
+      "stablePath": "/icons/kilocode/48.avif",
+      "bytes": 1676,
+      "sha256": "570545a18d42949bd73711bb6aefdc592074f7277cca6357dc38d251230d3ae5"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/kilocode/c98e7979/64.avif",
+      "stablePath": "/icons/kilocode/64.avif",
+      "bytes": 1585,
+      "sha256": "360cf1cc1493b098f12a91ec3040d326020e9ec9d673417a0454bbc972a42c1a"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/kilocode/c98e7979/96.avif",
+      "stablePath": "/icons/kilocode/96.avif",
+      "bytes": 1594,
+      "sha256": "ec42b1b4235a724c61f936dc843bf2c0778237365d18ae00c9f1358c64ba7ad6"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/kilocode/c98e7979/128.avif",
+      "stablePath": "/icons/kilocode/128.avif",
+      "bytes": 2048,
+      "sha256": "8fa75e6e64148d89dcd1392f5d4fe8598d36e55772ecd0b810c835aa7f70b41d"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/kilocode/c98e7979/192.avif",
+      "stablePath": "/icons/kilocode/192.avif",
+      "bytes": 2106,
+      "sha256": "140146d94dea9a47bbc3e4ab72b884762f3664d30342fd81b4ae026b2f88d41c"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/kilocode/c98e7979/256.avif",
+      "stablePath": "/icons/kilocode/256.avif",
+      "bytes": 2419,
+      "sha256": "d0c3eb49af65effe1571169c7e0e28fff9d990a3ae3c01ec82b8b37a9868f935"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/kilocode/c98e7979/512.avif",
+      "stablePath": "/icons/kilocode/512.avif",
+      "bytes": 2791,
+      "sha256": "0f305e087d729147f5c7cd2948a619e18e2e170b3ff86009b4514adaf66d9e36"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/kilocode/c98e7979/32-q60.avif",
+      "stablePath": "/icons/kilocode/32-q60.avif",
+      "bytes": 686,
+      "sha256": "f3356741712c0ce87e731d01eaea99873485e8971858c93737f90ae9ad0b2b67"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/kilocode/c98e7979/48-q60.avif",
+      "stablePath": "/icons/kilocode/48-q60.avif",
+      "bytes": 758,
+      "sha256": "b32c430e639f150b2c042eff47a88e2827b28184b1f0c15955d4292bdfe357f7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/kilocode/c98e7979/64-q60.avif",
+      "stablePath": "/icons/kilocode/64-q60.avif",
+      "bytes": 821,
+      "sha256": "6dc17af23b43531da47cd48c88296420dca649c9d3fc4173f4a3b6043d2320b2"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/kilocode/c98e7979/96-q60.avif",
+      "stablePath": "/icons/kilocode/96-q60.avif",
+      "bytes": 911,
+      "sha256": "887b49032ef1ffb6010eb5f038e770c24a1a89714ceec50b58e5790866bbf22f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/kilocode/c98e7979/128-q60.avif",
+      "stablePath": "/icons/kilocode/128-q60.avif",
+      "bytes": 1019,
+      "sha256": "37778dad11f3a041105f762e92ec75e57abab41dc81884d351dab1a2a22b0a9b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/kilocode/c98e7979/192-q60.avif",
+      "stablePath": "/icons/kilocode/192-q60.avif",
+      "bytes": 1224,
+      "sha256": "fe19cfee2e7b1c671ee0fda7fd5a8bead61d146c50171bbae63a0777cea61622"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/kilocode/c98e7979/256-q60.avif",
+      "stablePath": "/icons/kilocode/256-q60.avif",
+      "bytes": 1388,
+      "sha256": "a259e09ef3ac928dcf7d17d820bcf05c5332b00c248debcca341a5c41ed259df"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/kilocode/c98e7979/512-q60.avif",
+      "stablePath": "/icons/kilocode/512-q60.avif",
+      "bytes": 1866,
+      "sha256": "76cf8e41b4e134e62dc02b454d815f9f2cb19e4e8bc0c9ced6f83213e7d15313"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "iconName": "claudecode",
+  "displayName": "Claude Code",
+  "vendorIds": [
+    "claude-code",
+    "claude"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "9e12dd95",
+  "sourceSha256": "9e12dd953f784502699ca7f9c6b0c3734efa1e80d15e9439d282c2c0ead44a93",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/claudecode-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Claude Code is a trademark of Anthropic PBC; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/claudecode/9e12dd95/vector.svg",
+      "stablePath": "/icons/claudecode/vector.svg",
+      "bytes": 342,
+      "sha256": "9e12dd953f784502699ca7f9c6b0c3734efa1e80d15e9439d282c2c0ead44a93"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/claudecode/9e12dd95/32.png",
+      "stablePath": "/icons/claudecode/32.png",
+      "bytes": 337,
+      "sha256": "988dd078c8f3d56a4a39d6c2e4f1ca6795227e46c8d4ae3fcbe95eb8203c0cf6"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/claudecode/9e12dd95/48.png",
+      "stablePath": "/icons/claudecode/48.png",
+      "bytes": 385,
+      "sha256": "cf25fd42971440ff0c07bec5ca73049dab09c14ecd17aede0ed83090730f2512"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/claudecode/9e12dd95/64.png",
+      "stablePath": "/icons/claudecode/64.png",
+      "bytes": 458,
+      "sha256": "0ca6c467082517372a1d62b90f6fa7a13a89affbdba763f2a4928ff80298ae14"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/claudecode/9e12dd95/96.png",
+      "stablePath": "/icons/claudecode/96.png",
+      "bytes": 492,
+      "sha256": "4ea192328f6859ac8fa9a0734482e0443e9c6980c9043193ecc3e46b0db0fcb1"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/claudecode/9e12dd95/128.png",
+      "stablePath": "/icons/claudecode/128.png",
+      "bytes": 589,
+      "sha256": "6fca35ec6bd962e80b783d80d6b9a7d165e1deaa8e3e1d6d12167308a217df98"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/claudecode/9e12dd95/192.png",
+      "stablePath": "/icons/claudecode/192.png",
+      "bytes": 647,
+      "sha256": "624c8ceeb257fdd70f48957a61973c07da84a64566fe777d1d61188210907cb8"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/claudecode/9e12dd95/256.png",
+      "stablePath": "/icons/claudecode/256.png",
+      "bytes": 905,
+      "sha256": "491230be38a4df04c9c2bed969d30b713b83f7ef4e36c9c9b63965887473931a"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/claudecode/9e12dd95/512.png",
+      "stablePath": "/icons/claudecode/512.png",
+      "bytes": 1874,
+      "sha256": "fde1b7a8ecca6706ef0e687976c19b3872eb5d32d9ea61e016777e229d447381"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/claudecode/9e12dd95/32.webp",
+      "stablePath": "/icons/claudecode/32.webp",
+      "bytes": 182,
+      "sha256": "4069ca136de7cb0570d31d4ad7c71de697705086e148d27bb7ef9d8b1f9b72dd"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/claudecode/9e12dd95/48.webp",
+      "stablePath": "/icons/claudecode/48.webp",
+      "bytes": 182,
+      "sha256": "943ffb72b80e72607471fdd4262f99d2326d060e4f75d9e1101ea490e174852b"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/claudecode/9e12dd95/64.webp",
+      "stablePath": "/icons/claudecode/64.webp",
+      "bytes": 218,
+      "sha256": "e26f85ac58b5d737f39e9f0e2ce070048d412d8cb8c9e61390af970e39f1fc0f"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/claudecode/9e12dd95/96.webp",
+      "stablePath": "/icons/claudecode/96.webp",
+      "bytes": 200,
+      "sha256": "c8e5db26ed20c0dce16808a90b687ee931dd90955653997e6a807395cb79078a"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/claudecode/9e12dd95/128.webp",
+      "stablePath": "/icons/claudecode/128.webp",
+      "bytes": 240,
+      "sha256": "ed0165f4289da008b40632106b836e5b91f325039e9d6cf2c9b45bc008c59f07"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/claudecode/9e12dd95/192.webp",
+      "stablePath": "/icons/claudecode/192.webp",
+      "bytes": 202,
+      "sha256": "b8ce411fc9d6ab966c4ec260292a119cd6ebe4f4ffeb9a26cbe070818b09a8e1"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/claudecode/9e12dd95/256.webp",
+      "stablePath": "/icons/claudecode/256.webp",
+      "bytes": 250,
+      "sha256": "4831bf687b0a21adfd0af8a222afe486c7fc7aecb262bc3de82ff4788a850b55"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/claudecode/9e12dd95/512.webp",
+      "stablePath": "/icons/claudecode/512.webp",
+      "bytes": 334,
+      "sha256": "97ff8682f084d4aaee247eddf85c6a40c18df642a38c139a760ac1a06098982f"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/claudecode/9e12dd95/32.avif",
+      "stablePath": "/icons/claudecode/32.avif",
+      "bytes": 714,
+      "sha256": "da36afa018191599581695bcc5a37b082566ec1ee850665669d8b659df022d4c"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/claudecode/9e12dd95/48.avif",
+      "stablePath": "/icons/claudecode/48.avif",
+      "bytes": 852,
+      "sha256": "a0fcd60535eed1308742fffeecdc5853729a6f7e7ca0b51baa91418401920fac"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/claudecode/9e12dd95/64.avif",
+      "stablePath": "/icons/claudecode/64.avif",
+      "bytes": 992,
+      "sha256": "d98ce807e6d1da3ab7ab99215589914082f888a8274f34fa9586cd08081ca9d5"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/claudecode/9e12dd95/96.avif",
+      "stablePath": "/icons/claudecode/96.avif",
+      "bytes": 880,
+      "sha256": "612232a75f89984fab2c1ba69d7971d9fd372f7d2e3824fc80ab48569f76db9f"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/claudecode/9e12dd95/128.avif",
+      "stablePath": "/icons/claudecode/128.avif",
+      "bytes": 1081,
+      "sha256": "b9941bac8103bff1c22ae85f2962e5f0894d7fd59fac55a3ce7052eebdb8012c"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/claudecode/9e12dd95/192.avif",
+      "stablePath": "/icons/claudecode/192.avif",
+      "bytes": 1055,
+      "sha256": "ca21af5da8f09002556b178330a5976992d12474e71543284fbbfeece91c27d8"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/claudecode/9e12dd95/256.avif",
+      "stablePath": "/icons/claudecode/256.avif",
+      "bytes": 1304,
+      "sha256": "4609f5e3ea4fbc895d864f82de2fbdddd9cd17213fd087330159cbbbc6636d62"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/claudecode/9e12dd95/512.avif",
+      "stablePath": "/icons/claudecode/512.avif",
+      "bytes": 2159,
+      "sha256": "760f858b273b03ce77e08a9c3dead6632073ae5628451c5041a650912357c5d4"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/claudecode/9e12dd95/32-q60.avif",
+      "stablePath": "/icons/claudecode/32-q60.avif",
+      "bytes": 591,
+      "sha256": "b164517bf6e1b5c882ebdc669d671d9afb3fcede76800f4784fe7c676fca1137"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/claudecode/9e12dd95/48-q60.avif",
+      "stablePath": "/icons/claudecode/48-q60.avif",
+      "bytes": 598,
+      "sha256": "7e121635d08a74705fe8898418621509fa7cfdcf57609256ccec963ffe7611df"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/claudecode/9e12dd95/64-q60.avif",
+      "stablePath": "/icons/claudecode/64-q60.avif",
+      "bytes": 644,
+      "sha256": "b2df4c37a461e97b6ba50a195edce83916a8076049dc8f9a5be5129f170ab48d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/claudecode/9e12dd95/96-q60.avif",
+      "stablePath": "/icons/claudecode/96-q60.avif",
+      "bytes": 678,
+      "sha256": "81dba43bceba15cbeec301506fdcd2c573e1a9e6077f18380b9e99c01c19f679"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/claudecode/9e12dd95/128-q60.avif",
+      "stablePath": "/icons/claudecode/128-q60.avif",
+      "bytes": 789,
+      "sha256": "46faef16d6235e069af6f91d390305a99b09f56c0eb1e04d09360a83d381df00"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/claudecode/9e12dd95/192-q60.avif",
+      "stablePath": "/icons/claudecode/192-q60.avif",
+      "bytes": 838,
+      "sha256": "dd61775e1d48055b362cee0daa7f491c7689263cd3f9223df07fc7cc873e46c2"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/claudecode/9e12dd95/256-q60.avif",
+      "stablePath": "/icons/claudecode/256-q60.avif",
+      "bytes": 982,
+      "sha256": "5e921be1543cc311bed695b2efe764d2a78144f728125c7917ae05eafbaddf2b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/claudecode/9e12dd95/512-q60.avif",
+      "stablePath": "/icons/claudecode/512-q60.avif",
+      "bytes": 1433,
+      "sha256": "d454f542683d7f39b52371a5bc702f8854c5bd3831b7f10a04106ed4c5ce7f91"
+    }
+  ]
+}

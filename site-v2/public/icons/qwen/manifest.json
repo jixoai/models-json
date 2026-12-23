@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "qwen",
+  "displayName": "Qwen Code",
+  "vendorIds": [
+    "qwen"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "85476841",
+  "sourceSha256": "8547684107120230b671627b702043ad7ef51cb332b154de3149d06ac1737f29",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/qwen-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Qwen is a trademark of Alibaba; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/qwen/85476841/vector.svg",
+      "stablePath": "/icons/qwen/vector.svg",
+      "bytes": 941,
+      "sha256": "8547684107120230b671627b702043ad7ef51cb332b154de3149d06ac1737f29"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/qwen/85476841/32.png",
+      "stablePath": "/icons/qwen/32.png",
+      "bytes": 973,
+      "sha256": "6e86b82d4ce56418ff5854491826b9b34e47a70d83f1b8443292ea8376ae12a3"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/qwen/85476841/48.png",
+      "stablePath": "/icons/qwen/48.png",
+      "bytes": 1395,
+      "sha256": "0f8a7d4561d67336db0661c39722bbe4e0a1b1987cd92a2b2420693626d232a3"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/qwen/85476841/64.png",
+      "stablePath": "/icons/qwen/64.png",
+      "bytes": 1825,
+      "sha256": "253734638ee6ea961596e9e730612f48817388c5183ac2995b8a98a05bb7e369"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/qwen/85476841/96.png",
+      "stablePath": "/icons/qwen/96.png",
+      "bytes": 2669,
+      "sha256": "7c91ccf24221ac1cd22cb4b3dd44af9f334e7b7204f71334922153101f4200f2"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/qwen/85476841/128.png",
+      "stablePath": "/icons/qwen/128.png",
+      "bytes": 3612,
+      "sha256": "420121840da59860a83f9a54807dee222bfb88caa2c04186c076197ff7e94d32"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/qwen/85476841/192.png",
+      "stablePath": "/icons/qwen/192.png",
+      "bytes": 5422,
+      "sha256": "4c30f10143d5b069b344e4ed80eaf0a03e86458c285a8a13cc5c962ceadb95cc"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/qwen/85476841/256.png",
+      "stablePath": "/icons/qwen/256.png",
+      "bytes": 7480,
+      "sha256": "604925dcb37aec8a0c318e78620df223b3b3221d2a6e85416cb35aa771cb3a35"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/qwen/85476841/512.png",
+      "stablePath": "/icons/qwen/512.png",
+      "bytes": 16385,
+      "sha256": "5d3a7094d94c4f1e5839bab136978bf1e47f8fb45215aa3fa5f582191eca30c6"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/qwen/85476841/32.webp",
+      "stablePath": "/icons/qwen/32.webp",
+      "bytes": 504,
+      "sha256": "ae6d9c2e5a1ee7794661c0032a730aaa9f364ff2af3d794318fa7398eba92b76"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/qwen/85476841/48.webp",
+      "stablePath": "/icons/qwen/48.webp",
+      "bytes": 674,
+      "sha256": "c1f43a04844db955feefa03f964b2b93bf88cbae3d56e591baeaae88aa54f13a"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/qwen/85476841/64.webp",
+      "stablePath": "/icons/qwen/64.webp",
+      "bytes": 878,
+      "sha256": "6d9fe302e729a87c43b34f3e0b295b705bc81dcde6497f25694a79dca1aa81a6"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/qwen/85476841/96.webp",
+      "stablePath": "/icons/qwen/96.webp",
+      "bytes": 1214,
+      "sha256": "ce9fcaab88a7b6f44a00e694c0e89c832e5db8bfc7251d18b1495a3054ff5be2"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/qwen/85476841/128.webp",
+      "stablePath": "/icons/qwen/128.webp",
+      "bytes": 1566,
+      "sha256": "d3d204a7080562e5146d195b20cd700e891f901166e6ec9c9f5643b7c3f48a72"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/qwen/85476841/192.webp",
+      "stablePath": "/icons/qwen/192.webp",
+      "bytes": 2196,
+      "sha256": "ccaee9966ffa2bdb608fcd67ae9293b893ba1afda2caa3288270de495d48e139"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/qwen/85476841/256.webp",
+      "stablePath": "/icons/qwen/256.webp",
+      "bytes": 2884,
+      "sha256": "716efc237aaeacf64f0b232ad6e76d9a88efe23be691c8c6a6b991891d9e8512"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/qwen/85476841/512.webp",
+      "stablePath": "/icons/qwen/512.webp",
+      "bytes": 5664,
+      "sha256": "985df619eba7d6ae1552ada84c886fa6b85ced00236cca48398ef7936d388a2e"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/qwen/85476841/32.avif",
+      "stablePath": "/icons/qwen/32.avif",
+      "bytes": 1632,
+      "sha256": "7191bbb00204203bbce7d099bb48f9943c28decfefb0f7dbf995a579cb6cb2b1"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/qwen/85476841/48.avif",
+      "stablePath": "/icons/qwen/48.avif",
+      "bytes": 1854,
+      "sha256": "1f4f58f2a537ef6bd01af4f2582692cf47b138031188963f4a135c32cece6e7e"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/qwen/85476841/64.avif",
+      "stablePath": "/icons/qwen/64.avif",
+      "bytes": 2382,
+      "sha256": "27c1c89afa8f6b136800ca184f5053334eab9d8e0ae75d0cc2cd14ba5a67812d"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/qwen/85476841/96.avif",
+      "stablePath": "/icons/qwen/96.avif",
+      "bytes": 3335,
+      "sha256": "afcaa24d0e1959673342f27ac40c73b44839acc897fd908bef56f6fa84df4c65"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/qwen/85476841/128.avif",
+      "stablePath": "/icons/qwen/128.avif",
+      "bytes": 4379,
+      "sha256": "8b460b7e67064e413a1e0192f172a7cd74333207260b389c3ac864cd2c1535dc"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/qwen/85476841/192.avif",
+      "stablePath": "/icons/qwen/192.avif",
+      "bytes": 6280,
+      "sha256": "d4e2af6fc05073dca82b2fdaccf997ed6db7f8bed384bfb2debef07a10d3d18e"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/qwen/85476841/256.avif",
+      "stablePath": "/icons/qwen/256.avif",
+      "bytes": 8064,
+      "sha256": "0925fd9b3d5d21c00baf1700ea56d6ccdf1f5c893ac205451d3c4cf9f65c5805"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/qwen/85476841/512.avif",
+      "stablePath": "/icons/qwen/512.avif",
+      "bytes": 15638,
+      "sha256": "fbb92a855be037156af66feb5fa3634f80d21d1aab5cf9ee99482f42476dab92"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/qwen/85476841/32-q60.avif",
+      "stablePath": "/icons/qwen/32-q60.avif",
+      "bytes": 844,
+      "sha256": "bc73aeb6c645e6486c6cce0080fa31c728649784755243415b2907b643057801"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/qwen/85476841/48-q60.avif",
+      "stablePath": "/icons/qwen/48-q60.avif",
+      "bytes": 994,
+      "sha256": "4001d9be2dc68fdd7fa0487541bd5f7a8fb6fdb1fad31830fe84c52b3a0df4e0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/qwen/85476841/64-q60.avif",
+      "stablePath": "/icons/qwen/64-q60.avif",
+      "bytes": 1167,
+      "sha256": "cb5872974980556103f27cba5d986483185826f0560d6da14b3be8e049e3433a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/qwen/85476841/96-q60.avif",
+      "stablePath": "/icons/qwen/96-q60.avif",
+      "bytes": 1573,
+      "sha256": "6cd30f879eb9d24c9bd2ffd02941472a213c622c4d7dffa2086174d89bd5bc85"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/qwen/85476841/128-q60.avif",
+      "stablePath": "/icons/qwen/128-q60.avif",
+      "bytes": 1955,
+      "sha256": "7fdbd0892063f34d6f23a5eb28cd188a0d79efd9539af935f996fc2720c72803"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/qwen/85476841/192-q60.avif",
+      "stablePath": "/icons/qwen/192-q60.avif",
+      "bytes": 2802,
+      "sha256": "9265dfc15dfb20ae3d14973c630ff5a8226f0841ef4ba9330cc964c1ed41b0b0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/qwen/85476841/256-q60.avif",
+      "stablePath": "/icons/qwen/256-q60.avif",
+      "bytes": 3451,
+      "sha256": "5e1d90deaa5294f72991e61636e30ea8c70ba759b1d46071589377a3e95bd3c8"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/qwen/85476841/512-q60.avif",
+      "stablePath": "/icons/qwen/512-q60.avif",
+      "bytes": 6267,
+      "sha256": "d6b38f4269c7c07a7d618ec4e82cb0efa17e0aa2a5d4d5b1bc79d78782ddd4c2"
+    }
+  ]
+}

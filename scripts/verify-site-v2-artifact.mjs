@@ -268,6 +268,9 @@ async function main() {
     "models.csv.columns.json",
     "models-catalog.schema.json",
     "patch.schema.json",
+    "agents.json",
+    "agents.lite.json",
+    "agents.schema.json",
     "SHA256SUMS.txt",
   ];
   let releaseBundle = null;

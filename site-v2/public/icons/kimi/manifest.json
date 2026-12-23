@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "kimi",
+  "displayName": "Kimi Code",
+  "vendorIds": [
+    "kimi"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "f342a642",
+  "sourceSha256": "f342a642ba5f4a34bd29d2866609117999650d62d6a97b1f0575754235c13e50",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/kimi-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Kimi is a trademark of Moonshot AI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/kimi/f342a642/vector.svg",
+      "stablePath": "/icons/kimi/vector.svg",
+      "bytes": 706,
+      "sha256": "f342a642ba5f4a34bd29d2866609117999650d62d6a97b1f0575754235c13e50"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/kimi/f342a642/32.png",
+      "stablePath": "/icons/kimi/32.png",
+      "bytes": 521,
+      "sha256": "6ab1611053a0cf546a130aa5aef3813f88d8a75f7b8cb987113efb5486de85d4"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/kimi/f342a642/48.png",
+      "stablePath": "/icons/kimi/48.png",
+      "bytes": 672,
+      "sha256": "daf5aece2be5e5f94b04482a67a09728d5cb10036a188c976861fc735d8bb1e1"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/kimi/f342a642/64.png",
+      "stablePath": "/icons/kimi/64.png",
+      "bytes": 902,
+      "sha256": "ff951fad03b37cd4ee7a20bb23cf368949b8f58d1ec8ddafcab0fd6fb003cb15"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/kimi/f342a642/96.png",
+      "stablePath": "/icons/kimi/96.png",
+      "bytes": 1285,
+      "sha256": "8151f9ee8e07590c3c272ad9614987970dcccb97b55d9981b8eaf955a8fefb7d"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/kimi/f342a642/128.png",
+      "stablePath": "/icons/kimi/128.png",
+      "bytes": 1664,
+      "sha256": "56596cbfa1d7786b19132f4093f0427273f3658654fdc4c972f850051bea7415"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/kimi/f342a642/192.png",
+      "stablePath": "/icons/kimi/192.png",
+      "bytes": 2644,
+      "sha256": "c5853bfe427e244ac1d3ffc399b66a3262b1de5f853f6d5e021b6ee8de23086d"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/kimi/f342a642/256.png",
+      "stablePath": "/icons/kimi/256.png",
+      "bytes": 3539,
+      "sha256": "686cc61ab4b6c1f7f98955a1b5ff4b00809a23ad1c7a3178e13c0101e26d06d3"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/kimi/f342a642/512.png",
+      "stablePath": "/icons/kimi/512.png",
+      "bytes": 8086,
+      "sha256": "b82324b63593c22917853b790670fdb7f2e9d6a4a3b1efde29964fd093baa814"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/kimi/f342a642/32.webp",
+      "stablePath": "/icons/kimi/32.webp",
+      "bytes": 352,
+      "sha256": "671c39d7f860acd38b8dcb076d98a3b6a1ea8be5f028438cf4761a2567c452b0"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/kimi/f342a642/48.webp",
+      "stablePath": "/icons/kimi/48.webp",
+      "bytes": 434,
+      "sha256": "b1523a620cee3f15dd1331eeb33e4fc607babefd88a08cfa149a9994ae6e29da"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/kimi/f342a642/64.webp",
+      "stablePath": "/icons/kimi/64.webp",
+      "bytes": 560,
+      "sha256": "3c5b5499e70b9d061c89569562a363a47c359d9166e4ad653673fe9c4a244da6"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/kimi/f342a642/96.webp",
+      "stablePath": "/icons/kimi/96.webp",
+      "bytes": 796,
+      "sha256": "19fb1703193b2fd283f4ef1bee12604a9446273c3b3c6b3a746597121d11c1ca"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/kimi/f342a642/128.webp",
+      "stablePath": "/icons/kimi/128.webp",
+      "bytes": 974,
+      "sha256": "dc20428ec8dc786c24b7807890219b9a8cafbfdd21d01fad48e14eb1a14ecb0e"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/kimi/f342a642/192.webp",
+      "stablePath": "/icons/kimi/192.webp",
+      "bytes": 1522,
+      "sha256": "4fcc748b946f69efbe360a98cd999551b429af8fc3b6d437acd4b97980ae1840"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/kimi/f342a642/256.webp",
+      "stablePath": "/icons/kimi/256.webp",
+      "bytes": 1968,
+      "sha256": "baba30d5029ecb0c1c6333532dc37c4d3f9874950b3c8938acb3164faf9002e5"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/kimi/f342a642/512.webp",
+      "stablePath": "/icons/kimi/512.webp",
+      "bytes": 3732,
+      "sha256": "ba74f751bddc3425e0ff1c34f4974ea18fe7de0ef8b12132444a037c678c52b3"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/kimi/f342a642/32.avif",
+      "stablePath": "/icons/kimi/32.avif",
+      "bytes": 967,
+      "sha256": "42c180d6f6566bdc2d15b089f0583bf25a85a5f981c0823c01c6c5a842dc54ef"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/kimi/f342a642/48.avif",
+      "stablePath": "/icons/kimi/48.avif",
+      "bytes": 954,
+      "sha256": "698bad8a66ae165c0ea0eb6be51a2c1898536a6a269e27a43819584e0e8cf8b9"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/kimi/f342a642/64.avif",
+      "stablePath": "/icons/kimi/64.avif",
+      "bytes": 1388,
+      "sha256": "3895a67151d960573e1180122077b5051be06e40103fb0b3ceb9547a73086fe5"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/kimi/f342a642/96.avif",
+      "stablePath": "/icons/kimi/96.avif",
+      "bytes": 1744,
+      "sha256": "e67ad29b41a503bd2e8a45867940c5f129b8166dc8fa9a5a50bc2e0bdeeeb858"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/kimi/f342a642/128.avif",
+      "stablePath": "/icons/kimi/128.avif",
+      "bytes": 2049,
+      "sha256": "5135c249f1ea76c957f6e92d1253a2dff46fc9b3a02f41513b7c5cca97328b73"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/kimi/f342a642/192.avif",
+      "stablePath": "/icons/kimi/192.avif",
+      "bytes": 2904,
+      "sha256": "d795dd5f6022521e79f0b8daa92d7059e23132bef9d032eed17085018c192cff"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/kimi/f342a642/256.avif",
+      "stablePath": "/icons/kimi/256.avif",
+      "bytes": 3575,
+      "sha256": "6499a1795c6c2f2a6196d8a3c668d5776db46f9307f581a8e05dbaf9b315c267"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/kimi/f342a642/512.avif",
+      "stablePath": "/icons/kimi/512.avif",
+      "bytes": 6438,
+      "sha256": "971f98521a85696bafabb3311c0ff8f7f5e9b254ccdeafcb2fcdffae00aa732a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/kimi/f342a642/32-q60.avif",
+      "stablePath": "/icons/kimi/32-q60.avif",
+      "bytes": 642,
+      "sha256": "06eed7b4d4670152678d44ef17b1fe05c15f42bd344046606fe8149cf61ed234"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/kimi/f342a642/48-q60.avif",
+      "stablePath": "/icons/kimi/48-q60.avif",
+      "bytes": 694,
+      "sha256": "a5e860d2c635728ae5f19a1b3fb574473a08404e40ca5e3a2ab0638906184133"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/kimi/f342a642/64-q60.avif",
+      "stablePath": "/icons/kimi/64-q60.avif",
+      "bytes": 816,
+      "sha256": "46ceb7d0dab58c17552bfba7fa06b17ce698e5de3aa42e1ee2161549c14334fa"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/kimi/f342a642/96-q60.avif",
+      "stablePath": "/icons/kimi/96-q60.avif",
+      "bytes": 961,
+      "sha256": "5d748873a62e7e62ba30be209bfde65155af0a8ae507a062fd365423e5fbc2a0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/kimi/f342a642/128-q60.avif",
+      "stablePath": "/icons/kimi/128-q60.avif",
+      "bytes": 1130,
+      "sha256": "27a5fdc7047ba58a97f7c6060c7a8b97703564b7349932173824404fcdd71719"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/kimi/f342a642/192-q60.avif",
+      "stablePath": "/icons/kimi/192-q60.avif",
+      "bytes": 1429,
+      "sha256": "55f70d72435c736fe49bdc77d2ef32a2be1a1b1883d9f11ac69b6701a1d0c814"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/kimi/f342a642/256-q60.avif",
+      "stablePath": "/icons/kimi/256-q60.avif",
+      "bytes": 1661,
+      "sha256": "5ab60c1503bbae671797c287d2236c8779f476ba2e6fda25f791c70da0f1f1a3"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/kimi/f342a642/512-q60.avif",
+      "stablePath": "/icons/kimi/512-q60.avif",
+      "bytes": 2809,
+      "sha256": "b8a062d8c2d5fc9eb8c45fe4207063fa78e901cfe2113cb7fa9f24b1f0113542"
+    }
+  ]
+}

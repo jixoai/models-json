@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "opencode",
+  "displayName": "OpenCode",
+  "vendorIds": [
+    "opencode"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "85147dce",
+  "sourceSha256": "85147dcec9b62195bb2dd69e9f8e83798e0e0d1d3b495ea5dd4585ec247f795e",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/opencode.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "OpenCode is a trademark of its owner; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/opencode/85147dce/vector.svg",
+      "stablePath": "/icons/opencode/vector.svg",
+      "bytes": 156,
+      "sha256": "85147dcec9b62195bb2dd69e9f8e83798e0e0d1d3b495ea5dd4585ec247f795e"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/opencode/85147dce/32.png",
+      "stablePath": "/icons/opencode/32.png",
+      "bytes": 219,
+      "sha256": "8276c44f586e42f24f5e9120ad34f7ebc9fd603ee56d7d2ece73c6deafe45063"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/opencode/85147dce/48.png",
+      "stablePath": "/icons/opencode/48.png",
+      "bytes": 178,
+      "sha256": "a69a7a36380f6a4acbb19c4588e9d5492241b5fbefcdf5d57d999f40ca24dbd0"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/opencode/85147dce/64.png",
+      "stablePath": "/icons/opencode/64.png",
+      "bytes": 269,
+      "sha256": "915e420e4c09b487c5bed7fd61ac0d07353f7f0f0071c96fc288771a71d49dff"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/opencode/85147dce/96.png",
+      "stablePath": "/icons/opencode/96.png",
+      "bytes": 262,
+      "sha256": "0c4da1a38f5c4db684e9d8d9d1adbebdaa631523f558b6b0ce2fe4e0b2484572"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/opencode/85147dce/128.png",
+      "stablePath": "/icons/opencode/128.png",
+      "bytes": 398,
+      "sha256": "2b54ef3608116a5555095582f07d9be026e88fcb050c525a32d34354f9eec2a4"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/opencode/85147dce/192.png",
+      "stablePath": "/icons/opencode/192.png",
+      "bytes": 473,
+      "sha256": "3202900e8d1ab3c2b4dbc59c75fc1626f8ff7e87af4fd037563ee2eb4101ded0"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/opencode/85147dce/256.png",
+      "stablePath": "/icons/opencode/256.png",
+      "bytes": 733,
+      "sha256": "fe17920fdaa3b247aed9a59e21ff20ad9b042027a773b88d3e7af684fd7786b2"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/opencode/85147dce/512.png",
+      "stablePath": "/icons/opencode/512.png",
+      "bytes": 1814,
+      "sha256": "f121ace71dd69239843cc2b04fe92a270a4dc881c56bd4da683d8f24237cbbeb"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/opencode/85147dce/32.webp",
+      "stablePath": "/icons/opencode/32.webp",
+      "bytes": 102,
+      "sha256": "2dacb0e8134015fa46a29ec60944ebcc10a4b02f1482f2f6aba84bc3b87d3238"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/opencode/85147dce/48.webp",
+      "stablePath": "/icons/opencode/48.webp",
+      "bytes": 58,
+      "sha256": "61e0c221eaa14a6340ded6688752b2d7073a84e0866859f8bd43113f59e9681b"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/opencode/85147dce/64.webp",
+      "stablePath": "/icons/opencode/64.webp",
+      "bytes": 102,
+      "sha256": "b45671314900c58530e2cde375eb5152b12998d398e8cff69dbf720f31427759"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/opencode/85147dce/96.webp",
+      "stablePath": "/icons/opencode/96.webp",
+      "bytes": 60,
+      "sha256": "af71f6a50aee93ee9e2b93b20f5f220c7753dd08b0674689c0d56f69946fdaae"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/opencode/85147dce/128.webp",
+      "stablePath": "/icons/opencode/128.webp",
+      "bytes": 106,
+      "sha256": "c67e81788f3e6d92d651d364499f67f5a46913d1b9488bbb4e2f0dd5df04f617"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/opencode/85147dce/192.webp",
+      "stablePath": "/icons/opencode/192.webp",
+      "bytes": 62,
+      "sha256": "4002d33ae77b01045a308a3e5b554968009326a3007385e2442d80834f41e1c0"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/opencode/85147dce/256.webp",
+      "stablePath": "/icons/opencode/256.webp",
+      "bytes": 114,
+      "sha256": "f24d313bc8ec4401ce727a0acc46e54a814fa4ac4788c7c469a18403a1567b7a"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/opencode/85147dce/512.webp",
+      "stablePath": "/icons/opencode/512.webp",
+      "bytes": 152,
+      "sha256": "fdc54d701fde062c864e24a723064a44d48e291441581d24f01b7f73a954512a"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/opencode/85147dce/32.avif",
+      "stablePath": "/icons/opencode/32.avif",
+      "bytes": 605,
+      "sha256": "a7f4aeb4bfc7b1e7139f211962e718d5d97785ea24634ba1a2a7bb657ad0be30"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/opencode/85147dce/48.avif",
+      "stablePath": "/icons/opencode/48.avif",
+      "bytes": 515,
+      "sha256": "78ffc3c2e599fcab4d43d2c85ddbac9bd63e80d17bd08248a3bcd62d451dc8e2"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/opencode/85147dce/64.avif",
+      "stablePath": "/icons/opencode/64.avif",
+      "bytes": 647,
+      "sha256": "34019aea52aad181a289f4c4c61a5a2108845307b91ffbf659b682e07b02aee7"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/opencode/85147dce/96.avif",
+      "stablePath": "/icons/opencode/96.avif",
+      "bytes": 532,
+      "sha256": "5bea0bf6e59e9b1ea65b3cc56d217ecb43acffc7d3f014fc7c79309c82041ea8"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/opencode/85147dce/128.avif",
+      "stablePath": "/icons/opencode/128.avif",
+      "bytes": 685,
+      "sha256": "71b321b9e4025722eb248b2ef1d20f87dc547fb2ecf0ccfb90dcffb8fe7303ae"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/opencode/85147dce/192.avif",
+      "stablePath": "/icons/opencode/192.avif",
+      "bytes": 622,
+      "sha256": "5f799ad4239035b6ea00704f20fd81f0c0db4b5967c88db1f96d87aac66def17"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/opencode/85147dce/256.avif",
+      "stablePath": "/icons/opencode/256.avif",
+      "bytes": 859,
+      "sha256": "12d4d53006553c61ef0bf63e01066ce4b48ac311969c44ce400468526447a7fb"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/opencode/85147dce/512.avif",
+      "stablePath": "/icons/opencode/512.avif",
+      "bytes": 1009,
+      "sha256": "14f28d02fe9874c0d871f9b8988e38597ed9091323d89be9d7dc08ecaba1f5c6"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/opencode/85147dce/32-q60.avif",
+      "stablePath": "/icons/opencode/32-q60.avif",
+      "bytes": 501,
+      "sha256": "30d01eb802c107d0a0ec26f0ca6f450d304a12a6e338880d9561b2faa0d7bd4c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/opencode/85147dce/48-q60.avif",
+      "stablePath": "/icons/opencode/48-q60.avif",
+      "bytes": 504,
+      "sha256": "7f6dfa449af170569a6bb47ee4639e1fa85ce04d71b943abbac650e2655f5804"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/opencode/85147dce/64-q60.avif",
+      "stablePath": "/icons/opencode/64-q60.avif",
+      "bytes": 565,
+      "sha256": "6fb8f62b8ef7cb541b56419a3c4bbb57460a3c8735b4f1b223e13289e663ef6b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/opencode/85147dce/96-q60.avif",
+      "stablePath": "/icons/opencode/96-q60.avif",
+      "bytes": 527,
+      "sha256": "2f32350c2ff64735febea27a01bcdbdc64745ada8c364ff3796adbb578a1ebda"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/opencode/85147dce/128-q60.avif",
+      "stablePath": "/icons/opencode/128-q60.avif",
+      "bytes": 599,
+      "sha256": "65b44dbb2c4c661a93ef95a11a0d49c4c382584779ba6195eab8019252417831"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/opencode/85147dce/192-q60.avif",
+      "stablePath": "/icons/opencode/192-q60.avif",
+      "bytes": 570,
+      "sha256": "e00a71689acb1a2bbbc5ab5609145ba6692629fb87c48c17165c59dd50e6c1a8"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/opencode/85147dce/256-q60.avif",
+      "stablePath": "/icons/opencode/256-q60.avif",
+      "bytes": 754,
+      "sha256": "c9d6eb9553cfff7620cae0377168313755ad4bd16064f0a49b0773718192ef34"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/opencode/85147dce/512-q60.avif",
+      "stablePath": "/icons/opencode/512-q60.avif",
+      "bytes": 877,
+      "sha256": "386ebdb63ca67719f61e9412c3dae6908db3336ac028df5bb1465b8bb73be17b"
+    }
+  ]
+}

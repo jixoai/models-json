@@ -1,0 +1,50 @@
+{
+  "source": "Moonshot AI official pricing and Kimi K3.2 Flash guide",
+  "sourceUrl": "https://platform.kimi.ai/docs/pricing/chat",
+  "guideUrl": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+  "retrievedAt": "2026-12-23",
+  "pricingPageSha256": "c8314a8b4a12c6e34885ba92e33136703bd4121d8e8db8fa59ea23331e97ef57",
+  "pricingPageBytes": 254102,
+  "guideSha256": "ec27430e1b2f4d43be273f6038f51044197d14b6074f8fc50f43d570a264061c",
+  "guideBytes": 524878,
+  "currency": "USD",
+  "availabilityNote": "kimi-k3.2-flash isn't available on the Kimi API Platform yet.",
+  "models": [
+    {
+      "id": "kimi-k3.2-flash",
+      "displayName": "Kimi K3.2 Flash",
+      "family": "kimi-flash",
+      "status": "beta",
+      "releaseDate": "2026-12-22",
+      "lastUpdated": "2026-12-22",
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
+        "cacheWrite": 0.3,
+        "cacheWrite1h": 0.6
+      },
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 1048576,
+        "vision": true,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false
+      }
+    }
+  ]
+}

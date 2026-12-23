@@ -26,6 +26,9 @@ const RELEASE_FILES = [
   ["models.csv.columns.json", "dist/models.csv.columns.json"],
   ["models-catalog.schema.json", "schema/v1/models-catalog.schema.json"],
   ["patch.schema.json", "schema/v1/patch.schema.json"],
+  ["agents.json", "dist/agents.json"],
+  ["agents.lite.json", "dist/agents.lite.json"],
+  ["agents.schema.json", "schema/agents.schema.json"],
 ];
 
 /** Release asset sizes plus the catalog/dist last-changed timestamp. */

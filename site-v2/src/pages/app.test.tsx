@@ -965,6 +965,7 @@ describe("redesigned surfaces", () => {
     expect(screen.getAllByRole("link", { name: /models\.json/ }).length).toBeGreaterThan(0);
     expect(screen.getByText("search_models")).toBeInTheDocument();
     expect(document.querySelectorAll("#docs-marks .model-icon").length).toBeGreaterThan(0);
+    expect(document.querySelectorAll("#docs-agents .model-icon").length).toBeGreaterThan(0);
   });
 
   it("uses each model's avgCacheHitRatePct as its default cache hit rate", async () => {

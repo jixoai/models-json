@@ -333,7 +333,8 @@
         "moonshotai"
       ],
       "allowMissingCanonical": true,
-      "homepage": "https://www.moonshot.ai/"
+      "homepage": "https://www.moonshot.ai/",
+      "officialModels": "fixtures/creators/moonshot/moonshot-official-models-2026-12-23.json"
     },
     {
       "id": "nvidia",

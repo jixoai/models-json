@@ -487,6 +487,7 @@
             "enum": [
               "models.dev",
               "deepseek-pricing",
+              "moonshot-pricing",
               "openrouter"
             ]
           }
@@ -938,6 +939,7 @@
           "enum": [
             "models.dev",
             "deepseek-pricing",
+            "moonshot-pricing",
             "openrouter"
           ]
         },

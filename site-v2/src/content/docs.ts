@@ -555,9 +555,44 @@ export const DOCS_ARTIFACT_LINKS: DocsLink[] = [
     note: "RFC 4180 CSV view",
   },
   {
+    label: "models.lite.csv",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/models.lite.csv",
+    note: "Lite CSV view",
+  },
+  {
+    label: "models.csv.columns.json",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/models.csv.columns.json",
+    note: "CSV column contract",
+  },
+  {
     label: "models-catalog.schema.json",
     href: "https://github.com/jixoai/models-json/releases/latest/download/models-catalog.schema.json",
     note: "JSON Schema (draft 2020-12)",
+  },
+  {
+    label: "agents.json",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/agents.json",
+    note: "OpenSpec agent catalog with logo coverage",
+  },
+  {
+    label: "agents.lite.json",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/agents.lite.json",
+    note: "10-20 frontier agents",
+  },
+  {
+    label: "agents.schema.json",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/agents.schema.json",
+    note: "Agent catalog JSON Schema",
+  },
+  {
+    label: "patch.schema.json",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/patch.schema.json",
+    note: "Consumer patch schema",
+  },
+  {
+    label: "SHA256SUMS.txt",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/SHA256SUMS.txt",
+    note: "Checksums for every asset",
   },
   {
     label: "llms.txt",

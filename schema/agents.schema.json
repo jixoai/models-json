@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/agents.schema.json",
+  "title": "jixoai/models-json agent catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "asOf", "counts", "agents"],
+  "properties": {
+    "$schema": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "const": "1" },
+    "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "kind": { "enum": ["lite"] },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "max", "count", "source"],
+      "properties": {
+        "policy": { "type": "string", "minLength": 1 },
+        "max": { "type": "integer", "minimum": 10, "maximum": 20 },
+        "count": { "type": "integer", "minimum": 10, "maximum": 20 },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["openSpec", "frontierHarness"],
+      "properties": {
+        "openSpec": { "type": "object", "additionalProperties": true },
+        "frontierHarness": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "retires": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "withLogo", "missingLogo", "coverage"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "withLogo": { "type": "integer", "minimum": 0 },
+        "missingLogo": { "type": "integer", "minimum": 0 },
+        "coverage": { "type": "string", "pattern": "^\\d+/\\d+$" },
+        "frontierHarnessMatched": { "type": "integer", "minimum": 0 },
+        "missingLogoCoverage": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "logoCoverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["covered", "total", "ratio", "missing"],
+      "properties": {
+        "covered": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 },
+        "ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "changesSincePrevious": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["added", "removed"],
+      "properties": {
+        "added": { "type": "array", "items": { "type": "string" } },
+        "removed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/agent" }
+    }
+  },
+  "$defs": {
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "displayName", "skillsDir", "legacySkillsDirs", "detectionPaths",
+        "requiresIdeRestart", "skillsPath", "commandsPath", "logo", "frontierHarness", "sources"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "skillsDir": { "type": ["string", "null"] },
+        "legacySkillsDirs": { "type": "array", "items": { "type": "string" } },
+        "detectionPaths": { "type": "array", "items": { "type": "string" } },
+        "requiresIdeRestart": { "type": "boolean" },
+        "skillsPath": { "type": ["string", "null"] },
+        "commandsPath": { "type": ["string", "null"] },
+        "logo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["available", "source", "iconName", "iconKind", "iconLicense", "frontierHarnessId", "frontierLogoFile", "frontierLogoUrl"],
+          "properties": {
+            "available": { "type": "boolean" },
+            "source": { "enum": ["lobehub", "frontierharness", null] },
+            "iconName": { "type": ["string", "null"] },
+            "iconKind": { "type": ["string", "null"] },
+            "iconLicense": { "type": ["string", "null"] },
+            "frontierHarnessId": { "type": ["string", "null"] },
+            "frontierLogoFile": { "type": ["string", "null"] },
+            "frontierLogoUrl": { "type": ["string", "null"] }
+          }
+        },
+        "frontierHarness": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "version", "logo", "ecosystem", "metrics"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "version": { "type": ["string", "null"] },
+                "logo": { "type": ["string", "null"] },
+                "ecosystem": { "type": ["string", "null"] },
+                "metrics": { "type": ["object", "null"], "additionalProperties": true }
+              }
+            }
+          ]
+        },
+        "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } }
+      }
+    }
+  }
+}

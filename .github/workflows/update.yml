@@ -2,10 +2,11 @@ name: Update model catalog
 
 on:
   schedule:
-    # GitHub Actions scheduled runs can be delayed by hours; two UTC windows
-    # keep the daily snapshot/release from slipping a day when one is queued.
+    # Three UTC windows, eight hours apart, for lower-latency catalog updates.
+    # GitHub Actions scheduled runs can be delayed when the queue is busy.
     - cron: "17 4 * * *"
-    - cron: "17 16 * * *"
+    - cron: "17 12 * * *"
+    - cron: "17 20 * * *"
   workflow_dispatch:
     inputs:
       force_release:
@@ -40,6 +41,8 @@ jobs:
           node-version: 22
       - name: Validate committed artifacts (full, lite, CSV, sidecar)
         run: node scripts/validate.mjs
+      - name: Check committed agent catalogs
+        run: node scripts/build-agents.mjs --check
       - name: Validate the example consumer patch
         run: node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
       - name: Run unit tests
@@ -108,6 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -129,12 +133,24 @@ jobs:
           echo "Using explicit asOf: $AS_OF"
       - name: Refresh upstream fixtures
         run: node scripts/refresh-upstreams.mjs --as-of "${{ steps.asof.outputs.value }}"
+      - name: Refresh agent fixtures (OpenSpec + FrontierHarness)
+        run: node scripts/refresh-agents.mjs --as-of "${{ steps.asof.outputs.value }}"
+      - name: Detect OpenSpec supported-agent changes
+        id: agents
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHANGED="$(node -e 'const fs=require("fs"); const f=fs.readFileSync("fixtures/agents/openspec-tools-${{ steps.asof.outputs.value }}.json","utf8"); const j=JSON.parse(f); const c=j.changesSincePrevious||{added:[],removed:[]}; console.log(c.added.length+c.removed.length > 0 ? "true" : "false");')"
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
       - name: Rebuild creator-only catalog and schema-v1 projection
         run: |
           node scripts/build-creators.mjs
           node scripts/build-creator-dist.mjs
+          node scripts/build-agents.mjs
       - name: Verify deterministic creator rebuild (main/schedule only)
-        run: node scripts/build-creators.mjs --check
+        run: |
+          node scripts/build-creators.mjs --check
+          node scripts/build-agents.mjs --check
       - name: Validate rebuilt artifacts
         run: node scripts/validate.mjs
       - name: Validate the example consumer patch
@@ -148,7 +164,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -n "$(git status --porcelain -- dist/ fixtures/creators/ config/creators.json)" ]; then
+          if [ -n "$(git status --porcelain -- dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json)" ]; then
             CHANGED=true
           else
             CHANGED=false
@@ -162,7 +178,7 @@ jobs:
           set -euo pipefail
           git config user.name "jixoai-models-bot"
           git config user.email "jixoai-models-bot@users.noreply.github.com"
-          git add dist/ fixtures/creators/ config/creators.json
+          git add dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json
           git commit -m "chore(catalog): daily snapshot refresh (asOf ${{ steps.asof.outputs.value }}) 🤖jixoai/keel@quarry49⌨️"
           git push origin HEAD:main
       - name: Decide whether a release is needed
@@ -208,6 +224,8 @@ jobs:
           cp dist/models.json dist/models.lite.json dist/models.csv dist/models.lite.csv dist/models.csv.columns.json release/
           cp schema/v1/models-catalog.schema.json release/models-catalog.schema.json
           cp schema/v1/patch.schema.json release/patch.schema.json
+          cp dist/agents.json dist/agents.lite.json release/
+          cp schema/agents.schema.json release/agents.schema.json
           node scripts/checksums.mjs --out release/SHA256SUMS.txt \
             release/models.json \
             release/models.lite.json \
@@ -215,8 +233,21 @@ jobs:
             release/models.lite.csv \
             release/models.csv.columns.json \
             release/models-catalog.schema.json \
-            release/patch.schema.json
+            release/patch.schema.json \
+            release/agents.json \
+            release/agents.lite.json \
+            release/agents.schema.json
           ls -l release
+      - name: Open issue for OpenSpec agent list changes
+        if: steps.agents.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BODY="$(node -e 'const fs=require("fs"); const f=JSON.parse(fs.readFileSync("fixtures/agents/openspec-tools-${{ steps.asof.outputs.value }}.json","utf8")); const c=f.changesSincePrevious||{added:[],removed:[]}; console.log("OpenSpec supported tools changed (asOf ${{ steps.asof.outputs.value }}).\n\nAdded: " + (c.added.join(", ") || "none") + "\nRemoved: " + (c.removed.join(", ") || "none") + "\n\nUpdate agent logos/catalog if needed.");'"
+          gh issue create --title "OpenSpec supported agents changed (asOf ${{ steps.asof.outputs.value }})" --body "$BODY"
       - name: Generate release notes
         if: steps.release.outputs.should_release == 'true'
         shell: bash
@@ -227,6 +258,8 @@ jobs:
             --lite dist/models.lite.json \
             --tag "${{ steps.tag.outputs.tag }}" \
             --release-dir release \
+            --agents dist/agents.json \
+            --agents-lite dist/agents.lite.json \
             --out release-notes.md
           cat release-notes.md
       - name: Create GitHub release
@@ -246,6 +279,9 @@ jobs:
             release/models.csv.columns.json \
             release/models-catalog.schema.json \
             release/patch.schema.json \
+            release/agents.json \
+            release/agents.lite.json \
+            release/agents.schema.json \
             release/SHA256SUMS.txt \
             --target "$TARGET" \
             --title "models-json ${{ steps.tag.outputs.tag }}" \

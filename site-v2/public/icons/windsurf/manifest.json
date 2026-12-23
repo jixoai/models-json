@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "windsurf",
+  "displayName": "Windsurf",
+  "vendorIds": [
+    "windsurf"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "54ca9395",
+  "sourceSha256": "54ca939511b005a0fb6b872e0fd66407e676a56922eb1af48661411707b2a7b9",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/windsurf.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Windsurf is a trademark of Cognition AI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/windsurf/54ca9395/vector.svg",
+      "stablePath": "/icons/windsurf/vector.svg",
+      "bytes": 741,
+      "sha256": "54ca939511b005a0fb6b872e0fd66407e676a56922eb1af48661411707b2a7b9"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/windsurf/54ca9395/32.png",
+      "stablePath": "/icons/windsurf/32.png",
+      "bytes": 821,
+      "sha256": "53d833983a919e6afaa83bbe1d1bb27ecbdf205b3d17883cea39d5b472d0e16d"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/windsurf/54ca9395/48.png",
+      "stablePath": "/icons/windsurf/48.png",
+      "bytes": 1135,
+      "sha256": "344295a46277e38bfeffd952301e1ecb1e14faee3d9ce3fcd317268a452565c3"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/windsurf/54ca9395/64.png",
+      "stablePath": "/icons/windsurf/64.png",
+      "bytes": 1510,
+      "sha256": "d016e92e0c0164ab87d8bc3eea5bc78b16c17bd6394ca63afde62fe0626a3b83"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/windsurf/54ca9395/96.png",
+      "stablePath": "/icons/windsurf/96.png",
+      "bytes": 2277,
+      "sha256": "f123a07293b69ccbf0d4f10c825c031b9d33d61d161ca67c86ef17c484bb6e66"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/windsurf/54ca9395/128.png",
+      "stablePath": "/icons/windsurf/128.png",
+      "bytes": 3068,
+      "sha256": "a973a7858a3802ed09e8cd8a97d54377e18d0b840ef71937d09b061e2ebb4154"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/windsurf/54ca9395/192.png",
+      "stablePath": "/icons/windsurf/192.png",
+      "bytes": 4465,
+      "sha256": "c6743aecc4c2855165b2a565e5a911b80809624daa4e6eac94a1aaa92f3636e1"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/windsurf/54ca9395/256.png",
+      "stablePath": "/icons/windsurf/256.png",
+      "bytes": 6016,
+      "sha256": "6dc96c8f99f95fde7391761319c6f3f9539e43a9063be81e77a63503427890e6"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/windsurf/54ca9395/512.png",
+      "stablePath": "/icons/windsurf/512.png",
+      "bytes": 13213,
+      "sha256": "d620358ae6dd67b607c53f44c00dfeae7a480545da5b378183128adc65d3b14e"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/windsurf/54ca9395/32.webp",
+      "stablePath": "/icons/windsurf/32.webp",
+      "bytes": 400,
+      "sha256": "442b8116958fb137b00b9277d8376191fabb8e4022dc9be3ff3c270e6399af66"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/windsurf/54ca9395/48.webp",
+      "stablePath": "/icons/windsurf/48.webp",
+      "bytes": 534,
+      "sha256": "673b397cf8ed69e430ba5da72c846b67407653cece12a00e05e571ef1fdcb362"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/windsurf/54ca9395/64.webp",
+      "stablePath": "/icons/windsurf/64.webp",
+      "bytes": 708,
+      "sha256": "b03047da8752f84d86b74d750b97d0f8f84b9c3a382d4807bbdca1303c9c9282"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/windsurf/54ca9395/96.webp",
+      "stablePath": "/icons/windsurf/96.webp",
+      "bytes": 988,
+      "sha256": "c63d5da2428a967e80061e418d446f50f1d8c532259a4fe6d839314c4d2b2246"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/windsurf/54ca9395/128.webp",
+      "stablePath": "/icons/windsurf/128.webp",
+      "bytes": 1284,
+      "sha256": "91eb963a15e828deefaa312aaf3bc73624e5332140baf7759bf37fd5c6e02a41"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/windsurf/54ca9395/192.webp",
+      "stablePath": "/icons/windsurf/192.webp",
+      "bytes": 1752,
+      "sha256": "1762b121f9391576c2041c5556678fac76b615a72f5800693b84f00df56eaa7d"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/windsurf/54ca9395/256.webp",
+      "stablePath": "/icons/windsurf/256.webp",
+      "bytes": 2302,
+      "sha256": "078bfb426e3009bde9c384e1dbb53e1b876bc0d80796bc3cd7b4db1ba5784c5c"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/windsurf/54ca9395/512.webp",
+      "stablePath": "/icons/windsurf/512.webp",
+      "bytes": 4466,
+      "sha256": "5fea2a4e8309ed4e470c8db388b610b5b1bbf0e94741a7c804149ac976008fb1"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/windsurf/54ca9395/32.avif",
+      "stablePath": "/icons/windsurf/32.avif",
+      "bytes": 1339,
+      "sha256": "f427da7177a526b60344b96e41d887c91e01e069449605bd16b9e4088fe32963"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/windsurf/54ca9395/48.avif",
+      "stablePath": "/icons/windsurf/48.avif",
+      "bytes": 1691,
+      "sha256": "2dc4a0d23e995155e1ff12b0ff211e123baa9b93b0f05d8bf8f33adc79725d05"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/windsurf/54ca9395/64.avif",
+      "stablePath": "/icons/windsurf/64.avif",
+      "bytes": 2140,
+      "sha256": "040cb5bb3ebd66c90fb5a8569255f3781837d7767365d979e8ffd91271d89698"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/windsurf/54ca9395/96.avif",
+      "stablePath": "/icons/windsurf/96.avif",
+      "bytes": 2964,
+      "sha256": "a451745733b0a363a9ed100d722e2d04f23bda68c2fa9225ed7e04dd28a258e8"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/windsurf/54ca9395/128.avif",
+      "stablePath": "/icons/windsurf/128.avif",
+      "bytes": 3868,
+      "sha256": "ff20d1a7588bb92e987d95f3955005552d2ed838dac593bcad81eaf03ecf4bea"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/windsurf/54ca9395/192.avif",
+      "stablePath": "/icons/windsurf/192.avif",
+      "bytes": 5392,
+      "sha256": "cec41b0e9e2ce28fd35dafaf03ec2b2ab25112a6a5690ec2f8b16fece97ba3ea"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/windsurf/54ca9395/256.avif",
+      "stablePath": "/icons/windsurf/256.avif",
+      "bytes": 7140,
+      "sha256": "4fd3d5884dac34ff77e0d806b3e7a1cba230831e3628ec95e09d2a9aee354ac2"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/windsurf/54ca9395/512.avif",
+      "stablePath": "/icons/windsurf/512.avif",
+      "bytes": 13345,
+      "sha256": "8214055b59661712cf7610db1f0e206b7ef51694423857fc0b6365e9658dd03c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/windsurf/54ca9395/32-q60.avif",
+      "stablePath": "/icons/windsurf/32-q60.avif",
+      "bytes": 671,
+      "sha256": "34503534d5b5c8bc6c423d3cb9c730fa2d3bd0464d8c2ad902b9d0a3a637e8c4"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/windsurf/54ca9395/48-q60.avif",
+      "stablePath": "/icons/windsurf/48-q60.avif",
+      "bytes": 784,
+      "sha256": "263b14562cc9d278cc999d6da2217657d2cce4e56695a6d6220583e1f9531b34"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/windsurf/54ca9395/64-q60.avif",
+      "stablePath": "/icons/windsurf/64-q60.avif",
+      "bytes": 923,
+      "sha256": "1f619a848fc76b7cb208e1bc833eb1db2887562d437ef689cab6afabbd6ac545"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/windsurf/54ca9395/96-q60.avif",
+      "stablePath": "/icons/windsurf/96-q60.avif",
+      "bytes": 1152,
+      "sha256": "778bdc2e73c5a8a6580eb76af4aca4f34f59587383ba057288f57e4fe680f63c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/windsurf/54ca9395/128-q60.avif",
+      "stablePath": "/icons/windsurf/128-q60.avif",
+      "bytes": 1437,
+      "sha256": "86afb1bba70a734f9caf86d7a831fc3934dfee5d6713731dae7ef791963b5fb1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/windsurf/54ca9395/192-q60.avif",
+      "stablePath": "/icons/windsurf/192-q60.avif",
+      "bytes": 1846,
+      "sha256": "924ceab95fb120c92617251296cf5680726a0750a2d63ceedab2fb021f560bb0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/windsurf/54ca9395/256-q60.avif",
+      "stablePath": "/icons/windsurf/256-q60.avif",
+      "bytes": 2395,
+      "sha256": "fd5ae485273720f2099d53d109351b73b7e64803e67206dfb92903ac4f812f89"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/windsurf/54ca9395/512-q60.avif",
+      "stablePath": "/icons/windsurf/512-q60.avif",
+      "bytes": 3872,
+      "sha256": "0f858551950c29380d7a981449088131753b91d5334fcdcb92401eaff2d2d6bf"
+    }
+  ]
+}

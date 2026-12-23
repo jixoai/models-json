@@ -577,6 +577,13 @@ export async function buildSiteV2({
   const hosting = await writeHostingFiles(resolvedOut);
 
   const { data, meta } = await writeSiteData(resolvedOut, creatorCatalog);
+  for (const [name, source] of [["agents.json", path.join(ROOT, "dist", "agents.json")], ["agents.lite.json", path.join(ROOT, "dist", "agents.lite.json")]]) {
+    try {
+      await writeFile(path.join(resolvedOut, name), await readFile(source), "utf8");
+    } catch {
+      // The agents catalog is optional in a reduced checkout.
+    }
+  }
   await writeFile(path.join(resolvedOut, "llms.txt"), buildLlmsText(creatorCatalog), "utf8");
   await writeFile(path.join(resolvedOut, "llms-full.txt"), buildLlmsFullText(creatorCatalog), "utf8");
   const searchIndex = data.searchIndex;

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "amp",
+  "displayName": "Amp",
+  "vendorIds": [
+    "amp"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "8d39eb14",
+  "sourceSha256": "8d39eb14ab6ba4a471c2e8c37cc3db12527b1ee420e83ba1af31236ed86c6e06",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/amp-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Amp is a trademark of Sourcegraph; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/amp/8d39eb14/vector.svg",
+      "stablePath": "/icons/amp/vector.svg",
+      "bytes": 446,
+      "sha256": "8d39eb14ab6ba4a471c2e8c37cc3db12527b1ee420e83ba1af31236ed86c6e06"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/amp/8d39eb14/32.png",
+      "stablePath": "/icons/amp/32.png",
+      "bytes": 1364,
+      "sha256": "fb0266bea1d7b0100bd0ac834e7deddd0103785a1ed7a732c30ffc339dec8531"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/amp/8d39eb14/48.png",
+      "stablePath": "/icons/amp/48.png",
+      "bytes": 1848,
+      "sha256": "8bb7384c0eab6f7197cc276952ca058343ab25e5f507eaf07418168ce4085f53"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/amp/8d39eb14/64.png",
+      "stablePath": "/icons/amp/64.png",
+      "bytes": 2240,
+      "sha256": "e517362d4fefcfda24d0e0b0a2a6dec639b08fe82b7e54728fad9f675a323ca2"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/amp/8d39eb14/96.png",
+      "stablePath": "/icons/amp/96.png",
+      "bytes": 3205,
+      "sha256": "763abf59606e7c843017830d96ac15eb791717bacaf2a2045aadbad220d72541"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/amp/8d39eb14/128.png",
+      "stablePath": "/icons/amp/128.png",
+      "bytes": 4096,
+      "sha256": "d2201122fc801b1e37e9bf1df7a815b3736a0868a4f7b6d0b87773fb1468fa5e"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/amp/8d39eb14/192.png",
+      "stablePath": "/icons/amp/192.png",
+      "bytes": 5633,
+      "sha256": "4e9d5006ece8752db3ecf5aeb9544c32c1922047fcf25b69569845f3c631427e"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/amp/8d39eb14/256.png",
+      "stablePath": "/icons/amp/256.png",
+      "bytes": 7745,
+      "sha256": "cdffd2276e93101379cde893a4eaa3d7dbde403533fb6980f30203819448f04b"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/amp/8d39eb14/512.png",
+      "stablePath": "/icons/amp/512.png",
+      "bytes": 15895,
+      "sha256": "a8076a76196ff0a12515e40e11f2f144efc5d47b37d5b932cb929ce6884d58c5"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/amp/8d39eb14/32.webp",
+      "stablePath": "/icons/amp/32.webp",
+      "bytes": 688,
+      "sha256": "4aa7d5f97cb997e5b3b1eac8c5ab052df44e0ad609c6ab1a53e45a78590c677e"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/amp/8d39eb14/48.webp",
+      "stablePath": "/icons/amp/48.webp",
+      "bytes": 876,
+      "sha256": "5cc7720e813483fe60962f6fa1f32dd8256cef370e6e4965eafa71a0bc457987"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/amp/8d39eb14/64.webp",
+      "stablePath": "/icons/amp/64.webp",
+      "bytes": 1048,
+      "sha256": "b18e7c278b44b8eae07825cceda5440969071fcbf8c29cd9e779f5a3ce263bd1"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/amp/8d39eb14/96.webp",
+      "stablePath": "/icons/amp/96.webp",
+      "bytes": 1436,
+      "sha256": "42e1a5c148cebf6f73a826b33489fb765daa3c82b7a8f29117c89568953aefd5"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/amp/8d39eb14/128.webp",
+      "stablePath": "/icons/amp/128.webp",
+      "bytes": 1810,
+      "sha256": "c9ead085ba26cbbb070987f69140fa5e3009b6ae18161fd3c90e650f1b642843"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/amp/8d39eb14/192.webp",
+      "stablePath": "/icons/amp/192.webp",
+      "bytes": 2442,
+      "sha256": "ccfcff7db658d0efd79ebb426448120c6ffc32dde090654e689b15883d316eeb"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/amp/8d39eb14/256.webp",
+      "stablePath": "/icons/amp/256.webp",
+      "bytes": 3226,
+      "sha256": "48a43a09181a17e71a745ed2220cd45d713bd206420e9718935f3625301caeae"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/amp/8d39eb14/512.webp",
+      "stablePath": "/icons/amp/512.webp",
+      "bytes": 6122,
+      "sha256": "faa6958038c4dd98df42552bb335ff4646541773f6676bdfdfcb77fa97ab5dd0"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/amp/8d39eb14/32.avif",
+      "stablePath": "/icons/amp/32.avif",
+      "bytes": 2297,
+      "sha256": "b826397ce54cc9821a19559acdd04c05302f345b42ed71b056c05c22d5564bca"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/amp/8d39eb14/48.avif",
+      "stablePath": "/icons/amp/48.avif",
+      "bytes": 2940,
+      "sha256": "dc5337630ea1b80ee0dcc2a257787323a468b09a99d6433225f09f6a3badd039"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/amp/8d39eb14/64.avif",
+      "stablePath": "/icons/amp/64.avif",
+      "bytes": 3743,
+      "sha256": "7f2502d51802d71cddb0c79ce61f72a64d49ebe84153777ad15d7b93b0da4726"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/amp/8d39eb14/96.avif",
+      "stablePath": "/icons/amp/96.avif",
+      "bytes": 5322,
+      "sha256": "024bf849232f1a88e37fc913b5b75aa24e88e590de9521589435d88747dc0984"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/amp/8d39eb14/128.avif",
+      "stablePath": "/icons/amp/128.avif",
+      "bytes": 6729,
+      "sha256": "fd634bba640451a485ce41a4556717ac90f28613c088c57233ead22cd08d36fc"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/amp/8d39eb14/192.avif",
+      "stablePath": "/icons/amp/192.avif",
+      "bytes": 9858,
+      "sha256": "bceacce439cbd8e96f5d39aa739b0eead10d79e1ae39158d855f5e33dd3d5f51"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/amp/8d39eb14/256.avif",
+      "stablePath": "/icons/amp/256.avif",
+      "bytes": 12856,
+      "sha256": "503082504520ad3ace9a3c397256c860c06212c526f28e34af411f71a96c0d85"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/amp/8d39eb14/512.avif",
+      "stablePath": "/icons/amp/512.avif",
+      "bytes": 24238,
+      "sha256": "4c76a8efa8ff57d3bc9832eead20610d0bb67678dca176863957a0e6b962d2e2"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/amp/8d39eb14/32-q60.avif",
+      "stablePath": "/icons/amp/32-q60.avif",
+      "bytes": 885,
+      "sha256": "33046d0eeed4508ebed098596de38ff1163f680ad1a165f44ecdb31004a3f255"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/amp/8d39eb14/48-q60.avif",
+      "stablePath": "/icons/amp/48-q60.avif",
+      "bytes": 1109,
+      "sha256": "be263ad39c64a432e2b51527bb7acf5b0c67d2a8e6aa0f07ccf573472f78cec9"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/amp/8d39eb14/64-q60.avif",
+      "stablePath": "/icons/amp/64-q60.avif",
+      "bytes": 1327,
+      "sha256": "ad38ee6709b9a31180f58c0eac4d05e6dd35d92194298d668a6b90daac96b8ab"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/amp/8d39eb14/96-q60.avif",
+      "stablePath": "/icons/amp/96-q60.avif",
+      "bytes": 1728,
+      "sha256": "232217b8d7698822a74a164a6602d3fb84fbd9c0c149266e5aa2beb121ceec77"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/amp/8d39eb14/128-q60.avif",
+      "stablePath": "/icons/amp/128-q60.avif",
+      "bytes": 2179,
+      "sha256": "e727ff147ca03d57534d0970179c8634e6cd739563007870ef5d80349517e773"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/amp/8d39eb14/192-q60.avif",
+      "stablePath": "/icons/amp/192-q60.avif",
+      "bytes": 3099,
+      "sha256": "fe429880cedbab66ddd2c632125056016fbf4c8fa776051b8eb1a9457631ada5"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/amp/8d39eb14/256-q60.avif",
+      "stablePath": "/icons/amp/256-q60.avif",
+      "bytes": 4174,
+      "sha256": "9aa3364b23901000ba896de3bbd989881569ffcb38bafc5c7b182989650116a0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/amp/8d39eb14/512-q60.avif",
+      "stablePath": "/icons/amp/512-q60.avif",
+      "bytes": 7320,
+      "sha256": "fd0ea84bc082c3c7bb011c94df778f541947eb3bdc87e4d9c9d8d42ff4993a41"
+    }
+  ]
+}
