@@ -117,7 +117,7 @@ export function SearchTrigger({
       onClick={() => openSearch(ref.current)}
       className={cn(
         "cursor-pointer bg-card/45 shadow-[inset_0_1px_0_var(--glass-rim),0_1px_2px_var(--glass-contact)]",
-        hero ? "h-12 w-full max-w-xl rounded-2xl" : "w-11 sm:w-60",
+        hero ? "h-12 w-full rounded-2xl" : "w-11 sm:w-60",
         className,
       )}
     >

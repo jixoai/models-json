@@ -8,13 +8,13 @@ import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { loadMeta, loadModel } from "@/data/catalog";
 import { useInitialSiteData } from "@/data/site-data-context";
 import { normalizeModelConfig, resolveTierLines } from "@/pricing/pricing";
 import { useI18n } from "@/i18n";
-import { currencyLabel, formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
+import { formatCurrency, formatDate, formatTimeTierWindow, formatTokens } from "@/lib/format";
 import { calculatorPath, parseRoute } from "@/lib/routes";
 import { useAsyncData } from "@/lib/use-async-data";
 import { usePageMeta } from "@/lib/use-page-meta";
@@ -109,9 +109,9 @@ export function ModelPage() {
                 className="shrink-0"
               />
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">{model.kind}</Badge>
-                  {model.family ? <Badge variant="secondary">{model.family}</Badge> : null}
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span>{model.kind}</span>
+                  {model.family ? <span>{model.family}</span> : null}
                   {!priced ? <Badge variant="destructive">{t("model.unpriced")}</Badge> : null}
                 </div>
                 <h1 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl md:text-3xl">{model.displayName}</h1>
@@ -129,7 +129,7 @@ export function ModelPage() {
             </div>
           </div>
         </CardHeader>
-        <CardContent className="space-y-5 border-t border-border/60 pt-4">
+        <CardContent className="space-y-5 pt-1">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Fact
               label={t("model.contextWindow")}
@@ -142,32 +142,24 @@ export function ModelPage() {
             <Fact label={t("model.released")} value={formatDate(caps.releaseDate)} />
             <Fact label={t("model.knowledgeCutoff")} value={formatDate(caps.knowledgeCutoff)} />
           </div>
-          <div className="space-y-3 rounded-xl border border-border/60 bg-background/35 p-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h2 className="text-sm font-medium">{t("model.capabilities")}</h2>
-              <p className="text-xs text-muted-foreground">{t("model.capabilitiesDesc")}</p>
-            </div>
+          <div className="space-y-3 pt-1">
+            <h2 className="text-sm font-medium">{t("model.capabilities")}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <Fact label={t("model.inputModalities")} value={(caps.modalities?.input || []).join(", ") || "—"} />
               <Fact label={t("model.outputModalities")} value={(caps.modalities?.output || []).join(", ") || "—"} />
             </div>
-            <div className="flex flex-wrap gap-2">
-              {caps.reasoning ? <Badge variant="secondary">{t("model.reasoning")}</Badge> : null}
-              {caps.toolCall ? <Badge variant="secondary">{t("model.toolCall")}</Badge> : null}
-              {caps.structuredOutput ? <Badge variant="secondary">{t("model.structuredOutput")}</Badge> : null}
-              {caps.attachment ? <Badge variant="secondary">{t("model.attachment")}</Badge> : null}
-              {caps.temperature ? <Badge variant="secondary">{t("model.temperature")}</Badge> : null}
-              {caps.openWeights ? <Badge variant="secondary">{t("model.openWeights")}</Badge> : null}
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              {caps.reasoning ? <span>{t("model.reasoning")}</span> : null}
+              {caps.toolCall ? <span>{t("model.toolCall")}</span> : null}
+              {caps.structuredOutput ? <span>{t("model.structuredOutput")}</span> : null}
+              {caps.attachment ? <span>{t("model.attachment")}</span> : null}
+              {caps.temperature ? <span>{t("model.temperature")}</span> : null}
+              {caps.openWeights ? <span>{t("model.openWeights")}</span> : null}
             </div>
             {model.subcategories?.length ? (
-              <div>
-                <p className="text-xs text-muted-foreground">{t("model.subcategories")}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {model.subcategories.map((subcategory) => (
-                    <Badge key={subcategory} variant="outline">{subcategory}</Badge>
-                  ))}
-                </div>
-              </div>
+              <p className="text-xs text-muted-foreground">
+                {t("model.subcategories")}: {model.subcategories.join(", ")}
+              </p>
             ) : null}
           </div>
         </CardContent>
@@ -178,7 +170,6 @@ export function ModelPage() {
       <Card>
         <CardHeader>
           <CardTitle>{t("model.pricing")}</CardTitle>
-          <CardDescription>{t("model.pricingDesc", { currency: currencyLabel(currency) })}</CardDescription>
         </CardHeader>
         <CardContent className="min-w-0 space-y-5">
           {!priced ? (
@@ -246,7 +237,7 @@ export function ModelPage() {
                           : tier.id === "peak"
                             ? t("model.peak")
                             : tier.id}
-                        {tier.multiplier && tier.multiplier !== 1 ? " · ×" + tier.multiplier : ""}
+                        {tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : ""}
                         {tier.default ? " " + t("model.defaultSuffix") : ""}
                       </TableCell>
                       <TableCell className="price-figure text-end">{formatCurrency(tier.prices.input ?? null, currency)}</TableCell>
@@ -261,8 +252,7 @@ export function ModelPage() {
                 {timeTiers.map((tier) => (
                   <li key={tier.id}>
                     {tier.id === "off-peak" ? t("model.offPeak") : tier.id === "peak" ? t("model.peak") : tier.id}
-                    {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier : "") +
-                      " · " +
+                    {(tier.multiplier && tier.multiplier !== 1 ? " ×" + tier.multiplier + " " : "") +
                       t("model.window") +
                       ": " +
                       formatTimeTierWindow(tier.window)}
@@ -316,7 +306,6 @@ export function ModelPage() {
       <Card>
         <CardHeader>
           <CardTitle>{t("model.provenance")}</CardTitle>
-          <CardDescription>{t("model.provenanceDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           {(model.sources || []).length === 0 ? <p className="text-muted-foreground">{t("model.noSources")}</p> : null}
@@ -343,7 +332,7 @@ export function ModelPage() {
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border/60 bg-background/40 px-3 py-2">
+    <div className="px-0.5 py-1">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-0.5 text-sm font-medium">{value}</p>
     </div>

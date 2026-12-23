@@ -313,16 +313,20 @@ export function CostCurve({
             />
           );
         })}
-        {currentMarkers.map((marker, index) => (
-          <circle
-            key={"current-" + (marker.entry.id ?? marker.entry.model.key) + "-" + index}
-            className="cost-point"
-            cx={x(currentContextK)}
-            cy={y(marker.cost)}
-            r={marker.entry.active ? 5 : 3.5}
-            style={{ fill: marker.entry.color, opacity: marker.entry.dashed ? 0.72 : 1 }}
-          />
-        ))}
+        {currentMarkers.map((marker, index) => {
+          const size = marker.entry.active ? 9 : 7;
+          return (
+            <rect
+              key={"current-" + (marker.entry.id ?? marker.entry.model.key) + "-" + index}
+              className="cost-point"
+              x={x(currentContextK) - size / 2}
+              y={y(marker.cost) - size / 2}
+              width={size}
+              height={size}
+              style={{ fill: marker.entry.color, opacity: marker.entry.dashed ? 0.72 : 1 }}
+            />
+          );
+        })}
         {hoverContextK !== null ? (
           <g aria-hidden="true">
             <line
@@ -334,13 +338,15 @@ export function CostCurve({
             />
             {hoverRows.map(({ entry, cost }, index) => {
               if (cost === null) return null;
+              const size = entry.active ? 9 : 7;
               return (
-                <circle
+                <rect
                   key={"hover-" + (entry.id ?? entry.model.key) + "-" + index}
                   className="hover-point"
-                  cx={x(hoverContextK)}
-                  cy={y(cost)}
-                  r={entry.active ? 4.5 : 3.5}
+                  x={x(hoverContextK) - size / 2}
+                  y={y(cost) - size / 2}
+                  width={size}
+                  height={size}
                   style={{ fill: entry.color, opacity: entry.dashed ? 0.72 : 1 }}
                 />
               );
@@ -350,7 +356,7 @@ export function CostCurve({
                 const row = hoverRows[0];
                 if (!row || row.cost === null) return null;
                 const label =
-                  formatTokens(hoverContextK * 1000) + " · " + formatCurrency(row.cost, currency);
+                  formatTokens(hoverContextK * 1000) + ", " + formatCurrency(row.cost, currency);
                 const boxW = Math.min(width - 8, Math.max(96, label.length * 6.1 + 14));
                 const boxX = Math.max(4, Math.min(width - boxW - 4, x(hoverContextK) - boxW / 2));
                 const boxY = Math.max(4, y(row.cost) - 32);
@@ -409,14 +415,14 @@ export function CostCurve({
                       const rowY = boxY + 24 + index * 14;
                       return (
                         <g key={(row.entry.id ?? row.entry.model.key) + "-" + index}>
-                          <circle cx={boxX + 12} cy={rowY - 3} r={2.8} style={{ fill: row.entry.color }} />
+                          <rect x={boxX + 9} y={rowY - 6} width={6} height={6} style={{ fill: row.entry.color }} />
                           <text
                             x={boxX + 19}
                             y={rowY}
                             style={{ fill: "var(--foreground)", fontSize: 9.5 }}
                           >
                             {truncateLabel(
-                              row.entry.label + (row.entry.tierLabel ? " · " + row.entry.tierLabel : ""),
+                              row.entry.label + (row.entry.tierLabel ? ", " + row.entry.tierLabel : ""),
                               24,
                             )}
                           </text>

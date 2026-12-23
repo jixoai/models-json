@@ -11,7 +11,6 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEven
 import { useSearchParams } from "react-router";
 import { ErrorPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -729,9 +728,7 @@ export function IconsPage() {
                       <span className="block truncate font-mono text-xs">{icon.iconName}</span>
                       <span className="block truncate text-[0.65rem] text-muted-foreground">{icon.displayName}</span>
                     </span>
-                    <Badge variant="outline" className="shrink-0 text-[0.6rem] uppercase">
-                      {icon.ink}
-                    </Badge>
+                    <span className="shrink-0 text-[0.65rem] text-muted-foreground">{icon.ink}</span>
                   </button>
                 </li>
               );
@@ -757,13 +754,7 @@ export function IconsPage() {
           <PanelLeftIcon aria-hidden="true" />
         </Button>
         <div className="min-w-0 flex-1">
-          <p className="section-label">{t("icons.label")}</p>
-          <div className="mt-0.5 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <h1 className="text-lg font-semibold tracking-tight sm:text-xl md:text-2xl">{t("icons.title")}</h1>
-            <span className="text-[0.7rem] text-muted-foreground">
-              {t("icons.count", { shown: filteredIcons.length, total: manifest.icons.length })}
-            </span>
-          </div>
+          <h1 className="min-w-0 truncate text-lg font-semibold tracking-tight sm:text-xl md:text-2xl">{t("icons.title")}</h1>
         </div>
         <div
           role="tablist"
@@ -873,17 +864,15 @@ export function IconsPage() {
           ) : detail ? (
             viewMode === "matrix" ? (
               <ScrollArea className="min-h-0 flex-1" contentClassName="p-4">
-                <div className="mx-auto max-w-[1200px]">
-                  <Card className="border-border/60 bg-card/55 shadow-none">
+                <div className="mx-auto max-w-[1500px]">
+                  <Card className="shadow-none">
                     <CardHeader className="pb-3">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
                           <CardTitle className="text-base">{t("icons.matrixTitle")}</CardTitle>
                           <CardDescription className="mt-1 text-xs">{t("icons.matrixDesc")}</CardDescription>
                         </div>
-                        <Badge variant="outline" className="font-mono text-[0.65rem] font-normal">
-                          {detail.iconName}
-                        </Badge>
+                        <span className="font-mono text-xs text-muted-foreground">{detail.iconName}</span>
                       </div>
                     </CardHeader>
                     <CardContent className="min-w-0 space-y-4">
@@ -904,7 +893,7 @@ export function IconsPage() {
                           {t("icons.selected", { count: selectedVariants.length, bytes: totalBytes })}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-border/70 bg-background/30 p-1">
+                      <div className="p-1">
                         <Table className="icon-matrix-table">
                           <TableCaption>
                             {t("icons.matrixCaption", { name: detail.displayName })}
@@ -977,7 +966,7 @@ export function IconsPage() {
                                           }}
                                           onClick={rangeClick}
                                         >
-                                          {pressed ? "✓" : format === "svg" ? "SVG" : "·"}
+                                          {pressed ? "✓" : format === "svg" ? "SVG" : ""}
                                         </button>
                                       </TableCell>
                                     );
@@ -997,9 +986,6 @@ export function IconsPage() {
                           <DownloadIcon aria-hidden="true" />
                           {t("icons.downloadZip", { files: selectedVariants.length })}
                         </Button>
-                        <p className="max-w-2xl text-[0.7rem] leading-relaxed text-muted-foreground">
-                          {t("icons.zipNote")}
-                        </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 border-t border-border/50 pt-3 text-[0.7rem] text-muted-foreground">
                         <CheckIcon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -1018,7 +1004,7 @@ export function IconsPage() {
                 <div className="mx-auto grid max-w-[1500px] gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
                   <section className="min-w-0 space-y-3" aria-label={detail.displayName}>
                     <div className="flex flex-wrap items-center gap-3">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-card/60">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted/30">
                         {detail.ink === "mono" ? (
                           <span
                             className="model-icon-mask size-5"
@@ -1035,13 +1021,15 @@ export function IconsPage() {
                       <div className="min-w-0 flex-1">
                         <h2 className="truncate text-base font-semibold tracking-tight">{detail.displayName}</h2>
                         <p className="mt-0.5 truncate font-mono text-[0.7rem] text-muted-foreground">
-                          {detail.iconName} · {detail.viewBox} · {detail.ink}
+                          <span>{detail.iconName}</span>
+                          <span className="px-1" aria-hidden="true">/</span>
+                          <span>{detail.viewBox}</span>
+                          <span className="px-1" aria-hidden="true">/</span>
+                          <span>{detail.ink}</span>
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                        <Badge variant="outline" className="text-[0.6rem] uppercase tracking-wide">
-                          {detail.kind}
-                        </Badge>
+                        <span className="text-xs text-muted-foreground">{detail.kind}</span>
                         {detail.ink === "mono" ? (
                           <Button
                             type="button"
@@ -1056,9 +1044,9 @@ export function IconsPage() {
                       </div>
                     </div>
 
-                    <div className="rounded-3xl border border-border/60 bg-card/45 p-4 sm:p-6">
+                    <div className="p-0 sm:p-2">
                       <div className="flex flex-col items-center gap-5">
-                        <div className="relative flex aspect-square w-full max-w-[23rem] items-center justify-center overflow-hidden rounded-2xl border border-border/70 checkerboard">
+                        <div className="relative flex aspect-square w-full max-w-[23rem] items-center justify-center overflow-hidden rounded-2xl checkerboard">
                           <IconArtwork
                             detail={detail}
                             previewSource={previewSource}
@@ -1090,7 +1078,7 @@ export function IconsPage() {
                             return (
                               <span key={size} className="flex items-center gap-1.5">
                                 <span
-                                  className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 checkerboard"
+                                  className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-md checkerboard"
                                   style={{ width: size, height: size }}
                                 >
                                   <IconArtwork
@@ -1113,9 +1101,6 @@ export function IconsPage() {
                       </div>
 
                       <div className="mt-5 space-y-3 border-t border-border/50 pt-4">
-                        <p className="text-[0.7rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                          {t("icons.quickDownloads")}
-                        </p>
                         <div className="flex flex-wrap items-center gap-2">
                           {svgVariant ? (
                             <a
@@ -1154,7 +1139,7 @@ export function IconsPage() {
                               aria-label={t("icons.svgSourceAria")}
                               value={copyFallback}
                               rows={4}
-                              className="w-full rounded-lg border border-border bg-muted/30 p-2 font-mono text-xs"
+                              className="w-full rounded-lg bg-muted/30 p-2 font-mono text-xs"
                               onFocus={(event) => event.currentTarget.select()}
                             />
                           </div>
@@ -1164,7 +1149,7 @@ export function IconsPage() {
                   </section>
 
                   <aside className="min-w-0 space-y-3 xl:sticky xl:top-0">
-                    <Card className="border-border/60 bg-card/65 shadow-none">
+                    <Card className="shadow-none">
                       <CardHeader className="pb-3">
                         <CardTitle className="text-sm">{t("icons.customTitle")}</CardTitle>
                         <CardDescription className="text-xs leading-relaxed">{t("icons.customDesc")}</CardDescription>
@@ -1248,7 +1233,7 @@ export function IconsPage() {
                             <Button
                               type="button"
                               size="sm"
-                              variant={customBackground === "transparent" ? "default" : "outline"}
+                              variant={customBackground === "transparent" ? "secondary" : "outline"}
                               aria-pressed={customBackground === "transparent"}
                               className="justify-start"
                               onClick={() => chooseBackground("transparent")}
@@ -1262,7 +1247,7 @@ export function IconsPage() {
                             <Button
                               type="button"
                               size="sm"
-                              variant={customBackground === "white" ? "default" : "outline"}
+                              variant={customBackground === "white" ? "secondary" : "outline"}
                               aria-pressed={customBackground === "white"}
                               className="justify-start"
                               onClick={() => chooseBackground("white")}
@@ -1276,7 +1261,7 @@ export function IconsPage() {
                             <Button
                               type="button"
                               size="sm"
-                              variant={customBackground === "dark" ? "default" : "outline"}
+                              variant={customBackground === "dark" ? "secondary" : "outline"}
                               aria-pressed={customBackground === "dark"}
                               className="justify-start"
                               onClick={() => chooseBackground("dark")}
@@ -1291,7 +1276,7 @@ export function IconsPage() {
                               className={
                                 "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors " +
                                 (customBackground === "custom"
-                                  ? "border-primary bg-primary text-primary-foreground"
+                                  ? "border-primary bg-secondary text-secondary-foreground"
                                   : "border-border bg-background hover:bg-muted")
                               }
                               onClick={() => chooseBackground("custom")}
@@ -1316,7 +1301,7 @@ export function IconsPage() {
                             <Button
                               type="button"
                               size="sm"
-                              variant={customShape === "square" ? "default" : "outline"}
+                              variant={customShape === "square" ? "secondary" : "outline"}
                               aria-pressed={customShape === "square"}
                               className="justify-start"
                               onClick={() => setCustomShape("square")}
@@ -1329,7 +1314,7 @@ export function IconsPage() {
                             <Button
                               type="button"
                               size="sm"
-                              variant={customShape === "superellipse" ? "default" : "outline"}
+                              variant={customShape === "superellipse" ? "secondary" : "outline"}
                               aria-pressed={customShape === "superellipse"}
                               className="justify-start"
                               onClick={() => setCustomShape("superellipse")}
@@ -1433,10 +1418,10 @@ export function IconsPage() {
                       </CardContent>
                     </Card>
 
-                    <div className="space-y-2.5 rounded-2xl border border-border/50 bg-card/30 p-4 text-xs">
+                    <div className="space-y-2.5 p-1 text-xs">
                       <p className="leading-relaxed text-muted-foreground">{detail.attribution.trademark}</p>
-                      <p className="text-[0.7rem] leading-relaxed text-muted-foreground">
-                        {detail.attribution.license} · {detail.attribution.copyright}
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        {detail.attribution.license}, {detail.attribution.copyright}
                       </p>
                       <p className="break-all text-[0.7rem] text-muted-foreground">
                         {t("icons.sourceLabel")}{" "}
@@ -1458,15 +1443,13 @@ export function IconsPage() {
                         </summary>
                         <div className="mt-2 space-y-1.5 leading-relaxed">
                           <p>{manifest.trademarkNotice}</p>
-                          <p>
+                          <p className="flex flex-wrap gap-x-3 gap-y-1">
                             <a className="underline" href={manifest.license}>
                               {manifest.license}
-                            </a>{" "}
-                            ·{" "}
+                            </a>
                             <a className="underline" href={manifest.notice}>
                               {manifest.notice}
-                            </a>{" "}
-                            · {t("icons.sourceLabel")}{" "}
+                            </a>
                             <a
                               className="underline"
                               href={manifest.sourceUrl}
@@ -1474,7 +1457,7 @@ export function IconsPage() {
                               target="_blank"
                             >
                               {t("icons.source")}
-                              <ExternalLinkIcon className="inline size-3" aria-hidden="true" />
+                              <ExternalLinkIcon className="ml-1 inline size-3" aria-hidden="true" />
                             </a>
                           </p>
                         </div>

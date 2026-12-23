@@ -837,7 +837,7 @@ export function normalizeModelConfig(raw, options = {}) {
     sourceLabel: String(
       raw.sourceLabel
       ?? options.sourceLabel
-      ?? (raw.provider ? 'Catalog · ' + raw.provider : 'Custom'),
+      ?? (raw.provider ? 'Catalog: ' + raw.provider : 'Custom'),
     ),
   };
 

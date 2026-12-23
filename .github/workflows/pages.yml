@@ -65,6 +65,8 @@ jobs:
         run: node scripts/build-icons.mjs --check
       - name: Check i18n catalogs and key usage
         run: node scripts/i18n-check.mjs
+      - name: Check the UI Design Grail rules
+        run: node scripts/ui-grail-check.mjs
       - name: Build site-v2 (typecheck and Vite)
         run: pnpm --prefix site-v2 build
       - name: Assemble and validate site-v2 artifact

@@ -19,6 +19,7 @@ node scripts/build-agents.mjs                   # agents.json / agents.lite.json
 node scripts/validate.mjs && node --test scripts/test.mjs
 pnpm --prefix site-v2 install --frozen-lockfile
 pnpm --prefix site-v2 build && node scripts/build-site-v2.mjs --skip-build
+node scripts/ui-grail-check.mjs                  # UI Design Grail static guard
 node scripts/verify-site-v2-artifact.mjs --dir _site-v2
 ```
 
@@ -57,4 +58,4 @@ PRs run read-only checks only (`verify` and `site-v2` jobs); they never commit o
 - Agent logos cover creator marks plus OpenSpec's supported agents (LobeHub MIT marks and FrontierHarness harness logos). `dist/agents.json` lists every OpenSpec tool with logo coverage; `dist/agents.lite.json` selects 10–20 frontier agents. Release notes show coverage like **28/48**, and the update workflow opens an issue when OpenSpec's list changes.
 - When `document.modelContext` is available, the site registers read-only WebMCP tools (`search_models`, `get_model_detail`, `compare_model_cost`, `get_catalog_info`).
 
-Deeper design notes and slice history remain in `docs/` (`docs/SITE-V2.md`, `docs/ICONS-V2.md`).
+Deeper design notes and slice history remain in `docs/` (`docs/SITE-V2.md`, `docs/ICONS-V2.md`, `docs/UI-DESIGN-GRAIL.md`).

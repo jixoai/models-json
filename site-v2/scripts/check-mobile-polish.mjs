@@ -480,6 +480,128 @@ async function measureComparisonRow(page, width, pushCheck) {
   return data;
 }
 
+
+const GRAIL_ROUTES = [
+  { key: "home", path: "/" },
+  { key: "browse", path: "/models/" },
+  { key: "model", path: "/models/deepseek/deepseek-flash/" },
+  { key: "calculator", path: "/calculator/?model=deepseek%2Fdeepseek-flash" },
+  { key: "icons", path: "/icons/?icon=deepseek" },
+  { key: "docs", path: "/docs/" },
+];
+
+async function measureGrailDom(page, width, pushCheck) {
+  const results = [];
+  for (const route of GRAIL_ROUTES) {
+    await page.goto(BASE_URL + route.path, { waitUntil: "networkidle" });
+    await page.waitForSelector("h1", { timeout: 30000 });
+    await page.evaluate(() => document.fonts?.ready);
+    await page.waitForTimeout(150);
+    const snapshot = await page.evaluate(() => {
+      const visible = (el) => {
+        const rect = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none";
+      };
+      const dialogs = [...document.querySelectorAll('[role="dialog"], [data-slot="dialog-content"]')].filter(visible);
+      const nestedDialogs = dialogs.filter((dialog) =>
+        Boolean(dialog.querySelector('[role="dialog"], [data-slot="dialog-content"]')),
+      ).length;
+      const cards = [...document.querySelectorAll('[data-slot="card"]')].filter(visible);
+      const nestedCards = cards.filter((card) =>
+        Boolean(card.querySelector('[data-slot="card"], .glass-panel')),
+      ).length;
+      const primaryButtons = [...document.querySelectorAll("button, a")].filter((node) => {
+        if (!visible(node)) return false;
+        const cls = node.className && typeof node.className === "string" ? node.className : "";
+        const style = getComputedStyle(node);
+        const bg = style.backgroundColor;
+        return (
+          /(^|\s)bg-primary(\s|$)/.test(cls) &&
+          bg !== "rgba(0, 0, 0, 0)" &&
+          bg !== "transparent" &&
+          !node.disabled
+        );
+      }).length;
+      const uppercase = [...document.querySelectorAll("body *")].filter((node) => {
+        if (!visible(node)) return false;
+        if ([...node.children].some((child) => (child.textContent || "").trim())) return false;
+        const text = (node.textContent || "").trim();
+        return Boolean(text) && getComputedStyle(node).textTransform === "uppercase";
+      }).length;
+      const charts = [...document.querySelectorAll("svg.cost-chart")].map((chart) => ({
+        circles: chart.querySelectorAll("circle").length,
+        squares: chart.querySelectorAll("rect").length,
+      }));
+      const h1 = document.querySelector("h1");
+      const h1Rect = h1 ? h1.getBoundingClientRect() : null;
+      const inputWithoutLabel = [...document.querySelectorAll("input:not([type=hidden]), select, textarea")].filter((input) => {
+        if (!visible(input)) return false;
+        if (input.getAttribute("aria-hidden") === "true") return false;
+        if (input.getAttribute("aria-label") || input.getAttribute("aria-labelledby")) return false;
+        if (input.id && document.querySelector('label[for="' + CSS.escape(input.id) + '"]')) return false;
+        return !input.closest("label");
+      }).length;
+      return {
+        nestedDialogs,
+        dialogCount: dialogs.length,
+        nestedCards,
+        primaryButtons,
+        uppercase,
+        hasMiddleDot: (document.body.innerText || "").includes("\u00b7"),
+        charts,
+        h1InFirstScreen: Boolean(h1Rect && h1Rect.top < window.innerHeight && h1Rect.bottom > 0),
+        inputWithoutLabel,
+        pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    const label = "UI grail " + route.key;
+    pushCheck(label + " has at most one solid primary button", snapshot.primaryButtons <= 1);
+    pushCheck(label + " has no nested dialogs", snapshot.nestedDialogs === 0);
+    pushCheck(label + " has no nested cards/panels", snapshot.nestedCards === 0);
+    pushCheck(label + " has no uppercase labels", snapshot.uppercase === 0);
+    pushCheck(label + " has no middle-dot separators", !snapshot.hasMiddleDot);
+    pushCheck(
+      label + " chart markers are square",
+      snapshot.charts.every((chart) => chart.circles === 0 && chart.squares > 0),
+    );
+    pushCheck(label + " h1 is visible in the first screen", snapshot.h1InFirstScreen);
+    pushCheck(label + " inputs have a label or aria-label", snapshot.inputWithoutLabel === 0);
+    pushCheck(label + " has no horizontal overflow", snapshot.pageOverflow <= 0);
+    results.push({ key: route.key, path: route.path, ...snapshot });
+  }
+  return results;
+}
+
+async function measureBrowseShowMore(page, width, pushCheck) {
+  await page.goto(BASE_URL + "/models/", { waitUntil: "networkidle" });
+  await page.waitForSelector("h1", { timeout: 30000 });
+  const button = page.locator('button[aria-expanded]').filter({ hasText: /Show more/i }).first();
+  if ((await button.count()) === 0) {
+    pushCheck("browse long groups offer Show more", false);
+    return { missing: true };
+  }
+  const before = await page.locator("a[href^='/models/'] [data-slot='card']").count();
+  const sectionId = await button.evaluate((node) => node.closest("section")?.id || "");
+  const section = page.locator('section[id="' + sectionId + '"]');
+  const groupBefore = await section.locator("[data-slot='card']").count();
+  await button.click();
+  await page.waitForTimeout(200);
+  const groupAfter = await section.locator("[data-slot='card']").count();
+  const lessButton = section.getByRole("button", { name: /Show less/i });
+  const expanded = await lessButton.getAttribute("aria-expanded");
+  pushCheck(
+    "browse Show more expands its group and flips to Show less",
+    groupAfter > groupBefore && expanded === "true",
+  );
+  pushCheck("browse model cards are whole-row links", before >= groupAfter && groupAfter > 0);
+  await lessButton.click();
+  await page.waitForTimeout(150);
+  const groupRestored = await section.locator("[data-slot='card']").count();
+  pushCheck("browse Show less collapses the group back", groupRestored === groupBefore);
+  return { groupBefore, groupAfter, groupRestored };
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: chromePath() });
@@ -535,6 +657,17 @@ async function main() {
       const touchTargets = await measureMobileTouchTargets(page, width, pushCheck);
       pushCheck("price explorer touch targets: no console errors", consoleErrors.length === 0);
 
+      let grail = null;
+      let showMore = null;
+      if (width === 390 || width === 1280) {
+        consoleErrors.length = 0;
+        grail = await measureGrailDom(page, width, pushCheck);
+        pushCheck("UI grail DOM checks: no console errors", consoleErrors.length === 0);
+        consoleErrors.length = 0;
+        showMore = await measureBrowseShowMore(page, width, pushCheck);
+        pushCheck("browse Show more: no console errors", consoleErrors.length === 0);
+      }
+
       consoleErrors.length = 0;
       await page.goto(BASE_URL + LONG_H1_PATH, { waitUntil: "networkidle" });
       await waitForHeading(page, "Gemini 3.1 Pro Preview Custom Tools");
@@ -569,6 +702,8 @@ async function main() {
         defaultModel,
         comparison,
         touchTargets,
+        grail,
+        showMore,
         consoleErrors,
         screenshots: { heading: headingScreenshot },
       });

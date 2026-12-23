@@ -43,6 +43,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: Check committed agent catalogs
         run: node scripts/build-agents.mjs --check
+      - name: Check the UI Design Grail rules
+        run: node scripts/ui-grail-check.mjs
       - name: Validate the example consumer patch
         run: node scripts/validate-patch.mjs --catalog dist/models.json --patch patches/example.patch.json
       - name: Run unit tests
@@ -72,6 +74,8 @@ jobs:
         run: node scripts/build-icons.mjs --check
       - name: Check i18n catalogs and key usage
         run: node scripts/i18n-check.mjs
+      - name: Check the UI Design Grail rules
+        run: node scripts/ui-grail-check.mjs
       - name: Typecheck site-v2
         run: pnpm --prefix site-v2 typecheck
       - name: Run site-v2 unit tests
