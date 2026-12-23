@@ -4701,15 +4701,14 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.000000888188",
-        "completion": "0.0000015082",
-        "input_cache_read": "0.0000002"
+        "prompt": "0.00000076571",
+        "completion": "0.0000015863",
+        "input_cache_read": "0.00000021"
       },
       "supportedParameters": [
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
-        "logprobs",
         "max_completion_tokens",
         "max_tokens",
         "min_p",
@@ -4726,7 +4725,6 @@
         "tool_choice",
         "tools",
         "top_k",
-        "top_logprobs",
         "top_p"
       ],
       "reasoning": true,
@@ -4996,11 +4994,11 @@
       ],
       "modality": "text+image->text",
       "contextLength": 1048576,
-      "maxOutput": 4096,
+      "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.000000019",
-        "completion": "0.00000013",
-        "input_cache_read": "0.0000000006"
+        "prompt": "0.00000002",
+        "completion": "0.0000001",
+        "input_cache_read": "0.000000018"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -5051,8 +5049,8 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.000000027",
-        "completion": "0.000000102",
+        "prompt": "0.000000024",
+        "completion": "0.000000088",
         "input_cache_read": "0.000000001"
       },
       "supportedParameters": [
@@ -8097,11 +8095,10 @@
       ],
       "modality": "text+image->text",
       "contextLength": 131072,
-      "maxOutput": 117964,
+      "maxOutput": 16384,
       "pricing": {
-        "prompt": "0.00000004",
-        "completion": "0.00000005",
-        "input_cache_read": "0.00000002"
+        "prompt": "0.00000005",
+        "completion": "0.0000001"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -11502,9 +11499,9 @@
       "contextLength": 1048576,
       "maxOutput": 524288,
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015"
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -25085,11 +25082,11 @@
       ],
       "modality": "text->text",
       "contextLength": 204800,
-      "maxOutput": 128000,
+      "maxOutput": 65535,
       "pricing": {
-        "prompt": "0.000000966",
-        "completion": "0.000003036",
-        "input_cache_read": "0.0000001794"
+        "prompt": "0.00000125",
+        "completion": "0.000004",
+        "input_cache_read": "0.0000002"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -25291,7 +25288,6 @@
         "include_reasoning",
         "logit_bias",
         "logprobs",
-        "max_completion_tokens",
         "max_tokens",
         "min_p",
         "parallel_tool_calls",
@@ -25640,7 +25636,7 @@
       "knowledgeCutoff": null,
       "isOpenWeight": true,
       "huggingFaceId": "zai-org/GLM-5.3",
-      "expirationDate": "2027-01-07"
+      "expirationDate": null
     },
     {
       "id": "z-ai/glm-5.3:tee",
