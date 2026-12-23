@@ -62,6 +62,8 @@ const OPENROUTER_FIXTURE =
 const OFFICIAL_FACTS_FIXTURE =
   latestDatedFixture(path.join(ROOT, 'fixtures', 'creators', 'deepseek'), 'deepseek-pricing-facts-') ||
   path.join(ROOT, 'fixtures', 'creators', 'deepseek', 'deepseek-pricing-facts-2026-12-21.json');
+const MOONSHOT_OFFICIAL_MODELS_FIXTURE =
+  latestDatedFixture(path.join(ROOT, 'fixtures', 'creators', 'moonshot'), 'moonshot-official-models-');
 const MODELS_DEV_FIXTURE =
   latestDatedFixture(path.join(ROOT, 'fixtures', 'creators', 'deepseek'), 'models-dev-deepseek-') ||
   path.join(ROOT, 'fixtures', 'creators', 'deepseek', 'models-dev-deepseek-2026-12-21.json');
@@ -104,6 +106,8 @@ const EXPECTED_PEAK_WINDOW = {
   ],
   excludes: 'Chinese public holidays',
 };
+const MOONSHOT_PRICING_LICENSE =
+  'Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.';
 const DEEPSEEK_PRICING_LICENSE =
   'DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.';
 const CREATOR_CATALOG_ICONS_NOTE =
@@ -215,6 +219,174 @@ function groupModelsDevModels(modelsDev) {
     groups.get(canonicalId).push({ ...model, id });
   }
   return groups;
+}
+
+/**
+ * Validate the Moonshot/Kimi official-models fixture. It records factual
+ * values from the official pricing page and model guide, never page markup.
+ */
+export function validateOfficialModelsFacts(facts) {
+  if (!facts || typeof facts !== 'object') throw new Error('official models fixture is missing');
+  if (typeof facts.sourceUrl !== 'string' || !facts.sourceUrl.startsWith('https://')) {
+    throw new Error('official models sourceUrl is missing or invalid');
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(facts.retrievedAt || ''))) {
+    throw new Error('official models fixture is missing retrievedAt');
+  }
+  if (!/^[a-f0-9]{64}$/.test(facts.pricingPageSha256)) {
+    throw new Error('official models pricing page sha256 is missing or invalid');
+  }
+  if (!Number.isInteger(facts.pricingPageBytes) || facts.pricingPageBytes <= 0) {
+    throw new Error('official models pricing page bytes are missing or invalid');
+  }
+  if (!/^[a-f0-9]{64}$/.test(facts.guideSha256)) {
+    throw new Error('official models guide sha256 is missing or invalid');
+  }
+  if (!Number.isInteger(facts.guideBytes) || facts.guideBytes <= 0) {
+    throw new Error('official models guide bytes are missing or invalid');
+  }
+  if (facts.currency !== 'USD') throw new Error('official models currency must be USD');
+  if (!Array.isArray(facts.models) || facts.models.length === 0) {
+    throw new Error('official models fixture has no models');
+  }
+  for (const model of facts.models) {
+    if (typeof model.id !== 'string' || model.id === '') throw new Error('official model id is missing');
+    if (!['active', 'beta', 'alpha'].includes(model.status)) {
+      throw new Error('official model status is invalid for ' + model.id);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(model.releaseDate || ''))) {
+      throw new Error('official model releaseDate is missing for ' + model.id);
+    }
+    if (!Number.isInteger(model.capabilities?.contextWindow) || model.capabilities.contextWindow <= 0) {
+      throw new Error('official model contextWindow is missing for ' + model.id);
+    }
+    if (!Number.isInteger(model.capabilities?.maxOutput) || model.capabilities.maxOutput <= 0) {
+      throw new Error('official model maxOutput is missing for ' + model.id);
+    }
+    if (!Array.isArray(model.capabilities?.modalities?.input) || !Array.isArray(model.capabilities?.modalities?.output)) {
+      throw new Error('official model modalities are missing for ' + model.id);
+    }
+    for (const key of ['input', 'output', 'cacheRead', 'cacheWrite']) {
+      const value = model.pricing?.[key];
+      if (!Number.isFinite(value) || value < 0) {
+        throw new Error('official model price is missing for ' + model.id + ' ' + key);
+      }
+    }
+  }
+  return facts;
+}
+
+function applyOfficialModelsFacts(pricing, capabilities, model, facts) {
+  const official = facts.models.find((entry) => entry.id === model.id);
+  if (!official) return null;
+  pricing.currency = facts.currency;
+  pricing.baseline = {
+    input: official.pricing.input,
+    output: official.pricing.output,
+    cacheRead: official.pricing.cacheRead,
+    cacheWrite: official.pricing.cacheWrite,
+  };
+  pricing.tiers = [];
+  pricing.timeTiers = [];
+  pricing.source = 'moonshot-official';
+  pricing.sourceUrl = facts.sourceUrl;
+  pricing.retrievedAt = facts.retrievedAt;
+  pricing.sha256 = facts.pricingPageSha256;
+  pricing.status = 'published';
+  capabilities.modalities = {
+    input: official.capabilities.modalities.input.slice(),
+    output: official.capabilities.modalities.output.slice(),
+  };
+  capabilities.contextWindow = official.capabilities.contextWindow;
+  capabilities.maxOutput = official.capabilities.maxOutput;
+  capabilities.vision = official.capabilities.vision === true;
+  capabilities.reasoning = official.capabilities.reasoning === true;
+  capabilities.toolCall = official.capabilities.toolCall === true;
+  capabilities.structuredOutput = official.capabilities.structuredOutput === true;
+  capabilities.attachment = official.capabilities.attachment === true;
+  capabilities.temperature = official.capabilities.temperature === true;
+  capabilities.openWeights = official.capabilities.openWeights === true;
+  capabilities.releaseDate = official.releaseDate;
+  capabilities.lastUpdated = official.lastUpdated || official.releaseDate;
+  capabilities.status = official.status;
+  capabilities.source = 'moonshot-official';
+  capabilities.sourceUrl = facts.guideUrl || facts.sourceUrl;
+  capabilities.retrievedAt = facts.retrievedAt;
+  capabilities.sha256 = facts.guideSha256;
+  return official;
+}
+
+function buildOfficialModelsEntry({ creator, provider, facts, official }) {
+  const modalities = {
+    input: official.capabilities.modalities.input.slice(),
+    output: official.capabilities.modalities.output.slice(),
+  };
+  const canonicalId = creator.canonicalNamespaces[0] + '/' + official.id;
+  const capabilities = {
+    modalities,
+    contextWindow: official.capabilities.contextWindow,
+    maxOutput: official.capabilities.maxOutput,
+    vision: official.capabilities.vision === true,
+    reasoning: official.capabilities.reasoning === true,
+    toolCall: official.capabilities.toolCall === true,
+    structuredOutput: official.capabilities.structuredOutput === true,
+    attachment: official.capabilities.attachment === true,
+    temperature: official.capabilities.temperature === true,
+    openWeights: official.capabilities.openWeights === true,
+    knowledgeCutoff: null,
+    releaseDate: official.releaseDate,
+    lastUpdated: official.lastUpdated || official.releaseDate,
+    status: official.status,
+    source: 'moonshot-official',
+    sourceUrl: facts.guideUrl || facts.sourceUrl,
+    retrievedAt: facts.retrievedAt,
+    sha256: facts.guideSha256,
+  };
+  const pricing = {
+    currency: facts.currency,
+    unit: 'per_1m_tokens',
+    baseline: {
+      input: official.pricing.input,
+      output: official.pricing.output,
+      cacheRead: official.pricing.cacheRead,
+      cacheWrite: official.pricing.cacheWrite,
+    },
+    tiers: [],
+    timeTiers: [],
+    source: 'moonshot-official',
+    sourceUrl: facts.sourceUrl,
+    retrievedAt: facts.retrievedAt,
+    sha256: facts.pricingPageSha256,
+    status: 'published',
+  };
+  return {
+    id: official.id,
+    canonicalId,
+    canonicalIdSource: 'official-provider-id',
+    provider,
+    displayName: official.displayName || official.id,
+    family: official.family || null,
+    kind: 'llm',
+    subcategories: deriveSubcategories('llm', {
+      modalities,
+      reasoning: official.capabilities.reasoning === true,
+    }),
+    status: official.status,
+    aliases: [],
+    vendor: creator.vendor,
+    iconName: creator.iconName,
+    creator: creator.id,
+    capabilities,
+    pricing,
+    sources: ['moonshot-pricing'],
+    identitySource: {
+      sourceId: 'moonshot-pricing',
+      url: facts.guideUrl || facts.sourceUrl,
+      retrievedAt: facts.retrievedAt,
+      sha256: facts.guideSha256,
+      bytes: facts.guideBytes,
+    },
+  };
 }
 
 function buildModel(canonicalId, rows, officialModel, provenance, avgCacheHitRatePct = null) {
@@ -728,6 +900,7 @@ export function parseCreatorConfig(raw) {
       officialIdPrefixes: prefixes.slice(),
       homepage: assertHttpsOrNull(entry.homepage, entry.id + ' homepage'),
       pricingFacts: typeof entry.pricingFacts === 'string' ? entry.pricingFacts : null,
+      officialModels: typeof entry.officialModels === 'string' ? entry.officialModels : null,
     };
   });
 
@@ -875,7 +1048,16 @@ function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) 
   const sources = ['models.dev'];
   let version = null;
 
-  if (factsBundle) {
+  if (factsBundle && factsBundle.kind === 'official-models') {
+    const officialModel = factsBundle.byId.get(model.id);
+    if (officialModel) {
+      const applied = applyOfficialModelsFacts(pricing, capabilities, model, factsBundle.facts);
+      if (applied) {
+        version = null;
+        sources.push('moonshot-pricing');
+      }
+    }
+  } else if (factsBundle) {
     const officialModel = factsBundle.byId.get(model.id);
     if (!officialModel) {
       throw new Error(
@@ -1246,22 +1428,43 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
 
   const factsBundles = new Map();
   for (const creator of config.creators) {
-    if (!creator.pricingFacts) continue;
-    const factsPath = path.join(root, creator.pricingFacts);
-    const facts = validateOfficialFacts(JSON.parse(await readFile(factsPath, 'utf8')));
-    factsBundles.set(creator.id, {
-      facts,
-      byId: new Map(facts.models.map((model) => [model.id, model])),
-      source: {
-        id: 'deepseek-pricing',
-        kind: 'official-pricing',
-        url: OFFICIAL_URL,
-        retrievedAt: facts.retrievedAt,
-        sha256: facts.officialPageSha256,
-        bytes: facts.officialPageBytes,
-        license: DEEPSEEK_PRICING_LICENSE,
-      },
-    });
+    if (creator.pricingFacts) {
+      const factsPath = path.join(root, creator.pricingFacts);
+      const facts = validateOfficialFacts(JSON.parse(await readFile(factsPath, 'utf8')));
+      factsBundles.set(creator.id, {
+        kind: 'pricing-facts',
+        facts,
+        byId: new Map(facts.models.map((model) => [model.id, model])),
+        source: {
+          id: 'deepseek-pricing',
+          kind: 'official-pricing',
+          url: OFFICIAL_URL,
+          retrievedAt: facts.retrievedAt,
+          sha256: facts.officialPageSha256,
+          bytes: facts.officialPageBytes,
+          license: DEEPSEEK_PRICING_LICENSE,
+        },
+      });
+      continue;
+    }
+    if (creator.officialModels) {
+      const factsPath = path.join(root, creator.officialModels);
+      const facts = validateOfficialModelsFacts(JSON.parse(await readFile(factsPath, 'utf8')));
+      factsBundles.set(creator.id, {
+        kind: 'official-models',
+        facts,
+        byId: new Map(facts.models.map((model) => [model.id, model])),
+        source: {
+          id: 'moonshot-pricing',
+          kind: 'official-pricing',
+          url: facts.sourceUrl,
+          retrievedAt: facts.retrievedAt,
+          sha256: facts.pricingPageSha256,
+          bytes: facts.pricingPageBytes,
+          license: MOONSHOT_PRICING_LICENSE,
+        },
+      });
+    }
   }
 
   const providerOwners = new Map();
@@ -1347,6 +1550,25 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       providerOwners.set(chosen.provider, creator.id);
       models.push(built);
     }
+    const officialModelsBundle = factsBundles.get(creator.id)?.kind === 'official-models'
+      ? factsBundles.get(creator.id)
+      : null;
+    if (officialModelsBundle) {
+      for (const official of officialModelsBundle.facts.models) {
+        if (models.some((model) => model.id === official.id)) continue;
+        const providerId = creator.officialProviders.find(
+          (id) => fixture.providers?.[id] || openRouterFixture.providers?.[id],
+        ) || creator.officialProviders[0];
+        const built = buildOfficialModelsEntry({
+          creator,
+          provider: providerId,
+          facts: officialModelsBundle.facts,
+          official,
+        });
+        providerOwners.set(providerId, creator.id);
+        models.push(built);
+      }
+    }
     const seenIds = new Set(models.flatMap((model) => [
       model.id.toLowerCase(),
       ...model.aliases.map((alias) => alias.toLowerCase()),
@@ -1408,10 +1630,12 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       docsUrl: primaryProvider?.doc ?? openRouterFixture.providers?.[creator.officialProviders[0]]?.doc ?? null,
       pricingUrl: creator.pricingFacts
         ? OFFICIAL_URL
-        : models.some((model) => model.sources.includes('openrouter')) && !models.some((model) => model.sources.includes('models.dev'))
-          ? 'https://openrouter.ai/'
-          : null,
-      pricingProvenance: creator.pricingFacts
+        : creator.officialModels && factsBundles.get(creator.id)?.facts?.sourceUrl
+          ? factsBundles.get(creator.id).facts.sourceUrl
+          : models.some((model) => model.sources.includes('openrouter')) && !models.some((model) => model.sources.includes('models.dev'))
+            ? 'https://openrouter.ai/'
+            : null,
+      pricingProvenance: creator.pricingFacts || creator.officialModels
         ? 'official-pricing-page'
         : models.some((model) => model.sources.includes('openrouter')) && !models.some((model) => model.sources.includes('models.dev'))
           ? 'openrouter-author-catalog'
@@ -1463,7 +1687,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
     });
   }
   for (const [creatorId, bundle] of factsBundles) {
-    if (creators.find((creator) => creator.id === creatorId)?.models.some((model) => model.sources.includes('deepseek-pricing'))) {
+    if (creators.find((creator) => creator.id === creatorId)?.models.some((model) => model.sources.includes(bundle.source.id))) {
       sources.push(bundle.source);
     }
   }
@@ -1610,7 +1834,8 @@ export function validateCreatorCatalog(artifact, schema) {
           push(base + '/canonicalId', 'canonical namespace is not declared for this creator');
         }
       } else if (model.canonicalIdSource === 'official-provider-id') {
-        if (!model.canonicalId.startsWith(creator.id + '/')) {
+        const namespace = model.canonicalId.split('/')[0];
+        if (!model.canonicalId.startsWith(creator.id + '/') && !creator.canonicalNamespaces.includes(namespace)) {
           push(base + '/canonicalId', 'synthetic canonical id must use the creator namespace');
         }
       } else if (model.canonicalIdSource === 'openrouter') {
@@ -1623,7 +1848,7 @@ export function validateCreatorCatalog(artifact, schema) {
         if (activeIds.has(alias)) push(base + '/aliases', 'alias is another active model id: ' + alias);
       }
       for (const section of ['capabilities', 'pricing']) {
-        if (model[section].sourceUrl !== model.identitySource.url && section === 'capabilities' && model.capabilities.source !== 'deepseek-official+models.dev') {
+        if (model[section].sourceUrl !== model.identitySource.url && section === 'capabilities' && !['deepseek-official+models.dev', 'moonshot-official'].includes(model.capabilities.source)) {
           push(base + '/' + section + '/sourceUrl', 'source URL is not the identity source');
         }
         if (!/^[a-f0-9]{64}$/.test(model[section].sha256)) push(base + '/' + section + '/sha256', 'missing sha256');

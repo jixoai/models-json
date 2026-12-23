@@ -293,7 +293,7 @@ export function IconsPage() {
     const needle = query.trim().toLowerCase();
     if (!needle) return icons;
     return icons.filter((icon) =>
-      [icon.iconName, icon.displayName, ...icon.vendorIds]
+      [icon.iconName, icon.displayName, icon.kind, ...icon.vendorIds]
         .join(" ")
         .toLowerCase()
         .includes(needle),

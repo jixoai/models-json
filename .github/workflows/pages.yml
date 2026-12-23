@@ -54,6 +54,8 @@ jobs:
           cache-dependency-path: site-v2/pnpm-lock.yaml
       - name: Validate committed artifacts before publishing
         run: node scripts/validate.mjs
+      - name: Check committed agent catalogs
+        run: node scripts/build-agents.mjs --check
       - name: Install site-v2 dependencies
         run: pnpm --prefix site-v2 install --frozen-lockfile
       - name: Refresh daily exchange-rate snapshot

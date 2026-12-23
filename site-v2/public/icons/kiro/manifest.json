@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "kiro",
+  "displayName": "Kiro",
+  "vendorIds": [
+    "kiro"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "f32f8b08",
+  "sourceSha256": "f32f8b0851adabc224ac4c127b6a08468a2625698e87113ab0dd716964c29e6e",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/kiro-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Kiro is a trademark of AWS; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/kiro/f32f8b08/vector.svg",
+      "stablePath": "/icons/kiro/vector.svg",
+      "bytes": 885,
+      "sha256": "f32f8b0851adabc224ac4c127b6a08468a2625698e87113ab0dd716964c29e6e"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/kiro/f32f8b08/32.png",
+      "stablePath": "/icons/kiro/32.png",
+      "bytes": 799,
+      "sha256": "d849328a126ceba629a62939b4ea8e664b81df29411799c51b7bb29cdfea7118"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/kiro/f32f8b08/48.png",
+      "stablePath": "/icons/kiro/48.png",
+      "bytes": 1158,
+      "sha256": "b5fbe06f458d2d015cecee8648e33fa88ab3f3535b7982d5d223d5f8fcf9a859"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/kiro/f32f8b08/64.png",
+      "stablePath": "/icons/kiro/64.png",
+      "bytes": 1596,
+      "sha256": "840bd844283c18ba238f76f2ac0b74ca27a7bb36e393de9ff013b695006da09f"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/kiro/f32f8b08/96.png",
+      "stablePath": "/icons/kiro/96.png",
+      "bytes": 2314,
+      "sha256": "1f8f0a5082f143f3b6e304f9908cd47baa438f1ecdbad14b6e48c425677f99e5"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/kiro/f32f8b08/128.png",
+      "stablePath": "/icons/kiro/128.png",
+      "bytes": 3161,
+      "sha256": "f2969208bc9e39d4f40a9e26e24c3a119bc7256ae826520ae0b9dffa3f9f5a98"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/kiro/f32f8b08/192.png",
+      "stablePath": "/icons/kiro/192.png",
+      "bytes": 4895,
+      "sha256": "779d537ee3836cf85bac8be8f0ff7deeee35b23c490d2e92ad264b63d8c2b879"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/kiro/f32f8b08/256.png",
+      "stablePath": "/icons/kiro/256.png",
+      "bytes": 6603,
+      "sha256": "3ec934ccd18b65e6ad96bddb3e43e9d59bb49a092a9bc7c83bff67fc8916bf15"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/kiro/f32f8b08/512.png",
+      "stablePath": "/icons/kiro/512.png",
+      "bytes": 14079,
+      "sha256": "ec967c30dda48a15f7b1d4dee62707ffed0358247e0773739871f81e414eaeae"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/kiro/f32f8b08/32.webp",
+      "stablePath": "/icons/kiro/32.webp",
+      "bytes": 502,
+      "sha256": "f3d98a163690c651fa6f07f8a75de894cd73731f6dd9f3f1e4cbd9d7e5de4691"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/kiro/f32f8b08/48.webp",
+      "stablePath": "/icons/kiro/48.webp",
+      "bytes": 688,
+      "sha256": "cdbb9629e6687cd83fd628334338ff6bbe1a906f476c54b6242042df6f5e4299"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/kiro/f32f8b08/64.webp",
+      "stablePath": "/icons/kiro/64.webp",
+      "bytes": 914,
+      "sha256": "ee29181db6d6d84db38fdd293e1b7a41f40f1c9d76ccda417cee80063444019d"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/kiro/f32f8b08/96.webp",
+      "stablePath": "/icons/kiro/96.webp",
+      "bytes": 1198,
+      "sha256": "eed353d79c18465e307bfee784097999084bdce4a6e86803a676ada89a6279f5"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/kiro/f32f8b08/128.webp",
+      "stablePath": "/icons/kiro/128.webp",
+      "bytes": 1962,
+      "sha256": "9c1db5f778dfe289316d617bc50e97a5a515c5031ee9a51620f4b2e440d8b449"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/kiro/f32f8b08/192.webp",
+      "stablePath": "/icons/kiro/192.webp",
+      "bytes": 2842,
+      "sha256": "b28e2224884a5b43f6064948a47b8428db2db9bd81f32a60c0bd9909fbd0388c"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/kiro/f32f8b08/256.webp",
+      "stablePath": "/icons/kiro/256.webp",
+      "bytes": 3644,
+      "sha256": "5b366b3031d6dabed78fb40bf7c6c2d6a1ae6ce54fc3825cff161284ed7356fa"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/kiro/f32f8b08/512.webp",
+      "stablePath": "/icons/kiro/512.webp",
+      "bytes": 6758,
+      "sha256": "bb8c18a9f6d35b8858f65735bc8908bf58dcedc3de0ef63f72ff25a51ce61eb0"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/kiro/f32f8b08/32.avif",
+      "stablePath": "/icons/kiro/32.avif",
+      "bytes": 1286,
+      "sha256": "23c502371b3bd1529caaa91972627e497798a4624130f17d71268115a43438ae"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/kiro/f32f8b08/48.avif",
+      "stablePath": "/icons/kiro/48.avif",
+      "bytes": 1764,
+      "sha256": "aac3c34b482f92f5ed05014fdd9835342fe39d751ec35083978674b6245594ef"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/kiro/f32f8b08/64.avif",
+      "stablePath": "/icons/kiro/64.avif",
+      "bytes": 2277,
+      "sha256": "7cef2debc8cf178221c7fa2727bbd61ec8f0ac9573689b87787af022c7da48f6"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/kiro/f32f8b08/96.avif",
+      "stablePath": "/icons/kiro/96.avif",
+      "bytes": 3131,
+      "sha256": "2de9d5a594a132d3f13e0d219a5c31f1f6861ca406b89267e71dc5bf57daaf3d"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/kiro/f32f8b08/128.avif",
+      "stablePath": "/icons/kiro/128.avif",
+      "bytes": 4175,
+      "sha256": "7ff9680bd35d9e74ea37a1756d4424a9d9354b52ba8b7187611bb280e1eb5d82"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/kiro/f32f8b08/192.avif",
+      "stablePath": "/icons/kiro/192.avif",
+      "bytes": 5960,
+      "sha256": "86fd798954d963388fe36cc26c7963608e7f0e09e92e916b332d8f1a05745daa"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/kiro/f32f8b08/256.avif",
+      "stablePath": "/icons/kiro/256.avif",
+      "bytes": 7906,
+      "sha256": "0b6f7c36e36106a192f7e7e792afcceac3fdb8c1da63441ccff397b033b3dca7"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/kiro/f32f8b08/512.avif",
+      "stablePath": "/icons/kiro/512.avif",
+      "bytes": 15554,
+      "sha256": "8f8b803b61ebc027ad751d440798b14594427bec848a5f1dea59f502973aba73"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/kiro/f32f8b08/32-q60.avif",
+      "stablePath": "/icons/kiro/32-q60.avif",
+      "bytes": 692,
+      "sha256": "9189e466aba850f47c33626a3b073ca85f10237444f4003b3803b69534457d64"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/kiro/f32f8b08/48-q60.avif",
+      "stablePath": "/icons/kiro/48-q60.avif",
+      "bytes": 807,
+      "sha256": "2ab6364ce64dcceaf4e0f0f67b6eb42c4ced9b10af66bd5de00a08823b76e45d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/kiro/f32f8b08/64-q60.avif",
+      "stablePath": "/icons/kiro/64-q60.avif",
+      "bytes": 968,
+      "sha256": "637b27d833e5d7e22c6e37697d0e55a24a765101862fdb2cfbb068816c52e1c8"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/kiro/f32f8b08/96-q60.avif",
+      "stablePath": "/icons/kiro/96-q60.avif",
+      "bytes": 1236,
+      "sha256": "e2bbc621985adcb7d4ff537d4b36dac56d4661e9f72fe286ad633a9f54afa441"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/kiro/f32f8b08/128-q60.avif",
+      "stablePath": "/icons/kiro/128-q60.avif",
+      "bytes": 1510,
+      "sha256": "35f41229109c1cbcd67b890407e9d972a2ece455e8fc99cffb2629dd1831c80f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/kiro/f32f8b08/192-q60.avif",
+      "stablePath": "/icons/kiro/192-q60.avif",
+      "bytes": 2061,
+      "sha256": "f770a5e6c8db73d2403b685eb030983ff7db5e6c8f26f6bbc984c2f18fbd3ed4"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/kiro/f32f8b08/256-q60.avif",
+      "stablePath": "/icons/kiro/256-q60.avif",
+      "bytes": 2488,
+      "sha256": "19349ef46176ad9b72a11f3685a88482f31af17b0e183de39ba96224bb458e2f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/kiro/f32f8b08/512-q60.avif",
+      "stablePath": "/icons/kiro/512-q60.avif",
+      "bytes": 4390,
+      "sha256": "fa3a8a64119853e389501b06aa94c937cfdd5c89e32ffd557c82a83a18163616"
+    }
+  ]
+}

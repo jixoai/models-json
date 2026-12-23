@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "antigravity",
+  "displayName": "Antigravity",
+  "vendorIds": [
+    "antigravity"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "5f36c424",
+  "sourceSha256": "5f36c4240a42c1d9df333b1b8dfa3d056941a3a327a495663a80bb4925f505e3",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/antigravity.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Antigravity is a trademark of Google LLC; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/antigravity/5f36c424/vector.svg",
+      "stablePath": "/icons/antigravity/vector.svg",
+      "bytes": 332,
+      "sha256": "5f36c4240a42c1d9df333b1b8dfa3d056941a3a327a495663a80bb4925f505e3"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/antigravity/5f36c424/32.png",
+      "stablePath": "/icons/antigravity/32.png",
+      "bytes": 916,
+      "sha256": "392ff19b7ae824038461b5b4108a62607b557a52c21ab682a2e2ba2d404490b6"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/antigravity/5f36c424/48.png",
+      "stablePath": "/icons/antigravity/48.png",
+      "bytes": 1306,
+      "sha256": "2b093707ac393a6b8460693b251462e5e21706ae7846a1e8db46a5d3ad1b3b0e"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/antigravity/5f36c424/64.png",
+      "stablePath": "/icons/antigravity/64.png",
+      "bytes": 1681,
+      "sha256": "4b3262a959402d8589d687f26779cc06e62db721f6e91bd9991a26cdea14e6f4"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/antigravity/5f36c424/96.png",
+      "stablePath": "/icons/antigravity/96.png",
+      "bytes": 2475,
+      "sha256": "abecc77c7f0ad6cb9671a893ee92b41dd9bd058c61f06a1605124f8c22b5e9c7"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/antigravity/5f36c424/128.png",
+      "stablePath": "/icons/antigravity/128.png",
+      "bytes": 3343,
+      "sha256": "0a6448ab2df05ee6435b92bf543e01305743f28d2b4a8097938626743c6c47f3"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/antigravity/5f36c424/192.png",
+      "stablePath": "/icons/antigravity/192.png",
+      "bytes": 5029,
+      "sha256": "53135d929642af5c77b7872c7c1a6eb36095753c9a0e8932b050c3f6d46aaffc"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/antigravity/5f36c424/256.png",
+      "stablePath": "/icons/antigravity/256.png",
+      "bytes": 6874,
+      "sha256": "9943e651f2bedb523fe247ebd9ce6deae1a808f18c58c9c8f5f2ef951f0a14e7"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/antigravity/5f36c424/512.png",
+      "stablePath": "/icons/antigravity/512.png",
+      "bytes": 15113,
+      "sha256": "1a9b76a928b6d52d1b49a1d037aeb3a6b736429102479fd5553fd99004ed3ab6"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/antigravity/5f36c424/32.webp",
+      "stablePath": "/icons/antigravity/32.webp",
+      "bytes": 416,
+      "sha256": "d347df46f20951a033b62601102c888c10e2db801b9a50b6de74e1e8dec136b9"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/antigravity/5f36c424/48.webp",
+      "stablePath": "/icons/antigravity/48.webp",
+      "bytes": 642,
+      "sha256": "c2a8f6b31814f150649cd805e4ec4f0904dafd456f9e65151a29d14d5ec72aa2"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/antigravity/5f36c424/64.webp",
+      "stablePath": "/icons/antigravity/64.webp",
+      "bytes": 794,
+      "sha256": "50498655d1a0ec309dd15698f9a2bef3ff21e19cda95d89d17df66ec0323de07"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/antigravity/5f36c424/96.webp",
+      "stablePath": "/icons/antigravity/96.webp",
+      "bytes": 1100,
+      "sha256": "1f505edefc865f776d4d0c7fd1bba74ef6949d79f5f7801ef49523b21374438a"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/antigravity/5f36c424/128.webp",
+      "stablePath": "/icons/antigravity/128.webp",
+      "bytes": 1398,
+      "sha256": "de58073b1352bf31326aca1b7aac2e6438a6a9b2b19c9268b4738132cfd2671c"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/antigravity/5f36c424/192.webp",
+      "stablePath": "/icons/antigravity/192.webp",
+      "bytes": 1986,
+      "sha256": "f66a84ffaf7de7436ef39022fd7205787b87eb83aa43f1489bf8e566a6c5b38a"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/antigravity/5f36c424/256.webp",
+      "stablePath": "/icons/antigravity/256.webp",
+      "bytes": 2568,
+      "sha256": "df58857c7c47c71455ca09ab59e4df0bbbad0b08a8bbb918f88ec77da8a499a3"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/antigravity/5f36c424/512.webp",
+      "stablePath": "/icons/antigravity/512.webp",
+      "bytes": 5016,
+      "sha256": "f224aa15c36a10c54fd40de5e80d8f3d47e6c58c316fd660e6a5f44f73cb711e"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/antigravity/5f36c424/32.avif",
+      "stablePath": "/icons/antigravity/32.avif",
+      "bytes": 1311,
+      "sha256": "e071a711e16a5e6d2f20e1e103a9b7ef01aab3e3fb6cff3a378cdbfe96e585a1"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/antigravity/5f36c424/48.avif",
+      "stablePath": "/icons/antigravity/48.avif",
+      "bytes": 1903,
+      "sha256": "ae181e8119f000df7184d27036cac422a91379c08aebe0370449e95425721ea2"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/antigravity/5f36c424/64.avif",
+      "stablePath": "/icons/antigravity/64.avif",
+      "bytes": 2328,
+      "sha256": "1926ed0237b138567caae1e124f6cef2b9d36bbeb92a3a1bb638a988ec035546"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/antigravity/5f36c424/96.avif",
+      "stablePath": "/icons/antigravity/96.avif",
+      "bytes": 3161,
+      "sha256": "a00938f9dc488733b49ad19365b975098d0a6b19dcee0115f1b6c69fdc55907a"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/antigravity/5f36c424/128.avif",
+      "stablePath": "/icons/antigravity/128.avif",
+      "bytes": 4182,
+      "sha256": "6d9f02145c1f38fe860b7a193de48ae3a327f1705d377e57a1daff4321b4003d"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/antigravity/5f36c424/192.avif",
+      "stablePath": "/icons/antigravity/192.avif",
+      "bytes": 5964,
+      "sha256": "7a24796992dee9159a91499c71680be810a83c518c56ae765a104fdd049c371f"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/antigravity/5f36c424/256.avif",
+      "stablePath": "/icons/antigravity/256.avif",
+      "bytes": 7635,
+      "sha256": "909374a123241b9c83b0ce09e956f73c29c354747f2da1b0d2962c32685b580d"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/antigravity/5f36c424/512.avif",
+      "stablePath": "/icons/antigravity/512.avif",
+      "bytes": 14723,
+      "sha256": "e0522577f6a8b810df03d90a6978452600362d15c00599c06debc9f2bf586e6e"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/antigravity/5f36c424/32-q60.avif",
+      "stablePath": "/icons/antigravity/32-q60.avif",
+      "bytes": 680,
+      "sha256": "922e59e851a045603293d38521a9eec2df1f9032d19939e34603f3804bd77606"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/antigravity/5f36c424/48-q60.avif",
+      "stablePath": "/icons/antigravity/48-q60.avif",
+      "bytes": 805,
+      "sha256": "e7841b92f48e7d396ecfa97099438d3a7d96ae32ba853520e69cec89ddd90ef3"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/antigravity/5f36c424/64-q60.avif",
+      "stablePath": "/icons/antigravity/64-q60.avif",
+      "bytes": 938,
+      "sha256": "401f7d665d4d8ac898af5ef643340680b72d21f1d77e21117bd8a2fa69eed43b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/antigravity/5f36c424/96-q60.avif",
+      "stablePath": "/icons/antigravity/96-q60.avif",
+      "bytes": 1190,
+      "sha256": "04d41bc6bdbec589288b493b6a23a73726a351fdc892b102b2cdc9ca9f15ce79"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/antigravity/5f36c424/128-q60.avif",
+      "stablePath": "/icons/antigravity/128-q60.avif",
+      "bytes": 1445,
+      "sha256": "0a6042adc2a09a0c10ffc3a69fa94358ae492c9b220be666922f1c2146ec34eb"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/antigravity/5f36c424/192-q60.avif",
+      "stablePath": "/icons/antigravity/192-q60.avif",
+      "bytes": 1907,
+      "sha256": "172eb96b1d5c5cfdd87ee01637b4c52f63a332087d27d1539c917510a4a7999d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/antigravity/5f36c424/256-q60.avif",
+      "stablePath": "/icons/antigravity/256-q60.avif",
+      "bytes": 2360,
+      "sha256": "12bd133e305d72d0a7dd2ee394be7f098f6e29509f0f0f9a242290514dd8359d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/antigravity/5f36c424/512-q60.avif",
+      "stablePath": "/icons/antigravity/512-q60.avif",
+      "bytes": 4238,
+      "sha256": "4806f5ff91b2c38df57dd6f8df7030d8002a96a261cbc5c0a03cf62de0be106f"
+    }
+  ]
+}

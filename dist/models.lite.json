@@ -30,11 +30,11 @@
       "zhipuai"
     ],
     "counts": {
-      "candidates": 691,
+      "candidates": 692,
       "included": 97,
       "excludedNoDate": 215,
       "excludedFuture": 0,
-      "excludedBeyondTop": 379
+      "excludedBeyondTop": 380
     }
   },
   "sources": [
@@ -51,18 +51,27 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "d63d8eb1ed5aee15f745d7c50fff76f1e266e7df336394268e3c7afbd53d45d7",
+      "sha256": "d24cb4a2043fad10e8313273b742ca507f7e2ac48071c88db05447f189c8b44f",
       "bytes": 663409,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
       "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
     },
     {
+      "id": "moonshot-pricing",
+      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "status": "available",
+      "sha256": "c8314a8b4a12c6e34885ba92e33136703bd4121d8e8db8fa59ea23331e97ef57",
+      "bytes": 254102,
+      "license": "Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
+      "licenseUrl": null
+    },
+    {
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "75635ca9b357173c6ac1711fb9216c9efc7240f269d29cdcb500f8cd0b7f6aea",
-      "bytes": 656865,
+      "sha256": "9259248e2f877d37aad491e1e01a9eec0a87b327afd93749c088add0e88a0230",
+      "bytes": 656849,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -3229,58 +3238,6 @@
     },
     {
       "provider": "moonshotai",
-      "id": "kimi-k3",
-      "displayName": "Kimi K3",
-      "family": "kimi",
-      "avgCacheHitRatePct": 95,
-      "kind": "llm",
-      "subcategories": [
-        "chat",
-        "reasoning",
-        "vision"
-      ],
-      "capabilities": {
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 1048576,
-        "reasoning": true,
-        "toolCall": true,
-        "structuredOutput": true,
-        "attachment": true,
-        "temperature": false,
-        "openWeights": true,
-        "knowledgeCutoff": null,
-        "releaseDate": "2026-07-16",
-        "lastUpdated": "2026-07-16",
-        "status": null
-      },
-      "pricing": {
-        "currency": "USD",
-        "unit": "per_1m_tokens",
-        "baseline": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3
-        },
-        "tiers": [],
-        "source": "models.dev"
-      },
-      "sources": [
-        "models.dev"
-      ]
-    },
-    {
-      "provider": "moonshotai",
       "id": "kimi-k3.1-pro",
       "displayName": "Kimi K3.1 Pro",
       "family": "kimi-pro",
@@ -3381,6 +3338,58 @@
       },
       "sources": [
         "models.dev"
+      ]
+    },
+    {
+      "provider": "moonshotai",
+      "id": "kimi-k3.2-flash",
+      "displayName": "Kimi K3.2 Flash",
+      "family": "kimi-flash",
+      "avgCacheHitRatePct": 95,
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 1048576,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-22",
+        "lastUpdated": "2026-12-22",
+        "status": "beta"
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
+          "cacheWrite": 0.3
+        },
+        "tiers": [],
+        "source": "moonshot-pricing"
+      },
+      "sources": [
+        "moonshot-pricing"
       ]
     },
     {

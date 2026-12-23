@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "geminicli",
+  "displayName": "Gemini CLI",
+  "vendorIds": [
+    "gemini"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "5cf64ca3",
+  "sourceSha256": "5cf64ca3dfbc6cb403f374765417a9dc3249c6b099e825943b65923b04520801",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/geminicli-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Gemini is a trademark of Google LLC; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/geminicli/5cf64ca3/vector.svg",
+      "stablePath": "/icons/geminicli/vector.svg",
+      "bytes": 840,
+      "sha256": "5cf64ca3dfbc6cb403f374765417a9dc3249c6b099e825943b65923b04520801"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/geminicli/5cf64ca3/32.png",
+      "stablePath": "/icons/geminicli/32.png",
+      "bytes": 1083,
+      "sha256": "b735a60c2d79c5b4fd7bc3dbd8ccfc8e181ba6ad5e64b7274f5a5d4b795c431c"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/geminicli/5cf64ca3/48.png",
+      "stablePath": "/icons/geminicli/48.png",
+      "bytes": 1653,
+      "sha256": "1dd36c75cc5b0c1a97aec66c33662f54a022ad7451c80d7ae80024e1260b5ac0"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/geminicli/5cf64ca3/64.png",
+      "stablePath": "/icons/geminicli/64.png",
+      "bytes": 2091,
+      "sha256": "4d4a86c4386e360d3e287e90fcbb6724046e670d5982bbd004410c0e3b3b9cd1"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/geminicli/5cf64ca3/96.png",
+      "stablePath": "/icons/geminicli/96.png",
+      "bytes": 3561,
+      "sha256": "d91509b2c624a035e65db206425f86c16c4d2e1caa90c6fd0a5422651dc182fe"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/geminicli/5cf64ca3/128.png",
+      "stablePath": "/icons/geminicli/128.png",
+      "bytes": 4840,
+      "sha256": "515d19cd4a296254308c6a2d564c9c9680fc402434f6f4a2f3dd13c7bb7dca7b"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/geminicli/5cf64ca3/192.png",
+      "stablePath": "/icons/geminicli/192.png",
+      "bytes": 7918,
+      "sha256": "fa14ac09952049413a491dab55b3b4304bb81452d8563264744a5bf92254dc13"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/geminicli/5cf64ca3/256.png",
+      "stablePath": "/icons/geminicli/256.png",
+      "bytes": 11694,
+      "sha256": "dcd07c76781da37e4d3d7e1764cba44b5184eae0a2e368890526b049cc1312a3"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/geminicli/5cf64ca3/512.png",
+      "stablePath": "/icons/geminicli/512.png",
+      "bytes": 26112,
+      "sha256": "3b8aba92f3c8a39d3e9c7115f8581ad1b31da8b1320ab697606e29b9ddcc55d8"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/geminicli/5cf64ca3/32.webp",
+      "stablePath": "/icons/geminicli/32.webp",
+      "bytes": 882,
+      "sha256": "d91a5821985d2c3bd5b01d4aad4e48e6f80c76b36529b842cf661cefa85716ec"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/geminicli/5cf64ca3/48.webp",
+      "stablePath": "/icons/geminicli/48.webp",
+      "bytes": 1448,
+      "sha256": "42b138af005134569cdcf9f7c2e781bbd467f7de94556980d2661b9f9c12b7c1"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/geminicli/5cf64ca3/64.webp",
+      "stablePath": "/icons/geminicli/64.webp",
+      "bytes": 1800,
+      "sha256": "19159665e20d4cf45240032c648e2b3332ffdb7e3cf0f2f7b360c906863afe69"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/geminicli/5cf64ca3/96.webp",
+      "stablePath": "/icons/geminicli/96.webp",
+      "bytes": 2876,
+      "sha256": "76b7e68e9fd32158d509301da276d34afd27bcf78965134a6c8476d15dfc67e5"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/geminicli/5cf64ca3/128.webp",
+      "stablePath": "/icons/geminicli/128.webp",
+      "bytes": 3872,
+      "sha256": "c83b0fea96afd7d5d19b75b9b951a94f922aa8fe9f0fcab7e0fa50f5097fdaa5"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/geminicli/5cf64ca3/192.webp",
+      "stablePath": "/icons/geminicli/192.webp",
+      "bytes": 5998,
+      "sha256": "dbb9d394c4a453f2d21de71c735dae4ff4f26294537ad7605915caa1ac26e5f4"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/geminicli/5cf64ca3/256.webp",
+      "stablePath": "/icons/geminicli/256.webp",
+      "bytes": 8274,
+      "sha256": "7160c1265d211de1e36948bd82f4d847e8899ba8cbf152e3caf9e3ec83584a20"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/geminicli/5cf64ca3/512.webp",
+      "stablePath": "/icons/geminicli/512.webp",
+      "bytes": 16610,
+      "sha256": "a0f81818ceae3e3e662bc61adb176c902142ac2530c119fe2613fa2894a30796"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/geminicli/5cf64ca3/32.avif",
+      "stablePath": "/icons/geminicli/32.avif",
+      "bytes": 1808,
+      "sha256": "c71359225c0d961f6d2c769147bec8abc2c0a10619fc68ee6b6bed945816c31e"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/geminicli/5cf64ca3/48.avif",
+      "stablePath": "/icons/geminicli/48.avif",
+      "bytes": 2774,
+      "sha256": "2f1627753257995f476cb02f26b20a83a94a77f67cf623bf3105de7b0aa1fb01"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/geminicli/5cf64ca3/64.avif",
+      "stablePath": "/icons/geminicli/64.avif",
+      "bytes": 2905,
+      "sha256": "cdb83959e3d134735d587deb218bdb764121259d06a0fc4c8f0f4b63c88b16f4"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/geminicli/5cf64ca3/96.avif",
+      "stablePath": "/icons/geminicli/96.avif",
+      "bytes": 4802,
+      "sha256": "1636ce0da64134b96ac7ae9bb7eeaf673cbf9583e4524631952bdf243e15db37"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/geminicli/5cf64ca3/128.avif",
+      "stablePath": "/icons/geminicli/128.avif",
+      "bytes": 5954,
+      "sha256": "655316aa9758cfe356b28ea1c4202d2e074437ae0541ee3f2ec56549731db93d"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/geminicli/5cf64ca3/192.avif",
+      "stablePath": "/icons/geminicli/192.avif",
+      "bytes": 9323,
+      "sha256": "cb0c31b281e05fac138639dcf21b25309c56287e6689545603bf424cfc36350c"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/geminicli/5cf64ca3/256.avif",
+      "stablePath": "/icons/geminicli/256.avif",
+      "bytes": 13333,
+      "sha256": "d0aaadf74c52eec0e370ef008e2fb06bbe25de47c7e21f0c9404459a86a15153"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/geminicli/5cf64ca3/512.avif",
+      "stablePath": "/icons/geminicli/512.avif",
+      "bytes": 30202,
+      "sha256": "263b055481952563da95e0d33b5e20bb251dd303e063ad43b0657436c7e9add0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/geminicli/5cf64ca3/32-q60.avif",
+      "stablePath": "/icons/geminicli/32-q60.avif",
+      "bytes": 711,
+      "sha256": "db7867ea1123263cd7a5efced5bc801079c93301188989ff338af3abcc33e61a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/geminicli/5cf64ca3/48-q60.avif",
+      "stablePath": "/icons/geminicli/48-q60.avif",
+      "bytes": 858,
+      "sha256": "8b6703d6e026b7e2efc36373d73e56b73328357cc26a42eaf46e0bbcd032a344"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/geminicli/5cf64ca3/64-q60.avif",
+      "stablePath": "/icons/geminicli/64-q60.avif",
+      "bytes": 927,
+      "sha256": "7ecc31afe19f5bef5438c522d6a6a0a8de7e11668be9f0c923f7b0785d42726a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/geminicli/5cf64ca3/96-q60.avif",
+      "stablePath": "/icons/geminicli/96-q60.avif",
+      "bytes": 1206,
+      "sha256": "b3d7577d03cd2ac040b1f3e3bb26f9400bcca14c99f41b6a94f281c2bd7a8b2b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/geminicli/5cf64ca3/128-q60.avif",
+      "stablePath": "/icons/geminicli/128-q60.avif",
+      "bytes": 1574,
+      "sha256": "9e76160a7512cd22b8350512bb0ed12e3548237a0276084123f14626d9ad6eba"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/geminicli/5cf64ca3/192-q60.avif",
+      "stablePath": "/icons/geminicli/192-q60.avif",
+      "bytes": 2198,
+      "sha256": "41ffff1d67a814aaa4f532937ac0658ebe4af966f39a9a3eec8dc659e9fbd838"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/geminicli/5cf64ca3/256-q60.avif",
+      "stablePath": "/icons/geminicli/256-q60.avif",
+      "bytes": 2700,
+      "sha256": "cc40a18173ea9e3af1eca4e911b65c44013ec9c8d6ce92ca8f02b892e7823f5f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/geminicli/5cf64ca3/512-q60.avif",
+      "stablePath": "/icons/geminicli/512-q60.avif",
+      "bytes": 4774,
+      "sha256": "1b9730d0f3a1ad6fab831f3059f81c2e7e35bf254810462d05cef369266b64d9"
+    }
+  ]
+}

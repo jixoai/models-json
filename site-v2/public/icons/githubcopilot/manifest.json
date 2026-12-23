@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "githubcopilot",
+  "displayName": "GitHub Copilot CLI",
+  "vendorIds": [
+    "github-copilot"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "ea0e7526",
+  "sourceSha256": "ea0e7526b9e2924d9bc2152f6d31cec355a65f6df2e2f7228cb6ce90e902d6bf",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/githubcopilot.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "GitHub Copilot is a trademark of GitHub; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/githubcopilot/ea0e7526/vector.svg",
+      "stablePath": "/icons/githubcopilot/vector.svg",
+      "bytes": 1935,
+      "sha256": "ea0e7526b9e2924d9bc2152f6d31cec355a65f6df2e2f7228cb6ce90e902d6bf"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/githubcopilot/ea0e7526/32.png",
+      "stablePath": "/icons/githubcopilot/32.png",
+      "bytes": 1238,
+      "sha256": "e58862ab0bb83212e0d643ea3b61c38772e775895a62762efd3d90199be1a9ac"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/githubcopilot/ea0e7526/48.png",
+      "stablePath": "/icons/githubcopilot/48.png",
+      "bytes": 1739,
+      "sha256": "00a8be211946e675cfa2ef586c12cb5f9525787fe4820fc8e64e536cf5de61cb"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/githubcopilot/ea0e7526/64.png",
+      "stablePath": "/icons/githubcopilot/64.png",
+      "bytes": 2485,
+      "sha256": "5a4e64aeb808795e76c6c36cb7f0254c6ef7f997bda569c06995c2db67a81344"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/githubcopilot/ea0e7526/96.png",
+      "stablePath": "/icons/githubcopilot/96.png",
+      "bytes": 3474,
+      "sha256": "5a1cf37e8375766a91089e9bf5891a12eeea5d4b191c2b19081a15d1359320f3"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/githubcopilot/ea0e7526/128.png",
+      "stablePath": "/icons/githubcopilot/128.png",
+      "bytes": 4702,
+      "sha256": "1516462fa89756ed4fd99de75b211c9807fe42dfb357d7f9c9df79e6c67aff9c"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/githubcopilot/ea0e7526/192.png",
+      "stablePath": "/icons/githubcopilot/192.png",
+      "bytes": 6980,
+      "sha256": "e6215edc5303200413856a657abdf41058744ed7c3d1ca1412ee56b781606e44"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/githubcopilot/ea0e7526/256.png",
+      "stablePath": "/icons/githubcopilot/256.png",
+      "bytes": 9757,
+      "sha256": "dd5e3574a2392326b353be5147d42a77d92a7753d2c5a09e0de4e01a6a1c05df"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/githubcopilot/ea0e7526/512.png",
+      "stablePath": "/icons/githubcopilot/512.png",
+      "bytes": 20782,
+      "sha256": "301a9eb3c4ad7f1e9dfd83f3e0d4b0a6f2d161d50c131935c0550edc800ca110"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/githubcopilot/ea0e7526/32.webp",
+      "stablePath": "/icons/githubcopilot/32.webp",
+      "bytes": 620,
+      "sha256": "209011bfbb2aec400890244a9dc9cd09baafed2d1ecd3e5e7b7bcf1e853a523b"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/githubcopilot/ea0e7526/48.webp",
+      "stablePath": "/icons/githubcopilot/48.webp",
+      "bytes": 880,
+      "sha256": "ad776727a23db939ee108e94666720d24e05cd11ff08e5e186c3cc4d3a78f7de"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/githubcopilot/ea0e7526/64.webp",
+      "stablePath": "/icons/githubcopilot/64.webp",
+      "bytes": 1136,
+      "sha256": "f26da0f46fd02bad7dec739fb5f109c43aaddc47ab308f191fc3f5c7b575ae1a"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/githubcopilot/ea0e7526/96.webp",
+      "stablePath": "/icons/githubcopilot/96.webp",
+      "bytes": 1572,
+      "sha256": "dc0e1e82e2e774cc3ae3944ce00f025699b40b0e34b5ae017579032c6fd258ad"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/githubcopilot/ea0e7526/128.webp",
+      "stablePath": "/icons/githubcopilot/128.webp",
+      "bytes": 2018,
+      "sha256": "32c46902791f7448f25f8b2cb4a4ad0ca7fcfe99c20a8cd70ac346699a4c6bd0"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/githubcopilot/ea0e7526/192.webp",
+      "stablePath": "/icons/githubcopilot/192.webp",
+      "bytes": 2952,
+      "sha256": "c78188ae50791fd45ce58326783d85d2073e4a8698ca603d4d4a416d1c859a7c"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/githubcopilot/ea0e7526/256.webp",
+      "stablePath": "/icons/githubcopilot/256.webp",
+      "bytes": 3874,
+      "sha256": "0b495e19798423685a72e609ca0631f93308d487caafa1c444a20caec601d9b9"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/githubcopilot/ea0e7526/512.webp",
+      "stablePath": "/icons/githubcopilot/512.webp",
+      "bytes": 7698,
+      "sha256": "706f00386f20861686ebee9b94f174d6bccc4299f7d71bbf79b3159e567ecac1"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/githubcopilot/ea0e7526/32.avif",
+      "stablePath": "/icons/githubcopilot/32.avif",
+      "bytes": 2104,
+      "sha256": "1d56f13a9db5d1cef7249a4f47b40b9d9cc330f976928e6ce0ff69c871fdac0f"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/githubcopilot/ea0e7526/48.avif",
+      "stablePath": "/icons/githubcopilot/48.avif",
+      "bytes": 2599,
+      "sha256": "1e38489a9afcfd64d96e51386fca14c8aff47a260c3590e1f05504344f024e16"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/githubcopilot/ea0e7526/64.avif",
+      "stablePath": "/icons/githubcopilot/64.avif",
+      "bytes": 3638,
+      "sha256": "c933e00ac44f2b4a0d5b0556e549b42d585e17259d130a7cc07231b4891be988"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/githubcopilot/ea0e7526/96.avif",
+      "stablePath": "/icons/githubcopilot/96.avif",
+      "bytes": 5193,
+      "sha256": "0cc6c3a2cf148b4cb9eb88135205970b53f0f24dd421642a318b634796841d5c"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/githubcopilot/ea0e7526/128.avif",
+      "stablePath": "/icons/githubcopilot/128.avif",
+      "bytes": 6725,
+      "sha256": "76b34ad30c14ac2800422008932c9c3de415c001488b6cda84fb901a03d3f6dc"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/githubcopilot/ea0e7526/192.avif",
+      "stablePath": "/icons/githubcopilot/192.avif",
+      "bytes": 9968,
+      "sha256": "da03a82c2b7469f5e5e8571e3c60cd1dd1e8984fdf2154504b9ea0fe8d8dbab7"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/githubcopilot/ea0e7526/256.avif",
+      "stablePath": "/icons/githubcopilot/256.avif",
+      "bytes": 13029,
+      "sha256": "6a2bfc714baf565953aaf62e89bbdd5a1d53078fbe7056cce7653a136f50156b"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/githubcopilot/ea0e7526/512.avif",
+      "stablePath": "/icons/githubcopilot/512.avif",
+      "bytes": 25047,
+      "sha256": "fa5090790c0ad3f690fa613becf7460d6466a50aa2e32f98a5875ac01e0d690a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/githubcopilot/ea0e7526/32-q60.avif",
+      "stablePath": "/icons/githubcopilot/32-q60.avif",
+      "bytes": 871,
+      "sha256": "56f734478bcefa53f962459931e610d73608a5024b2b346cc7d2b1e378375961"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/githubcopilot/ea0e7526/48-q60.avif",
+      "stablePath": "/icons/githubcopilot/48-q60.avif",
+      "bytes": 1028,
+      "sha256": "9ddd52b84dd69085dbf0dfeb5eb951634ea058e2d85cee9be596d7ff3a669b4b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/githubcopilot/ea0e7526/64-q60.avif",
+      "stablePath": "/icons/githubcopilot/64-q60.avif",
+      "bytes": 1230,
+      "sha256": "5b7a99f2534a230f920a4ceb2630c1935f62c7b13a5cb36c4da1bfd909a18ef7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/githubcopilot/ea0e7526/96-q60.avif",
+      "stablePath": "/icons/githubcopilot/96-q60.avif",
+      "bytes": 1556,
+      "sha256": "91836c74321d12ceff505ea698315c6f272e5afe10f82b4077b902dc2f7472cd"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/githubcopilot/ea0e7526/128-q60.avif",
+      "stablePath": "/icons/githubcopilot/128-q60.avif",
+      "bytes": 1985,
+      "sha256": "17563b5525ed4e7a6fe2a6e5825b18e5f61df3c7ec2e05aa58fb7644dea5bf13"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/githubcopilot/ea0e7526/192-q60.avif",
+      "stablePath": "/icons/githubcopilot/192-q60.avif",
+      "bytes": 2899,
+      "sha256": "1f287722d75e5cd7d3b91b9defa108582f7e86e12c264e461bde349c810008b2"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/githubcopilot/ea0e7526/256-q60.avif",
+      "stablePath": "/icons/githubcopilot/256-q60.avif",
+      "bytes": 3639,
+      "sha256": "1e6a0e05d08e1c310d05fe07648c1a659c00b74ec7cc0a86b41663bc1d8a3517"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/githubcopilot/ea0e7526/512-q60.avif",
+      "stablePath": "/icons/githubcopilot/512-q60.avif",
+      "bytes": 6459,
+      "sha256": "02ac012da6617956fbe1324f04fb2f114388379ff7343d0ff57a8afbebe4cf8e"
+    }
+  ]
+}

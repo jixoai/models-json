@@ -779,6 +779,12 @@ test('release notes include counts, source revisions, and asset digests', () => 
   const notes = buildReleaseNotes({
     catalog: FULL,
     lite: LITE,
+    agents: {
+      counts: { total: 48, missingLogo: 21, coverage: '27/48' },
+      logoCoverage: { missing: [{ id: 'auggie' }] },
+      changesSincePrevious: { added: [], removed: [] },
+    },
+    agentsLite: { counts: { total: 16, coverage: '14/16' } },
     tag: 'v2026.12.16',
     assets: [
       { name: 'models.json', bytes: 123, sha256: 'a'.repeat(64) },
@@ -795,6 +801,8 @@ test('release notes include counts, source revisions, and asset digests', () => 
   }
   assert.ok(notes.includes('`' + 'a'.repeat(64) + '`'));
   assert.ok(notes.includes('models.lite.json'));
+  assert.ok(notes.includes('logo coverage **27/48**'));
+  assert.ok(notes.includes('agents.lite.json'));
 });
 
 const TIER_RAW = FULL.models.find((model) => model.provider === 'alibaba' && model.id === 'qwen3.7-flash');
@@ -1599,7 +1607,7 @@ test('creator catalog is official-provider-only, deployer-free and deterministic
       assert.equal(model.creator, creator.id);
       assert.equal(model.vendor, creator.vendor, 'vendor is the creator for ' + key);
       assert.equal(model.iconName, creator.iconName, 'iconName is the creator mark for ' + key);
-      assert.ok(['models.dev', 'openrouter'].includes(model.identitySource.sourceId), 'identity source is known for ' + key);
+      assert.ok(['models.dev', 'openrouter', 'moonshot-pricing'].includes(model.identitySource.sourceId), 'identity source is known for ' + key);
       assert.match(model.identitySource.sha256, /^[a-f0-9]{64}$/);
       assert.match(model.identitySource.url, /^https:\/\//);
       assert.match(model.identitySource.retrievedAt, /^\d{4}-\d{2}-\d{2}$/);
@@ -1936,8 +1944,80 @@ test('daily workflow refreshes upstream fixtures before rebuilding and committin
   const rebuildIndex = update.indexOf('node scripts/build-creators.mjs\n');
   assert.ok(refreshIndex > 0, 'update workflow must refresh upstream fixtures');
   assert.ok(rebuildIndex > refreshIndex, 'upstream refresh must run before the creator rebuild');
-  assert.ok(update.includes('git add dist/ fixtures/creators/ config/creators.json'));
+  assert.ok(update.includes('git add dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json'));
   assert.ok(update.includes('config/creators.json)'), 'changed detection includes config');
+});
+
+test('update schedule runs three times daily and release assets include agent catalogs', async () => {
+  const update = await readFile(path.join(ROOT, '.github', 'workflows', 'update.yml'), 'utf8');
+  const crons = [...update.matchAll(/- cron: "([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(crons, ['17 4 * * *', '17 12 * * *', '17 20 * * *']);
+  assert.ok(update.includes('release/agents.json'));
+  assert.ok(update.includes('release/agents.lite.json'));
+  assert.ok(update.includes('release/agents.schema.json'));
+  assert.ok(update.includes('--agents dist/agents.json'));
+});
+
+test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availability caveat', async () => {
+  const { artifact } = await buildCreatorCatalog();
+  const moonshot = artifact.creators.find((creator) => creator.id === 'moonshot');
+  const flash = moonshot.models.find((model) => model.id === 'kimi-k3.2-flash');
+  assert.ok(flash, 'Kimi K3.2 Flash must be present');
+  assert.equal(flash.provider, 'moonshotai');
+  assert.equal(flash.canonicalId, 'moonshotai/kimi-k3.2-flash');
+  assert.equal(flash.status, 'beta');
+  assert.deepEqual(flash.capabilities.modalities.input, ['text', 'image', 'video']);
+  assert.equal(flash.capabilities.contextWindow, 1_048_576);
+  assert.equal(flash.capabilities.maxOutput, 1_048_576);
+  assert.equal(flash.capabilities.vision, true);
+  assert.equal(flash.capabilities.reasoning, true);
+  assert.equal(flash.capabilities.toolCall, true);
+  assert.equal(flash.capabilities.structuredOutput, true);
+  assert.equal(flash.capabilities.temperature, false);
+  assert.equal(flash.capabilities.releaseDate, '2026-12-22');
+  assert.equal(flash.pricing.source, 'moonshot-official');
+  assert.equal(flash.pricing.currency, 'USD');
+  assert.deepEqual(flash.pricing.baseline, {
+    input: 0.3,
+    output: 1.2,
+    cacheRead: 0.006,
+    cacheWrite: 0.3,
+  });
+  assert.deepEqual(flash.sources, ['moonshot-pricing']);
+  const v1 = FULL.models.find((model) => model.provider === 'moonshotai' && model.id === 'kimi-k3.2-flash');
+  assert.ok(v1, 'schema-v1 projection includes Kimi K3.2 Flash');
+  assert.equal(v1.pricing.source, 'moonshot-pricing');
+  assert.equal(v1.capabilities.status, 'beta');
+});
+
+test('agent catalog follows OpenSpec tools and reports logo coverage', async () => {
+  const { buildAgentsCatalog } = await import('./build-agents.mjs');
+  const { artifact, liteArtifact, text } = await buildAgentsCatalog();
+  assert.equal(artifact.schemaVersion, '1');
+  assert.ok(artifact.counts.total >= 40, 'OpenSpec tool list should be meaningful');
+  assert.match(artifact.counts.coverage, /^\d+\/\d+$/);
+  assert.equal(artifact.counts.withLogo + artifact.counts.missingLogo, artifact.counts.total);
+  assert.ok(artifact.counts.withLogo > 0, 'some agent logos must be available');
+  const ids = artifact.agents.map((agent) => agent.id);
+  assert.ok(ids.includes('claude'));
+  assert.ok(ids.includes('codex'));
+  assert.ok(ids.includes('opencode'));
+  assert.ok(!ids.includes('agents'), 'universal target is not a concrete agent');
+  for (const agent of artifact.agents) {
+    assert.ok(agent.logo && typeof agent.logo.available === 'boolean');
+    if (agent.logo.source === 'lobehub') assert.ok(agent.logo.iconName);
+    if (agent.logo.source === 'frontierharness') {
+      assert.ok(agent.logo.frontierLogoFile);
+      assert.ok(agent.logo.frontierLogoUrl.startsWith('https://models.jixoai.com/agents/logos/'));
+    }
+  }
+  assert.ok(liteArtifact.agents.length >= 10 && liteArtifact.agents.length <= 20, 'lite agents is 10-20');
+  assert.ok(liteArtifact.selection.max === 20);
+  const committed = await readFile(path.join(DIST, 'agents.json'), 'utf8');
+  assert.equal(committed, text);
+  const frontier = JSON.parse(await readFile(path.join(ROOT, 'fixtures', 'agents', 'frontierharness-2026-12-23.json'), 'utf8'));
+  assert.ok(frontier.harnesses.length > 10);
+  assert.ok(Object.keys(frontier.logos).length > 10);
 });
 
 test('llms.txt and llms-full.txt follow the llmstxt structure and cover the catalog', async () => {
@@ -1979,6 +2059,9 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(!verifyJob.includes('build.mjs --check'), 'PR verify must not fetch live upstream');
   assert.ok(updateJob.includes('node scripts/build-creators.mjs --check'), 'main/schedule update keeps the deterministic creator rebuild check');
   assert.ok(updateJob.includes('node scripts/build-creator-dist.mjs'), 'main/schedule update projects creator-only models.json and lite');
+  assert.ok(updateJob.includes('node scripts/build-agents.mjs'), 'main/schedule update builds agents.json and agents.lite.json');
+  assert.ok(updateJob.includes('node scripts/refresh-agents.mjs'), 'main/schedule update refreshes OpenSpec and FrontierHarness fixtures');
+  assert.ok(updateJob.includes('gh issue create'), 'OpenSpec agent list changes open an issue');
   assert.ok(update.includes('gh release create'));
   assert.ok(update.includes('release-tag.mjs'));
   assert.ok(update.includes('checksums.mjs'));

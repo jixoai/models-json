@@ -57,7 +57,9 @@ function projectModel(model) {
         ? 'openrouter-models-json'
         : pricing.source === 'deepseek-official'
           ? 'deepseek-pricing'
-          : 'models.dev',
+          : pricing.source === 'moonshot-official'
+            ? 'moonshot-pricing'
+            : 'models.dev',
   };
   return {
     provider: model.provider,
@@ -77,7 +79,7 @@ function projectModel(model) {
 
 export function projectCreatorCatalog(creatorCatalog) {
   const sources = creatorCatalog.sources
-    .filter((source) => ['models.dev', 'openrouter', 'deepseek-pricing'].includes(source.id))
+    .filter((source) => ['models.dev', 'openrouter', 'deepseek-pricing', 'moonshot-pricing'].includes(source.id))
     .map((source) => ({
       id: source.id,
       url: source.url,

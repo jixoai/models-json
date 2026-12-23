@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "pi",
+  "displayName": "Pi",
+  "vendorIds": [
+    "pi"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "e5d729b3",
+  "sourceSha256": "e5d729b3703232e9dcfbe75d2b643c86df12d039725340eed6e98083f5774c9e",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/pi.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Pi is a trademark of its owner; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/pi/e5d729b3/vector.svg",
+      "stablePath": "/icons/pi/vector.svg",
+      "bytes": 240,
+      "sha256": "e5d729b3703232e9dcfbe75d2b643c86df12d039725340eed6e98083f5774c9e"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/pi/e5d729b3/32.png",
+      "stablePath": "/icons/pi/32.png",
+      "bytes": 251,
+      "sha256": "5f310c6744bb9c698deb7b63e966015e7f60193b52969253a1e14869f5544291"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/pi/e5d729b3/48.png",
+      "stablePath": "/icons/pi/48.png",
+      "bytes": 188,
+      "sha256": "4f30f849f693c55b3694de3c59fd1495db90a5b29cbe34122a60d8640d81058e"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/pi/e5d729b3/64.png",
+      "stablePath": "/icons/pi/64.png",
+      "bytes": 313,
+      "sha256": "d04b44e5f29815f0d674857728d0d16e704099e3a548bb4205406f6bc46f1adc"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/pi/e5d729b3/96.png",
+      "stablePath": "/icons/pi/96.png",
+      "bytes": 272,
+      "sha256": "3b1b38be4ee4296742cc9dfb174954641a03c5b0accabeaec42daca153de5345"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/pi/e5d729b3/128.png",
+      "stablePath": "/icons/pi/128.png",
+      "bytes": 454,
+      "sha256": "49eb2beb54996d36c18064e56f044ae9339cb7f4a77fe643f6dd2b6a74500897"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/pi/e5d729b3/192.png",
+      "stablePath": "/icons/pi/192.png",
+      "bytes": 511,
+      "sha256": "c35c937ab3242b0209e7818796fdddbef5a2b1796391a2913ac69978237e25d1"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/pi/e5d729b3/256.png",
+      "stablePath": "/icons/pi/256.png",
+      "bytes": 811,
+      "sha256": "d32ee300afab9a6ebd8ba9503f6eb897187ab4783e807f7fe4b40e85841554a1"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/pi/e5d729b3/512.png",
+      "stablePath": "/icons/pi/512.png",
+      "bytes": 1932,
+      "sha256": "1fea141d40a54d1cb55e7d366d688e4b454fd291e3b384cb4bc18c46d286dfd6"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/pi/e5d729b3/32.webp",
+      "stablePath": "/icons/pi/32.webp",
+      "bytes": 128,
+      "sha256": "43f84c9f68e02da1e23479eb90268000fa6acca18d6afe1515911b0e9bcb05d0"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/pi/e5d729b3/48.webp",
+      "stablePath": "/icons/pi/48.webp",
+      "bytes": 68,
+      "sha256": "dfd2b19d0d8bd064fcf4a264c31563557b1be762a3b250214e971c93752fd413"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/pi/e5d729b3/64.webp",
+      "stablePath": "/icons/pi/64.webp",
+      "bytes": 140,
+      "sha256": "4afff769e211aaa55d8ef13d9aa6540abee12e8df36ae9f0fb69b183df53681d"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/pi/e5d729b3/96.webp",
+      "stablePath": "/icons/pi/96.webp",
+      "bytes": 74,
+      "sha256": "1ad628fcc75b02286f0db7f8477f54428b629ea2e2d7bac658e27c3122993ee8"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/pi/e5d729b3/128.webp",
+      "stablePath": "/icons/pi/128.webp",
+      "bytes": 138,
+      "sha256": "de102c07672adfc763cbdc304156d3684b85463e3439f1e1381a128ba07f88b9"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/pi/e5d729b3/192.webp",
+      "stablePath": "/icons/pi/192.webp",
+      "bytes": 72,
+      "sha256": "978f40422dc41e1e72e875eaa19e1366c871fc64f1cf849b3ce121b2098fdce7"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/pi/e5d729b3/256.webp",
+      "stablePath": "/icons/pi/256.webp",
+      "bytes": 154,
+      "sha256": "f514e7714660a059d756297e353d419482c3e2984c73bba8f0cec444b7b972e8"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/pi/e5d729b3/512.webp",
+      "stablePath": "/icons/pi/512.webp",
+      "bytes": 192,
+      "sha256": "82cb287440b3d152077847d43d5884f7d871fff9ace21d233dc74c5fb436960b"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/pi/e5d729b3/32.avif",
+      "stablePath": "/icons/pi/32.avif",
+      "bytes": 664,
+      "sha256": "ec00363af28d2b3bdb1f29995e94a7d89d1548dc54f5c46a9d03282eb80b1f56"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/pi/e5d729b3/48.avif",
+      "stablePath": "/icons/pi/48.avif",
+      "bytes": 587,
+      "sha256": "10a0eb96564b7262636725db97e03fa5b988f9e9a1f0110b34a8c9938535ef77"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/pi/e5d729b3/64.avif",
+      "stablePath": "/icons/pi/64.avif",
+      "bytes": 717,
+      "sha256": "3979b034a53ea4bf3960870709a187134edac043f23e48d3f765f388e6aa1577"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/pi/e5d729b3/96.avif",
+      "stablePath": "/icons/pi/96.avif",
+      "bytes": 612,
+      "sha256": "5baf8821a342f16f0734e16c96fcc08be3852cbee2ff01569052e13c286a756b"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/pi/e5d729b3/128.avif",
+      "stablePath": "/icons/pi/128.avif",
+      "bytes": 772,
+      "sha256": "deef2ef2b8bd1241446af1860087619a41aa335a00668b9a68f2530fa8583608"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/pi/e5d729b3/192.avif",
+      "stablePath": "/icons/pi/192.avif",
+      "bytes": 641,
+      "sha256": "4912f02c340b32e588347d07591a10953cc5149b4d1b0a7141d5a9c9d819d46a"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/pi/e5d729b3/256.avif",
+      "stablePath": "/icons/pi/256.avif",
+      "bytes": 901,
+      "sha256": "248c04b114257cee6e73221044ed48a05e929196e0ae870057af645f00b32d0a"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/pi/e5d729b3/512.avif",
+      "stablePath": "/icons/pi/512.avif",
+      "bytes": 1063,
+      "sha256": "94b33ef0c1302aafc330d8d00e1e28a4983034f0a03cdaaba11e72e333925d4b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/pi/e5d729b3/32-q60.avif",
+      "stablePath": "/icons/pi/32-q60.avif",
+      "bytes": 531,
+      "sha256": "4f0590913d0000f3e4be22918a49d07c13b0759bfefa7980372a5f33e28aac6c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/pi/e5d729b3/48-q60.avif",
+      "stablePath": "/icons/pi/48-q60.avif",
+      "bytes": 520,
+      "sha256": "f86e7712ce35f73d58538cb33dd1fe5f9e85a977be21ffea88a015b0f8201888"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/pi/e5d729b3/64-q60.avif",
+      "stablePath": "/icons/pi/64-q60.avif",
+      "bytes": 610,
+      "sha256": "8b3d4e1461207364f2380c848effde5e7302e540d8c3b89061105b3f2720b6e1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/pi/e5d729b3/96-q60.avif",
+      "stablePath": "/icons/pi/96-q60.avif",
+      "bytes": 578,
+      "sha256": "b45704c6c81fdc2ec2de1212762b23b1e4d4ea41c2922b1cff78b1d403a3623a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/pi/e5d729b3/128-q60.avif",
+      "stablePath": "/icons/pi/128-q60.avif",
+      "bytes": 661,
+      "sha256": "c7d20efe53ae0ffc9a02835dab6ddce57541e00fb032952580faba5720fd82d5"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/pi/e5d729b3/192-q60.avif",
+      "stablePath": "/icons/pi/192-q60.avif",
+      "bytes": 632,
+      "sha256": "fceeaecbe6a1bf72caf71c7cef43b240b4eb47758287b5df1ed4e98579d7c1a7"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/pi/e5d729b3/256-q60.avif",
+      "stablePath": "/icons/pi/256-q60.avif",
+      "bytes": 790,
+      "sha256": "333a49309947aa88692266bd5bc1d586bc2bde045c4cd1fe8ee9b3c0cfca582c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/pi/e5d729b3/512-q60.avif",
+      "stablePath": "/icons/pi/512-q60.avif",
+      "bytes": 940,
+      "sha256": "d581f065c14827ae2f2e1979aefa6da8cfbf36e6299404f9e26f2214a12b89f8"
+    }
+  ]
+}

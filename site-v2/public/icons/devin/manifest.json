@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "devin",
+  "displayName": "Devin Desktop",
+  "vendorIds": [
+    "devin"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "1b605ca2",
+  "sourceSha256": "1b605ca21e4cc9759b6844ca10c7a594a66c2668050808ae233355b88cf3125c",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/devin-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Devin is a trademark of Cognition AI; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/devin/1b605ca2/vector.svg",
+      "stablePath": "/icons/devin/vector.svg",
+      "bytes": 3231,
+      "sha256": "1b605ca21e4cc9759b6844ca10c7a594a66c2668050808ae233355b88cf3125c"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/devin/1b605ca2/32.png",
+      "stablePath": "/icons/devin/32.png",
+      "bytes": 1283,
+      "sha256": "89f70e2ef9ce373858026a018cfe2327062a7209bd8838dc12629f83b317a787"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/devin/1b605ca2/48.png",
+      "stablePath": "/icons/devin/48.png",
+      "bytes": 1850,
+      "sha256": "c5fe4def88d9affb2f2e3d4f1855a94eb53aed801af4e2b4795916f4ec3bf909"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/devin/1b605ca2/64.png",
+      "stablePath": "/icons/devin/64.png",
+      "bytes": 2359,
+      "sha256": "e6ace153ad0f016bd1f7eb8003564345ba6d3c9dc5ec892462ba10e8d34fb306"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/devin/1b605ca2/96.png",
+      "stablePath": "/icons/devin/96.png",
+      "bytes": 3435,
+      "sha256": "6af9d5617a2f422ca3edc2431049dd06adb1cd2f9357afd035ba143e0eac9172"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/devin/1b605ca2/128.png",
+      "stablePath": "/icons/devin/128.png",
+      "bytes": 4435,
+      "sha256": "fbbc897152c86392670cfe04d79a6677be42579c36834882e709b52f7af4aaad"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/devin/1b605ca2/192.png",
+      "stablePath": "/icons/devin/192.png",
+      "bytes": 6852,
+      "sha256": "6060f729872d23e1032b38e03933aeb083e476806e08b2bd96ccb50344d6cb5a"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/devin/1b605ca2/256.png",
+      "stablePath": "/icons/devin/256.png",
+      "bytes": 9592,
+      "sha256": "61e304e6c7dd33ffc65cb7a5c20e6687964b86fc2e6410749a6047957675e9a4"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/devin/1b605ca2/512.png",
+      "stablePath": "/icons/devin/512.png",
+      "bytes": 19920,
+      "sha256": "886ec1e0c32c7c4156d43520699491819d7f305e46186fd82493ee5e8f9c9635"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/devin/1b605ca2/32.webp",
+      "stablePath": "/icons/devin/32.webp",
+      "bytes": 742,
+      "sha256": "9591702ff5dcf6406e8543f70a8dc7af211135808c45dcbbdc50b588caca7d94"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/devin/1b605ca2/48.webp",
+      "stablePath": "/icons/devin/48.webp",
+      "bytes": 1034,
+      "sha256": "708c0428282ad50fe6c7fc4b9516f0d4107e40df324e389169092c4749ac346a"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/devin/1b605ca2/64.webp",
+      "stablePath": "/icons/devin/64.webp",
+      "bytes": 1332,
+      "sha256": "f0778c3691816133835b3d36171a225ff5b6bedbb3215d7993e41e2c170c7a99"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/devin/1b605ca2/96.webp",
+      "stablePath": "/icons/devin/96.webp",
+      "bytes": 1944,
+      "sha256": "a58dae17f06244646ad21c0d238bf5f8a9aa44d35f1a2a00a50123897ea90713"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/devin/1b605ca2/128.webp",
+      "stablePath": "/icons/devin/128.webp",
+      "bytes": 2482,
+      "sha256": "af7d909a4fc38064e0db882fdbf926562de5bf23c7e2e4ffaac73fcfc7710c1b"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/devin/1b605ca2/192.webp",
+      "stablePath": "/icons/devin/192.webp",
+      "bytes": 3594,
+      "sha256": "2b6928a3ad8cf663d43c3147deb322379db92debce073f3f119cfb070f27c06c"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/devin/1b605ca2/256.webp",
+      "stablePath": "/icons/devin/256.webp",
+      "bytes": 4632,
+      "sha256": "1098b615a3385e401bd1543521dc2cfa05c53d1261a513e8f2e02ecf2e748ecc"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/devin/1b605ca2/512.webp",
+      "stablePath": "/icons/devin/512.webp",
+      "bytes": 7846,
+      "sha256": "be6588e33f2b095501f9de87e72475fa576fa106e7aee36875b5bc493796b13e"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/devin/1b605ca2/32.avif",
+      "stablePath": "/icons/devin/32.avif",
+      "bytes": 2320,
+      "sha256": "430912344edd31a02210752445e143cc6bea763a922ff152b4f3afeec9a51a08"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/devin/1b605ca2/48.avif",
+      "stablePath": "/icons/devin/48.avif",
+      "bytes": 2706,
+      "sha256": "a607417ebeae30ee82f35d67936406b12a71ca55a6f54aa7d36d84b4ef4707fc"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/devin/1b605ca2/64.avif",
+      "stablePath": "/icons/devin/64.avif",
+      "bytes": 3409,
+      "sha256": "50ede61e14f3a596ce54794c5437a6a06986a224d5883e192e85411f076b5688"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/devin/1b605ca2/96.avif",
+      "stablePath": "/icons/devin/96.avif",
+      "bytes": 5143,
+      "sha256": "cb0aa105ff7132aa81a9d9f74f4b58686bb3ec0d6b46d6c3698650d0e763af4e"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/devin/1b605ca2/128.avif",
+      "stablePath": "/icons/devin/128.avif",
+      "bytes": 6290,
+      "sha256": "02c9fc25c28c55fefe27b9f46d9a65848e998ca018dd91f469e0f434990596f0"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/devin/1b605ca2/192.avif",
+      "stablePath": "/icons/devin/192.avif",
+      "bytes": 9303,
+      "sha256": "81fbb51b239f74375e6f23018bdcb5103719471709ae0ed9ea476be84dfd3549"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/devin/1b605ca2/256.avif",
+      "stablePath": "/icons/devin/256.avif",
+      "bytes": 12197,
+      "sha256": "002242c281153cb2ce5b0b9549e5fae9c2a88b34873132557e603a263fba6915"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/devin/1b605ca2/512.avif",
+      "stablePath": "/icons/devin/512.avif",
+      "bytes": 23675,
+      "sha256": "8c3e570ebbd7c0d6fafe6445e146e0fafb3a15a34c9e3319d45753588f1ab4df"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/devin/1b605ca2/32-q60.avif",
+      "stablePath": "/icons/devin/32-q60.avif",
+      "bytes": 1014,
+      "sha256": "f88661c9ccc68d0a4760c4793ab68fed3260f75679f03b4b785c4ec12f230e6a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/devin/1b605ca2/48-q60.avif",
+      "stablePath": "/icons/devin/48-q60.avif",
+      "bytes": 1101,
+      "sha256": "23f736743e87aff8cabd69a0effe22c5fbdd426487836d01f604f5863ab49259"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/devin/1b605ca2/64-q60.avif",
+      "stablePath": "/icons/devin/64-q60.avif",
+      "bytes": 1386,
+      "sha256": "19e2c1ce90eafceb063bb7500dd8826fbf9302aa4a3dcafaa587a426bbb47a45"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/devin/1b605ca2/96-q60.avif",
+      "stablePath": "/icons/devin/96-q60.avif",
+      "bytes": 2023,
+      "sha256": "7fa23b3d2af2a3537c74436a3b556abc47cf730f0766b0fa27d440cf39f15373"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/devin/1b605ca2/128-q60.avif",
+      "stablePath": "/icons/devin/128-q60.avif",
+      "bytes": 2475,
+      "sha256": "23a3fb63cfceac85ec466bfd130e01acaef29870aac04b1791a513adaf2232ab"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/devin/1b605ca2/192-q60.avif",
+      "stablePath": "/icons/devin/192-q60.avif",
+      "bytes": 3533,
+      "sha256": "4b87b41034f9b4100226e5958ca64b1c7e8b6c44629810e6f23419c7ffbc1520"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/devin/1b605ca2/256-q60.avif",
+      "stablePath": "/icons/devin/256-q60.avif",
+      "bytes": 4609,
+      "sha256": "acd41fb06c85541b981508f8d820af61ff5445a929ce6703337b4bc77f75b6b1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/devin/1b605ca2/512-q60.avif",
+      "stablePath": "/icons/devin/512-q60.avif",
+      "bytes": 8276,
+      "sha256": "5acddc4f931b35f3aee41d24ad4dafdf5672e6d7998542eab8eaaede4e033206"
+    }
+  ]
+}

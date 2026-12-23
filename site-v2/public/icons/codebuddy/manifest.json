@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "codebuddy",
+  "displayName": "CodeBuddy",
+  "vendorIds": [
+    "codebuddy"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "a07994a1",
+  "sourceSha256": "a07994a173bf0ed03cc0e55d5f9bc6e9727587e5e83a1841e6d849e84f6f4a6b",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/codebuddy-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "CodeBuddy is a trademark of Tencent; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/codebuddy/a07994a1/vector.svg",
+      "stablePath": "/icons/codebuddy/vector.svg",
+      "bytes": 1509,
+      "sha256": "a07994a173bf0ed03cc0e55d5f9bc6e9727587e5e83a1841e6d849e84f6f4a6b"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/codebuddy/a07994a1/32.png",
+      "stablePath": "/icons/codebuddy/32.png",
+      "bytes": 1389,
+      "sha256": "ad841196a3a431744b6422fd8420428abb036f3a0c5de920754cb7ee02529c8d"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/codebuddy/a07994a1/48.png",
+      "stablePath": "/icons/codebuddy/48.png",
+      "bytes": 2176,
+      "sha256": "91a8026957a9b60a7399f03e4cb1b09bd0d285f8a733eb0786adb0a42737950d"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/codebuddy/a07994a1/64.png",
+      "stablePath": "/icons/codebuddy/64.png",
+      "bytes": 3064,
+      "sha256": "5ef8fa088d16af46d1d0453b810a6c22052214425ad878ad229a4786d8821e24"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/codebuddy/a07994a1/96.png",
+      "stablePath": "/icons/codebuddy/96.png",
+      "bytes": 4921,
+      "sha256": "eb1731fb3932e2b32f96affeaf80c393edd4c891ea2edb993c81d01fe4c9a1ba"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/codebuddy/a07994a1/128.png",
+      "stablePath": "/icons/codebuddy/128.png",
+      "bytes": 6828,
+      "sha256": "541378e965791e318286d6834293f29315f9c73c69c09ace8ca2d3309211d773"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/codebuddy/a07994a1/192.png",
+      "stablePath": "/icons/codebuddy/192.png",
+      "bytes": 11530,
+      "sha256": "fa824521cfcade286b40804baee560ee72a7be1db2994ec1f7f99f0e0dd09042"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/codebuddy/a07994a1/256.png",
+      "stablePath": "/icons/codebuddy/256.png",
+      "bytes": 16402,
+      "sha256": "db4c424ba87758f634047475731b871a5daab840cd3747346c63dbb0395ed9dd"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/codebuddy/a07994a1/512.png",
+      "stablePath": "/icons/codebuddy/512.png",
+      "bytes": 36105,
+      "sha256": "3f55648fb83b3a90509a4b2481b9dceac7ed26c9d4a703bd1d205e4ea59a911c"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/codebuddy/a07994a1/32.webp",
+      "stablePath": "/icons/codebuddy/32.webp",
+      "bytes": 1156,
+      "sha256": "58ba37e11119d9cbdb92c66cafeb0ecc1a909c87c21e7e76f5ad63e879506ebe"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/codebuddy/a07994a1/48.webp",
+      "stablePath": "/icons/codebuddy/48.webp",
+      "bytes": 1718,
+      "sha256": "821695a603749208f42ae72b3dfe752ac3bb2de1441124672de0a502a13a2a9b"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/codebuddy/a07994a1/64.webp",
+      "stablePath": "/icons/codebuddy/64.webp",
+      "bytes": 2366,
+      "sha256": "35a177483b7e46c591fd7dcb996851cee34ce6a7d110d70226e705f6ab2f3050"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/codebuddy/a07994a1/96.webp",
+      "stablePath": "/icons/codebuddy/96.webp",
+      "bytes": 3794,
+      "sha256": "6b1a681b82c50f7222e2d2ac87b8a93ac99653666f3b9e78964b7537ccee04e7"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/codebuddy/a07994a1/128.webp",
+      "stablePath": "/icons/codebuddy/128.webp",
+      "bytes": 5204,
+      "sha256": "61406e5ae8945211c461a00b104c28923ca12d56e04de606bcf35904f92bf83c"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/codebuddy/a07994a1/192.webp",
+      "stablePath": "/icons/codebuddy/192.webp",
+      "bytes": 8220,
+      "sha256": "02079594bc7206c2dbd5a9c9dbf37a4c9e319a4b3578abf29e5cb490204494e3"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/codebuddy/a07994a1/256.webp",
+      "stablePath": "/icons/codebuddy/256.webp",
+      "bytes": 10598,
+      "sha256": "c53237c294fa1149b6a06275a40f6514037779909e3ee91188a0dd9733fbf20b"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/codebuddy/a07994a1/512.webp",
+      "stablePath": "/icons/codebuddy/512.webp",
+      "bytes": 21534,
+      "sha256": "cf7071dc5de81ce71098415ddd47ff6e90c80f0d3e0be4256f29095f6762bb8f"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/codebuddy/a07994a1/32.avif",
+      "stablePath": "/icons/codebuddy/32.avif",
+      "bytes": 2006,
+      "sha256": "8df88db4299368012b6baadca8f1def58462141a43a42bfcb783a3fdefa3a8e8"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/codebuddy/a07994a1/48.avif",
+      "stablePath": "/icons/codebuddy/48.avif",
+      "bytes": 2983,
+      "sha256": "97e8658d2fcdce9d1f1fcd7a365d5655685dbfcd1bf60b29d8aba1a711ae9091"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/codebuddy/a07994a1/64.avif",
+      "stablePath": "/icons/codebuddy/64.avif",
+      "bytes": 3996,
+      "sha256": "a5d7c3e138bb74a8f9a8ed63792772b162f2e4d8dc713073566c58498814b9e0"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/codebuddy/a07994a1/96.avif",
+      "stablePath": "/icons/codebuddy/96.avif",
+      "bytes": 6053,
+      "sha256": "3d74e706d5ec53deb446573c9c71f5d4a8664e76436b92e11d7abeb8917e35a1"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/codebuddy/a07994a1/128.avif",
+      "stablePath": "/icons/codebuddy/128.avif",
+      "bytes": 8314,
+      "sha256": "510dd372bedc29d191c852820b859b660626e1c8518c171d5562b2977f7befc9"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/codebuddy/a07994a1/192.avif",
+      "stablePath": "/icons/codebuddy/192.avif",
+      "bytes": 13709,
+      "sha256": "0f36a2dce4137c993285394f3881d490af067e32520454d5d6c44f136b81e099"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/codebuddy/a07994a1/256.avif",
+      "stablePath": "/icons/codebuddy/256.avif",
+      "bytes": 18865,
+      "sha256": "0a28228a3d943e632290ce82f1b2730255c143cdbe619d86ee8e1fbde9fce4a4"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/codebuddy/a07994a1/512.avif",
+      "stablePath": "/icons/codebuddy/512.avif",
+      "bytes": 40917,
+      "sha256": "774e8062fbe6e0741be00c20e7e1bd02f4dd112698a009a01bfcaa5d6222fbed"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/codebuddy/a07994a1/32-q60.avif",
+      "stablePath": "/icons/codebuddy/32-q60.avif",
+      "bytes": 787,
+      "sha256": "1e1c9fbd45c17abbdccdfac52f740d41e403fd2b286b526125263f51f9815e8f"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/codebuddy/a07994a1/48-q60.avif",
+      "stablePath": "/icons/codebuddy/48-q60.avif",
+      "bytes": 897,
+      "sha256": "4a74f411ee1298f3c7cd7ca43c63b6400083334219cc51e92daefaff43b52405"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/codebuddy/a07994a1/64-q60.avif",
+      "stablePath": "/icons/codebuddy/64-q60.avif",
+      "bytes": 1022,
+      "sha256": "55df85691c226da88d8df989f720428da12f6c9f82ac8b90543408b211cae639"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/codebuddy/a07994a1/96-q60.avif",
+      "stablePath": "/icons/codebuddy/96-q60.avif",
+      "bytes": 1365,
+      "sha256": "dc3423a373f99a1da1e09ab790d922f7f9e35b247a96ace9c5fbf6d5118d12cd"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/codebuddy/a07994a1/128-q60.avif",
+      "stablePath": "/icons/codebuddy/128-q60.avif",
+      "bytes": 1712,
+      "sha256": "c59aa14b55cb4df7c421a3cc92b2163d5ca92493878d6a56b0ed0855d064bb0a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/codebuddy/a07994a1/192-q60.avif",
+      "stablePath": "/icons/codebuddy/192-q60.avif",
+      "bytes": 2468,
+      "sha256": "3db9fad53ceb037da1dbe0a51ecf7d6e5c2a10b8e484e52df5963e25c3345579"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/codebuddy/a07994a1/256-q60.avif",
+      "stablePath": "/icons/codebuddy/256-q60.avif",
+      "bytes": 3228,
+      "sha256": "7c6776f8dbd4206f35cde4afa8df77f72f8b2810bf50161d4ce3ba08fdf44f68"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/codebuddy/a07994a1/512-q60.avif",
+      "stablePath": "/icons/codebuddy/512-q60.avif",
+      "bytes": 5855,
+      "sha256": "04e52ea9d6aec64aabdc683e68fc0e388672c60826f13246483389e4178cae37"
+    }
+  ]
+}

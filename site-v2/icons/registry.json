@@ -249,6 +249,333 @@
       "sourceFile": "zhipu-color.svg",
       "trademark": "Zhipu and GLM are trademarks of Zhipu AI; used nominatively.",
       "sourceBytes": 3597
+    },
+    {
+      "iconName": "claudecode",
+      "displayName": "Claude Code",
+      "vendorIds": [
+        "claude-code",
+        "claude"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/claudecode-color.svg",
+      "sourceFile": "claudecode-color.svg",
+      "trademark": "Claude Code is a trademark of Anthropic PBC; used nominatively."
+    },
+    {
+      "iconName": "codex",
+      "displayName": "Codex CLI",
+      "vendorIds": [
+        "codex"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/codex-color.svg",
+      "sourceFile": "codex-color.svg",
+      "trademark": "Codex is a trademark of OpenAI; used nominatively."
+    },
+    {
+      "iconName": "geminicli",
+      "displayName": "Gemini CLI",
+      "vendorIds": [
+        "gemini"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/geminicli-color.svg",
+      "sourceFile": "geminicli-color.svg",
+      "trademark": "Gemini is a trademark of Google LLC; used nominatively."
+    },
+    {
+      "iconName": "cursor",
+      "displayName": "Cursor",
+      "vendorIds": [
+        "cursor"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/cursor.svg",
+      "sourceFile": "cursor.svg",
+      "trademark": "Cursor is a trademark of Anysphere; used nominatively."
+    },
+    {
+      "iconName": "opencode",
+      "displayName": "OpenCode",
+      "vendorIds": [
+        "opencode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/opencode.svg",
+      "sourceFile": "opencode.svg",
+      "trademark": "OpenCode is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "githubcopilot",
+      "displayName": "GitHub Copilot CLI",
+      "vendorIds": [
+        "github-copilot"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/githubcopilot.svg",
+      "sourceFile": "githubcopilot.svg",
+      "trademark": "GitHub Copilot is a trademark of GitHub; used nominatively."
+    },
+    {
+      "iconName": "cline",
+      "displayName": "Cline",
+      "vendorIds": [
+        "cline"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/cline.svg",
+      "sourceFile": "cline.svg",
+      "trademark": "Cline is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "devin",
+      "displayName": "Devin Desktop",
+      "vendorIds": [
+        "devin"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/devin-color.svg",
+      "sourceFile": "devin-color.svg",
+      "trademark": "Devin is a trademark of Cognition AI; used nominatively."
+    },
+    {
+      "iconName": "windsurf",
+      "displayName": "Windsurf",
+      "vendorIds": [
+        "windsurf"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/windsurf.svg",
+      "sourceFile": "windsurf.svg",
+      "trademark": "Windsurf is a trademark of Cognition AI; used nominatively."
+    },
+    {
+      "iconName": "amp",
+      "displayName": "Amp",
+      "vendorIds": [
+        "amp"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/amp-color.svg",
+      "sourceFile": "amp-color.svg",
+      "trademark": "Amp is a trademark of Sourcegraph; used nominatively."
+    },
+    {
+      "iconName": "antigravity",
+      "displayName": "Antigravity",
+      "vendorIds": [
+        "antigravity"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/antigravity.svg",
+      "sourceFile": "antigravity.svg",
+      "trademark": "Antigravity is a trademark of Google LLC; used nominatively."
+    },
+    {
+      "iconName": "kimi",
+      "displayName": "Kimi Code",
+      "vendorIds": [
+        "kimi"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/kimi-color.svg",
+      "sourceFile": "kimi-color.svg",
+      "trademark": "Kimi is a trademark of Moonshot AI; used nominatively."
+    },
+    {
+      "iconName": "kilocode",
+      "displayName": "Kilo Code",
+      "vendorIds": [
+        "kilocode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/kilocode.svg",
+      "sourceFile": "kilocode.svg",
+      "trademark": "Kilo Code is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "kiro",
+      "displayName": "Kiro",
+      "vendorIds": [
+        "kiro"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/kiro-color.svg",
+      "sourceFile": "kiro-color.svg",
+      "trademark": "Kiro is a trademark of AWS; used nominatively."
+    },
+    {
+      "iconName": "qoder",
+      "displayName": "Qoder",
+      "vendorIds": [
+        "qoder"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/qoder-color.svg",
+      "sourceFile": "qoder-color.svg",
+      "trademark": "Qoder is a trademark of Alibaba; used nominatively."
+    },
+    {
+      "iconName": "qwen",
+      "displayName": "Qwen Code",
+      "vendorIds": [
+        "qwen"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/qwen-color.svg",
+      "sourceFile": "qwen-color.svg",
+      "trademark": "Qwen is a trademark of Alibaba; used nominatively."
+    },
+    {
+      "iconName": "roocode",
+      "displayName": "Zoo Code",
+      "vendorIds": [
+        "roocode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/roocode.svg",
+      "sourceFile": "roocode.svg",
+      "trademark": "Zoo Code is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "trae",
+      "displayName": "Trae",
+      "vendorIds": [
+        "trae"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/trae-color.svg",
+      "sourceFile": "trae-color.svg",
+      "trademark": "Trae is a trademark of ByteDance; used nominatively."
+    },
+    {
+      "iconName": "junie",
+      "displayName": "Junie",
+      "vendorIds": [
+        "junie"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/junie-color.svg",
+      "sourceFile": "junie-color.svg",
+      "trademark": "Junie is a trademark of JetBrains; used nominatively."
+    },
+    {
+      "iconName": "commandcode",
+      "displayName": "Command Code",
+      "vendorIds": [
+        "command-code"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/commandcode.svg",
+      "sourceFile": "commandcode.svg",
+      "trademark": "Command Code is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "codebuddy",
+      "displayName": "CodeBuddy",
+      "vendorIds": [
+        "codebuddy"
+      ],
+      "kind": "agent",
+      "ink": "color",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/codebuddy-color.svg",
+      "sourceFile": "codebuddy-color.svg",
+      "trademark": "CodeBuddy is a trademark of Tencent; used nominatively."
+    },
+    {
+      "iconName": "hermesagent",
+      "displayName": "Hermes Agent",
+      "vendorIds": [
+        "hermes"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/hermesagent.svg",
+      "sourceFile": "hermesagent.svg",
+      "trademark": "Hermes Agent is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "pi",
+      "displayName": "Pi",
+      "vendorIds": [
+        "pi"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/pi.svg",
+      "sourceFile": "pi.svg",
+      "trademark": "Pi is a trademark of its owner; used nominatively."
+    },
+    {
+      "iconName": "zai",
+      "displayName": "Z.ai / ZCode",
+      "vendorIds": [
+        "zcode"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/zai.svg",
+      "sourceFile": "zai.svg",
+      "trademark": "Z.ai and ZCode are trademarks of Zhipu; used nominatively."
+    },
+    {
+      "iconName": "grok",
+      "displayName": "Grok Build",
+      "vendorIds": [
+        "grok",
+        "xai"
+      ],
+      "kind": "agent",
+      "ink": "mono",
+      "license": "MIT",
+      "source": "@lobehub/icons-static-svg@1.107.0/icons/grok.svg",
+      "sourceFile": "grok.svg",
+      "trademark": "Grok and xAI are trademarks of xAI; used nominatively."
     }
   ]
 }

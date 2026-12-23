@@ -14,6 +14,8 @@ node --version                                  # v22+
 node scripts/refresh-upstreams.mjs --as-of=YYYY-MM-DD   # optional: fetch current upstream fixtures
 node scripts/build-creators.mjs                 # creator catalog + DeepSeek artifact
 node scripts/build-creator-dist.mjs             # schema-v1 models.json / lite / CSV
+node scripts/refresh-agents.mjs --as-of=YYYY-MM-DD   # optional: refresh OpenSpec/FrontierHarness fixtures
+node scripts/build-agents.mjs                   # agents.json / agents.lite.json
 node scripts/validate.mjs && node --test scripts/test.mjs
 pnpm --prefix site-v2 install --frozen-lockfile
 pnpm --prefix site-v2 build && node scripts/build-site-v2.mjs --skip-build
@@ -31,17 +33,19 @@ Nothing is installed for the catalog pipeline; it uses only Node built-ins and g
 | `dist/models.csv`, `dist/models.lite.csv` | RFC 4180 CSV views + `models.csv.columns.json`. |
 | `dist/creators/catalog.json` | Creator catalog (schema v2) with `vendor`, `iconName`, provenance. |
 | `dist/creators/deepseek.json` | Frozen DeepSeek official artifact (native CNY, off-peak/peak). |
-| GitHub Release | All data files, schemas and `SHA256SUMS.txt`. |
+| `dist/agents.json` | Agent catalog aligned to OpenSpec supported tools, with logo availability and FrontierHarness metadata. |
+| `dist/agents.lite.json` | Curated 10–20 frontier agents from the agent catalog. |
+| GitHub Release | All data files, schemas and `SHA256SUMS.txt`; release notes include agent logo coverage. |
 
 Each LLM row with a published cache-read price can carry `avgCacheHitRatePct` (optional): a curated session-level comparison estimate (OpenAI 96%, DeepSeek 99%, Anthropic 98%, MiniMax 80%, etc.), editable per model in the UI. It is not a provider SLA.
 
 ## Daily update and releases
 
-`.github/workflows/update.yml` runs daily (`17 4 * * *` UTC):
+`.github/workflows/update.yml` runs three times daily (`17 4 * * *`, `17 12 * * *`, `17 20 * * *` UTC):
 
-1. `scripts/refresh-upstreams.mjs --as-of …` fetches models.dev, the DeepSeek official pricing page and OpenRouter creator endpoints into dated fixtures under `fixtures/creators/`.
-2. The deterministic builders rebuild `dist/` from those fixtures.
-3. Changed artifacts and fixtures are committed to `main`; a CalVer release (`vYYYY.MM.DD[.N]`) is created when artifacts changed or `force_release=true`.
+1. `scripts/refresh-upstreams.mjs --as-of …` fetches models.dev, the DeepSeek and Kimi official pricing pages and OpenRouter creator endpoints into dated fixtures under `fixtures/creators/`; `scripts/refresh-agents.mjs` refreshes the OpenSpec supported-agent list and FrontierHarness metadata under `fixtures/agents/`.
+2. The deterministic builders rebuild `dist/` from those fixtures, including `dist/agents.json` and `dist/agents.lite.json`.
+3. Changed artifacts and fixtures are committed to `main`; a CalVer release (`vYYYY.MM.DD[.N]`) is created when artifacts changed or `force_release=true`. OpenSpec supported-agent changes open an issue and appear in the release notes logo coverage.
 4. `pages.yml` deploys the site-v2 artifact to GitHub Pages.
 
 PRs run read-only checks only (`verify` and `site-v2` jobs); they never commit or release.
@@ -50,6 +54,7 @@ PRs run read-only checks only (`verify` and `site-v2` jobs); they never commit o
 
 - Human docs live on GitHub Pages at `/docs/` in all 12 site locales, including artifact links, pricing semantics, icon service and agent usage.
 - `/llms.txt` and `/llms-full.txt` follow llmstxt.org v2.1 and index data endpoints and the full model inventory.
+- Agent logos cover creator marks plus OpenSpec's supported agents (LobeHub MIT marks and FrontierHarness harness logos). `dist/agents.json` lists every OpenSpec tool with logo coverage; `dist/agents.lite.json` selects 10–20 frontier agents. Release notes show coverage like **28/48**, and the update workflow opens an issue when OpenSpec's list changes.
 - When `document.modelContext` is available, the site registers read-only WebMCP tools (`search_models`, `get_model_detail`, `compare_model_cost`, `get_catalog_info`).
 
 Deeper design notes and slice history remain in `docs/` (`docs/SITE-V2.md`, `docs/ICONS-V2.md`).

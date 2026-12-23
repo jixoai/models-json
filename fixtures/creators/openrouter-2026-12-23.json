@@ -4996,11 +4996,11 @@
       ],
       "modality": "text+image->text",
       "contextLength": 1048576,
-      "maxOutput": 943718,
+      "maxOutput": 4096,
       "pricing": {
-        "prompt": "0.000000034",
-        "completion": "0.00000046",
-        "input_cache_read": "0.000000012"
+        "prompt": "0.000000019",
+        "completion": "0.00000013",
+        "input_cache_read": "0.0000000006"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -5051,9 +5051,9 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.000000039",
-        "completion": "0.000000149",
-        "input_cache_read": "0.000000002"
+        "prompt": "0.000000035",
+        "completion": "0.000000133",
+        "input_cache_read": "0.000000001"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -8145,9 +8145,9 @@
       "contextLength": 262144,
       "maxOutput": 235929,
       "pricing": {
-        "prompt": "0.00000006375",
-        "completion": "0.00000019125",
-        "input_cache_read": "0.000000031875"
+        "prompt": "0.000000075",
+        "completion": "0.000000225",
+        "input_cache_read": "0.0000000375"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -13346,9 +13346,9 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.0000002298",
-        "completion": "0.000008991",
-        "input_cache_read": "0.00000017205"
+        "prompt": "0.0000003",
+        "completion": "0.000008",
+        "input_cache_read": "0.00000015"
       },
       "supportedParameters": [
         "frequency_penalty",

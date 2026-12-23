@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "cline",
+  "displayName": "Cline",
+  "vendorIds": [
+    "cline"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "00e9ff82",
+  "sourceSha256": "00e9ff82c32468fe79b3db4467de0747a39bb923449bef1f99f1a0c6f86101b5",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/cline.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Cline is a trademark of its owner; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/cline/00e9ff82/vector.svg",
+      "stablePath": "/icons/cline/vector.svg",
+      "bytes": 674,
+      "sha256": "00e9ff82c32468fe79b3db4467de0747a39bb923449bef1f99f1a0c6f86101b5"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/cline/00e9ff82/32.png",
+      "stablePath": "/icons/cline/32.png",
+      "bytes": 918,
+      "sha256": "d48ebe966fe673b26c18e20d73597f2d6c088fcfa377f379502122c5b13f37ae"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/cline/00e9ff82/48.png",
+      "stablePath": "/icons/cline/48.png",
+      "bytes": 1253,
+      "sha256": "4d6fe249bc3826d4a49a244e8d86b713b7a884be0cf24c73045f24ed5c13e884"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/cline/00e9ff82/64.png",
+      "stablePath": "/icons/cline/64.png",
+      "bytes": 1642,
+      "sha256": "3cc243bf6eb325032937a8dd6f36e567201f714c4d9cff56d2d06f8bf8890f0d"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/cline/00e9ff82/96.png",
+      "stablePath": "/icons/cline/96.png",
+      "bytes": 2487,
+      "sha256": "fb123c85646ec10f7a377c36574c88246312f25f70af1481c51c7fbb23d85c87"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/cline/00e9ff82/128.png",
+      "stablePath": "/icons/cline/128.png",
+      "bytes": 3243,
+      "sha256": "9884901f78acecdbb34d1728b2d7f1eee16036a18edc3be61008f6daa4b14b94"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/cline/00e9ff82/192.png",
+      "stablePath": "/icons/cline/192.png",
+      "bytes": 4961,
+      "sha256": "c465ab32af6fb308d80d28c95586ceb9d86fc9772686318eda57e99f614f6317"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/cline/00e9ff82/256.png",
+      "stablePath": "/icons/cline/256.png",
+      "bytes": 6645,
+      "sha256": "4c2105c1530e54ce7fa7822461091edde414da787866308995ebf4139455ed1c"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/cline/00e9ff82/512.png",
+      "stablePath": "/icons/cline/512.png",
+      "bytes": 14387,
+      "sha256": "3f96dbde38f590c78b173b6cc82158d773af288d65d1ad460c741593a2e6a6f8"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/cline/00e9ff82/32.webp",
+      "stablePath": "/icons/cline/32.webp",
+      "bytes": 484,
+      "sha256": "74ee57d81a23386b4def971f700246405897174b350f264b90b7239c776e91a4"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/cline/00e9ff82/48.webp",
+      "stablePath": "/icons/cline/48.webp",
+      "bytes": 620,
+      "sha256": "130eddc2da54e908c3d93bd24ba30bab9058dc497691e61661a5ed958420765b"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/cline/00e9ff82/64.webp",
+      "stablePath": "/icons/cline/64.webp",
+      "bytes": 828,
+      "sha256": "3dfea0e1514af7c7eae8fc9ebe5601278dce0c09ad1e7c4c7896d170ef70a74e"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/cline/00e9ff82/96.webp",
+      "stablePath": "/icons/cline/96.webp",
+      "bytes": 1096,
+      "sha256": "c3fe6591d152ba25611b0894258523ec2270713e2a8a3b8b894cc0e2a54146f3"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/cline/00e9ff82/128.webp",
+      "stablePath": "/icons/cline/128.webp",
+      "bytes": 1394,
+      "sha256": "aea3d5c9ac781b332a6c44f740195a2748bcb05fd0c888dede0925182e26908b"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/cline/00e9ff82/192.webp",
+      "stablePath": "/icons/cline/192.webp",
+      "bytes": 1948,
+      "sha256": "2e671046df79efbb107c0f6cc18b2a2f52ccdc544aa5f42d538542263dc79bd0"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/cline/00e9ff82/256.webp",
+      "stablePath": "/icons/cline/256.webp",
+      "bytes": 2506,
+      "sha256": "ec525d62887ea75239e5fc9b1db6d174c594b0436086c4f16b1a14b8682db908"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/cline/00e9ff82/512.webp",
+      "stablePath": "/icons/cline/512.webp",
+      "bytes": 4808,
+      "sha256": "9978f816cc0a645fca048fa26b09040d0f5b7e15b17d335b2ffbb92e619ca1eb"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/cline/00e9ff82/32.avif",
+      "stablePath": "/icons/cline/32.avif",
+      "bytes": 1371,
+      "sha256": "8faeced412bc7a4e935afc20c94c57ba5bf9a0d01354138ca5d0d7a18a219bc4"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/cline/00e9ff82/48.avif",
+      "stablePath": "/icons/cline/48.avif",
+      "bytes": 1921,
+      "sha256": "cf6484c68adf0d81077b6ad5ac146e550c2882c2fe96b552ce8b9bed3c32b9ca"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/cline/00e9ff82/64.avif",
+      "stablePath": "/icons/cline/64.avif",
+      "bytes": 2314,
+      "sha256": "48f11be970ecf8d64622bbfd6e4f9b3b78d46816445d2b427fada4ac21ec47da"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/cline/00e9ff82/96.avif",
+      "stablePath": "/icons/cline/96.avif",
+      "bytes": 3278,
+      "sha256": "f7e0b5f22806cf3f95c7140e96cf2eafcf2a4142384a30cf386b36658b1cf454"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/cline/00e9ff82/128.avif",
+      "stablePath": "/icons/cline/128.avif",
+      "bytes": 4264,
+      "sha256": "6fb5ad0b9177eb1c807124dede617df94214aa26a264655e023eb74741ae9de7"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/cline/00e9ff82/192.avif",
+      "stablePath": "/icons/cline/192.avif",
+      "bytes": 5924,
+      "sha256": "3d7f18be3978f01be3f339d89e1cc1e8d15d1e47cb0353c53dc0e315fe08aa26"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/cline/00e9ff82/256.avif",
+      "stablePath": "/icons/cline/256.avif",
+      "bytes": 7647,
+      "sha256": "5451046725b3f7ee40213251341b85211ec755716147e64b1e498f166047864e"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/cline/00e9ff82/512.avif",
+      "stablePath": "/icons/cline/512.avif",
+      "bytes": 14627,
+      "sha256": "5bbe1031b239b75c20455628bce62738a0c36f9216fd2e4e2d8d476ec4d51f43"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/cline/00e9ff82/32-q60.avif",
+      "stablePath": "/icons/cline/32-q60.avif",
+      "bytes": 711,
+      "sha256": "71a85dc2be56eb08650ab01aa594e20af7f2d33b6f6b690dd3c05b626d78a04a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/cline/00e9ff82/48-q60.avif",
+      "stablePath": "/icons/cline/48-q60.avif",
+      "bytes": 854,
+      "sha256": "89087aef7a91100e12d712e19f0eb646a15c2ec3fa282b5c619643240ae7525a"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/cline/00e9ff82/64-q60.avif",
+      "stablePath": "/icons/cline/64-q60.avif",
+      "bytes": 1006,
+      "sha256": "9e7cdeac6e9f9dec127a37bdd21bd677bd8097a7f5b341da15cc1e7e286d7874"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/cline/00e9ff82/96-q60.avif",
+      "stablePath": "/icons/cline/96-q60.avif",
+      "bytes": 1238,
+      "sha256": "c6436b75fd90ba878a4ab190e32310192370a17b1b8e7da54439eefba63c89aa"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/cline/00e9ff82/128-q60.avif",
+      "stablePath": "/icons/cline/128-q60.avif",
+      "bytes": 1527,
+      "sha256": "17c087556b56cb73b945a9f4455cd408ec9e2d45837e4388fb5cd9eed3cb47e1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/cline/00e9ff82/192-q60.avif",
+      "stablePath": "/icons/cline/192-q60.avif",
+      "bytes": 2039,
+      "sha256": "81938aa5d429275a6707990c85998040e97e676f7e703181c92f29bd6049427c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/cline/00e9ff82/256-q60.avif",
+      "stablePath": "/icons/cline/256-q60.avif",
+      "bytes": 2540,
+      "sha256": "1aa180adc029be2513cfc114a232d7d56436bd97583bad73717047a64ac96d53"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/cline/00e9ff82/512-q60.avif",
+      "stablePath": "/icons/cline/512-q60.avif",
+      "bytes": 4214,
+      "sha256": "755e30d9af5258d705b470dc03d65fdc2efd1f5dc5feb8b3b89b70b72de6569b"
+    }
+  ]
+}

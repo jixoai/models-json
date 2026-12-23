@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "qoder",
+  "displayName": "Qoder",
+  "vendorIds": [
+    "qoder"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "0a685096",
+  "sourceSha256": "0a685096db07b500a8bed9863e6eb61634b23fb65e0dfec6b8b92ff955dd75a6",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/qoder-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Qoder is a trademark of Alibaba; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/qoder/0a685096/vector.svg",
+      "stablePath": "/icons/qoder/vector.svg",
+      "bytes": 6120,
+      "sha256": "0a685096db07b500a8bed9863e6eb61634b23fb65e0dfec6b8b92ff955dd75a6"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/qoder/0a685096/32.png",
+      "stablePath": "/icons/qoder/32.png",
+      "bytes": 918,
+      "sha256": "e3d1ec2897a4a3cfd4a9049346659472b42682d2908491713154404eaaa451b0"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/qoder/0a685096/48.png",
+      "stablePath": "/icons/qoder/48.png",
+      "bytes": 1285,
+      "sha256": "8d2f92d1aa3dfd251b9cd5c0711552cda20815e1b053d49b116900f66ea6a77d"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/qoder/0a685096/64.png",
+      "stablePath": "/icons/qoder/64.png",
+      "bytes": 1729,
+      "sha256": "3deb0d15228ef0df9e337c87c544e7a30a5681cf70219bab8262c7a52043e0b1"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/qoder/0a685096/96.png",
+      "stablePath": "/icons/qoder/96.png",
+      "bytes": 2526,
+      "sha256": "e84951ac9c4dc12a73cba76bf2b1829baa49ba71c513d36f76b1d6281f701032"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/qoder/0a685096/128.png",
+      "stablePath": "/icons/qoder/128.png",
+      "bytes": 3340,
+      "sha256": "4bf87ae5e18ff143f42c571b843b4c8d0a830bbf89bd441d00e6cc8608346d71"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/qoder/0a685096/192.png",
+      "stablePath": "/icons/qoder/192.png",
+      "bytes": 5076,
+      "sha256": "038d8a7f124112f928296ffe6c8ce9ec086296a556033e9107ef875a01029666"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/qoder/0a685096/256.png",
+      "stablePath": "/icons/qoder/256.png",
+      "bytes": 6872,
+      "sha256": "0f5d6ee13c531a2a3d2e46806c5416147998a4702d0bd5166ae530ac72a047ec"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/qoder/0a685096/512.png",
+      "stablePath": "/icons/qoder/512.png",
+      "bytes": 14897,
+      "sha256": "730bb0d1cca6133649e0519fd1762d476bd3b6c0af5bfbf25fb5dd9c97b5aece"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/qoder/0a685096/32.webp",
+      "stablePath": "/icons/qoder/32.webp",
+      "bytes": 636,
+      "sha256": "a2f2cb22b8b05e809c1867d2e8022c718e1cf7ee993ebd33f8b1807b5065c4da"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/qoder/0a685096/48.webp",
+      "stablePath": "/icons/qoder/48.webp",
+      "bytes": 876,
+      "sha256": "067f0f319ce7ac514baf6470323fb45f0f02789fc15462ddc84a1fe82a592200"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/qoder/0a685096/64.webp",
+      "stablePath": "/icons/qoder/64.webp",
+      "bytes": 1184,
+      "sha256": "a9ebdf153fc5acaa1c5bd0c679e4c6e86a6f2dd0f30dad33fa642866a33c6ed7"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/qoder/0a685096/96.webp",
+      "stablePath": "/icons/qoder/96.webp",
+      "bytes": 1702,
+      "sha256": "437a8f728a2f1f1df6475d3edc69e9b08be4fade746e4ae5d974bf52eaad46c8"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/qoder/0a685096/128.webp",
+      "stablePath": "/icons/qoder/128.webp",
+      "bytes": 2214,
+      "sha256": "938fc9e8b8d7081fdc1189f8a8a52496f59d31ccde983755572b2e238bb5826c"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/qoder/0a685096/192.webp",
+      "stablePath": "/icons/qoder/192.webp",
+      "bytes": 3260,
+      "sha256": "4953fdba41d3ab83d4e2a5b10dc22011d4e8a3855f04848413f080f97dd53707"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/qoder/0a685096/256.webp",
+      "stablePath": "/icons/qoder/256.webp",
+      "bytes": 4210,
+      "sha256": "e9629b2ebe9bbbc9cd37bb725c26a4be7ad8f365e9020e7d333f358de99464e3"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/qoder/0a685096/512.webp",
+      "stablePath": "/icons/qoder/512.webp",
+      "bytes": 7602,
+      "sha256": "e1fca500c20d0d6c43d0b70fb84c0b5fdeb5906d27ed0297ea36ac67ca3a588c"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/qoder/0a685096/32.avif",
+      "stablePath": "/icons/qoder/32.avif",
+      "bytes": 1458,
+      "sha256": "efc8d3cd58e94a32046b2e5219f082992449bc68f31ec9b57d871488733b3481"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/qoder/0a685096/48.avif",
+      "stablePath": "/icons/qoder/48.avif",
+      "bytes": 1902,
+      "sha256": "41b1458117d0e14ae8d06941c35b659cc0dfed6e608f6f589f4ff7444307f7f8"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/qoder/0a685096/64.avif",
+      "stablePath": "/icons/qoder/64.avif",
+      "bytes": 2454,
+      "sha256": "d7feaeed8f93c7c73af54b702fce3e67b98968fe558ccfc701e4e6333694232f"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/qoder/0a685096/96.avif",
+      "stablePath": "/icons/qoder/96.avif",
+      "bytes": 3253,
+      "sha256": "2766adebafab006f28788ceb140b30edd75a9f65b744cac4d9e829eb508f1ed4"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/qoder/0a685096/128.avif",
+      "stablePath": "/icons/qoder/128.avif",
+      "bytes": 4157,
+      "sha256": "b4154109c90f45fb8b5d3691a60a5210c0881438d7e853fc281f4c1321859aa4"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/qoder/0a685096/192.avif",
+      "stablePath": "/icons/qoder/192.avif",
+      "bytes": 6231,
+      "sha256": "01c92846a8257d4da2b4e100e53db1dfc8dbe5fad222b1b013dbc69e2d902774"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/qoder/0a685096/256.avif",
+      "stablePath": "/icons/qoder/256.avif",
+      "bytes": 8006,
+      "sha256": "b12a81e5f46834cffde25fb028e4f31f93beef3e93b2295760a6c142ad000858"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/qoder/0a685096/512.avif",
+      "stablePath": "/icons/qoder/512.avif",
+      "bytes": 15219,
+      "sha256": "b82b63276536fb37153ce83dd5c1302295e679c0581d67a0264d9311b60d61c0"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/qoder/0a685096/32-q60.avif",
+      "stablePath": "/icons/qoder/32-q60.avif",
+      "bytes": 709,
+      "sha256": "041d959203286c34bc1a3b6d4e9734d26b6c83f5cc0aeda358c4e60f1625754b"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/qoder/0a685096/48-q60.avif",
+      "stablePath": "/icons/qoder/48-q60.avif",
+      "bytes": 847,
+      "sha256": "56b4a07d5a7ae0053d965482c8b05186d5f642779fc9a9ddd928ae2a6a865537"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/qoder/0a685096/64-q60.avif",
+      "stablePath": "/icons/qoder/64-q60.avif",
+      "bytes": 1061,
+      "sha256": "e5779d77581cc0c924ad04dd1a99ffc0d2d3552fbe619fa47ead31f46a7e5703"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/qoder/0a685096/96-q60.avif",
+      "stablePath": "/icons/qoder/96-q60.avif",
+      "bytes": 1398,
+      "sha256": "10045e9e232de36f3e0f82e81a4789bf0e4abfa7f905c44f307164f65f455259"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/qoder/0a685096/128-q60.avif",
+      "stablePath": "/icons/qoder/128-q60.avif",
+      "bytes": 1576,
+      "sha256": "47eb32068453157d89954c3c3c1b967dfd8695f14e2516ac7eaa0c4ee9e873e1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/qoder/0a685096/192-q60.avif",
+      "stablePath": "/icons/qoder/192-q60.avif",
+      "bytes": 2252,
+      "sha256": "17de49a653f96ba2b7e3b42eac2ee3115be9590f3fb771c2c55299ca03a49053"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/qoder/0a685096/256-q60.avif",
+      "stablePath": "/icons/qoder/256-q60.avif",
+      "bytes": 2736,
+      "sha256": "0b694722481454d80f93400413f38eabb4eff1e33a0e22efc6e9be58a9a7bbad"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/qoder/0a685096/512-q60.avif",
+      "stablePath": "/icons/qoder/512-q60.avif",
+      "bytes": 4879,
+      "sha256": "974f8f016804fb6e9281eb1d6ada1ade5f6a844535b8a79566421aae35211b60"
+    }
+  ]
+}

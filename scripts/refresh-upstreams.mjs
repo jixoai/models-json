@@ -10,6 +10,7 @@
 //   - models.dev https://models.dev/api.json?type=all (official providers subset)
 //   - OpenRouter public model endpoints + author pages (creator-owned entries)
 //   - DeepSeek official Chinese pricing page (facts-only JSON, no page markup)
+//   - Moonshot/Kimi official pricing page + Kimi K3.2 Flash guide (facts-only JSON)
 
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
@@ -19,12 +20,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES_DIR = path.join(ROOT, 'fixtures', 'creators');
 const DEEPSEEK_DIR = path.join(FIXTURES_DIR, 'deepseek');
+const MOONSHOT_DIR = path.join(FIXTURES_DIR, 'moonshot');
 const CREATORS_CONFIG_PATH = path.join(ROOT, 'config', 'creators.json');
 
 const MODELS_DEV_URL = 'https://models.dev/api.json?type=all';
 const OPENROUTER_API = 'https://openrouter.ai/api/v1';
 const OPENROUTER_PAGES = 'https://openrouter.ai';
 const DEEPSEEK_PRICING_URL = 'https://api-docs.deepseek.com/zh-cn/quick_start/pricing';
+const KIMI_PRICING_URL = 'https://platform.kimi.ai/docs/pricing/chat';
+const KIMI_K32_GUIDE_URL = 'https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart';
 
 const OPENROUTER_QUERIES = [
   '',
@@ -406,6 +410,120 @@ function parseDeepSeekPeakPolicy(htmlText) {
   };
 }
 
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function htmlToText(html) {
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;|’/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseKimiPriceRow(html, modelId) {
+  const escaped = escapeRegExp(modelId);
+  const serialized = new RegExp(
+    'children:`' + escaped + '`\\}\\),`\\$([0-9.]+) / MTok`,`\\$([0-9.]+) / MTok`,`\\$([0-9.]+) / MTok`,`\\$([0-9.]+) / MTok`,`\\$([0-9.]+) / MTok`',
+  ).exec(html);
+  if (serialized) {
+    return {
+      input: Number(serialized[1]),
+      output: Number(serialized[2]),
+      cacheRead: Number(serialized[3]),
+      cacheWrite: Number(serialized[4]),
+      cacheWrite1h: Number(serialized[5]),
+    };
+  }
+  const text = htmlToText(html);
+  const row = new RegExp(escaped + '\\s*\\$([0-9.]+) / MTok\\s*\\$([0-9.]+) / MTok\\s*\\$([0-9.]+) / MTok\\s*\\$([0-9.]+) / MTok\\s*\\$([0-9.]+) / MTok').exec(text);
+  if (!row) throw new Error('Kimi pricing row was not found for ' + modelId);
+  return {
+    input: Number(row[1]),
+    output: Number(row[2]),
+    cacheRead: Number(row[3]),
+    cacheWrite: Number(row[4]),
+    cacheWrite1h: Number(row[5]),
+  };
+}
+
+export function parseKimiFacts(pricingHtml, guideHtml, retrievedAt, pricingMeta, guideMeta) {
+  const pricingText = htmlToText(pricingHtml);
+  const guideText = htmlToText(guideHtml);
+  const modelId = 'kimi-k3.2-flash';
+  const prices = parseKimiPriceRow(pricingHtml, modelId);
+  const contextMatch = /K3 series models support a ([\d,]+)-token context window/.exec(pricingText);
+  if (!contextMatch) throw new Error('Kimi K3 context window was not found');
+  const contextWindow = Number(contextMatch[1].replace(/,/g, ''));
+  const maxOutputMatch = /max_completion_tokens defaults to \d+ and can be set up to (\d+)/.exec(guideText);
+  if (!maxOutputMatch) throw new Error('Kimi K3.2 Flash max output was not found');
+  const maxOutput = Number(maxOutputMatch[1]);
+  const videoImage = /native support for image and video inputs/i.test(guideText);
+  const reasoning = /always has thinking mode enabled/i.test(guideText);
+  const toolCall = /tool calling/i.test(guideText);
+  const structuredOutput = /Structured Output/i.test(guideText);
+  const temperatureFixed = /temperature=1\.0/.test(guideText) && /are fixed; omit them from requests/i.test(guideText);
+  const releaseMatch = /"dateModified":"(\d{4}-\d{2}-\d{2})T/.exec(guideHtml);
+  const releaseDate = releaseMatch ? releaseMatch[1] : retrievedAt;
+  const availabilityMatch = /`?kimi-k3\.2-flash`? (isn't|is not) available on the Kimi API Platform yet[^.]*\./.exec(pricingText);
+  const availabilityNote = availabilityMatch ? availabilityMatch[0].replace(/^`|`$/g, '') : null;
+
+  for (const key of ['input', 'output', 'cacheRead', 'cacheWrite', 'cacheWrite1h']) {
+    if (!Number.isFinite(prices[key]) || prices[key] < 0) {
+      throw new Error('Kimi price is not a non-negative number: ' + key);
+    }
+  }
+  return {
+    source: 'Moonshot AI official pricing and Kimi K3.2 Flash guide',
+    sourceUrl: KIMI_PRICING_URL,
+    guideUrl: KIMI_K32_GUIDE_URL,
+    retrievedAt,
+    pricingPageSha256: pricingMeta.sha256,
+    pricingPageBytes: pricingMeta.bytes,
+    guideSha256: guideMeta.sha256,
+    guideBytes: guideMeta.bytes,
+    currency: 'USD',
+    availabilityNote,
+    models: [
+      {
+        id: modelId,
+        displayName: 'Kimi K3.2 Flash',
+        family: 'kimi-flash',
+        status: availabilityNote ? 'beta' : 'active',
+        releaseDate,
+        lastUpdated: releaseDate,
+        pricing: {
+          input: prices.input,
+          output: prices.output,
+          cacheRead: prices.cacheRead,
+          cacheWrite: prices.cacheWrite,
+          cacheWrite1h: prices.cacheWrite1h,
+        },
+        capabilities: {
+          modalities: { input: videoImage ? ['text', 'image', 'video'] : ['text'], output: ['text'] },
+          contextWindow,
+          maxOutput,
+          vision: videoImage,
+          reasoning,
+          toolCall,
+          structuredOutput,
+          attachment: videoImage,
+          temperature: !temperatureFixed,
+          openWeights: false,
+        },
+      },
+    ],
+  };
+}
+
 function buildDeepSeekSubset(live, retrievedAt, meta, previous) {
   const provider = live.deepseek;
   if (!provider) throw new Error('models.dev payload has no deepseek provider');
@@ -689,11 +807,12 @@ async function main() {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) {
     throw new Error('--as-of must be a YYYY-MM-DD date');
   }
-  const [configRaw, previousOfficial, previousOr, previousFacts] = await Promise.all([
+  const [configRaw, previousOfficial, previousOr, previousFacts, previousKimiFacts] = await Promise.all([
     readFile(CREATORS_CONFIG_PATH, 'utf8'),
     latestFixture(FIXTURES_DIR, 'models-dev-official-').then(readJsonOrNull),
     latestFixture(FIXTURES_DIR, 'openrouter-').then(readJsonOrNull),
     latestFixture(DEEPSEEK_DIR, 'deepseek-pricing-facts-').then(readJsonOrNull),
+    latestFixture(MOONSHOT_DIR, 'moonshot-official-models-').then(readJsonOrNull),
   ]);
   const config = JSON.parse(configRaw);
   const previousOfficialJson = await readJsonOrNull(await latestFixture(FIXTURES_DIR, 'models-dev-official-'));
@@ -702,15 +821,40 @@ async function main() {
   void previousOfficial;
   void previousOr;
   void previousFacts;
+  void previousKimiFacts;
 
   process.stdout.write('Fetching models.dev\u2026\n');
   const modelsDev = await fetchJson(MODELS_DEV_URL);
   process.stdout.write('Fetching DeepSeek pricing page\u2026\n');
   const deepseekPage = await fetchBuffer(DEEPSEEK_PRICING_URL);
   const deepseekMeta = { sha256: sha256(deepseekPage), bytes: deepseekPage.length };
+  process.stdout.write('Fetching Kimi pricing page and K3.2 Flash guide\u2026\n');
+  let kimiFacts;
+  let kimiFactsNote = null;
+  try {
+    const [kimiPricingPage, kimiGuidePage] = await Promise.all([
+      fetchBuffer(KIMI_PRICING_URL),
+      fetchBuffer(KIMI_K32_GUIDE_URL),
+    ]);
+    const kimiPricingMeta = { sha256: sha256(kimiPricingPage), bytes: kimiPricingPage.length };
+    const kimiGuideMeta = { sha256: sha256(kimiGuidePage), bytes: kimiGuidePage.length };
+    kimiFacts = parseKimiFacts(
+      kimiPricingPage.toString('utf8'),
+      kimiGuidePage.toString('utf8'),
+      today,
+      kimiPricingMeta,
+      kimiGuideMeta,
+    );
+  } catch (error) {
+    const fallback = previousKimiFacts;
+    if (!fallback || !Array.isArray(fallback.models) || fallback.models.length === 0) throw error;
+    kimiFacts = { ...fallback, retrievedAt: today };
+    kimiFactsNote = 'Kimi official page fetch failed; preserved previous facts: ' + (error instanceof Error ? error.message : String(error));
+  }
 
   await mkdir(FIXTURES_DIR, { recursive: true });
   await mkdir(DEEPSEEK_DIR, { recursive: true });
+  await mkdir(MOONSHOT_DIR, { recursive: true });
 
   const official = buildModelsDevOfficialFixture(
     modelsDev.payload,
@@ -733,8 +877,22 @@ async function main() {
   await writeFile(path.join(DEEPSEEK_DIR, factsName), JSON.stringify(facts, null, 2) + '\n', 'utf8');
   await removeOlderFixtures(DEEPSEEK_DIR, 'deepseek-pricing-facts-', factsName);
 
+  const kimiFactsName = 'moonshot-official-models-' + today + '.json';
+  await writeFile(path.join(MOONSHOT_DIR, kimiFactsName), JSON.stringify(kimiFacts, null, 2) + '\n', 'utf8');
+  await removeOlderFixtures(MOONSHOT_DIR, 'moonshot-official-models-', kimiFactsName);
+
   const pricingFactsPath = 'fixtures/creators/deepseek/' + factsName;
-  const nextConfig = { ...config, creators: config.creators.map((creator) => creator.id === 'deepseek' ? { ...creator, pricingFacts: pricingFactsPath } : creator) };
+  const kimiFactsPath = 'fixtures/creators/moonshot/' + kimiFactsName;
+  const nextConfig = {
+    ...config,
+    creators: config.creators.map((creator) =>
+      creator.id === 'deepseek'
+        ? { ...creator, pricingFacts: pricingFactsPath }
+        : creator.id === 'moonshot'
+          ? { ...creator, officialModels: kimiFactsPath }
+          : creator,
+    ),
+  };
   await writeFile(CREATORS_CONFIG_PATH, JSON.stringify(nextConfig, null, 2) + '\n', 'utf8');
 
   process.stdout.write('Fetching OpenRouter endpoints and author pages\u2026\n');
@@ -747,6 +905,7 @@ async function main() {
     retrievedAt: today,
     modelsDev: { providers: Object.keys(official.providers).length, models: Object.values(official.providers).reduce((sum, provider) => sum + Object.keys(provider.models).length, 0) },
     deepseek: { models: facts.models.map((model) => model.id), pricingFacts: pricingFactsPath },
+    moonshot: { models: kimiFacts.models.map((model) => model.id), officialModels: kimiFactsPath, availabilityNote: kimiFacts.availabilityNote, note: kimiFactsNote },
     openrouter: { providers: Object.keys(openrouter.providers).length, models: openrouter.models.length },
   }, null, 2));
 }

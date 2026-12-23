@@ -3345,5 +3345,5232 @@ export const ICON_RECORDS = {
         "stablePath": "/icons/zhipu/512-q60.avif"
       }
     ]
+  },
+  "claudecode": {
+    "iconName": "claudecode",
+    "displayName": "Claude Code",
+    "vendorIds": [
+      "claude-code",
+      "claude"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/claudecode/9e12dd95/vector.svg",
+        "stablePath": "/icons/claudecode/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/claudecode/9e12dd95/32.png",
+        "stablePath": "/icons/claudecode/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/claudecode/9e12dd95/48.png",
+        "stablePath": "/icons/claudecode/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/claudecode/9e12dd95/64.png",
+        "stablePath": "/icons/claudecode/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/claudecode/9e12dd95/96.png",
+        "stablePath": "/icons/claudecode/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/claudecode/9e12dd95/128.png",
+        "stablePath": "/icons/claudecode/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/claudecode/9e12dd95/192.png",
+        "stablePath": "/icons/claudecode/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/claudecode/9e12dd95/256.png",
+        "stablePath": "/icons/claudecode/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/claudecode/9e12dd95/512.png",
+        "stablePath": "/icons/claudecode/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/claudecode/9e12dd95/32.webp",
+        "stablePath": "/icons/claudecode/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/claudecode/9e12dd95/48.webp",
+        "stablePath": "/icons/claudecode/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/claudecode/9e12dd95/64.webp",
+        "stablePath": "/icons/claudecode/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/claudecode/9e12dd95/96.webp",
+        "stablePath": "/icons/claudecode/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/claudecode/9e12dd95/128.webp",
+        "stablePath": "/icons/claudecode/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/claudecode/9e12dd95/192.webp",
+        "stablePath": "/icons/claudecode/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/claudecode/9e12dd95/256.webp",
+        "stablePath": "/icons/claudecode/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/claudecode/9e12dd95/512.webp",
+        "stablePath": "/icons/claudecode/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/claudecode/9e12dd95/32.avif",
+        "stablePath": "/icons/claudecode/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/claudecode/9e12dd95/48.avif",
+        "stablePath": "/icons/claudecode/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/claudecode/9e12dd95/64.avif",
+        "stablePath": "/icons/claudecode/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/claudecode/9e12dd95/96.avif",
+        "stablePath": "/icons/claudecode/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/claudecode/9e12dd95/128.avif",
+        "stablePath": "/icons/claudecode/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/claudecode/9e12dd95/192.avif",
+        "stablePath": "/icons/claudecode/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/claudecode/9e12dd95/256.avif",
+        "stablePath": "/icons/claudecode/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/claudecode/9e12dd95/512.avif",
+        "stablePath": "/icons/claudecode/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/claudecode/9e12dd95/32-q60.avif",
+        "stablePath": "/icons/claudecode/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/claudecode/9e12dd95/48-q60.avif",
+        "stablePath": "/icons/claudecode/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/claudecode/9e12dd95/64-q60.avif",
+        "stablePath": "/icons/claudecode/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/claudecode/9e12dd95/96-q60.avif",
+        "stablePath": "/icons/claudecode/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/claudecode/9e12dd95/128-q60.avif",
+        "stablePath": "/icons/claudecode/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/claudecode/9e12dd95/192-q60.avif",
+        "stablePath": "/icons/claudecode/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/claudecode/9e12dd95/256-q60.avif",
+        "stablePath": "/icons/claudecode/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/claudecode/9e12dd95/512-q60.avif",
+        "stablePath": "/icons/claudecode/512-q60.avif"
+      }
+    ]
+  },
+  "codex": {
+    "iconName": "codex",
+    "displayName": "Codex CLI",
+    "vendorIds": [
+      "codex"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/codex/b33b6c00/vector.svg",
+        "stablePath": "/icons/codex/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/codex/b33b6c00/32.png",
+        "stablePath": "/icons/codex/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/codex/b33b6c00/48.png",
+        "stablePath": "/icons/codex/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/codex/b33b6c00/64.png",
+        "stablePath": "/icons/codex/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/codex/b33b6c00/96.png",
+        "stablePath": "/icons/codex/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/codex/b33b6c00/128.png",
+        "stablePath": "/icons/codex/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/codex/b33b6c00/192.png",
+        "stablePath": "/icons/codex/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/codex/b33b6c00/256.png",
+        "stablePath": "/icons/codex/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/codex/b33b6c00/512.png",
+        "stablePath": "/icons/codex/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/codex/b33b6c00/32.webp",
+        "stablePath": "/icons/codex/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/codex/b33b6c00/48.webp",
+        "stablePath": "/icons/codex/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/codex/b33b6c00/64.webp",
+        "stablePath": "/icons/codex/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/codex/b33b6c00/96.webp",
+        "stablePath": "/icons/codex/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/codex/b33b6c00/128.webp",
+        "stablePath": "/icons/codex/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/codex/b33b6c00/192.webp",
+        "stablePath": "/icons/codex/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/codex/b33b6c00/256.webp",
+        "stablePath": "/icons/codex/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/codex/b33b6c00/512.webp",
+        "stablePath": "/icons/codex/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/codex/b33b6c00/32.avif",
+        "stablePath": "/icons/codex/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/codex/b33b6c00/48.avif",
+        "stablePath": "/icons/codex/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/codex/b33b6c00/64.avif",
+        "stablePath": "/icons/codex/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/codex/b33b6c00/96.avif",
+        "stablePath": "/icons/codex/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/codex/b33b6c00/128.avif",
+        "stablePath": "/icons/codex/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/codex/b33b6c00/192.avif",
+        "stablePath": "/icons/codex/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/codex/b33b6c00/256.avif",
+        "stablePath": "/icons/codex/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/codex/b33b6c00/512.avif",
+        "stablePath": "/icons/codex/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/codex/b33b6c00/32-q60.avif",
+        "stablePath": "/icons/codex/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/codex/b33b6c00/48-q60.avif",
+        "stablePath": "/icons/codex/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/codex/b33b6c00/64-q60.avif",
+        "stablePath": "/icons/codex/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/codex/b33b6c00/96-q60.avif",
+        "stablePath": "/icons/codex/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/codex/b33b6c00/128-q60.avif",
+        "stablePath": "/icons/codex/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/codex/b33b6c00/192-q60.avif",
+        "stablePath": "/icons/codex/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/codex/b33b6c00/256-q60.avif",
+        "stablePath": "/icons/codex/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/codex/b33b6c00/512-q60.avif",
+        "stablePath": "/icons/codex/512-q60.avif"
+      }
+    ]
+  },
+  "geminicli": {
+    "iconName": "geminicli",
+    "displayName": "Gemini CLI",
+    "vendorIds": [
+      "gemini"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/geminicli/5cf64ca3/vector.svg",
+        "stablePath": "/icons/geminicli/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/geminicli/5cf64ca3/32.png",
+        "stablePath": "/icons/geminicli/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/geminicli/5cf64ca3/48.png",
+        "stablePath": "/icons/geminicli/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/geminicli/5cf64ca3/64.png",
+        "stablePath": "/icons/geminicli/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/geminicli/5cf64ca3/96.png",
+        "stablePath": "/icons/geminicli/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/geminicli/5cf64ca3/128.png",
+        "stablePath": "/icons/geminicli/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/geminicli/5cf64ca3/192.png",
+        "stablePath": "/icons/geminicli/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/geminicli/5cf64ca3/256.png",
+        "stablePath": "/icons/geminicli/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/geminicli/5cf64ca3/512.png",
+        "stablePath": "/icons/geminicli/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/geminicli/5cf64ca3/32.webp",
+        "stablePath": "/icons/geminicli/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/geminicli/5cf64ca3/48.webp",
+        "stablePath": "/icons/geminicli/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/geminicli/5cf64ca3/64.webp",
+        "stablePath": "/icons/geminicli/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/geminicli/5cf64ca3/96.webp",
+        "stablePath": "/icons/geminicli/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/geminicli/5cf64ca3/128.webp",
+        "stablePath": "/icons/geminicli/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/geminicli/5cf64ca3/192.webp",
+        "stablePath": "/icons/geminicli/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/geminicli/5cf64ca3/256.webp",
+        "stablePath": "/icons/geminicli/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/geminicli/5cf64ca3/512.webp",
+        "stablePath": "/icons/geminicli/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/geminicli/5cf64ca3/32.avif",
+        "stablePath": "/icons/geminicli/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/geminicli/5cf64ca3/48.avif",
+        "stablePath": "/icons/geminicli/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/geminicli/5cf64ca3/64.avif",
+        "stablePath": "/icons/geminicli/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/geminicli/5cf64ca3/96.avif",
+        "stablePath": "/icons/geminicli/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/geminicli/5cf64ca3/128.avif",
+        "stablePath": "/icons/geminicli/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/geminicli/5cf64ca3/192.avif",
+        "stablePath": "/icons/geminicli/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/geminicli/5cf64ca3/256.avif",
+        "stablePath": "/icons/geminicli/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/geminicli/5cf64ca3/512.avif",
+        "stablePath": "/icons/geminicli/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/geminicli/5cf64ca3/32-q60.avif",
+        "stablePath": "/icons/geminicli/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/geminicli/5cf64ca3/48-q60.avif",
+        "stablePath": "/icons/geminicli/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/geminicli/5cf64ca3/64-q60.avif",
+        "stablePath": "/icons/geminicli/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/geminicli/5cf64ca3/96-q60.avif",
+        "stablePath": "/icons/geminicli/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/geminicli/5cf64ca3/128-q60.avif",
+        "stablePath": "/icons/geminicli/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/geminicli/5cf64ca3/192-q60.avif",
+        "stablePath": "/icons/geminicli/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/geminicli/5cf64ca3/256-q60.avif",
+        "stablePath": "/icons/geminicli/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/geminicli/5cf64ca3/512-q60.avif",
+        "stablePath": "/icons/geminicli/512-q60.avif"
+      }
+    ]
+  },
+  "cursor": {
+    "iconName": "cursor",
+    "displayName": "Cursor",
+    "vendorIds": [
+      "cursor"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/cursor/1122dfe5/vector.svg",
+        "stablePath": "/icons/cursor/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/cursor/1122dfe5/32.png",
+        "stablePath": "/icons/cursor/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/cursor/1122dfe5/48.png",
+        "stablePath": "/icons/cursor/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/cursor/1122dfe5/64.png",
+        "stablePath": "/icons/cursor/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/cursor/1122dfe5/96.png",
+        "stablePath": "/icons/cursor/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/cursor/1122dfe5/128.png",
+        "stablePath": "/icons/cursor/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/cursor/1122dfe5/192.png",
+        "stablePath": "/icons/cursor/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/cursor/1122dfe5/256.png",
+        "stablePath": "/icons/cursor/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/cursor/1122dfe5/512.png",
+        "stablePath": "/icons/cursor/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/cursor/1122dfe5/32.webp",
+        "stablePath": "/icons/cursor/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/cursor/1122dfe5/48.webp",
+        "stablePath": "/icons/cursor/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/cursor/1122dfe5/64.webp",
+        "stablePath": "/icons/cursor/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/cursor/1122dfe5/96.webp",
+        "stablePath": "/icons/cursor/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/cursor/1122dfe5/128.webp",
+        "stablePath": "/icons/cursor/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/cursor/1122dfe5/192.webp",
+        "stablePath": "/icons/cursor/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/cursor/1122dfe5/256.webp",
+        "stablePath": "/icons/cursor/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/cursor/1122dfe5/512.webp",
+        "stablePath": "/icons/cursor/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/cursor/1122dfe5/32.avif",
+        "stablePath": "/icons/cursor/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/cursor/1122dfe5/48.avif",
+        "stablePath": "/icons/cursor/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/cursor/1122dfe5/64.avif",
+        "stablePath": "/icons/cursor/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/cursor/1122dfe5/96.avif",
+        "stablePath": "/icons/cursor/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/cursor/1122dfe5/128.avif",
+        "stablePath": "/icons/cursor/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/cursor/1122dfe5/192.avif",
+        "stablePath": "/icons/cursor/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/cursor/1122dfe5/256.avif",
+        "stablePath": "/icons/cursor/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/cursor/1122dfe5/512.avif",
+        "stablePath": "/icons/cursor/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/cursor/1122dfe5/32-q60.avif",
+        "stablePath": "/icons/cursor/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/cursor/1122dfe5/48-q60.avif",
+        "stablePath": "/icons/cursor/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/cursor/1122dfe5/64-q60.avif",
+        "stablePath": "/icons/cursor/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/cursor/1122dfe5/96-q60.avif",
+        "stablePath": "/icons/cursor/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/cursor/1122dfe5/128-q60.avif",
+        "stablePath": "/icons/cursor/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/cursor/1122dfe5/192-q60.avif",
+        "stablePath": "/icons/cursor/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/cursor/1122dfe5/256-q60.avif",
+        "stablePath": "/icons/cursor/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/cursor/1122dfe5/512-q60.avif",
+        "stablePath": "/icons/cursor/512-q60.avif"
+      }
+    ]
+  },
+  "opencode": {
+    "iconName": "opencode",
+    "displayName": "OpenCode",
+    "vendorIds": [
+      "opencode"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/opencode/85147dce/vector.svg",
+        "stablePath": "/icons/opencode/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/opencode/85147dce/32.png",
+        "stablePath": "/icons/opencode/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/opencode/85147dce/48.png",
+        "stablePath": "/icons/opencode/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/opencode/85147dce/64.png",
+        "stablePath": "/icons/opencode/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/opencode/85147dce/96.png",
+        "stablePath": "/icons/opencode/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/opencode/85147dce/128.png",
+        "stablePath": "/icons/opencode/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/opencode/85147dce/192.png",
+        "stablePath": "/icons/opencode/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/opencode/85147dce/256.png",
+        "stablePath": "/icons/opencode/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/opencode/85147dce/512.png",
+        "stablePath": "/icons/opencode/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/opencode/85147dce/32.webp",
+        "stablePath": "/icons/opencode/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/opencode/85147dce/48.webp",
+        "stablePath": "/icons/opencode/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/opencode/85147dce/64.webp",
+        "stablePath": "/icons/opencode/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/opencode/85147dce/96.webp",
+        "stablePath": "/icons/opencode/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/opencode/85147dce/128.webp",
+        "stablePath": "/icons/opencode/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/opencode/85147dce/192.webp",
+        "stablePath": "/icons/opencode/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/opencode/85147dce/256.webp",
+        "stablePath": "/icons/opencode/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/opencode/85147dce/512.webp",
+        "stablePath": "/icons/opencode/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/opencode/85147dce/32.avif",
+        "stablePath": "/icons/opencode/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/opencode/85147dce/48.avif",
+        "stablePath": "/icons/opencode/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/opencode/85147dce/64.avif",
+        "stablePath": "/icons/opencode/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/opencode/85147dce/96.avif",
+        "stablePath": "/icons/opencode/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/opencode/85147dce/128.avif",
+        "stablePath": "/icons/opencode/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/opencode/85147dce/192.avif",
+        "stablePath": "/icons/opencode/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/opencode/85147dce/256.avif",
+        "stablePath": "/icons/opencode/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/opencode/85147dce/512.avif",
+        "stablePath": "/icons/opencode/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/opencode/85147dce/32-q60.avif",
+        "stablePath": "/icons/opencode/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/opencode/85147dce/48-q60.avif",
+        "stablePath": "/icons/opencode/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/opencode/85147dce/64-q60.avif",
+        "stablePath": "/icons/opencode/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/opencode/85147dce/96-q60.avif",
+        "stablePath": "/icons/opencode/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/opencode/85147dce/128-q60.avif",
+        "stablePath": "/icons/opencode/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/opencode/85147dce/192-q60.avif",
+        "stablePath": "/icons/opencode/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/opencode/85147dce/256-q60.avif",
+        "stablePath": "/icons/opencode/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/opencode/85147dce/512-q60.avif",
+        "stablePath": "/icons/opencode/512-q60.avif"
+      }
+    ]
+  },
+  "githubcopilot": {
+    "iconName": "githubcopilot",
+    "displayName": "GitHub Copilot CLI",
+    "vendorIds": [
+      "github-copilot"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/githubcopilot/ea0e7526/vector.svg",
+        "stablePath": "/icons/githubcopilot/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/githubcopilot/ea0e7526/32.png",
+        "stablePath": "/icons/githubcopilot/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/githubcopilot/ea0e7526/48.png",
+        "stablePath": "/icons/githubcopilot/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/githubcopilot/ea0e7526/64.png",
+        "stablePath": "/icons/githubcopilot/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/githubcopilot/ea0e7526/96.png",
+        "stablePath": "/icons/githubcopilot/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/githubcopilot/ea0e7526/128.png",
+        "stablePath": "/icons/githubcopilot/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/githubcopilot/ea0e7526/192.png",
+        "stablePath": "/icons/githubcopilot/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/githubcopilot/ea0e7526/256.png",
+        "stablePath": "/icons/githubcopilot/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/githubcopilot/ea0e7526/512.png",
+        "stablePath": "/icons/githubcopilot/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/githubcopilot/ea0e7526/32.webp",
+        "stablePath": "/icons/githubcopilot/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/githubcopilot/ea0e7526/48.webp",
+        "stablePath": "/icons/githubcopilot/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/githubcopilot/ea0e7526/64.webp",
+        "stablePath": "/icons/githubcopilot/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/githubcopilot/ea0e7526/96.webp",
+        "stablePath": "/icons/githubcopilot/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/githubcopilot/ea0e7526/128.webp",
+        "stablePath": "/icons/githubcopilot/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/githubcopilot/ea0e7526/192.webp",
+        "stablePath": "/icons/githubcopilot/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/githubcopilot/ea0e7526/256.webp",
+        "stablePath": "/icons/githubcopilot/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/githubcopilot/ea0e7526/512.webp",
+        "stablePath": "/icons/githubcopilot/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/githubcopilot/ea0e7526/32.avif",
+        "stablePath": "/icons/githubcopilot/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/githubcopilot/ea0e7526/48.avif",
+        "stablePath": "/icons/githubcopilot/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/githubcopilot/ea0e7526/64.avif",
+        "stablePath": "/icons/githubcopilot/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/githubcopilot/ea0e7526/96.avif",
+        "stablePath": "/icons/githubcopilot/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/githubcopilot/ea0e7526/128.avif",
+        "stablePath": "/icons/githubcopilot/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/githubcopilot/ea0e7526/192.avif",
+        "stablePath": "/icons/githubcopilot/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/githubcopilot/ea0e7526/256.avif",
+        "stablePath": "/icons/githubcopilot/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/githubcopilot/ea0e7526/512.avif",
+        "stablePath": "/icons/githubcopilot/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/githubcopilot/ea0e7526/32-q60.avif",
+        "stablePath": "/icons/githubcopilot/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/githubcopilot/ea0e7526/48-q60.avif",
+        "stablePath": "/icons/githubcopilot/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/githubcopilot/ea0e7526/64-q60.avif",
+        "stablePath": "/icons/githubcopilot/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/githubcopilot/ea0e7526/96-q60.avif",
+        "stablePath": "/icons/githubcopilot/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/githubcopilot/ea0e7526/128-q60.avif",
+        "stablePath": "/icons/githubcopilot/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/githubcopilot/ea0e7526/192-q60.avif",
+        "stablePath": "/icons/githubcopilot/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/githubcopilot/ea0e7526/256-q60.avif",
+        "stablePath": "/icons/githubcopilot/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/githubcopilot/ea0e7526/512-q60.avif",
+        "stablePath": "/icons/githubcopilot/512-q60.avif"
+      }
+    ]
+  },
+  "cline": {
+    "iconName": "cline",
+    "displayName": "Cline",
+    "vendorIds": [
+      "cline"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/cline/00e9ff82/vector.svg",
+        "stablePath": "/icons/cline/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/cline/00e9ff82/32.png",
+        "stablePath": "/icons/cline/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/cline/00e9ff82/48.png",
+        "stablePath": "/icons/cline/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/cline/00e9ff82/64.png",
+        "stablePath": "/icons/cline/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/cline/00e9ff82/96.png",
+        "stablePath": "/icons/cline/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/cline/00e9ff82/128.png",
+        "stablePath": "/icons/cline/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/cline/00e9ff82/192.png",
+        "stablePath": "/icons/cline/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/cline/00e9ff82/256.png",
+        "stablePath": "/icons/cline/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/cline/00e9ff82/512.png",
+        "stablePath": "/icons/cline/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/cline/00e9ff82/32.webp",
+        "stablePath": "/icons/cline/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/cline/00e9ff82/48.webp",
+        "stablePath": "/icons/cline/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/cline/00e9ff82/64.webp",
+        "stablePath": "/icons/cline/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/cline/00e9ff82/96.webp",
+        "stablePath": "/icons/cline/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/cline/00e9ff82/128.webp",
+        "stablePath": "/icons/cline/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/cline/00e9ff82/192.webp",
+        "stablePath": "/icons/cline/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/cline/00e9ff82/256.webp",
+        "stablePath": "/icons/cline/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/cline/00e9ff82/512.webp",
+        "stablePath": "/icons/cline/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/cline/00e9ff82/32.avif",
+        "stablePath": "/icons/cline/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/cline/00e9ff82/48.avif",
+        "stablePath": "/icons/cline/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/cline/00e9ff82/64.avif",
+        "stablePath": "/icons/cline/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/cline/00e9ff82/96.avif",
+        "stablePath": "/icons/cline/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/cline/00e9ff82/128.avif",
+        "stablePath": "/icons/cline/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/cline/00e9ff82/192.avif",
+        "stablePath": "/icons/cline/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/cline/00e9ff82/256.avif",
+        "stablePath": "/icons/cline/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/cline/00e9ff82/512.avif",
+        "stablePath": "/icons/cline/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/cline/00e9ff82/32-q60.avif",
+        "stablePath": "/icons/cline/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/cline/00e9ff82/48-q60.avif",
+        "stablePath": "/icons/cline/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/cline/00e9ff82/64-q60.avif",
+        "stablePath": "/icons/cline/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/cline/00e9ff82/96-q60.avif",
+        "stablePath": "/icons/cline/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/cline/00e9ff82/128-q60.avif",
+        "stablePath": "/icons/cline/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/cline/00e9ff82/192-q60.avif",
+        "stablePath": "/icons/cline/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/cline/00e9ff82/256-q60.avif",
+        "stablePath": "/icons/cline/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/cline/00e9ff82/512-q60.avif",
+        "stablePath": "/icons/cline/512-q60.avif"
+      }
+    ]
+  },
+  "devin": {
+    "iconName": "devin",
+    "displayName": "Devin Desktop",
+    "vendorIds": [
+      "devin"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/devin/1b605ca2/vector.svg",
+        "stablePath": "/icons/devin/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/devin/1b605ca2/32.png",
+        "stablePath": "/icons/devin/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/devin/1b605ca2/48.png",
+        "stablePath": "/icons/devin/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/devin/1b605ca2/64.png",
+        "stablePath": "/icons/devin/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/devin/1b605ca2/96.png",
+        "stablePath": "/icons/devin/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/devin/1b605ca2/128.png",
+        "stablePath": "/icons/devin/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/devin/1b605ca2/192.png",
+        "stablePath": "/icons/devin/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/devin/1b605ca2/256.png",
+        "stablePath": "/icons/devin/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/devin/1b605ca2/512.png",
+        "stablePath": "/icons/devin/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/devin/1b605ca2/32.webp",
+        "stablePath": "/icons/devin/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/devin/1b605ca2/48.webp",
+        "stablePath": "/icons/devin/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/devin/1b605ca2/64.webp",
+        "stablePath": "/icons/devin/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/devin/1b605ca2/96.webp",
+        "stablePath": "/icons/devin/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/devin/1b605ca2/128.webp",
+        "stablePath": "/icons/devin/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/devin/1b605ca2/192.webp",
+        "stablePath": "/icons/devin/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/devin/1b605ca2/256.webp",
+        "stablePath": "/icons/devin/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/devin/1b605ca2/512.webp",
+        "stablePath": "/icons/devin/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/devin/1b605ca2/32.avif",
+        "stablePath": "/icons/devin/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/devin/1b605ca2/48.avif",
+        "stablePath": "/icons/devin/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/devin/1b605ca2/64.avif",
+        "stablePath": "/icons/devin/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/devin/1b605ca2/96.avif",
+        "stablePath": "/icons/devin/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/devin/1b605ca2/128.avif",
+        "stablePath": "/icons/devin/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/devin/1b605ca2/192.avif",
+        "stablePath": "/icons/devin/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/devin/1b605ca2/256.avif",
+        "stablePath": "/icons/devin/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/devin/1b605ca2/512.avif",
+        "stablePath": "/icons/devin/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/devin/1b605ca2/32-q60.avif",
+        "stablePath": "/icons/devin/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/devin/1b605ca2/48-q60.avif",
+        "stablePath": "/icons/devin/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/devin/1b605ca2/64-q60.avif",
+        "stablePath": "/icons/devin/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/devin/1b605ca2/96-q60.avif",
+        "stablePath": "/icons/devin/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/devin/1b605ca2/128-q60.avif",
+        "stablePath": "/icons/devin/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/devin/1b605ca2/192-q60.avif",
+        "stablePath": "/icons/devin/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/devin/1b605ca2/256-q60.avif",
+        "stablePath": "/icons/devin/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/devin/1b605ca2/512-q60.avif",
+        "stablePath": "/icons/devin/512-q60.avif"
+      }
+    ]
+  },
+  "windsurf": {
+    "iconName": "windsurf",
+    "displayName": "Windsurf",
+    "vendorIds": [
+      "windsurf"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/windsurf/54ca9395/vector.svg",
+        "stablePath": "/icons/windsurf/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/windsurf/54ca9395/32.png",
+        "stablePath": "/icons/windsurf/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/windsurf/54ca9395/48.png",
+        "stablePath": "/icons/windsurf/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/windsurf/54ca9395/64.png",
+        "stablePath": "/icons/windsurf/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/windsurf/54ca9395/96.png",
+        "stablePath": "/icons/windsurf/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/windsurf/54ca9395/128.png",
+        "stablePath": "/icons/windsurf/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/windsurf/54ca9395/192.png",
+        "stablePath": "/icons/windsurf/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/windsurf/54ca9395/256.png",
+        "stablePath": "/icons/windsurf/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/windsurf/54ca9395/512.png",
+        "stablePath": "/icons/windsurf/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/windsurf/54ca9395/32.webp",
+        "stablePath": "/icons/windsurf/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/windsurf/54ca9395/48.webp",
+        "stablePath": "/icons/windsurf/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/windsurf/54ca9395/64.webp",
+        "stablePath": "/icons/windsurf/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/windsurf/54ca9395/96.webp",
+        "stablePath": "/icons/windsurf/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/windsurf/54ca9395/128.webp",
+        "stablePath": "/icons/windsurf/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/windsurf/54ca9395/192.webp",
+        "stablePath": "/icons/windsurf/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/windsurf/54ca9395/256.webp",
+        "stablePath": "/icons/windsurf/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/windsurf/54ca9395/512.webp",
+        "stablePath": "/icons/windsurf/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/windsurf/54ca9395/32.avif",
+        "stablePath": "/icons/windsurf/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/windsurf/54ca9395/48.avif",
+        "stablePath": "/icons/windsurf/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/windsurf/54ca9395/64.avif",
+        "stablePath": "/icons/windsurf/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/windsurf/54ca9395/96.avif",
+        "stablePath": "/icons/windsurf/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/windsurf/54ca9395/128.avif",
+        "stablePath": "/icons/windsurf/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/windsurf/54ca9395/192.avif",
+        "stablePath": "/icons/windsurf/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/windsurf/54ca9395/256.avif",
+        "stablePath": "/icons/windsurf/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/windsurf/54ca9395/512.avif",
+        "stablePath": "/icons/windsurf/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/windsurf/54ca9395/32-q60.avif",
+        "stablePath": "/icons/windsurf/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/windsurf/54ca9395/48-q60.avif",
+        "stablePath": "/icons/windsurf/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/windsurf/54ca9395/64-q60.avif",
+        "stablePath": "/icons/windsurf/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/windsurf/54ca9395/96-q60.avif",
+        "stablePath": "/icons/windsurf/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/windsurf/54ca9395/128-q60.avif",
+        "stablePath": "/icons/windsurf/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/windsurf/54ca9395/192-q60.avif",
+        "stablePath": "/icons/windsurf/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/windsurf/54ca9395/256-q60.avif",
+        "stablePath": "/icons/windsurf/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/windsurf/54ca9395/512-q60.avif",
+        "stablePath": "/icons/windsurf/512-q60.avif"
+      }
+    ]
+  },
+  "amp": {
+    "iconName": "amp",
+    "displayName": "Amp",
+    "vendorIds": [
+      "amp"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/amp/8d39eb14/vector.svg",
+        "stablePath": "/icons/amp/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/amp/8d39eb14/32.png",
+        "stablePath": "/icons/amp/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/amp/8d39eb14/48.png",
+        "stablePath": "/icons/amp/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/amp/8d39eb14/64.png",
+        "stablePath": "/icons/amp/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/amp/8d39eb14/96.png",
+        "stablePath": "/icons/amp/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/amp/8d39eb14/128.png",
+        "stablePath": "/icons/amp/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/amp/8d39eb14/192.png",
+        "stablePath": "/icons/amp/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/amp/8d39eb14/256.png",
+        "stablePath": "/icons/amp/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/amp/8d39eb14/512.png",
+        "stablePath": "/icons/amp/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/amp/8d39eb14/32.webp",
+        "stablePath": "/icons/amp/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/amp/8d39eb14/48.webp",
+        "stablePath": "/icons/amp/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/amp/8d39eb14/64.webp",
+        "stablePath": "/icons/amp/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/amp/8d39eb14/96.webp",
+        "stablePath": "/icons/amp/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/amp/8d39eb14/128.webp",
+        "stablePath": "/icons/amp/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/amp/8d39eb14/192.webp",
+        "stablePath": "/icons/amp/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/amp/8d39eb14/256.webp",
+        "stablePath": "/icons/amp/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/amp/8d39eb14/512.webp",
+        "stablePath": "/icons/amp/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/amp/8d39eb14/32.avif",
+        "stablePath": "/icons/amp/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/amp/8d39eb14/48.avif",
+        "stablePath": "/icons/amp/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/amp/8d39eb14/64.avif",
+        "stablePath": "/icons/amp/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/amp/8d39eb14/96.avif",
+        "stablePath": "/icons/amp/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/amp/8d39eb14/128.avif",
+        "stablePath": "/icons/amp/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/amp/8d39eb14/192.avif",
+        "stablePath": "/icons/amp/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/amp/8d39eb14/256.avif",
+        "stablePath": "/icons/amp/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/amp/8d39eb14/512.avif",
+        "stablePath": "/icons/amp/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/amp/8d39eb14/32-q60.avif",
+        "stablePath": "/icons/amp/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/amp/8d39eb14/48-q60.avif",
+        "stablePath": "/icons/amp/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/amp/8d39eb14/64-q60.avif",
+        "stablePath": "/icons/amp/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/amp/8d39eb14/96-q60.avif",
+        "stablePath": "/icons/amp/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/amp/8d39eb14/128-q60.avif",
+        "stablePath": "/icons/amp/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/amp/8d39eb14/192-q60.avif",
+        "stablePath": "/icons/amp/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/amp/8d39eb14/256-q60.avif",
+        "stablePath": "/icons/amp/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/amp/8d39eb14/512-q60.avif",
+        "stablePath": "/icons/amp/512-q60.avif"
+      }
+    ]
+  },
+  "antigravity": {
+    "iconName": "antigravity",
+    "displayName": "Antigravity",
+    "vendorIds": [
+      "antigravity"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/antigravity/5f36c424/vector.svg",
+        "stablePath": "/icons/antigravity/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/antigravity/5f36c424/32.png",
+        "stablePath": "/icons/antigravity/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/antigravity/5f36c424/48.png",
+        "stablePath": "/icons/antigravity/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/antigravity/5f36c424/64.png",
+        "stablePath": "/icons/antigravity/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/antigravity/5f36c424/96.png",
+        "stablePath": "/icons/antigravity/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/antigravity/5f36c424/128.png",
+        "stablePath": "/icons/antigravity/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/antigravity/5f36c424/192.png",
+        "stablePath": "/icons/antigravity/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/antigravity/5f36c424/256.png",
+        "stablePath": "/icons/antigravity/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/antigravity/5f36c424/512.png",
+        "stablePath": "/icons/antigravity/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/antigravity/5f36c424/32.webp",
+        "stablePath": "/icons/antigravity/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/antigravity/5f36c424/48.webp",
+        "stablePath": "/icons/antigravity/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/antigravity/5f36c424/64.webp",
+        "stablePath": "/icons/antigravity/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/antigravity/5f36c424/96.webp",
+        "stablePath": "/icons/antigravity/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/antigravity/5f36c424/128.webp",
+        "stablePath": "/icons/antigravity/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/antigravity/5f36c424/192.webp",
+        "stablePath": "/icons/antigravity/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/antigravity/5f36c424/256.webp",
+        "stablePath": "/icons/antigravity/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/antigravity/5f36c424/512.webp",
+        "stablePath": "/icons/antigravity/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/antigravity/5f36c424/32.avif",
+        "stablePath": "/icons/antigravity/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/antigravity/5f36c424/48.avif",
+        "stablePath": "/icons/antigravity/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/antigravity/5f36c424/64.avif",
+        "stablePath": "/icons/antigravity/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/antigravity/5f36c424/96.avif",
+        "stablePath": "/icons/antigravity/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/antigravity/5f36c424/128.avif",
+        "stablePath": "/icons/antigravity/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/antigravity/5f36c424/192.avif",
+        "stablePath": "/icons/antigravity/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/antigravity/5f36c424/256.avif",
+        "stablePath": "/icons/antigravity/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/antigravity/5f36c424/512.avif",
+        "stablePath": "/icons/antigravity/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/antigravity/5f36c424/32-q60.avif",
+        "stablePath": "/icons/antigravity/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/antigravity/5f36c424/48-q60.avif",
+        "stablePath": "/icons/antigravity/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/antigravity/5f36c424/64-q60.avif",
+        "stablePath": "/icons/antigravity/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/antigravity/5f36c424/96-q60.avif",
+        "stablePath": "/icons/antigravity/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/antigravity/5f36c424/128-q60.avif",
+        "stablePath": "/icons/antigravity/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/antigravity/5f36c424/192-q60.avif",
+        "stablePath": "/icons/antigravity/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/antigravity/5f36c424/256-q60.avif",
+        "stablePath": "/icons/antigravity/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/antigravity/5f36c424/512-q60.avif",
+        "stablePath": "/icons/antigravity/512-q60.avif"
+      }
+    ]
+  },
+  "kimi": {
+    "iconName": "kimi",
+    "displayName": "Kimi Code",
+    "vendorIds": [
+      "kimi"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/kimi/f342a642/vector.svg",
+        "stablePath": "/icons/kimi/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/kimi/f342a642/32.png",
+        "stablePath": "/icons/kimi/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/kimi/f342a642/48.png",
+        "stablePath": "/icons/kimi/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/kimi/f342a642/64.png",
+        "stablePath": "/icons/kimi/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/kimi/f342a642/96.png",
+        "stablePath": "/icons/kimi/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/kimi/f342a642/128.png",
+        "stablePath": "/icons/kimi/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/kimi/f342a642/192.png",
+        "stablePath": "/icons/kimi/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/kimi/f342a642/256.png",
+        "stablePath": "/icons/kimi/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/kimi/f342a642/512.png",
+        "stablePath": "/icons/kimi/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/kimi/f342a642/32.webp",
+        "stablePath": "/icons/kimi/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/kimi/f342a642/48.webp",
+        "stablePath": "/icons/kimi/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/kimi/f342a642/64.webp",
+        "stablePath": "/icons/kimi/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/kimi/f342a642/96.webp",
+        "stablePath": "/icons/kimi/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/kimi/f342a642/128.webp",
+        "stablePath": "/icons/kimi/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/kimi/f342a642/192.webp",
+        "stablePath": "/icons/kimi/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/kimi/f342a642/256.webp",
+        "stablePath": "/icons/kimi/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/kimi/f342a642/512.webp",
+        "stablePath": "/icons/kimi/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/kimi/f342a642/32.avif",
+        "stablePath": "/icons/kimi/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/kimi/f342a642/48.avif",
+        "stablePath": "/icons/kimi/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/kimi/f342a642/64.avif",
+        "stablePath": "/icons/kimi/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/kimi/f342a642/96.avif",
+        "stablePath": "/icons/kimi/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/kimi/f342a642/128.avif",
+        "stablePath": "/icons/kimi/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/kimi/f342a642/192.avif",
+        "stablePath": "/icons/kimi/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/kimi/f342a642/256.avif",
+        "stablePath": "/icons/kimi/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/kimi/f342a642/512.avif",
+        "stablePath": "/icons/kimi/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/kimi/f342a642/32-q60.avif",
+        "stablePath": "/icons/kimi/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/kimi/f342a642/48-q60.avif",
+        "stablePath": "/icons/kimi/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/kimi/f342a642/64-q60.avif",
+        "stablePath": "/icons/kimi/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/kimi/f342a642/96-q60.avif",
+        "stablePath": "/icons/kimi/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/kimi/f342a642/128-q60.avif",
+        "stablePath": "/icons/kimi/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/kimi/f342a642/192-q60.avif",
+        "stablePath": "/icons/kimi/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/kimi/f342a642/256-q60.avif",
+        "stablePath": "/icons/kimi/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/kimi/f342a642/512-q60.avif",
+        "stablePath": "/icons/kimi/512-q60.avif"
+      }
+    ]
+  },
+  "kilocode": {
+    "iconName": "kilocode",
+    "displayName": "Kilo Code",
+    "vendorIds": [
+      "kilocode"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/kilocode/c98e7979/vector.svg",
+        "stablePath": "/icons/kilocode/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/kilocode/c98e7979/32.png",
+        "stablePath": "/icons/kilocode/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/kilocode/c98e7979/48.png",
+        "stablePath": "/icons/kilocode/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/kilocode/c98e7979/64.png",
+        "stablePath": "/icons/kilocode/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/kilocode/c98e7979/96.png",
+        "stablePath": "/icons/kilocode/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/kilocode/c98e7979/128.png",
+        "stablePath": "/icons/kilocode/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/kilocode/c98e7979/192.png",
+        "stablePath": "/icons/kilocode/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/kilocode/c98e7979/256.png",
+        "stablePath": "/icons/kilocode/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/kilocode/c98e7979/512.png",
+        "stablePath": "/icons/kilocode/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/kilocode/c98e7979/32.webp",
+        "stablePath": "/icons/kilocode/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/kilocode/c98e7979/48.webp",
+        "stablePath": "/icons/kilocode/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/kilocode/c98e7979/64.webp",
+        "stablePath": "/icons/kilocode/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/kilocode/c98e7979/96.webp",
+        "stablePath": "/icons/kilocode/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/kilocode/c98e7979/128.webp",
+        "stablePath": "/icons/kilocode/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/kilocode/c98e7979/192.webp",
+        "stablePath": "/icons/kilocode/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/kilocode/c98e7979/256.webp",
+        "stablePath": "/icons/kilocode/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/kilocode/c98e7979/512.webp",
+        "stablePath": "/icons/kilocode/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/kilocode/c98e7979/32.avif",
+        "stablePath": "/icons/kilocode/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/kilocode/c98e7979/48.avif",
+        "stablePath": "/icons/kilocode/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/kilocode/c98e7979/64.avif",
+        "stablePath": "/icons/kilocode/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/kilocode/c98e7979/96.avif",
+        "stablePath": "/icons/kilocode/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/kilocode/c98e7979/128.avif",
+        "stablePath": "/icons/kilocode/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/kilocode/c98e7979/192.avif",
+        "stablePath": "/icons/kilocode/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/kilocode/c98e7979/256.avif",
+        "stablePath": "/icons/kilocode/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/kilocode/c98e7979/512.avif",
+        "stablePath": "/icons/kilocode/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/kilocode/c98e7979/32-q60.avif",
+        "stablePath": "/icons/kilocode/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/kilocode/c98e7979/48-q60.avif",
+        "stablePath": "/icons/kilocode/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/kilocode/c98e7979/64-q60.avif",
+        "stablePath": "/icons/kilocode/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/kilocode/c98e7979/96-q60.avif",
+        "stablePath": "/icons/kilocode/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/kilocode/c98e7979/128-q60.avif",
+        "stablePath": "/icons/kilocode/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/kilocode/c98e7979/192-q60.avif",
+        "stablePath": "/icons/kilocode/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/kilocode/c98e7979/256-q60.avif",
+        "stablePath": "/icons/kilocode/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/kilocode/c98e7979/512-q60.avif",
+        "stablePath": "/icons/kilocode/512-q60.avif"
+      }
+    ]
+  },
+  "kiro": {
+    "iconName": "kiro",
+    "displayName": "Kiro",
+    "vendorIds": [
+      "kiro"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/kiro/f32f8b08/vector.svg",
+        "stablePath": "/icons/kiro/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/kiro/f32f8b08/32.png",
+        "stablePath": "/icons/kiro/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/kiro/f32f8b08/48.png",
+        "stablePath": "/icons/kiro/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/kiro/f32f8b08/64.png",
+        "stablePath": "/icons/kiro/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/kiro/f32f8b08/96.png",
+        "stablePath": "/icons/kiro/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/kiro/f32f8b08/128.png",
+        "stablePath": "/icons/kiro/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/kiro/f32f8b08/192.png",
+        "stablePath": "/icons/kiro/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/kiro/f32f8b08/256.png",
+        "stablePath": "/icons/kiro/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/kiro/f32f8b08/512.png",
+        "stablePath": "/icons/kiro/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/kiro/f32f8b08/32.webp",
+        "stablePath": "/icons/kiro/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/kiro/f32f8b08/48.webp",
+        "stablePath": "/icons/kiro/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/kiro/f32f8b08/64.webp",
+        "stablePath": "/icons/kiro/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/kiro/f32f8b08/96.webp",
+        "stablePath": "/icons/kiro/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/kiro/f32f8b08/128.webp",
+        "stablePath": "/icons/kiro/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/kiro/f32f8b08/192.webp",
+        "stablePath": "/icons/kiro/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/kiro/f32f8b08/256.webp",
+        "stablePath": "/icons/kiro/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/kiro/f32f8b08/512.webp",
+        "stablePath": "/icons/kiro/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/kiro/f32f8b08/32.avif",
+        "stablePath": "/icons/kiro/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/kiro/f32f8b08/48.avif",
+        "stablePath": "/icons/kiro/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/kiro/f32f8b08/64.avif",
+        "stablePath": "/icons/kiro/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/kiro/f32f8b08/96.avif",
+        "stablePath": "/icons/kiro/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/kiro/f32f8b08/128.avif",
+        "stablePath": "/icons/kiro/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/kiro/f32f8b08/192.avif",
+        "stablePath": "/icons/kiro/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/kiro/f32f8b08/256.avif",
+        "stablePath": "/icons/kiro/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/kiro/f32f8b08/512.avif",
+        "stablePath": "/icons/kiro/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/kiro/f32f8b08/32-q60.avif",
+        "stablePath": "/icons/kiro/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/kiro/f32f8b08/48-q60.avif",
+        "stablePath": "/icons/kiro/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/kiro/f32f8b08/64-q60.avif",
+        "stablePath": "/icons/kiro/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/kiro/f32f8b08/96-q60.avif",
+        "stablePath": "/icons/kiro/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/kiro/f32f8b08/128-q60.avif",
+        "stablePath": "/icons/kiro/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/kiro/f32f8b08/192-q60.avif",
+        "stablePath": "/icons/kiro/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/kiro/f32f8b08/256-q60.avif",
+        "stablePath": "/icons/kiro/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/kiro/f32f8b08/512-q60.avif",
+        "stablePath": "/icons/kiro/512-q60.avif"
+      }
+    ]
+  },
+  "qoder": {
+    "iconName": "qoder",
+    "displayName": "Qoder",
+    "vendorIds": [
+      "qoder"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/qoder/0a685096/vector.svg",
+        "stablePath": "/icons/qoder/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/qoder/0a685096/32.png",
+        "stablePath": "/icons/qoder/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/qoder/0a685096/48.png",
+        "stablePath": "/icons/qoder/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/qoder/0a685096/64.png",
+        "stablePath": "/icons/qoder/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/qoder/0a685096/96.png",
+        "stablePath": "/icons/qoder/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/qoder/0a685096/128.png",
+        "stablePath": "/icons/qoder/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/qoder/0a685096/192.png",
+        "stablePath": "/icons/qoder/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/qoder/0a685096/256.png",
+        "stablePath": "/icons/qoder/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/qoder/0a685096/512.png",
+        "stablePath": "/icons/qoder/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/qoder/0a685096/32.webp",
+        "stablePath": "/icons/qoder/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/qoder/0a685096/48.webp",
+        "stablePath": "/icons/qoder/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/qoder/0a685096/64.webp",
+        "stablePath": "/icons/qoder/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/qoder/0a685096/96.webp",
+        "stablePath": "/icons/qoder/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/qoder/0a685096/128.webp",
+        "stablePath": "/icons/qoder/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/qoder/0a685096/192.webp",
+        "stablePath": "/icons/qoder/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/qoder/0a685096/256.webp",
+        "stablePath": "/icons/qoder/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/qoder/0a685096/512.webp",
+        "stablePath": "/icons/qoder/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/qoder/0a685096/32.avif",
+        "stablePath": "/icons/qoder/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/qoder/0a685096/48.avif",
+        "stablePath": "/icons/qoder/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/qoder/0a685096/64.avif",
+        "stablePath": "/icons/qoder/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/qoder/0a685096/96.avif",
+        "stablePath": "/icons/qoder/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/qoder/0a685096/128.avif",
+        "stablePath": "/icons/qoder/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/qoder/0a685096/192.avif",
+        "stablePath": "/icons/qoder/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/qoder/0a685096/256.avif",
+        "stablePath": "/icons/qoder/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/qoder/0a685096/512.avif",
+        "stablePath": "/icons/qoder/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/qoder/0a685096/32-q60.avif",
+        "stablePath": "/icons/qoder/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/qoder/0a685096/48-q60.avif",
+        "stablePath": "/icons/qoder/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/qoder/0a685096/64-q60.avif",
+        "stablePath": "/icons/qoder/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/qoder/0a685096/96-q60.avif",
+        "stablePath": "/icons/qoder/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/qoder/0a685096/128-q60.avif",
+        "stablePath": "/icons/qoder/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/qoder/0a685096/192-q60.avif",
+        "stablePath": "/icons/qoder/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/qoder/0a685096/256-q60.avif",
+        "stablePath": "/icons/qoder/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/qoder/0a685096/512-q60.avif",
+        "stablePath": "/icons/qoder/512-q60.avif"
+      }
+    ]
+  },
+  "qwen": {
+    "iconName": "qwen",
+    "displayName": "Qwen Code",
+    "vendorIds": [
+      "qwen"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/qwen/85476841/vector.svg",
+        "stablePath": "/icons/qwen/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/qwen/85476841/32.png",
+        "stablePath": "/icons/qwen/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/qwen/85476841/48.png",
+        "stablePath": "/icons/qwen/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/qwen/85476841/64.png",
+        "stablePath": "/icons/qwen/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/qwen/85476841/96.png",
+        "stablePath": "/icons/qwen/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/qwen/85476841/128.png",
+        "stablePath": "/icons/qwen/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/qwen/85476841/192.png",
+        "stablePath": "/icons/qwen/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/qwen/85476841/256.png",
+        "stablePath": "/icons/qwen/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/qwen/85476841/512.png",
+        "stablePath": "/icons/qwen/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/qwen/85476841/32.webp",
+        "stablePath": "/icons/qwen/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/qwen/85476841/48.webp",
+        "stablePath": "/icons/qwen/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/qwen/85476841/64.webp",
+        "stablePath": "/icons/qwen/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/qwen/85476841/96.webp",
+        "stablePath": "/icons/qwen/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/qwen/85476841/128.webp",
+        "stablePath": "/icons/qwen/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/qwen/85476841/192.webp",
+        "stablePath": "/icons/qwen/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/qwen/85476841/256.webp",
+        "stablePath": "/icons/qwen/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/qwen/85476841/512.webp",
+        "stablePath": "/icons/qwen/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/qwen/85476841/32.avif",
+        "stablePath": "/icons/qwen/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/qwen/85476841/48.avif",
+        "stablePath": "/icons/qwen/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/qwen/85476841/64.avif",
+        "stablePath": "/icons/qwen/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/qwen/85476841/96.avif",
+        "stablePath": "/icons/qwen/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/qwen/85476841/128.avif",
+        "stablePath": "/icons/qwen/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/qwen/85476841/192.avif",
+        "stablePath": "/icons/qwen/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/qwen/85476841/256.avif",
+        "stablePath": "/icons/qwen/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/qwen/85476841/512.avif",
+        "stablePath": "/icons/qwen/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/qwen/85476841/32-q60.avif",
+        "stablePath": "/icons/qwen/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/qwen/85476841/48-q60.avif",
+        "stablePath": "/icons/qwen/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/qwen/85476841/64-q60.avif",
+        "stablePath": "/icons/qwen/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/qwen/85476841/96-q60.avif",
+        "stablePath": "/icons/qwen/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/qwen/85476841/128-q60.avif",
+        "stablePath": "/icons/qwen/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/qwen/85476841/192-q60.avif",
+        "stablePath": "/icons/qwen/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/qwen/85476841/256-q60.avif",
+        "stablePath": "/icons/qwen/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/qwen/85476841/512-q60.avif",
+        "stablePath": "/icons/qwen/512-q60.avif"
+      }
+    ]
+  },
+  "roocode": {
+    "iconName": "roocode",
+    "displayName": "Zoo Code",
+    "vendorIds": [
+      "roocode"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/roocode/6b286405/vector.svg",
+        "stablePath": "/icons/roocode/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/roocode/6b286405/32.png",
+        "stablePath": "/icons/roocode/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/roocode/6b286405/48.png",
+        "stablePath": "/icons/roocode/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/roocode/6b286405/64.png",
+        "stablePath": "/icons/roocode/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/roocode/6b286405/96.png",
+        "stablePath": "/icons/roocode/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/roocode/6b286405/128.png",
+        "stablePath": "/icons/roocode/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/roocode/6b286405/192.png",
+        "stablePath": "/icons/roocode/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/roocode/6b286405/256.png",
+        "stablePath": "/icons/roocode/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/roocode/6b286405/512.png",
+        "stablePath": "/icons/roocode/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/roocode/6b286405/32.webp",
+        "stablePath": "/icons/roocode/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/roocode/6b286405/48.webp",
+        "stablePath": "/icons/roocode/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/roocode/6b286405/64.webp",
+        "stablePath": "/icons/roocode/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/roocode/6b286405/96.webp",
+        "stablePath": "/icons/roocode/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/roocode/6b286405/128.webp",
+        "stablePath": "/icons/roocode/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/roocode/6b286405/192.webp",
+        "stablePath": "/icons/roocode/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/roocode/6b286405/256.webp",
+        "stablePath": "/icons/roocode/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/roocode/6b286405/512.webp",
+        "stablePath": "/icons/roocode/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/roocode/6b286405/32.avif",
+        "stablePath": "/icons/roocode/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/roocode/6b286405/48.avif",
+        "stablePath": "/icons/roocode/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/roocode/6b286405/64.avif",
+        "stablePath": "/icons/roocode/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/roocode/6b286405/96.avif",
+        "stablePath": "/icons/roocode/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/roocode/6b286405/128.avif",
+        "stablePath": "/icons/roocode/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/roocode/6b286405/192.avif",
+        "stablePath": "/icons/roocode/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/roocode/6b286405/256.avif",
+        "stablePath": "/icons/roocode/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/roocode/6b286405/512.avif",
+        "stablePath": "/icons/roocode/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/roocode/6b286405/32-q60.avif",
+        "stablePath": "/icons/roocode/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/roocode/6b286405/48-q60.avif",
+        "stablePath": "/icons/roocode/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/roocode/6b286405/64-q60.avif",
+        "stablePath": "/icons/roocode/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/roocode/6b286405/96-q60.avif",
+        "stablePath": "/icons/roocode/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/roocode/6b286405/128-q60.avif",
+        "stablePath": "/icons/roocode/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/roocode/6b286405/192-q60.avif",
+        "stablePath": "/icons/roocode/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/roocode/6b286405/256-q60.avif",
+        "stablePath": "/icons/roocode/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/roocode/6b286405/512-q60.avif",
+        "stablePath": "/icons/roocode/512-q60.avif"
+      }
+    ]
+  },
+  "trae": {
+    "iconName": "trae",
+    "displayName": "Trae",
+    "vendorIds": [
+      "trae"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/trae/c34f6790/vector.svg",
+        "stablePath": "/icons/trae/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/trae/c34f6790/32.png",
+        "stablePath": "/icons/trae/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/trae/c34f6790/48.png",
+        "stablePath": "/icons/trae/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/trae/c34f6790/64.png",
+        "stablePath": "/icons/trae/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/trae/c34f6790/96.png",
+        "stablePath": "/icons/trae/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/trae/c34f6790/128.png",
+        "stablePath": "/icons/trae/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/trae/c34f6790/192.png",
+        "stablePath": "/icons/trae/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/trae/c34f6790/256.png",
+        "stablePath": "/icons/trae/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/trae/c34f6790/512.png",
+        "stablePath": "/icons/trae/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/trae/c34f6790/32.webp",
+        "stablePath": "/icons/trae/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/trae/c34f6790/48.webp",
+        "stablePath": "/icons/trae/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/trae/c34f6790/64.webp",
+        "stablePath": "/icons/trae/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/trae/c34f6790/96.webp",
+        "stablePath": "/icons/trae/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/trae/c34f6790/128.webp",
+        "stablePath": "/icons/trae/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/trae/c34f6790/192.webp",
+        "stablePath": "/icons/trae/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/trae/c34f6790/256.webp",
+        "stablePath": "/icons/trae/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/trae/c34f6790/512.webp",
+        "stablePath": "/icons/trae/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/trae/c34f6790/32.avif",
+        "stablePath": "/icons/trae/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/trae/c34f6790/48.avif",
+        "stablePath": "/icons/trae/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/trae/c34f6790/64.avif",
+        "stablePath": "/icons/trae/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/trae/c34f6790/96.avif",
+        "stablePath": "/icons/trae/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/trae/c34f6790/128.avif",
+        "stablePath": "/icons/trae/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/trae/c34f6790/192.avif",
+        "stablePath": "/icons/trae/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/trae/c34f6790/256.avif",
+        "stablePath": "/icons/trae/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/trae/c34f6790/512.avif",
+        "stablePath": "/icons/trae/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/trae/c34f6790/32-q60.avif",
+        "stablePath": "/icons/trae/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/trae/c34f6790/48-q60.avif",
+        "stablePath": "/icons/trae/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/trae/c34f6790/64-q60.avif",
+        "stablePath": "/icons/trae/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/trae/c34f6790/96-q60.avif",
+        "stablePath": "/icons/trae/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/trae/c34f6790/128-q60.avif",
+        "stablePath": "/icons/trae/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/trae/c34f6790/192-q60.avif",
+        "stablePath": "/icons/trae/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/trae/c34f6790/256-q60.avif",
+        "stablePath": "/icons/trae/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/trae/c34f6790/512-q60.avif",
+        "stablePath": "/icons/trae/512-q60.avif"
+      }
+    ]
+  },
+  "junie": {
+    "iconName": "junie",
+    "displayName": "Junie",
+    "vendorIds": [
+      "junie"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/junie/8e777f71/vector.svg",
+        "stablePath": "/icons/junie/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/junie/8e777f71/32.png",
+        "stablePath": "/icons/junie/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/junie/8e777f71/48.png",
+        "stablePath": "/icons/junie/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/junie/8e777f71/64.png",
+        "stablePath": "/icons/junie/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/junie/8e777f71/96.png",
+        "stablePath": "/icons/junie/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/junie/8e777f71/128.png",
+        "stablePath": "/icons/junie/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/junie/8e777f71/192.png",
+        "stablePath": "/icons/junie/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/junie/8e777f71/256.png",
+        "stablePath": "/icons/junie/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/junie/8e777f71/512.png",
+        "stablePath": "/icons/junie/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/junie/8e777f71/32.webp",
+        "stablePath": "/icons/junie/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/junie/8e777f71/48.webp",
+        "stablePath": "/icons/junie/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/junie/8e777f71/64.webp",
+        "stablePath": "/icons/junie/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/junie/8e777f71/96.webp",
+        "stablePath": "/icons/junie/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/junie/8e777f71/128.webp",
+        "stablePath": "/icons/junie/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/junie/8e777f71/192.webp",
+        "stablePath": "/icons/junie/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/junie/8e777f71/256.webp",
+        "stablePath": "/icons/junie/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/junie/8e777f71/512.webp",
+        "stablePath": "/icons/junie/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/junie/8e777f71/32.avif",
+        "stablePath": "/icons/junie/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/junie/8e777f71/48.avif",
+        "stablePath": "/icons/junie/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/junie/8e777f71/64.avif",
+        "stablePath": "/icons/junie/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/junie/8e777f71/96.avif",
+        "stablePath": "/icons/junie/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/junie/8e777f71/128.avif",
+        "stablePath": "/icons/junie/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/junie/8e777f71/192.avif",
+        "stablePath": "/icons/junie/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/junie/8e777f71/256.avif",
+        "stablePath": "/icons/junie/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/junie/8e777f71/512.avif",
+        "stablePath": "/icons/junie/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/junie/8e777f71/32-q60.avif",
+        "stablePath": "/icons/junie/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/junie/8e777f71/48-q60.avif",
+        "stablePath": "/icons/junie/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/junie/8e777f71/64-q60.avif",
+        "stablePath": "/icons/junie/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/junie/8e777f71/96-q60.avif",
+        "stablePath": "/icons/junie/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/junie/8e777f71/128-q60.avif",
+        "stablePath": "/icons/junie/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/junie/8e777f71/192-q60.avif",
+        "stablePath": "/icons/junie/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/junie/8e777f71/256-q60.avif",
+        "stablePath": "/icons/junie/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/junie/8e777f71/512-q60.avif",
+        "stablePath": "/icons/junie/512-q60.avif"
+      }
+    ]
+  },
+  "commandcode": {
+    "iconName": "commandcode",
+    "displayName": "Command Code",
+    "vendorIds": [
+      "command-code"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/commandcode/9da8cdb4/vector.svg",
+        "stablePath": "/icons/commandcode/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/commandcode/9da8cdb4/32.png",
+        "stablePath": "/icons/commandcode/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/commandcode/9da8cdb4/48.png",
+        "stablePath": "/icons/commandcode/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/commandcode/9da8cdb4/64.png",
+        "stablePath": "/icons/commandcode/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/commandcode/9da8cdb4/96.png",
+        "stablePath": "/icons/commandcode/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/commandcode/9da8cdb4/128.png",
+        "stablePath": "/icons/commandcode/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/commandcode/9da8cdb4/192.png",
+        "stablePath": "/icons/commandcode/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/commandcode/9da8cdb4/256.png",
+        "stablePath": "/icons/commandcode/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/commandcode/9da8cdb4/512.png",
+        "stablePath": "/icons/commandcode/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/commandcode/9da8cdb4/32.webp",
+        "stablePath": "/icons/commandcode/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/commandcode/9da8cdb4/48.webp",
+        "stablePath": "/icons/commandcode/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/commandcode/9da8cdb4/64.webp",
+        "stablePath": "/icons/commandcode/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/commandcode/9da8cdb4/96.webp",
+        "stablePath": "/icons/commandcode/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/commandcode/9da8cdb4/128.webp",
+        "stablePath": "/icons/commandcode/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/commandcode/9da8cdb4/192.webp",
+        "stablePath": "/icons/commandcode/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/commandcode/9da8cdb4/256.webp",
+        "stablePath": "/icons/commandcode/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/commandcode/9da8cdb4/512.webp",
+        "stablePath": "/icons/commandcode/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/commandcode/9da8cdb4/32.avif",
+        "stablePath": "/icons/commandcode/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/commandcode/9da8cdb4/48.avif",
+        "stablePath": "/icons/commandcode/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/commandcode/9da8cdb4/64.avif",
+        "stablePath": "/icons/commandcode/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/commandcode/9da8cdb4/96.avif",
+        "stablePath": "/icons/commandcode/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/commandcode/9da8cdb4/128.avif",
+        "stablePath": "/icons/commandcode/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/commandcode/9da8cdb4/192.avif",
+        "stablePath": "/icons/commandcode/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/commandcode/9da8cdb4/256.avif",
+        "stablePath": "/icons/commandcode/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/commandcode/9da8cdb4/512.avif",
+        "stablePath": "/icons/commandcode/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/commandcode/9da8cdb4/32-q60.avif",
+        "stablePath": "/icons/commandcode/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/commandcode/9da8cdb4/48-q60.avif",
+        "stablePath": "/icons/commandcode/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/commandcode/9da8cdb4/64-q60.avif",
+        "stablePath": "/icons/commandcode/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/commandcode/9da8cdb4/96-q60.avif",
+        "stablePath": "/icons/commandcode/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/commandcode/9da8cdb4/128-q60.avif",
+        "stablePath": "/icons/commandcode/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/commandcode/9da8cdb4/192-q60.avif",
+        "stablePath": "/icons/commandcode/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/commandcode/9da8cdb4/256-q60.avif",
+        "stablePath": "/icons/commandcode/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/commandcode/9da8cdb4/512-q60.avif",
+        "stablePath": "/icons/commandcode/512-q60.avif"
+      }
+    ]
+  },
+  "codebuddy": {
+    "iconName": "codebuddy",
+    "displayName": "CodeBuddy",
+    "vendorIds": [
+      "codebuddy"
+    ],
+    "kind": "agent",
+    "ink": "color",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/codebuddy/a07994a1/vector.svg",
+        "stablePath": "/icons/codebuddy/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/codebuddy/a07994a1/32.png",
+        "stablePath": "/icons/codebuddy/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/codebuddy/a07994a1/48.png",
+        "stablePath": "/icons/codebuddy/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/codebuddy/a07994a1/64.png",
+        "stablePath": "/icons/codebuddy/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/codebuddy/a07994a1/96.png",
+        "stablePath": "/icons/codebuddy/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/codebuddy/a07994a1/128.png",
+        "stablePath": "/icons/codebuddy/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/codebuddy/a07994a1/192.png",
+        "stablePath": "/icons/codebuddy/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/codebuddy/a07994a1/256.png",
+        "stablePath": "/icons/codebuddy/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/codebuddy/a07994a1/512.png",
+        "stablePath": "/icons/codebuddy/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/codebuddy/a07994a1/32.webp",
+        "stablePath": "/icons/codebuddy/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/codebuddy/a07994a1/48.webp",
+        "stablePath": "/icons/codebuddy/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/codebuddy/a07994a1/64.webp",
+        "stablePath": "/icons/codebuddy/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/codebuddy/a07994a1/96.webp",
+        "stablePath": "/icons/codebuddy/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/codebuddy/a07994a1/128.webp",
+        "stablePath": "/icons/codebuddy/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/codebuddy/a07994a1/192.webp",
+        "stablePath": "/icons/codebuddy/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/codebuddy/a07994a1/256.webp",
+        "stablePath": "/icons/codebuddy/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/codebuddy/a07994a1/512.webp",
+        "stablePath": "/icons/codebuddy/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/codebuddy/a07994a1/32.avif",
+        "stablePath": "/icons/codebuddy/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/codebuddy/a07994a1/48.avif",
+        "stablePath": "/icons/codebuddy/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/codebuddy/a07994a1/64.avif",
+        "stablePath": "/icons/codebuddy/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/codebuddy/a07994a1/96.avif",
+        "stablePath": "/icons/codebuddy/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/codebuddy/a07994a1/128.avif",
+        "stablePath": "/icons/codebuddy/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/codebuddy/a07994a1/192.avif",
+        "stablePath": "/icons/codebuddy/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/codebuddy/a07994a1/256.avif",
+        "stablePath": "/icons/codebuddy/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/codebuddy/a07994a1/512.avif",
+        "stablePath": "/icons/codebuddy/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/codebuddy/a07994a1/32-q60.avif",
+        "stablePath": "/icons/codebuddy/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/codebuddy/a07994a1/48-q60.avif",
+        "stablePath": "/icons/codebuddy/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/codebuddy/a07994a1/64-q60.avif",
+        "stablePath": "/icons/codebuddy/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/codebuddy/a07994a1/96-q60.avif",
+        "stablePath": "/icons/codebuddy/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/codebuddy/a07994a1/128-q60.avif",
+        "stablePath": "/icons/codebuddy/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/codebuddy/a07994a1/192-q60.avif",
+        "stablePath": "/icons/codebuddy/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/codebuddy/a07994a1/256-q60.avif",
+        "stablePath": "/icons/codebuddy/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/codebuddy/a07994a1/512-q60.avif",
+        "stablePath": "/icons/codebuddy/512-q60.avif"
+      }
+    ]
+  },
+  "hermesagent": {
+    "iconName": "hermesagent",
+    "displayName": "Hermes Agent",
+    "vendorIds": [
+      "hermes"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/hermesagent/4763287e/vector.svg",
+        "stablePath": "/icons/hermesagent/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/hermesagent/4763287e/32.png",
+        "stablePath": "/icons/hermesagent/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/hermesagent/4763287e/48.png",
+        "stablePath": "/icons/hermesagent/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/hermesagent/4763287e/64.png",
+        "stablePath": "/icons/hermesagent/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/hermesagent/4763287e/96.png",
+        "stablePath": "/icons/hermesagent/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/hermesagent/4763287e/128.png",
+        "stablePath": "/icons/hermesagent/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/hermesagent/4763287e/192.png",
+        "stablePath": "/icons/hermesagent/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/hermesagent/4763287e/256.png",
+        "stablePath": "/icons/hermesagent/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/hermesagent/4763287e/512.png",
+        "stablePath": "/icons/hermesagent/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/hermesagent/4763287e/32.webp",
+        "stablePath": "/icons/hermesagent/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/hermesagent/4763287e/48.webp",
+        "stablePath": "/icons/hermesagent/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/hermesagent/4763287e/64.webp",
+        "stablePath": "/icons/hermesagent/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/hermesagent/4763287e/96.webp",
+        "stablePath": "/icons/hermesagent/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/hermesagent/4763287e/128.webp",
+        "stablePath": "/icons/hermesagent/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/hermesagent/4763287e/192.webp",
+        "stablePath": "/icons/hermesagent/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/hermesagent/4763287e/256.webp",
+        "stablePath": "/icons/hermesagent/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/hermesagent/4763287e/512.webp",
+        "stablePath": "/icons/hermesagent/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/hermesagent/4763287e/32.avif",
+        "stablePath": "/icons/hermesagent/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/hermesagent/4763287e/48.avif",
+        "stablePath": "/icons/hermesagent/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/hermesagent/4763287e/64.avif",
+        "stablePath": "/icons/hermesagent/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/hermesagent/4763287e/96.avif",
+        "stablePath": "/icons/hermesagent/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/hermesagent/4763287e/128.avif",
+        "stablePath": "/icons/hermesagent/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/hermesagent/4763287e/192.avif",
+        "stablePath": "/icons/hermesagent/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/hermesagent/4763287e/256.avif",
+        "stablePath": "/icons/hermesagent/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/hermesagent/4763287e/512.avif",
+        "stablePath": "/icons/hermesagent/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/hermesagent/4763287e/32-q60.avif",
+        "stablePath": "/icons/hermesagent/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/hermesagent/4763287e/48-q60.avif",
+        "stablePath": "/icons/hermesagent/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/hermesagent/4763287e/64-q60.avif",
+        "stablePath": "/icons/hermesagent/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/hermesagent/4763287e/96-q60.avif",
+        "stablePath": "/icons/hermesagent/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/hermesagent/4763287e/128-q60.avif",
+        "stablePath": "/icons/hermesagent/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/hermesagent/4763287e/192-q60.avif",
+        "stablePath": "/icons/hermesagent/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/hermesagent/4763287e/256-q60.avif",
+        "stablePath": "/icons/hermesagent/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/hermesagent/4763287e/512-q60.avif",
+        "stablePath": "/icons/hermesagent/512-q60.avif"
+      }
+    ]
+  },
+  "pi": {
+    "iconName": "pi",
+    "displayName": "Pi",
+    "vendorIds": [
+      "pi"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/pi/e5d729b3/vector.svg",
+        "stablePath": "/icons/pi/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/pi/e5d729b3/32.png",
+        "stablePath": "/icons/pi/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/pi/e5d729b3/48.png",
+        "stablePath": "/icons/pi/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/pi/e5d729b3/64.png",
+        "stablePath": "/icons/pi/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/pi/e5d729b3/96.png",
+        "stablePath": "/icons/pi/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/pi/e5d729b3/128.png",
+        "stablePath": "/icons/pi/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/pi/e5d729b3/192.png",
+        "stablePath": "/icons/pi/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/pi/e5d729b3/256.png",
+        "stablePath": "/icons/pi/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/pi/e5d729b3/512.png",
+        "stablePath": "/icons/pi/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/pi/e5d729b3/32.webp",
+        "stablePath": "/icons/pi/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/pi/e5d729b3/48.webp",
+        "stablePath": "/icons/pi/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/pi/e5d729b3/64.webp",
+        "stablePath": "/icons/pi/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/pi/e5d729b3/96.webp",
+        "stablePath": "/icons/pi/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/pi/e5d729b3/128.webp",
+        "stablePath": "/icons/pi/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/pi/e5d729b3/192.webp",
+        "stablePath": "/icons/pi/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/pi/e5d729b3/256.webp",
+        "stablePath": "/icons/pi/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/pi/e5d729b3/512.webp",
+        "stablePath": "/icons/pi/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/pi/e5d729b3/32.avif",
+        "stablePath": "/icons/pi/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/pi/e5d729b3/48.avif",
+        "stablePath": "/icons/pi/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/pi/e5d729b3/64.avif",
+        "stablePath": "/icons/pi/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/pi/e5d729b3/96.avif",
+        "stablePath": "/icons/pi/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/pi/e5d729b3/128.avif",
+        "stablePath": "/icons/pi/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/pi/e5d729b3/192.avif",
+        "stablePath": "/icons/pi/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/pi/e5d729b3/256.avif",
+        "stablePath": "/icons/pi/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/pi/e5d729b3/512.avif",
+        "stablePath": "/icons/pi/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/pi/e5d729b3/32-q60.avif",
+        "stablePath": "/icons/pi/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/pi/e5d729b3/48-q60.avif",
+        "stablePath": "/icons/pi/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/pi/e5d729b3/64-q60.avif",
+        "stablePath": "/icons/pi/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/pi/e5d729b3/96-q60.avif",
+        "stablePath": "/icons/pi/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/pi/e5d729b3/128-q60.avif",
+        "stablePath": "/icons/pi/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/pi/e5d729b3/192-q60.avif",
+        "stablePath": "/icons/pi/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/pi/e5d729b3/256-q60.avif",
+        "stablePath": "/icons/pi/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/pi/e5d729b3/512-q60.avif",
+        "stablePath": "/icons/pi/512-q60.avif"
+      }
+    ]
+  },
+  "zai": {
+    "iconName": "zai",
+    "displayName": "Z.ai / ZCode",
+    "vendorIds": [
+      "zcode"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/zai/bacaf894/vector.svg",
+        "stablePath": "/icons/zai/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/zai/bacaf894/32.png",
+        "stablePath": "/icons/zai/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/zai/bacaf894/48.png",
+        "stablePath": "/icons/zai/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/zai/bacaf894/64.png",
+        "stablePath": "/icons/zai/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/zai/bacaf894/96.png",
+        "stablePath": "/icons/zai/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/zai/bacaf894/128.png",
+        "stablePath": "/icons/zai/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/zai/bacaf894/192.png",
+        "stablePath": "/icons/zai/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/zai/bacaf894/256.png",
+        "stablePath": "/icons/zai/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/zai/bacaf894/512.png",
+        "stablePath": "/icons/zai/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/zai/bacaf894/32.webp",
+        "stablePath": "/icons/zai/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/zai/bacaf894/48.webp",
+        "stablePath": "/icons/zai/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/zai/bacaf894/64.webp",
+        "stablePath": "/icons/zai/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/zai/bacaf894/96.webp",
+        "stablePath": "/icons/zai/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/zai/bacaf894/128.webp",
+        "stablePath": "/icons/zai/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/zai/bacaf894/192.webp",
+        "stablePath": "/icons/zai/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/zai/bacaf894/256.webp",
+        "stablePath": "/icons/zai/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/zai/bacaf894/512.webp",
+        "stablePath": "/icons/zai/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/zai/bacaf894/32.avif",
+        "stablePath": "/icons/zai/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/zai/bacaf894/48.avif",
+        "stablePath": "/icons/zai/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/zai/bacaf894/64.avif",
+        "stablePath": "/icons/zai/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/zai/bacaf894/96.avif",
+        "stablePath": "/icons/zai/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/zai/bacaf894/128.avif",
+        "stablePath": "/icons/zai/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/zai/bacaf894/192.avif",
+        "stablePath": "/icons/zai/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/zai/bacaf894/256.avif",
+        "stablePath": "/icons/zai/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/zai/bacaf894/512.avif",
+        "stablePath": "/icons/zai/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/zai/bacaf894/32-q60.avif",
+        "stablePath": "/icons/zai/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/zai/bacaf894/48-q60.avif",
+        "stablePath": "/icons/zai/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/zai/bacaf894/64-q60.avif",
+        "stablePath": "/icons/zai/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/zai/bacaf894/96-q60.avif",
+        "stablePath": "/icons/zai/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/zai/bacaf894/128-q60.avif",
+        "stablePath": "/icons/zai/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/zai/bacaf894/192-q60.avif",
+        "stablePath": "/icons/zai/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/zai/bacaf894/256-q60.avif",
+        "stablePath": "/icons/zai/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/zai/bacaf894/512-q60.avif",
+        "stablePath": "/icons/zai/512-q60.avif"
+      }
+    ]
+  },
+  "grok": {
+    "iconName": "grok",
+    "displayName": "Grok Build",
+    "vendorIds": [
+      "grok",
+      "xai"
+    ],
+    "kind": "agent",
+    "ink": "mono",
+    "viewBox": "0 0 24 24",
+    "variants": [
+      {
+        "format": "svg",
+        "path": "/icons/grok/322f7e76/vector.svg",
+        "stablePath": "/icons/grok/vector.svg"
+      },
+      {
+        "format": "png",
+        "size": 32,
+        "path": "/icons/grok/322f7e76/32.png",
+        "stablePath": "/icons/grok/32.png"
+      },
+      {
+        "format": "png",
+        "size": 48,
+        "path": "/icons/grok/322f7e76/48.png",
+        "stablePath": "/icons/grok/48.png"
+      },
+      {
+        "format": "png",
+        "size": 64,
+        "path": "/icons/grok/322f7e76/64.png",
+        "stablePath": "/icons/grok/64.png"
+      },
+      {
+        "format": "png",
+        "size": 96,
+        "path": "/icons/grok/322f7e76/96.png",
+        "stablePath": "/icons/grok/96.png"
+      },
+      {
+        "format": "png",
+        "size": 128,
+        "path": "/icons/grok/322f7e76/128.png",
+        "stablePath": "/icons/grok/128.png"
+      },
+      {
+        "format": "png",
+        "size": 192,
+        "path": "/icons/grok/322f7e76/192.png",
+        "stablePath": "/icons/grok/192.png"
+      },
+      {
+        "format": "png",
+        "size": 256,
+        "path": "/icons/grok/322f7e76/256.png",
+        "stablePath": "/icons/grok/256.png"
+      },
+      {
+        "format": "png",
+        "size": 512,
+        "path": "/icons/grok/322f7e76/512.png",
+        "stablePath": "/icons/grok/512.png"
+      },
+      {
+        "format": "webp",
+        "size": 32,
+        "path": "/icons/grok/322f7e76/32.webp",
+        "stablePath": "/icons/grok/32.webp"
+      },
+      {
+        "format": "webp",
+        "size": 48,
+        "path": "/icons/grok/322f7e76/48.webp",
+        "stablePath": "/icons/grok/48.webp"
+      },
+      {
+        "format": "webp",
+        "size": 64,
+        "path": "/icons/grok/322f7e76/64.webp",
+        "stablePath": "/icons/grok/64.webp"
+      },
+      {
+        "format": "webp",
+        "size": 96,
+        "path": "/icons/grok/322f7e76/96.webp",
+        "stablePath": "/icons/grok/96.webp"
+      },
+      {
+        "format": "webp",
+        "size": 128,
+        "path": "/icons/grok/322f7e76/128.webp",
+        "stablePath": "/icons/grok/128.webp"
+      },
+      {
+        "format": "webp",
+        "size": 192,
+        "path": "/icons/grok/322f7e76/192.webp",
+        "stablePath": "/icons/grok/192.webp"
+      },
+      {
+        "format": "webp",
+        "size": 256,
+        "path": "/icons/grok/322f7e76/256.webp",
+        "stablePath": "/icons/grok/256.webp"
+      },
+      {
+        "format": "webp",
+        "size": 512,
+        "path": "/icons/grok/322f7e76/512.webp",
+        "stablePath": "/icons/grok/512.webp"
+      },
+      {
+        "format": "avif",
+        "size": 32,
+        "path": "/icons/grok/322f7e76/32.avif",
+        "stablePath": "/icons/grok/32.avif"
+      },
+      {
+        "format": "avif",
+        "size": 48,
+        "path": "/icons/grok/322f7e76/48.avif",
+        "stablePath": "/icons/grok/48.avif"
+      },
+      {
+        "format": "avif",
+        "size": 64,
+        "path": "/icons/grok/322f7e76/64.avif",
+        "stablePath": "/icons/grok/64.avif"
+      },
+      {
+        "format": "avif",
+        "size": 96,
+        "path": "/icons/grok/322f7e76/96.avif",
+        "stablePath": "/icons/grok/96.avif"
+      },
+      {
+        "format": "avif",
+        "size": 128,
+        "path": "/icons/grok/322f7e76/128.avif",
+        "stablePath": "/icons/grok/128.avif"
+      },
+      {
+        "format": "avif",
+        "size": 192,
+        "path": "/icons/grok/322f7e76/192.avif",
+        "stablePath": "/icons/grok/192.avif"
+      },
+      {
+        "format": "avif",
+        "size": 256,
+        "path": "/icons/grok/322f7e76/256.avif",
+        "stablePath": "/icons/grok/256.avif"
+      },
+      {
+        "format": "avif",
+        "size": 512,
+        "path": "/icons/grok/322f7e76/512.avif",
+        "stablePath": "/icons/grok/512.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 32,
+        "path": "/icons/grok/322f7e76/32-q60.avif",
+        "stablePath": "/icons/grok/32-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 48,
+        "path": "/icons/grok/322f7e76/48-q60.avif",
+        "stablePath": "/icons/grok/48-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 64,
+        "path": "/icons/grok/322f7e76/64-q60.avif",
+        "stablePath": "/icons/grok/64-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 96,
+        "path": "/icons/grok/322f7e76/96-q60.avif",
+        "stablePath": "/icons/grok/96-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 128,
+        "path": "/icons/grok/322f7e76/128-q60.avif",
+        "stablePath": "/icons/grok/128-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 192,
+        "path": "/icons/grok/322f7e76/192-q60.avif",
+        "stablePath": "/icons/grok/192-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 256,
+        "path": "/icons/grok/322f7e76/256-q60.avif",
+        "stablePath": "/icons/grok/256-q60.avif"
+      },
+      {
+        "format": "avif-q60",
+        "size": 512,
+        "path": "/icons/grok/322f7e76/512-q60.avif",
+        "stablePath": "/icons/grok/512-q60.avif"
+      }
+    ]
   }
 } as const;

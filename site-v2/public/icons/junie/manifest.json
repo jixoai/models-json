@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "junie",
+  "displayName": "Junie",
+  "vendorIds": [
+    "junie"
+  ],
+  "kind": "agent",
+  "ink": "color",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "8e777f71",
+  "sourceSha256": "8e777f7101357cc3e510b95acc4a0b9b80bc1db407e66960b7d05cdcaf98d953",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/junie-color.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Junie is a trademark of JetBrains; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/junie/8e777f71/vector.svg",
+      "stablePath": "/icons/junie/vector.svg",
+      "bytes": 205,
+      "sha256": "8e777f7101357cc3e510b95acc4a0b9b80bc1db407e66960b7d05cdcaf98d953"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/junie/8e777f71/32.png",
+      "stablePath": "/icons/junie/32.png",
+      "bytes": 481,
+      "sha256": "816f6fc28716b0fabe50dc634a9721ad2415d2eed316e1583c82cd02bdea1cdc"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/junie/8e777f71/48.png",
+      "stablePath": "/icons/junie/48.png",
+      "bytes": 602,
+      "sha256": "27c4bd096b66632afb11e544cebc783b49fd8e1ff4bdea4fc315f2f5af08bb28"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/junie/8e777f71/64.png",
+      "stablePath": "/icons/junie/64.png",
+      "bytes": 802,
+      "sha256": "1109fe79cac49769cb612c9f04904557435343d32b68ef3186bbd8419b09a5f2"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/junie/8e777f71/96.png",
+      "stablePath": "/icons/junie/96.png",
+      "bytes": 1124,
+      "sha256": "fb6c83dc78271af23634053e2511f097486826bcc587e4841c25048fb0890898"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/junie/8e777f71/128.png",
+      "stablePath": "/icons/junie/128.png",
+      "bytes": 1540,
+      "sha256": "8cdf370985598264430d43c07b35fe02eb177e0f6cc854ad0d26355a8353a1c0"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/junie/8e777f71/192.png",
+      "stablePath": "/icons/junie/192.png",
+      "bytes": 2343,
+      "sha256": "5fa7d52e4776b9781d312f3b3f7b3c0add5e04e876baa5e15f850112ee9ce22c"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/junie/8e777f71/256.png",
+      "stablePath": "/icons/junie/256.png",
+      "bytes": 3256,
+      "sha256": "2fd8b30653784efe13c8587a0396b3f7be930c39b6340d00f0734d7d6394a0ea"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/junie/8e777f71/512.png",
+      "stablePath": "/icons/junie/512.png",
+      "bytes": 6864,
+      "sha256": "ac46b662b5ceb800969ad60081a35e88fc55b6fc0268a96a1ae76ace1fece304"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/junie/8e777f71/32.webp",
+      "stablePath": "/icons/junie/32.webp",
+      "bytes": 290,
+      "sha256": "5eadbd090c1a7b87f3d1be5297476a84fb2132f5fa0c2958a2c3dd9080261932"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/junie/8e777f71/48.webp",
+      "stablePath": "/icons/junie/48.webp",
+      "bytes": 352,
+      "sha256": "794b1f2c1f2447ee552e2a2dd427d2aff8843829717b97de45ad5388e9f8fa36"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/junie/8e777f71/64.webp",
+      "stablePath": "/icons/junie/64.webp",
+      "bytes": 454,
+      "sha256": "adeddd352a88c14bce7fbee4047a978b5f8b93cba79917a8aac180affc3818c6"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/junie/8e777f71/96.webp",
+      "stablePath": "/icons/junie/96.webp",
+      "bytes": 580,
+      "sha256": "d361467b8421a7d114cb54f16994bbbd0fcc966cf1a13ae090680c81c6efd1dc"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/junie/8e777f71/128.webp",
+      "stablePath": "/icons/junie/128.webp",
+      "bytes": 750,
+      "sha256": "753908b4f5d1563f2eff9fc5b3335d4033cb2937679b746f1b95dc49d88d6c68"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/junie/8e777f71/192.webp",
+      "stablePath": "/icons/junie/192.webp",
+      "bytes": 992,
+      "sha256": "5fb281d007d5c7286fda90be1ce2c3f8debbf82d738c000a8e7e215f6fb78025"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/junie/8e777f71/256.webp",
+      "stablePath": "/icons/junie/256.webp",
+      "bytes": 1288,
+      "sha256": "0da6a2f71e83b65cb8735a172fdb89bba14b952ea5de5c4fec3d792dfda60c43"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/junie/8e777f71/512.webp",
+      "stablePath": "/icons/junie/512.webp",
+      "bytes": 2288,
+      "sha256": "935b9c4f3f1dff80e962a9b16ae8e2c07f378c318421cf184994352f450ea549"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/junie/8e777f71/32.avif",
+      "stablePath": "/icons/junie/32.avif",
+      "bytes": 968,
+      "sha256": "b7f8da6be23df4f046d43d97f6b12940f7617b8a3574dd6bc576c7c3caf62c51"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/junie/8e777f71/48.avif",
+      "stablePath": "/icons/junie/48.avif",
+      "bytes": 1075,
+      "sha256": "b2fbe3d8bf50fc049afebca85f622937a7d98f2d615bfdb8a1ecbe2743839cd4"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/junie/8e777f71/64.avif",
+      "stablePath": "/icons/junie/64.avif",
+      "bytes": 1389,
+      "sha256": "169100a3f6d8e153129ed089fa8d8f13a31df0d16db0cdad194a7d78fe91912e"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/junie/8e777f71/96.avif",
+      "stablePath": "/icons/junie/96.avif",
+      "bytes": 1737,
+      "sha256": "aeb8ac809dc4689ce8b55c15c3872670b6a918e8a8dc2fa9c575334ab36b33d6"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/junie/8e777f71/128.avif",
+      "stablePath": "/icons/junie/128.avif",
+      "bytes": 2174,
+      "sha256": "91854f42d217aa33b6748bc97353807012fcf42fc4403129423cbd205150395d"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/junie/8e777f71/192.avif",
+      "stablePath": "/icons/junie/192.avif",
+      "bytes": 2866,
+      "sha256": "03757d556deecb161b863362d7ed0d06db99ba1aacf5edac6bc55ee0c24ca433"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/junie/8e777f71/256.avif",
+      "stablePath": "/icons/junie/256.avif",
+      "bytes": 3716,
+      "sha256": "ff437b3946231fbec2b9830f7a5f3b4ac00743e5061e4faccd2a559b288fc1ac"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/junie/8e777f71/512.avif",
+      "stablePath": "/icons/junie/512.avif",
+      "bytes": 6785,
+      "sha256": "335d476bb3d3d62b0f9e611950604220c36e04ff3d23699b0d2ffccbe6eb0b42"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/junie/8e777f71/32-q60.avif",
+      "stablePath": "/icons/junie/32-q60.avif",
+      "bytes": 608,
+      "sha256": "c3892e32513b152ac9db98700c438698318a63cfc5ad222961b67663e0381931"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/junie/8e777f71/48-q60.avif",
+      "stablePath": "/icons/junie/48-q60.avif",
+      "bytes": 695,
+      "sha256": "e53551c2288626425446d986e6d5cf40590118834786ea7eca21d82f075fa8cb"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/junie/8e777f71/64-q60.avif",
+      "stablePath": "/icons/junie/64-q60.avif",
+      "bytes": 739,
+      "sha256": "6cc529e883eac0f2e03ef5989f5d6d1e67eba5dc58cd6c3a37577c973b1ed0fd"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/junie/8e777f71/96-q60.avif",
+      "stablePath": "/icons/junie/96-q60.avif",
+      "bytes": 885,
+      "sha256": "924ffbc3a574b6e31e02eb9c2de192f5a3b87271084cae471d7ac9395c00caee"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/junie/8e777f71/128-q60.avif",
+      "stablePath": "/icons/junie/128-q60.avif",
+      "bytes": 1117,
+      "sha256": "f8488bde7f049e1eeacab7cdb2aef8c0205d5a9ae073bc6bfd446a500e43afb6"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/junie/8e777f71/192-q60.avif",
+      "stablePath": "/icons/junie/192-q60.avif",
+      "bytes": 1255,
+      "sha256": "400e3f04435d4ce98d25b6e723f44c4377bfd8895c31080b097084bd4ef32abb"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/junie/8e777f71/256-q60.avif",
+      "stablePath": "/icons/junie/256-q60.avif",
+      "bytes": 1634,
+      "sha256": "bcbf34dd57802c1aa2d47144a95df0140469adb071f67940e403100906ecc4f6"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/junie/8e777f71/512-q60.avif",
+      "stablePath": "/icons/junie/512-q60.avif",
+      "bytes": 2639,
+      "sha256": "d54ce9abf992b0ba681f03719ab08b007aff34b10acadba803ab85201f385f79"
+    }
+  ]
+}

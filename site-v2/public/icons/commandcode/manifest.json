@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "iconName": "commandcode",
+  "displayName": "Command Code",
+  "vendorIds": [
+    "command-code"
+  ],
+  "kind": "agent",
+  "ink": "mono",
+  "viewBox": "0 0 24 24",
+  "sourceHash": "9da8cdb4",
+  "sourceSha256": "9da8cdb42c530937ae977903d3cd7d85c49df37a42fc3ac5e17193dae6906255",
+  "attribution": {
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 LobeHub",
+    "source": "https://github.com/lobehub/lobe-icons",
+    "sourceUrl": "@lobehub/icons-static-svg@1.107.0/icons/commandcode.svg",
+    "notice": "/icons/LICENSE-lobe-icons",
+    "trademark": "Command Code is a trademark of its owner; used nominatively.",
+    "trademarkNotice": "Brand icons from LobeHub Icons (MIT). All marks are trademarks of their owners, used nominatively to identify models and vendors; no endorsement is claimed. Takedown/complaint requests replace the mark and update the registry without component changes."
+  },
+  "variants": [
+    {
+      "format": "svg",
+      "path": "/icons/commandcode/9da8cdb4/vector.svg",
+      "stablePath": "/icons/commandcode/vector.svg",
+      "bytes": 794,
+      "sha256": "9da8cdb42c530937ae977903d3cd7d85c49df37a42fc3ac5e17193dae6906255"
+    },
+    {
+      "format": "png",
+      "size": 32,
+      "path": "/icons/commandcode/9da8cdb4/32.png",
+      "stablePath": "/icons/commandcode/32.png",
+      "bytes": 1178,
+      "sha256": "6e6a4f9998eeaa3592e20e5709bcc16a00cc5aca10264f44f7ba077d31151b7b"
+    },
+    {
+      "format": "png",
+      "size": 48,
+      "path": "/icons/commandcode/9da8cdb4/48.png",
+      "stablePath": "/icons/commandcode/48.png",
+      "bytes": 1620,
+      "sha256": "59bf25da5d83a3120a70ec547ea3d11e91f0e48c7cd1fc08c28fc037c6b5cbb6"
+    },
+    {
+      "format": "png",
+      "size": 64,
+      "path": "/icons/commandcode/9da8cdb4/64.png",
+      "stablePath": "/icons/commandcode/64.png",
+      "bytes": 2051,
+      "sha256": "8228f0e5b7af6f87c336f213266a2a52acc5c434632b93c83330555caef42313"
+    },
+    {
+      "format": "png",
+      "size": 96,
+      "path": "/icons/commandcode/9da8cdb4/96.png",
+      "stablePath": "/icons/commandcode/96.png",
+      "bytes": 3264,
+      "sha256": "60682aaa489fa2d8bc56782ec852c60ca876c420c8c76cb6a02d304b415434a7"
+    },
+    {
+      "format": "png",
+      "size": 128,
+      "path": "/icons/commandcode/9da8cdb4/128.png",
+      "stablePath": "/icons/commandcode/128.png",
+      "bytes": 4228,
+      "sha256": "d0217f30f8e361f77ac0be6d9091b0aae52b2d9785545556b186fa3ccb1469cd"
+    },
+    {
+      "format": "png",
+      "size": 192,
+      "path": "/icons/commandcode/9da8cdb4/192.png",
+      "stablePath": "/icons/commandcode/192.png",
+      "bytes": 6547,
+      "sha256": "06dbd72d6d0e75c0ee72626e6c7a2814838da2b532d2de3371bc521c6e1b4a89"
+    },
+    {
+      "format": "png",
+      "size": 256,
+      "path": "/icons/commandcode/9da8cdb4/256.png",
+      "stablePath": "/icons/commandcode/256.png",
+      "bytes": 8931,
+      "sha256": "64b35e9fd102ab21c69a10e9bfc297f80199eb40292fdc4a42055aa483730300"
+    },
+    {
+      "format": "png",
+      "size": 512,
+      "path": "/icons/commandcode/9da8cdb4/512.png",
+      "stablePath": "/icons/commandcode/512.png",
+      "bytes": 19296,
+      "sha256": "b6244d7f47dfcd414b0f54a1f08ddf32f5ee29683c326844dce2ad262a4d7f2a"
+    },
+    {
+      "format": "webp",
+      "size": 32,
+      "path": "/icons/commandcode/9da8cdb4/32.webp",
+      "stablePath": "/icons/commandcode/32.webp",
+      "bytes": 524,
+      "sha256": "0b59d46b6962dd45d8c671b664c676fa7603b9afe32a1f89aa77d46f2a508d8c"
+    },
+    {
+      "format": "webp",
+      "size": 48,
+      "path": "/icons/commandcode/9da8cdb4/48.webp",
+      "stablePath": "/icons/commandcode/48.webp",
+      "bytes": 742,
+      "sha256": "d9aa410e301e6bf8d6dee3bdc3918e12f17c9c84beedb0403e695f557c497011"
+    },
+    {
+      "format": "webp",
+      "size": 64,
+      "path": "/icons/commandcode/9da8cdb4/64.webp",
+      "stablePath": "/icons/commandcode/64.webp",
+      "bytes": 932,
+      "sha256": "6bde24b9458dca68df0d330555e03191a3775f7ee5281489e51560dab75873db"
+    },
+    {
+      "format": "webp",
+      "size": 96,
+      "path": "/icons/commandcode/9da8cdb4/96.webp",
+      "stablePath": "/icons/commandcode/96.webp",
+      "bytes": 1356,
+      "sha256": "aa0f1337b929519a0618a6b0ca01d2a5807ac9425a3b2247e64a7c1532c82672"
+    },
+    {
+      "format": "webp",
+      "size": 128,
+      "path": "/icons/commandcode/9da8cdb4/128.webp",
+      "stablePath": "/icons/commandcode/128.webp",
+      "bytes": 1708,
+      "sha256": "17ea157c3636cb2dfc24e8ec2157f1cc600ba1dbc82a5844373848d9c4ac76e3"
+    },
+    {
+      "format": "webp",
+      "size": 192,
+      "path": "/icons/commandcode/9da8cdb4/192.webp",
+      "stablePath": "/icons/commandcode/192.webp",
+      "bytes": 2528,
+      "sha256": "df35b205a752bcc7eb50266c304275ff62e241aece491029a21048a575990cc4"
+    },
+    {
+      "format": "webp",
+      "size": 256,
+      "path": "/icons/commandcode/9da8cdb4/256.webp",
+      "stablePath": "/icons/commandcode/256.webp",
+      "bytes": 3318,
+      "sha256": "36f3e7c37653176be56b13a88daa9a6a9018eedf7e903fd9cd7cd030d911d15a"
+    },
+    {
+      "format": "webp",
+      "size": 512,
+      "path": "/icons/commandcode/9da8cdb4/512.webp",
+      "stablePath": "/icons/commandcode/512.webp",
+      "bytes": 6506,
+      "sha256": "1cadc3aae392de622c613b2f045977d76c61e6063ecddaf071b2125c47d6340b"
+    },
+    {
+      "format": "avif",
+      "size": 32,
+      "path": "/icons/commandcode/9da8cdb4/32.avif",
+      "stablePath": "/icons/commandcode/32.avif",
+      "bytes": 2236,
+      "sha256": "8df7af046bd3e7bb23110c7327dc59259cb4377100c181e87e5d782f9ef74ad3"
+    },
+    {
+      "format": "avif",
+      "size": 48,
+      "path": "/icons/commandcode/9da8cdb4/48.avif",
+      "stablePath": "/icons/commandcode/48.avif",
+      "bytes": 2286,
+      "sha256": "92d4d49282741821613d72a12d80b67e99fd1a06aabacaed18adb32bc3a3d831"
+    },
+    {
+      "format": "avif",
+      "size": 64,
+      "path": "/icons/commandcode/9da8cdb4/64.avif",
+      "stablePath": "/icons/commandcode/64.avif",
+      "bytes": 3330,
+      "sha256": "ca0e5580348273ed0834dd41c4e1be63a8f680f1624bc4c85d3dcc47a1b62451"
+    },
+    {
+      "format": "avif",
+      "size": 96,
+      "path": "/icons/commandcode/9da8cdb4/96.avif",
+      "stablePath": "/icons/commandcode/96.avif",
+      "bytes": 4522,
+      "sha256": "f5370fcf77c7f295aca2b25b318c6ad15dbc32e6bb19fceec859d143e02a2303"
+    },
+    {
+      "format": "avif",
+      "size": 128,
+      "path": "/icons/commandcode/9da8cdb4/128.avif",
+      "stablePath": "/icons/commandcode/128.avif",
+      "bytes": 5758,
+      "sha256": "9bc9af882895ef1208e83cf4e8ec850b76f333b0d7223cc8d300c2e86905917b"
+    },
+    {
+      "format": "avif",
+      "size": 192,
+      "path": "/icons/commandcode/9da8cdb4/192.avif",
+      "stablePath": "/icons/commandcode/192.avif",
+      "bytes": 8240,
+      "sha256": "3000616b81a51df6fd75d3c08e7dee6a8dfe5cdbf0b30d0b23a78b079821146a"
+    },
+    {
+      "format": "avif",
+      "size": 256,
+      "path": "/icons/commandcode/9da8cdb4/256.avif",
+      "stablePath": "/icons/commandcode/256.avif",
+      "bytes": 11106,
+      "sha256": "f4f6457250cdd64d092bfa036f9c0273d28885ddb9e3ec4134c354d81c4f0a93"
+    },
+    {
+      "format": "avif",
+      "size": 512,
+      "path": "/icons/commandcode/9da8cdb4/512.avif",
+      "stablePath": "/icons/commandcode/512.avif",
+      "bytes": 21214,
+      "sha256": "5cfae16ca1617e6da4efcbcd447380963ad05d4e01eb269a0ca36fed1b5ebe75"
+    },
+    {
+      "format": "avif-q60",
+      "size": 32,
+      "path": "/icons/commandcode/9da8cdb4/32-q60.avif",
+      "stablePath": "/icons/commandcode/32-q60.avif",
+      "bytes": 847,
+      "sha256": "849e20b1e5ec8cd6beb7b3b0054a3f9624ffdb30503c707e960389c06ae72532"
+    },
+    {
+      "format": "avif-q60",
+      "size": 48,
+      "path": "/icons/commandcode/9da8cdb4/48-q60.avif",
+      "stablePath": "/icons/commandcode/48-q60.avif",
+      "bytes": 1001,
+      "sha256": "1062af187da835ca8b301ce6eb2fa4aaa7aad14c403b9d832c71a37e7e6c55b1"
+    },
+    {
+      "format": "avif-q60",
+      "size": 64,
+      "path": "/icons/commandcode/9da8cdb4/64-q60.avif",
+      "stablePath": "/icons/commandcode/64-q60.avif",
+      "bytes": 1201,
+      "sha256": "1ce6c3499e1542690ed1ce8dc48164212772ee89342e6739bc6f6d07eedee291"
+    },
+    {
+      "format": "avif-q60",
+      "size": 96,
+      "path": "/icons/commandcode/9da8cdb4/96-q60.avif",
+      "stablePath": "/icons/commandcode/96-q60.avif",
+      "bytes": 1583,
+      "sha256": "06f8858b8d7bb4d31fa692e663476a8ea6786e408d4115cb22244d83cabb802c"
+    },
+    {
+      "format": "avif-q60",
+      "size": 128,
+      "path": "/icons/commandcode/9da8cdb4/128-q60.avif",
+      "stablePath": "/icons/commandcode/128-q60.avif",
+      "bytes": 1940,
+      "sha256": "08b1b017f219c42de300401a41654ea1ddb2f3094a78b4d2b14dd7cf54aeb29d"
+    },
+    {
+      "format": "avif-q60",
+      "size": 192,
+      "path": "/icons/commandcode/9da8cdb4/192-q60.avif",
+      "stablePath": "/icons/commandcode/192-q60.avif",
+      "bytes": 2841,
+      "sha256": "e17e46a55d34fc73609d6dcbed75ceda83a17a17d1581db9ae973bace7ab1d77"
+    },
+    {
+      "format": "avif-q60",
+      "size": 256,
+      "path": "/icons/commandcode/9da8cdb4/256-q60.avif",
+      "stablePath": "/icons/commandcode/256-q60.avif",
+      "bytes": 3511,
+      "sha256": "c89b2a207caefc5bf667fe6807692da3e6ca748265407928e1302ca4f9dedd83"
+    },
+    {
+      "format": "avif-q60",
+      "size": 512,
+      "path": "/icons/commandcode/9da8cdb4/512-q60.avif",
+      "stablePath": "/icons/commandcode/512-q60.avif",
+      "bytes": 6126,
+      "sha256": "3cddbaf8cb21b9b77bcdce65a2ba6aa9ea29c7f634932b3e4515225ba3970d37"
+    }
+  ]
+}
