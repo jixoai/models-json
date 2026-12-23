@@ -15,8 +15,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "17c1258ca9a5bd50be4fb1b6069e276e78b438501bef1aa3e8cf8c59276e985b",
-      "bytes": 661169,
+      "sha256": "d63d8eb1ed5aee15f745d7c50fff76f1e266e7df336394268e3c7afbd53d45d7",
+      "bytes": 663409,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
       "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
@@ -25,8 +25,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "6a0ce3c0062cec2c201d3db1fec9df4c0e77679375341213c53894df314fdecd",
-      "bytes": 640508,
+      "sha256": "75635ca9b357173c6ac1711fb9216c9efc7240f269d29cdcb500f8cd0b7f6aea",
+      "bytes": 656865,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -3223,7 +3223,6 @@
       "id": "qwen3-next-80b-a3b-instruct",
       "displayName": "Qwen: Qwen3 Next 80B A3B Instruct",
       "family": null,
-      "avgCacheHitRatePct": 90,
       "kind": "llm",
       "subcategories": [
         "chat"
@@ -3238,7 +3237,7 @@
           ]
         },
         "contextWindow": 262144,
-        "maxOutput": 235929,
+        "maxOutput": 16384,
         "reasoning": false,
         "toolCall": true,
         "structuredOutput": true,
@@ -3254,9 +3253,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.09999999999999999,
-          "output": 1.1,
-          "cacheRead": 0.07
+          "input": 0.09,
+          "output": 1.1
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -3700,7 +3698,7 @@
           ]
         },
         "contextWindow": 262144,
-        "maxOutput": 131072,
+        "maxOutput": 235929,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -3716,9 +3714,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.065,
-          "output": 0.75,
-          "cacheRead": 0.0325
+          "input": 0.15,
+          "output": 1,
+          "cacheRead": 0.049999999999999996
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -3818,9 +3816,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.081,
-          "output": 0.119,
-          "cacheRead": 0.07300000000000001
+          "input": 0.08499999999999999,
+          "output": 0.125,
+          "cacheRead": 0.0765
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -5780,6 +5778,58 @@
     },
     {
       "provider": "anthropic",
+      "id": "claude-opus-5-6",
+      "displayName": "Claude Opus 5.6",
+      "family": "claude-opus",
+      "avgCacheHitRatePct": 98,
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1000000,
+        "maxOutput": 128000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": "2026-10",
+        "releaseDate": "2026-12-21",
+        "lastUpdated": "2026-12-21",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": 5
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "anthropic",
       "id": "claude-opus-5-fast",
       "displayName": "Anthropic: Claude Opus 5 (Fast)",
       "family": null,
@@ -6010,6 +6060,58 @@
         "knowledgeCutoff": "2026-06",
         "releaseDate": "2026-09-28",
         "lastUpdated": "2026-09-28",
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.1,
+          "cacheWrite": 2.5
+        },
+        "tiers": [],
+        "source": "models.dev"
+      },
+      "sources": [
+        "models.dev"
+      ]
+    },
+    {
+      "provider": "anthropic",
+      "id": "claude-sonnet-5-6",
+      "displayName": "Claude Sonnet 5.6",
+      "family": "claude-sonnet",
+      "avgCacheHitRatePct": 98,
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning",
+        "vision"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1000000,
+        "maxOutput": 128000,
+        "reasoning": true,
+        "toolCall": true,
+        "structuredOutput": true,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": "2026-10",
+        "releaseDate": "2026-12-21",
+        "lastUpdated": "2026-12-21",
         "status": null
       },
       "pricing": {
@@ -6465,7 +6567,7 @@
     {
       "provider": "black-forest-labs",
       "id": "flux-video-upscale",
-      "displayName": "Black Forest Labs: FLUX Video Upscale",
+      "displayName": "Black Forest Labs: FLUX Video Upscale V2",
       "family": null,
       "kind": "video",
       "subcategories": [
@@ -6490,7 +6592,7 @@
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-08-19",
+        "releaseDate": "2026-12-22",
         "lastUpdated": null,
         "status": null
       },
@@ -7027,6 +7129,52 @@
         "openWeights": false,
         "knowledgeCutoff": null,
         "releaseDate": "2026-12-18",
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "bytedance",
+      "id": "seedance-2.6-flash",
+      "displayName": "ByteDance: Seedance 2.6 Flash",
+      "family": null,
+      "kind": "video",
+      "subcategories": [
+        "t2v",
+        "i2v"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "video"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-22",
         "lastUpdated": null,
         "status": null
       },
@@ -14365,6 +14513,7 @@
       "id": "gemma-3-4b-it",
       "displayName": "Google: Gemma 3 4B",
       "family": null,
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -14381,7 +14530,7 @@
           ]
         },
         "contextWindow": 131072,
-        "maxOutput": 16384,
+        "maxOutput": 117964,
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": true,
@@ -14397,8 +14546,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.049999999999999996,
-          "output": 0.09999999999999999
+          "input": 0.04,
+          "output": 0.049999999999999996,
+          "cacheRead": 0.02
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -15162,6 +15312,90 @@
     },
     {
       "provider": "inworld-ai",
+      "id": "inworld-stt-1.5",
+      "displayName": "Inworld: STT-1.5",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
+      "id": "inworld-stt-1.5-realtime",
+      "displayName": "Inworld: Realtime STT-1.5",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
       "id": "inworld-tts-2",
       "displayName": "Inworld AI: Inworld TTS-2",
       "family": null,
@@ -15210,6 +15444,90 @@
       "kind": "audio",
       "subcategories": [
         "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
+      "id": "inworld-tts-2-flash-realtime",
+      "displayName": "Inworld: Realtime TTS-2 Flash",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "inworld-ai",
+      "id": "inworld-tts-2-realtime",
+      "displayName": "Inworld: Realtime TTS-2",
+      "family": null,
+      "kind": "realtime",
+      "subcategories": [
+        "voice"
       ],
       "capabilities": {
         "modalities": {
@@ -15609,7 +15927,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 524288,
+        "maxOutput": 943718,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -15627,7 +15945,8 @@
         "baseline": {
           "input": 0.09999999999999999,
           "output": 0.5,
-          "cacheRead": 0.004
+          "cacheRead": 0.004,
+          "cacheWrite": 0.125
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -19879,8 +20198,92 @@
     },
     {
       "provider": "mistralai",
+      "id": "voxtral-mini-transcribe-3-1",
+      "displayName": "Mistral: Voxtral Mini Transcribe 3.1",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "mistralai",
       "id": "voxtral-mini-tts-2603",
       "displayName": "Mistral: Voxtral Mini TTS",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "tts"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "audio"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "mistralai",
+      "id": "voxtral-mini-tts-3-1",
+      "displayName": "Mistral: Voxtral Mini TTS 3.1",
       "family": null,
       "kind": "audio",
       "subcategories": [
@@ -19969,6 +20372,48 @@
       "provider": "mistralai",
       "id": "voxtral-small-24b-2507-stt",
       "displayName": "Mistral: Voxtral Small 24B 2507 STT",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "mistralai",
+      "id": "voxtral-small-transcribe-3-1",
+      "displayName": "Mistral: Voxtral Small Transcribe 3.1",
       "family": null,
       "kind": "audio",
       "subcategories": [
@@ -24987,6 +25432,55 @@
     },
     {
       "provider": "openai",
+      "id": "gpt-6.2-cyber",
+      "displayName": "OpenAI: GPT-6.2 Cyber",
+      "family": null,
+      "avgCacheHitRatePct": 96,
+      "kind": "llm",
+      "subcategories": [
+        "chat",
+        "reasoning"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxOutput": 128000,
+        "reasoning": true,
+        "toolCall": false,
+        "structuredOutput": true,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-21",
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": {
+          "input": 40,
+          "output": 200,
+          "cacheRead": 2,
+          "cacheWrite": 50
+        },
+        "tiers": [],
+        "source": "openrouter-models-json"
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "openai",
       "id": "gpt-6.2-sol",
       "displayName": "GPT-6.2 Sol",
       "family": "gpt-sol",
@@ -25791,7 +26285,6 @@
       "id": "gpt-oss-120b",
       "displayName": "OpenAI: gpt-oss-120b",
       "family": null,
-      "avgCacheHitRatePct": 96,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -25823,9 +26316,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.037,
-          "output": 0.16999999999999998,
-          "cacheRead": 0.0185
+          "input": 0.09,
+          "output": 0.36
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -28778,6 +29270,50 @@
       ]
     },
     {
+      "provider": "sourceful",
+      "id": "riverflow-v2.7-pro",
+      "displayName": "Sourceful: Riverflow V2.7 Pro",
+      "family": null,
+      "kind": "image",
+      "subcategories": [
+        "t2i",
+        "i2i"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "image"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": "2026-12-21",
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
       "provider": "speechify",
       "id": "simba-3.5",
       "displayName": "Speechify: Simba 3.5",
@@ -29623,7 +30159,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "video"
           ],
           "output": [
             "text"
@@ -29673,7 +30210,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "video"
           ],
           "output": [
             "text"

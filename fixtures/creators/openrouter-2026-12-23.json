@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v3/openrouter-fixture.schema.json",
   "source": "openrouter",
   "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-  "retrievedAt": "2026-12-21",
+  "retrievedAt": "2026-12-23",
   "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
   "licenseUrl": "https://openrouter.ai/docs",
   "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price.",
@@ -1650,6 +1650,95 @@
       "expirationDate": null
     },
     {
+      "id": "anthropic/claude-opus-5.6",
+      "provider": "anthropic",
+      "creator": "anthropic",
+      "name": "Anthropic: Claude Opus 5.6",
+      "createdAt": 1797877359,
+      "canonicalSlug": "anthropic/claude-opus-5.6-20261221",
+      "inputModalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text+image+file->text",
+      "contextLength": 1000000,
+      "maxOutput": 128000,
+      "pricing": {
+        "prompt": "0.000004",
+        "completion": "0.00002",
+        "input_cache_read": "0.0000002",
+        "input_cache_write": "0.000005",
+        "input_cache_write_1h": "0.000008",
+        "web_search": "0.01"
+      },
+      "supportedParameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "anthropic/claude-opus-5.6:batch",
+      "provider": "anthropic",
+      "creator": "anthropic",
+      "name": "Anthropic: Claude Opus 5.6 (batch)",
+      "createdAt": 1797877359,
+      "canonicalSlug": "anthropic/claude-opus-5.6-20261221",
+      "inputModalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text+image+file->text",
+      "contextLength": 1000000,
+      "maxOutput": 128000,
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.00001",
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.0000025",
+        "input_cache_write_1h": "0.000004",
+        "web_search": "0.01"
+      },
+      "supportedParameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
       "id": "anthropic/claude-opus-5:batch",
       "provider": "anthropic",
       "creator": "anthropic",
@@ -1929,6 +2018,95 @@
       "name": "Anthropic: Claude Sonnet 5.5 (batch)",
       "createdAt": 1790618686,
       "canonicalSlug": "anthropic/claude-sonnet-5.5-20260928",
+      "inputModalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text+image+file->text",
+      "contextLength": 1000000,
+      "maxOutput": 128000,
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.000005",
+        "input_cache_read": "0.00000005",
+        "input_cache_write": "0.00000125",
+        "input_cache_write_1h": "0.000002",
+        "web_search": "0.01"
+      },
+      "supportedParameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6",
+      "provider": "anthropic",
+      "creator": "anthropic",
+      "name": "Anthropic: Claude Sonnet 5.6",
+      "createdAt": 1797877358,
+      "canonicalSlug": "anthropic/claude-sonnet-5.6-20261221",
+      "inputModalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text+image+file->text",
+      "contextLength": 1000000,
+      "maxOutput": 128000,
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.00001",
+        "input_cache_read": "0.0000001",
+        "input_cache_write": "0.0000025",
+        "input_cache_write_1h": "0.000004",
+        "web_search": "0.01"
+      },
+      "supportedParameters": [
+        "include_reasoning",
+        "max_completion_tokens",
+        "max_tokens",
+        "reasoning",
+        "reasoning_effort",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tool_choice",
+        "tools",
+        "verbosity"
+      ],
+      "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6:batch",
+      "provider": "anthropic",
+      "creator": "anthropic",
+      "name": "Anthropic: Claude Sonnet 5.6 (batch)",
+      "createdAt": 1797877358,
+      "canonicalSlug": "anthropic/claude-sonnet-5.6-20261221",
       "inputModalities": [
         "text",
         "image",
@@ -2282,8 +2460,8 @@
       "id": "black-forest-labs/flux-video-upscale",
       "provider": "black-forest-labs",
       "creator": "black-forest-labs",
-      "name": "Black Forest Labs: FLUX Video Upscale",
-      "createdAt": 1787173919,
+      "name": "Black Forest Labs: FLUX Video Upscale V2",
+      "createdAt": 1797955200,
       "canonicalSlug": "black-forest-labs/flux-video-upscale-20260819",
       "inputModalities": [
         "text",
@@ -3047,6 +3225,33 @@
       "name": "ByteDance: Seedance 2.6",
       "createdAt": 1797613136,
       "canonicalSlug": "bytedance/seedance-2.6-20261218",
+      "inputModalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputModalities": [
+        "video"
+      ],
+      "modality": null,
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "bytedance/seedance-2.6-flash",
+      "provider": "bytedance",
+      "creator": "bytedance",
+      "name": "ByteDance: Seedance 2.6 Flash",
+      "createdAt": 1797944619,
+      "canonicalSlug": "bytedance/seedance-2.6-flash-20261222",
       "inputModalities": [
         "text",
         "image",
@@ -4496,8 +4701,8 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.00000080627",
-        "completion": "0.000001544",
+        "prompt": "0.000000888188",
+        "completion": "0.0000015082",
         "input_cache_read": "0.0000002"
       },
       "supportedParameters": [
@@ -4547,9 +4752,9 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.00000066",
-        "completion": "0.00000198",
-        "input_cache_read": "0.000000022"
+        "prompt": "0.00000132",
+        "completion": "0.00000396",
+        "input_cache_read": "0.000000044"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -4794,8 +4999,8 @@
       "maxOutput": 943718,
       "pricing": {
         "prompt": "0.000000034",
-        "completion": "0.0000006",
-        "input_cache_read": "0.0000000165"
+        "completion": "0.00000046",
+        "input_cache_read": "0.000000012"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -4846,8 +5051,8 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.000000045",
-        "completion": "0.000000196",
+        "prompt": "0.000000039",
+        "completion": "0.000000149",
         "input_cache_read": "0.000000002"
       },
       "supportedParameters": [
@@ -7655,6 +7860,48 @@
       "expirationDate": null
     },
     {
+      "id": "google/gemini-nano-banana-3:batch",
+      "provider": "google",
+      "creator": "google",
+      "name": "Google: Nano Banana 3 (batch)",
+      "createdAt": 1796749366,
+      "canonicalSlug": "google/gemini-nano-banana-3-20261208",
+      "inputModalities": [
+        "image",
+        "text"
+      ],
+      "outputModalities": [
+        "image",
+        "text"
+      ],
+      "modality": "text+image->text+image",
+      "contextLength": 131072,
+      "maxOutput": 65536,
+      "pricing": {
+        "prompt": "0.00000075",
+        "completion": "0.00000375",
+        "input_cache_read": "0.000000075",
+        "input_cache_write": "0",
+        "image_output": "0.000015",
+        "web_search": "0.014"
+      },
+      "supportedParameters": [
+        "include_reasoning",
+        "reasoning",
+        "reasoning_effort",
+        "seed",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ],
+      "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
       "id": "google/gemini-omni-1.1-flash",
       "provider": "google",
       "creator": "google",
@@ -7850,10 +8097,11 @@
       ],
       "modality": "text+image->text",
       "contextLength": 131072,
-      "maxOutput": 16384,
+      "maxOutput": 117964,
       "pricing": {
-        "prompt": "0.00000005",
-        "completion": "0.0000001"
+        "prompt": "0.00000004",
+        "completion": "0.00000005",
+        "input_cache_read": "0.00000002"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -7997,6 +8245,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -8047,6 +8296,7 @@
         "max_completion_tokens",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -8134,6 +8384,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -9034,6 +9285,78 @@
       "creator": "inworld-ai"
     },
     {
+      "id": "inworld-ai/inworld-stt-1.5",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: STT-1.5",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-stt-1.5",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "inworld-ai/inworld-stt-1.5-realtime",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: Realtime STT-1.5",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-stt-1.5-realtime",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "inworld-ai/inworld-stt-1.5-realtime:free",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: Realtime STT-1.5 (free)",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-stt-1.5-realtime:free",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
       "id": "inworld-ai/inworld-tts-2",
       "name": "Inworld AI: Inworld TTS-2",
       "createdAt": null,
@@ -9080,6 +9403,102 @@
       "expirationDate": null,
       "provider": "inworld-ai",
       "creator": "inworld-ai"
+    },
+    {
+      "id": "inworld-ai/inworld-tts-2-flash-realtime",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: Realtime TTS-2 Flash",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-tts-2-flash-realtime",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "inworld-ai/inworld-tts-2-flash-realtime:free",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: Realtime TTS-2 Flash (free)",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-tts-2-flash-realtime:free",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "inworld-ai/inworld-tts-2-realtime",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: Realtime TTS-2",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-tts-2-realtime",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "inworld-ai/inworld-tts-2-realtime:free",
+      "provider": "inworld-ai",
+      "creator": "inworld-ai",
+      "name": "Inworld: Realtime TTS-2 (free)",
+      "createdAt": null,
+      "canonicalSlug": "inworld-ai/inworld-tts-2-realtime:free",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
     },
     {
       "id": "krea/k3-edit",
@@ -9316,11 +9735,13 @@
       ],
       "modality": "text+image+file+audio+video->text",
       "contextLength": 1048576,
-      "maxOutput": 524288,
+      "maxOutput": 943718,
       "pricing": {
         "prompt": "0.0000001",
         "completion": "0.0000005",
-        "input_cache_read": "0.000000004"
+        "input_cache_read": "0.000000004",
+        "input_cache_write": "0.000000125",
+        "web_search": "0.0025"
       },
       "supportedParameters": [
         "include_reasoning",
@@ -11081,9 +11502,9 @@
       "contextLength": 1048576,
       "maxOutput": 524288,
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.0000003",
-        "input_cache_read": "0.0000000075"
+        "prompt": "0.00000015",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000015"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -12331,6 +12752,54 @@
       "creator": "mistral"
     },
     {
+      "id": "mistralai/voxtral-mini-transcribe-3-1",
+      "provider": "mistralai",
+      "creator": "mistral",
+      "name": "Mistral: Voxtral Mini Transcribe 3.1",
+      "createdAt": null,
+      "canonicalSlug": "mistralai/voxtral-mini-transcribe-3-1",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "mistralai/voxtral-mini-transcribe-3-1:batch",
+      "provider": "mistralai",
+      "creator": "mistral",
+      "name": "Mistral: Voxtral Mini Transcribe 3.1 (batch)",
+      "createdAt": null,
+      "canonicalSlug": "mistralai/voxtral-mini-transcribe-3-1:batch",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
       "id": "mistralai/voxtral-mini-tts-2603",
       "name": "Mistral: Voxtral Mini TTS",
       "createdAt": null,
@@ -12377,6 +12846,30 @@
       "expirationDate": null,
       "provider": "mistralai",
       "creator": "mistral"
+    },
+    {
+      "id": "mistralai/voxtral-mini-tts-3-1",
+      "provider": "mistralai",
+      "creator": "mistral",
+      "name": "Mistral: Voxtral Mini TTS 3.1",
+      "createdAt": null,
+      "canonicalSlug": "mistralai/voxtral-mini-tts-3-1",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "audio"
+      ],
+      "modality": "text->audio",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
     },
     {
       "id": "mistralai/voxtral-small-24b-2507",
@@ -12492,6 +12985,54 @@
       "expirationDate": null,
       "provider": "mistralai",
       "creator": "mistral"
+    },
+    {
+      "id": "mistralai/voxtral-small-transcribe-3-1",
+      "provider": "mistralai",
+      "creator": "mistral",
+      "name": "Mistral: Voxtral Small Transcribe 3.1",
+      "createdAt": null,
+      "canonicalSlug": "mistralai/voxtral-small-transcribe-3-1",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "mistralai/voxtral-small-transcribe-3-1:batch",
+      "provider": "mistralai",
+      "creator": "mistral",
+      "name": "Mistral: Voxtral Small Transcribe 3.1 (batch)",
+      "createdAt": null,
+      "canonicalSlug": "mistralai/voxtral-small-transcribe-3-1:batch",
+      "inputModalities": [
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "audio->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
     },
     {
       "id": "moonshotai/kimi-dev-72b",
@@ -15969,10 +16510,10 @@
       "contextLength": 1050000,
       "maxOutput": 128000,
       "pricing": {
-        "prompt": "0.000005",
-        "completion": "0.00003",
-        "input_cache_read": "0.0000005",
-        "input_cache_write": "0.00000625",
+        "prompt": "0.0000055",
+        "completion": "0.000033",
+        "input_cache_read": "0.00000055",
+        "input_cache_write": "0.000006875",
         "web_search": "0.01"
       },
       "supportedParameters": [
@@ -17367,6 +17908,42 @@
       "expirationDate": null
     },
     {
+      "id": "openai/gpt-6.2-cyber",
+      "provider": "openai",
+      "creator": "openai",
+      "name": "OpenAI: GPT-6.2 Cyber",
+      "createdAt": 1797888342,
+      "canonicalSlug": "openai/gpt-6.2-cyber-20261221",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "contextLength": 1050000,
+      "maxOutput": 128000,
+      "pricing": {
+        "prompt": "0.00004",
+        "completion": "0.0002",
+        "input_cache_read": "0.000002",
+        "input_cache_write": "0.00005"
+      },
+      "supportedParameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "structured_outputs"
+      ],
+      "reasoning": true,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
       "id": "openai/gpt-6.2-sol",
       "provider": "openai",
       "creator": "openai",
@@ -18135,9 +18712,8 @@
       "contextLength": 131072,
       "maxOutput": 117964,
       "pricing": {
-        "prompt": "0.000000037",
-        "completion": "0.00000017",
-        "input_cache_read": "0.0000000185"
+        "prompt": "0.00000009",
+        "completion": "0.00000036"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -19928,11 +20504,10 @@
       ],
       "modality": "text->text",
       "contextLength": 262144,
-      "maxOutput": 235929,
+      "maxOutput": 16384,
       "pricing": {
-        "prompt": "0.0000001",
-        "completion": "0.0000011",
-        "input_cache_read": "0.00000007"
+        "prompt": "0.00000009",
+        "completion": "0.0000011"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -20358,11 +20933,11 @@
       ],
       "modality": "text+image+video->text",
       "contextLength": 262144,
-      "maxOutput": 131072,
+      "maxOutput": 235929,
       "pricing": {
-        "prompt": "0.000000065",
-        "completion": "0.00000075",
-        "input_cache_read": "0.0000000325"
+        "prompt": "0.00000015",
+        "completion": "0.000001",
+        "input_cache_read": "0.00000005"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -20460,9 +21035,9 @@
       "contextLength": 262144,
       "maxOutput": 40960,
       "pricing": {
-        "prompt": "0.000000081",
-        "completion": "0.000000119",
-        "input_cache_read": "0.000000073"
+        "prompt": "0.000000085",
+        "completion": "0.000000125",
+        "input_cache_read": "0.0000000765"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -20746,9 +21321,9 @@
       "contextLength": 262144,
       "maxOutput": 65536,
       "pricing": {
-        "prompt": "0.000000117",
-        "completion": "0.000000878",
-        "input_cache_read": "0.000000105"
+        "prompt": "0.00000012",
+        "completion": "0.0000009",
+        "input_cache_read": "0.000000108"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -20758,6 +21333,7 @@
         "max_completion_tokens",
         "max_tokens",
         "min_p",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "repetition_penalty",
@@ -21100,7 +21676,7 @@
       "knowledgeCutoff": null,
       "isOpenWeight": true,
       "huggingFaceId": "Qwen/Qwen3.8-2.4T-A95B",
-      "expirationDate": null
+      "expirationDate": "2027-01-19"
     },
     {
       "id": "qwen/qwen3.8-27b",
@@ -21224,7 +21800,7 @@
       ],
       "modality": "text+image+video->text",
       "contextLength": 262144,
-      "maxOutput": 65536,
+      "maxOutput": 235929,
       "pricing": {
         "prompt": "0.00000004",
         "completion": "0.00000125",
@@ -21235,6 +21811,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -21651,6 +22228,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -22525,6 +23103,39 @@
       "name": "Sourceful: Riverflow V2.6 Pro",
       "createdAt": 1793289528,
       "canonicalSlug": "sourceful/riverflow-v2.6-pro",
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "image"
+      ],
+      "modality": null,
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [
+        "resolution",
+        "aspect_ratio",
+        "output_format",
+        "background",
+        "n",
+        "input_references",
+        "size"
+      ],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
+    },
+    {
+      "id": "sourceful/riverflow-v2.7-pro",
+      "provider": "sourceful",
+      "creator": "sourceful",
+      "name": "Sourceful: Riverflow V2.7 Pro",
+      "createdAt": 1797883861,
+      "canonicalSlug": "sourceful/riverflow-v2.7-pro",
       "inputModalities": [
         "text",
         "image"
@@ -24670,15 +25281,16 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.000000042",
-        "completion": "0.000000184",
-        "input_cache_read": "0.000000041"
+        "prompt": "0.000000075",
+        "completion": "0.00000025",
+        "input_cache_read": "0.000000015"
       },
       "supportedParameters": [
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
         "logprobs",
+        "max_completion_tokens",
         "max_tokens",
         "min_p",
         "parallel_tool_calls",
@@ -25027,7 +25639,7 @@
       "knowledgeCutoff": null,
       "isOpenWeight": true,
       "huggingFaceId": "zai-org/GLM-5.3",
-      "expirationDate": null
+      "expirationDate": "2027-01-07"
     },
     {
       "id": "z-ai/glm-5.3:tee",

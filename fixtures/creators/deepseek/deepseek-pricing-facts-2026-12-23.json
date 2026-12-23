@@ -1,7 +1,7 @@
 {
   "source": "DeepSeek official pricing page (Chinese, native CNY)",
   "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-  "retrievedAt": "2026-12-21",
+  "retrievedAt": "2026-12-23",
   "officialPageSha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
   "officialPageBytes": 29764,
   "currency": "CNY",
