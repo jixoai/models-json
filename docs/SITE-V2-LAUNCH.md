@@ -162,10 +162,11 @@ port is closed.
 - Brand/logo: JixoAI Models naming across shells, metadata, header/footer and
   12 locale catalogs; squircle + liquid-glass `LogoMark` and static
   `favicon.svg`.
-- Home: React Bits `DotGrid` cover and `SpotlightCard` snapshot (React Bits
-  MIT + Commons Clause attribution in `src/components/reactbits/`); removed
-  duplicate browse/calculator/download sections covered by navigation; search
-  trigger is an `InputGroup`; official GitHub mark.
+- Home: plain `glass-panel` hero with logo/search/lead and a two-metric
+  snapshot card; removed duplicate browse/calculator/download sections
+  covered by navigation; search trigger is an `InputGroup`; official GitHub
+  mark. The 2026-12-23 UI Design Grail pass removed decorative React Bits
+  components, gradients/glows and redundant copy.
 - Browse: all models on one page (no pagination), six grouping modes, seven
   sort modes, sticky group jump navigation; fixed locale-only filter labels.
 - Model detail: pricing-first hierarchy, interactive price explorer with

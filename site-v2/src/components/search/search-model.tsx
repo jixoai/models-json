@@ -214,7 +214,7 @@ export function SearchModel({
                           size={32}
                           className="min-w-0 flex-1"
                           nameClassName="text-sm font-medium"
-                          meta={model.provider + "/" + model.id + " · " + model.kind}
+                          meta={model.provider + "/" + model.id + ", " + model.kind}
                         />
                         <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                       </CommandItem>

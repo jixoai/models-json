@@ -23,9 +23,8 @@ import { ModelComparison, comparisonColor, optionsForModel } from "@/components/
 import { ModelIdentity } from "@/components/model-identity";
 import { ErrorPanel, EmptyPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,7 +48,6 @@ import {
   type PricingMode,
 } from "@/pricing/pricing";
 import {
-  MAX_SHARE_URL_LENGTH,
   buildShareUrl,
   calculatorSyncParams,
   clearStoredCustomModels,
@@ -166,7 +164,7 @@ function appliedTierLabel(result: ReturnType<typeof calcModelCost>, t: Translate
           input: tier.inputMultiplier ?? 1,
           output: tier.outputMultiplier ?? 1,
         });
-  return timeLabel ? timeLabel + " · " + baseLabel : baseLabel;
+  return timeLabel ? timeLabel + ", " + baseLabel : baseLabel;
 }
 
 function maxContextK(model: NormalizedModel | null): number | null {
@@ -1182,8 +1180,7 @@ export function ComparatorPage() {
       <header className="flex shrink-0 items-center gap-3 border-b border-border/60 bg-background/65 px-3 py-2.5 backdrop-blur lg:px-5">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className="min-w-0">
-            <p className="section-label">{t("calc.calculator")}</p>
-            <h1 className="mt-0.5 flex items-center gap-2 text-base font-semibold tracking-tight sm:text-lg md:text-xl">
+            <h1 className="flex items-center gap-2 text-base font-semibold tracking-tight sm:text-lg md:text-xl">
               <ScaleIcon className="size-4 shrink-0 text-muted-foreground sm:size-5" aria-hidden="true" />
               {t("calc.title")}
             </h1>
@@ -1311,16 +1308,15 @@ export function ComparatorPage() {
             >
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 px-4 py-3">
                 <div className="min-w-0">
-                  <p className="section-label">{t("calc.library")}</p>
                   {activeModel ? (
                     <ModelIdentity
                       model={activeModel}
                       size={20}
-                      className="mt-0.5 min-w-0"
+                      className="min-w-0"
                       nameClassName="text-sm font-semibold"
                     />
                   ) : (
-                    <p className="mt-0.5 truncate text-sm font-semibold">{t("calc.model")}</p>
+                    <p className="truncate text-sm font-semibold">{t("calc.model")}</p>
                   )}
                 </div>
                 <Button
@@ -1335,10 +1331,9 @@ export function ComparatorPage() {
                 </Button>
               </div>
               <ScrollArea className="min-h-0 flex-1" contentClassName="space-y-3 p-3">
-                <Card className="border-border/60 bg-card/75 shadow-none">
-                  <CardHeader className="pb-2">
+                <Card className="border-0 bg-transparent shadow-none">
+                  <CardHeader className="px-0 pb-2">
                     <CardTitle className="text-sm">{t("calc.model")}</CardTitle>
-                    <CardDescription className="text-xs">{t("calc.modelDesc")}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="relative">
@@ -1381,7 +1376,7 @@ export function ComparatorPage() {
                               key={key}
                               type="button"
                               size="sm"
-                              variant={selectedKey === modelKey ? "default" : "outline"}
+                              variant={selectedKey === modelKey ? "secondary" : "outline"}
                               className="h-auto min-h-7 max-w-full justify-start gap-1.5 rounded-lg px-2 py-1"
                               onClick={() => selectCatalogRow(entry)}
                             >
@@ -1392,7 +1387,7 @@ export function ComparatorPage() {
                                 nameClassName="text-xs"
                               />
                               {importedKeys.has(key) ? (
-                                <Badge variant="secondary">{t("calc.importedBadge")}</Badge>
+                                <span className="text-[0.65rem] text-muted-foreground">{t("calc.importedBadge")}</span>
                               ) : null}
                             </Button>
                           );
@@ -1411,19 +1406,14 @@ export function ComparatorPage() {
                       <p className="text-sm text-muted-foreground">{t("calc.chooseModel")}</p>
                     )}
                     {activeModel ? (
-                      <div className="space-y-2.5 rounded-xl border border-border/60 bg-background/40 p-3">
-                        <div className="flex min-w-0 items-start gap-2">
-                          <ModelIdentity
-                            model={activeModel}
-                            size={24}
-                            className="min-w-0 flex-1"
-                            nameClassName="text-sm font-medium"
-                            meta={activeModel.provider + "/" + activeModel.id + " · " + activeModel.sourceLabel}
-                          />
-                          <Badge variant="outline" className="shrink-0 text-[0.6rem] uppercase tracking-wide">
-                            {activeModel.kind}
-                          </Badge>
-                        </div>
+                      <div className="space-y-2.5 rounded-lg bg-muted/25 p-3">
+                        <ModelIdentity
+                          model={activeModel}
+                          size={24}
+                          className="min-w-0"
+                          nameClassName="text-sm font-medium"
+                          meta={activeModel.provider + "/" + activeModel.id + ", " + activeModel.sourceLabel}
+                        />
                         {!isCustomKey ? (
                           <div className="flex flex-wrap items-center gap-2">
                             <Button type="button" size="sm" variant="outline" onClick={cloneActive}>
@@ -1441,7 +1431,7 @@ export function ComparatorPage() {
                       </div>
                     ) : null}
                     {!isCustomKey && activeModel ? (
-                      <details className="rounded-xl border border-border/60 bg-background/30 p-3">
+                      <details className="rounded-lg bg-muted/20 p-3">
                         <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
                           {t("calc.catalogPrices")}
                         </summary>
@@ -1514,17 +1504,15 @@ export function ComparatorPage() {
                             ))}
                           </div>
                         ) : null}
-                        <p className="mt-2 text-[0.65rem] text-muted-foreground">{t("calc.catalogPricesDesc")}</p>
                       </details>
                     ) : null}
                   </CardContent>
                 </Card>
 
                 {isCustomKey && activeCustom ? (
-                  <Card className="border-border/60 bg-card/75 shadow-none">
-                    <CardHeader className="pb-2">
+                  <Card className="border-0 bg-transparent shadow-none">
+                    <CardHeader className="px-0 pb-2">
                       <CardTitle className="text-sm">{t("calc.customPrices")}</CardTitle>
-                      <CardDescription className="text-xs">{t("calc.editsSave")}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="grid gap-3 sm:grid-cols-2">
@@ -1652,10 +1640,7 @@ export function ComparatorPage() {
                       </div>
 
                       <div>
-                        <h3 className="text-xs font-medium text-muted-foreground">
-                          {t("calc.longContext")}{" "}
-                          <span className="font-normal">{t("calc.longContextHint")}</span>
-                        </h3>
+                        <h3 className="text-xs font-medium text-muted-foreground">{t("calc.longContext")}</h3>
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                           <Checkbox
                             id="multiplier-enabled"
@@ -1714,10 +1699,7 @@ export function ComparatorPage() {
                       </div>
 
                       <div>
-                        <h3 className="text-xs font-medium text-muted-foreground">
-                          {t("calc.tiersTitle")}{" "}
-                          <span className="font-normal">{t("calc.tiersHint")}</span>
-                        </h3>
+                        <h3 className="text-xs font-medium text-muted-foreground">{t("calc.tiersTitle")}</h3>
                         <div className="mt-2 space-y-2.5">
                           {activeCustom?.tiers.length ? null : (
                             <p className="text-xs text-muted-foreground">{t("calc.noTiersYet")}</p>
@@ -1725,7 +1707,7 @@ export function ComparatorPage() {
                           {activeCustom?.tiers.map((tier, index) => (
                             <div
                               key={index}
-                              className="grid gap-2.5 rounded-xl border border-border/70 p-2.5 sm:grid-cols-2"
+                              className="grid gap-2.5 rounded-lg bg-muted/20 p-2.5 sm:grid-cols-2"
                             >
                               <Field label={t("calc.minContextK")} htmlFor={"tier-" + index + "-min"}>
                                 <DraftNumberInput
@@ -1813,14 +1795,13 @@ export function ComparatorPage() {
                   </Card>
                 ) : null}
 
-                <Card className="border-border/60 bg-card/75 shadow-none">
-                  <CardHeader className="pb-2">
+                <Card className="border-0 bg-transparent shadow-none">
+                  <CardHeader className="px-0 pb-2">
                     <CardTitle className="text-sm">{t("calc.customModels")}</CardTitle>
-                    <CardDescription className="text-xs">{t("calc.customModelsDesc")}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="flex flex-wrap gap-1.5">
-                      <Button type="button" size="sm" onClick={createCustom}>
+                      <Button type="button" size="sm" variant="outline" onClick={createCustom}>
                         <PlusIcon aria-hidden="true" />
                         {t("calc.newCustom")}
                       </Button>
@@ -1856,7 +1837,7 @@ export function ComparatorPage() {
                       />
                     </div>
 
-                    <details className="rounded-xl border border-border/60 bg-background/30 p-3">
+                    <details className="rounded-lg bg-muted/20 p-3">
                       <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
                         {t("calc.pasteSummary")}
                       </summary>
@@ -1902,7 +1883,7 @@ export function ComparatorPage() {
                               <Button
                                 type="button"
                                 size="sm"
-                                variant={active ? "default" : "outline"}
+                                variant={active ? "secondary" : "outline"}
                                 className="h-auto min-h-7 min-w-0 max-w-full justify-start gap-1.5 rounded-lg px-2 py-1"
                                 onClick={() => selectStoredCustom(model)}
                               >
@@ -1950,15 +1931,6 @@ export function ComparatorPage() {
                           onFocus={(event) => event.target.select()}
                           className="font-mono text-xs"
                         />
-                        <p
-                          className={
-                            share.withinBudget
-                              ? "text-[0.65rem] text-muted-foreground"
-                              : "text-[0.65rem] text-destructive"
-                          }
-                        >
-                          {t("calc.urlLength", { length: share.length, max: MAX_SHARE_URL_LENGTH })}
-                        </p>
                         {share.withinBudget ? null : (
                           <p className="text-xs text-destructive">{share.error}</p>
                         )}
@@ -2293,7 +2265,7 @@ export function ComparatorPage() {
               <div className={"min-h-0 flex-1 " + (mobileTab === "results" ? "block" : "hidden lg:block")}>
                 <ScrollArea className="h-full" contentClassName="mx-auto max-w-[1500px] space-y-3 p-4">
                   {warnings.length > 0 ? (
-                    <details className="group rounded-xl border border-border/60 bg-muted/25 text-xs leading-relaxed text-muted-foreground">
+                    <details className="group rounded-lg bg-muted/25 text-xs leading-relaxed text-muted-foreground">
                       <summary className="flex cursor-pointer list-none items-start gap-2 px-3 py-2 [&::-webkit-details-marker]:hidden">
                         <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                         <span className="line-clamp-1 min-w-0 flex-1 text-foreground/75 group-open:line-clamp-none">
@@ -2315,7 +2287,7 @@ export function ComparatorPage() {
                   ) : null}
 
                   <div className="grid gap-3 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-                    <Card className="flex min-w-0 flex-col border-border/60 bg-card/60 shadow-none">
+                    <Card className="flex min-w-0 flex-col shadow-none">
                       <CardHeader className="pb-1">
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -2341,9 +2313,7 @@ export function ComparatorPage() {
                               />
                             </Button>
                           </div>
-                          <CardDescription className="text-xs">
-                            {metric === "session" ? t("calc.sessionCurveDesc") : t("calc.curveDesc")}
-                          </CardDescription>
+
                         </div>
                       </CardHeader>
                       <CardContent className="min-w-0 flex-1 space-y-2 pt-1">
@@ -2387,7 +2357,7 @@ export function ComparatorPage() {
                     />
                   </div>
 
-                  <Card className="border-border/60 bg-card/60 shadow-none">
+                  <Card className="shadow-none">
                     <CardContent className="p-3 sm:p-4">
                       <ModelComparison
                         activeModel={activeModel}
@@ -2426,10 +2396,10 @@ export function ComparatorPage() {
                     </CardContent>
                   </Card>
 
-                  <Card className="border-border/60 bg-card/60 shadow-none">
+                  <Card className="shadow-none">
                     <CardHeader className="pb-2">
                       <CardTitle className="text-sm">{t("calc.tierBoundaries")}</CardTitle>
-                      <CardDescription className="text-xs">{t("calc.tierBoundariesDesc")}</CardDescription>
+
                     </CardHeader>
                     <CardContent className="min-w-0">
                       <Table>
@@ -2502,7 +2472,7 @@ export function ComparatorPage() {
                     title={t("calc.customNotFound")}
                     action={
                       <div className="flex flex-wrap justify-center gap-2">
-                        <Button type="button" onClick={createCustom}>
+                        <Button type="button" variant="outline" onClick={createCustom}>
                           {t("calc.newCustom")}
                         </Button>
                         <Link className={buttonVariants({ variant: "outline" })} to="/models/">
@@ -2518,7 +2488,7 @@ export function ComparatorPage() {
                   <EmptyPanel
                     title={t("calc.chooseModel")}
                     action={
-                      <Button type="button" onClick={() => setLibraryOpen(true)}>
+                      <Button type="button" variant="outline" onClick={() => setLibraryOpen(true)}>
                         <LayersIcon aria-hidden="true" />
                         {t("calc.library")}
                       </Button>
@@ -2555,7 +2525,7 @@ function Field({
 
 function ReadOnlyFact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border/60 bg-background/40 px-3 py-2">
+    <div className="px-0.5 py-1">
       <p className="text-[0.65rem] text-muted-foreground">{label}</p>
       <p className="price-figure mt-0.5 text-xs font-medium">{value}</p>
     </div>

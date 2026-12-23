@@ -1092,7 +1092,7 @@ export function normalizeModelConfig(raw: unknown, options: NormalizeOptions = {
     ...(defaultCacheHitNumber !== null ? { avgCacheHitRatePct: defaultCacheHitNumber } : {}),
     custom: options.custom ?? Boolean(record.custom),
     sourceLabel: String(
-      record.sourceLabel ?? options.sourceLabel ?? (record.provider ? "Catalog · " + record.provider : "Custom"),
+      record.sourceLabel ?? options.sourceLabel ?? (record.provider ? "Catalog: " + record.provider : "Custom"),
     ),
     ...(vendor ? { vendor } : {}),
     ...(iconName ? { iconName } : {}),

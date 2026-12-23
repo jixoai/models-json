@@ -346,12 +346,7 @@
     @apply bg-background text-foreground;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
-    background-image:
-      radial-gradient(62rem 42rem at 12% -6rem, var(--light-1), transparent 62%),
-      radial-gradient(52rem 38rem at 92% 4rem, var(--light-2), transparent 60%),
-      radial-gradient(64rem 46rem at 55% 110%, var(--light-3), transparent 62%);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+
   }
 }
 
@@ -1196,134 +1191,7 @@ svg.fill-primary:has(> circle) > circle {
   }
 }
 
-/* ---- Motion ---------------------------------------------------------------
-
-   Motion means something is running. Nothing moves to decorate. */
-
-@keyframes sg-dot-flash {
-  0%,
-  80%,
-  100% {
-    opacity: 0.25;
-  }
-  40% {
-    opacity: 1;
-  }
-}
-
-@keyframes sg-status-shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
-}
-
-/* Sweeps across a bar to say the number under it is still moving. Distance is
-   in multiples of the highlight's own width, which is a fraction of the bar. */
-@keyframes sg-sweep {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(386%);
-  }
-}
-
-/* Rises into place where it sits, rather than sliding in from an edge: a
-   slab floating over the page, not a drawer pulled out of the frame. */
-@keyframes sg-float-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes sg-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @layer utilities {
-  /* Three dots flashing in turn; see DotLoader. */
-  .animate-dot-flash {
-    animation: sg-dot-flash 1.2s ease-in-out infinite;
-  }
-
-  /* A slow glint across the words that say what is being done. */
-  .status-shimmer {
-    background-image: linear-gradient(
-      100deg,
-      var(--muted-foreground) 35%,
-      var(--foreground) 50%,
-      var(--muted-foreground) 65%
-    );
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: sg-status-shimmer 2.4s linear infinite;
-  }
-
-  /* A standing glow so a bar reads as live even between sweeps, plus the
-     sweep itself. The highlight is a third of the bar wide — across the whole
-     width it washes out into a gradient nobody can see moving. */
-  .progress-glow {
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 10px 0 oklch(1 0 0 / 22%);
-  }
-
-  .progress-glow::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: -35%;
-    width: 35%;
-    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 90%), transparent);
-    animation: sg-sweep 1.6s ease-in-out infinite;
-  }
-
-  .animate-float-in {
-    animation: sg-float-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .animate-fade-in {
-    animation: sg-fade-in 240ms ease-out;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-dot-flash {
-      animation: none;
-      opacity: 1;
-    }
-
-    .status-shimmer {
-      animation: none;
-      color: inherit;
-      background-image: none;
-    }
-
-    .progress-glow::after {
-      animation: none;
-      opacity: 0;
-    }
-
-    .animate-float-in,
-    .animate-fade-in {
-      animation: none;
-    }
-  }
-
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;

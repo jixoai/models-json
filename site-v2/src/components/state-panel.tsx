@@ -64,12 +64,12 @@ export function ErrorPanel({
   return (
     <Card role="alert">
       <CardContent className="flex flex-col items-start gap-4 py-8">
-        <span className="flex size-11 items-center justify-center rounded-full border border-border bg-muted/40">
+        <span className="flex size-11 items-center justify-center rounded-full bg-muted/40">
           <AlertTriangleIcon className="size-5 text-muted-foreground" aria-hidden="true" />
         </span>
         <div>
           <h2 className="text-base font-medium">{title}</h2>
-          <p className="mt-1 max-w-md text-sm text-muted-foreground">{t("common.errorBody")}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("common.errorBody")}</p>
           {import.meta.env.DEV ? (
             <details className="mt-3 text-xs text-muted-foreground">
               <summary>{t("common.technicalDetails")}</summary>
@@ -98,7 +98,7 @@ export function EmptyPanel({
   return (
     <Card className="border-dashed bg-transparent">
       <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-        <span className="flex size-10 items-center justify-center rounded-full border border-border bg-muted/40">
+        <span className="flex size-10 items-center justify-center rounded-full bg-muted/40">
           <InboxIcon className="size-5 text-muted-foreground" aria-hidden="true" />
         </span>
         <div>

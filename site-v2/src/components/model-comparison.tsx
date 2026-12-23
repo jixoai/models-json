@@ -1,7 +1,6 @@
 import { ArrowRightLeftIcon, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { ModelIdentity } from "@/components/model-identity";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { SearchIndexRow } from "@/data/types";
 import { useI18n } from "@/i18n";
@@ -65,7 +64,7 @@ function appliedTierLabel(result: ModelCost, t: Translate): string {
           input: tier.inputMultiplier ?? 1,
           output: tier.outputMultiplier ?? 1,
         });
-  return timeLabel ? timeLabel + " · " + baseLabel : baseLabel;
+  return timeLabel ? timeLabel + ", " + baseLabel : baseLabel;
 }
 
 function modelKey(model: NormalizedModel): string {
@@ -127,9 +126,6 @@ export function ModelComparison({
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <h2 className="text-sm font-semibold tracking-tight">{t("calc.compareTitle")}</h2>
-          <Badge variant="outline" className="price-figure text-[0.6rem] font-normal text-muted-foreground">
-            {entries.length} / 4
-          </Badge>
           <span className="hidden text-xs text-muted-foreground lg:inline">{t("calc.compareDesc")}</span>
           {loading ? (
             <span role="status" className="text-xs text-muted-foreground">
@@ -140,10 +136,10 @@ export function ModelComparison({
         {addControl ? <div className="ms-auto w-full sm:w-72">{addControl}</div> : null}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border/60 bg-background/30">
+      <div className="overflow-hidden rounded-xl bg-muted/15">
         <div
           className={
-            "hidden items-center gap-3 border-b border-border/50 px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.06em] text-muted-foreground xl:grid " +
+            "hidden items-center gap-3 border-b border-border/50 px-3 py-1.5 text-xs font-medium text-muted-foreground xl:grid " +
             XL_GRID
           }
         >
@@ -198,8 +194,8 @@ export function ModelComparison({
               >
                 <div className={"flex min-w-0 items-start gap-2 xl:items-center " + interactiveClass}>
                   <span
-                    className="mt-0.5 h-7 w-1 shrink-0 rounded-full xl:mt-0"
-                    style={{ backgroundColor: seriesColor }}
+                    className="mt-0.5 size-4 shrink-0 rounded-sm xl:mt-0"
+                    style={{ backgroundColor: index === 0 ? seriesColor : seriesColor }}
                     aria-hidden="true"
                     data-series-color={index}
                   />
@@ -212,14 +208,14 @@ export function ModelComparison({
                       meta={entry.model.provider + "/" + entry.model.id}
                     >
                       {entry.active ? (
-                        <Badge className="h-5 shrink-0 bg-brand px-1.5 text-[0.55rem] text-brand-foreground">
+                        <span className="shrink-0 text-[0.6rem] text-muted-foreground">
                           {t("calc.compareActive")}
-                        </Badge>
+                        </span>
                       ) : null}
                       {lowest ? (
-                        <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[0.55rem]">
+                        <span className="shrink-0 text-[0.6rem] text-muted-foreground">
                           {t("calc.compareLowest")}
-                        </Badge>
+                        </span>
                       ) : null}
                     </ModelIdentity>
                   </div>
@@ -227,7 +223,7 @@ export function ModelComparison({
 
                 <div className="min-w-0 space-y-0.5 ps-3 xl:hidden">
                   <div className="flex min-w-0 items-baseline justify-between gap-2">
-                    <span className="block text-[0.55rem] uppercase tracking-wide text-muted-foreground">
+                    <span className="block text-[0.65rem] text-muted-foreground">
                       {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
                     </span>
                     <span className="price-figure shrink-0 text-base font-semibold">
@@ -249,7 +245,7 @@ export function ModelComparison({
                   ].map(([label, value]) => (
                     <span
                       key={label}
-                      className="inline-flex max-w-full items-baseline gap-1 rounded-md border border-border/60 bg-background/40 px-1.5 py-0.5 text-[0.62rem] leading-tight"
+                      className="inline-flex max-w-full items-baseline gap-1 text-[0.7rem] leading-tight"
                     >
                       <span className="shrink-0 text-muted-foreground">{label}</span>
                       <span className="price-figure truncate font-medium">{value}</span>

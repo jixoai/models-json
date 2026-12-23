@@ -22,6 +22,7 @@
     "site:build:v2": "node scripts/build-site-v2.mjs",
     "site:test:v2": "node --test scripts/build-site-v2.test.mjs",
     "check:i18n": "node scripts/i18n-check.mjs",
-    "i18n:check": "node scripts/i18n-check.mjs"
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "check:ui": "node scripts/ui-grail-check.mjs"
   }
 }

@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ModelCard } from "@/components/model-card";
 import { BrowseLoadingPanel, EmptyPanel, ErrorPanel } from "@/components/state-panel";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
@@ -255,10 +254,9 @@ function contextBand(row: SearchIndexRow): { key: string; order: number } {
 function BrowseHeader() {
   const { t } = useI18n();
   return (
-    <header className="max-w-3xl">
-      <p className="section-label">{t("browse.label")}</p>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">{t("browse.title")}</h1>
-      <p className="mt-2 text-muted-foreground">{t("browse.description")}</p>
+    <header className="space-y-1">
+      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{t("browse.title")}</h1>
+      <p className="text-muted-foreground">{t("browse.description")}</p>
     </header>
   );
 }
@@ -287,7 +285,17 @@ export function BrowsePage() {
   const [queryInput, setQueryInput] = useState(q);
   const [activeGroup, setActiveGroup] = useState<string>("");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set());
   const navRef = useRef<HTMLDivElement>(null);
+  const GROUP_PREVIEW_LIMIT = 12;
+  const toggleGroup = (id: string) => {
+    setExpandedGroups((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   useEffect(() => {
     setQueryInput(q);
@@ -441,7 +449,7 @@ export function BrowsePage() {
         key = row.kind;
       } else if (groupMode === "modality") {
         key = modalityKey(row);
-        label = key === "__unknown" ? t("browse.ungrouped") : key.replace(/\+/g, " · ");
+        label = key === "__unknown" ? t("browse.ungrouped") : key.replace(/\+/g, ", ");
       } else if (groupMode === "month") {
         key = row.releaseDate ? row.releaseDate.slice(0, 7) : "__unknown";
       } else if (groupMode === "letter") {
@@ -756,9 +764,7 @@ export function BrowsePage() {
               <SlidersHorizontalIcon aria-hidden="true" />
               {t("browse.filters")}
               {activeFilterCount > 0 ? (
-                <Badge variant="secondary" className="font-mono text-[0.65rem]">
-                  {formatCount(activeFilterCount, locale)}
-                </Badge>
+                <span className="font-mono text-xs">{formatCount(activeFilterCount, locale)}</span>
               ) : null}
             </Button>
           </div>
@@ -787,20 +793,15 @@ export function BrowsePage() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-              {filtered.length === 0
-                ? t("browse.noMatch")
-                : t("browse.showing", {
-                    first: formatCount(1, locale),
-                    last: formatCount(filtered.length, locale),
-                    total: formatCount(filtered.length, locale),
-                  })}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {t("browse.groupCount", { count: formatCount(groups.length, locale) })}
-            </p>
-          </div>
+          <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
+            {filtered.length === 0
+              ? t("browse.noMatch")
+              : t("browse.showing", {
+                  first: formatCount(1, locale),
+                  last: formatCount(filtered.length, locale),
+                  total: formatCount(filtered.length, locale),
+                })}
+          </p>
 
           {groups.length > 0 ? (
             <div
@@ -830,8 +831,8 @@ export function BrowsePage() {
                           : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")
                       }
                     >
-                      <span className="max-w-40 truncate">{group.label}</span>
-                      <span className="font-mono text-[0.65rem] opacity-70">{formatCount(group.rows.length, locale)}</span>
+                      <span className="whitespace-nowrap">{group.label}</span>
+                      <span className="font-mono text-xs text-muted-foreground">{formatCount(group.rows.length, locale)}</span>
                     </button>
                   );
                 })}
@@ -846,15 +847,30 @@ export function BrowsePage() {
                   <div className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-2">
                     <h2 id={group.id + "-title"} className="flex min-w-0 items-center gap-2 text-lg font-semibold tracking-tight">
                       <span className="truncate">{group.label}</span>
-                      <Badge variant="secondary" className="font-mono text-[0.65rem]">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {formatCount(group.rows.length, locale)}
-                      </Badge>
+                      </span>
                     </h2>
                   </div>
                   <div className="space-y-3">
-                    {group.rows.map((model) => (
+                    {(expandedGroups.has(group.id)
+                      ? group.rows
+                      : group.rows.slice(0, GROUP_PREVIEW_LIMIT)
+                    ).map((model) => (
                       <ModelCard key={model.provider + "/" + model.id} model={model} layout="row" />
                     ))}
+                    {group.rows.length > GROUP_PREVIEW_LIMIT ? (
+                      <button
+                        type="button"
+                        className="text-sm font-medium text-foreground underline-offset-2 hover:underline"
+                        aria-expanded={expandedGroups.has(group.id)}
+                        onClick={() => toggleGroup(group.id)}
+                      >
+                        {expandedGroups.has(group.id)
+                          ? t("browse.showLess")
+                          : t("browse.showMore")}
+                      </button>
+                    ) : null}
                   </div>
                 </section>
               ))}

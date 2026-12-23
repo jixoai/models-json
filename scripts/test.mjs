@@ -2037,6 +2037,59 @@ test('llms.txt and llms-full.txt follow the llmstxt structure and cover the cata
   assert.ok(full.length > text.length);
 });
 
+test('UI Design Grail static check catches banned patterns and passes the repository', async () => {
+  const { run, scanMessages, scanSourceText } = await import('./ui-grail-check.mjs');
+  const flagged = scanSourceText(
+    'site-v2/src/pages/fake.tsx',
+    [
+      '<IconSparkles />',
+      '<Badge>metadata</Badge>',
+      '<span className="uppercase">label</span>',
+      '<p className="max-w-2xl">body</p>',
+      '<p>word · word</p>',
+      '<p>a | b</p>',
+      '<div className="bg-linear-to-r from-x to-y" />',
+    ].join('\n'),
+  );
+  for (const rule of ['banned-identifier', 'badge-default', 'uppercase', 'text-max-width', 'middle-dot', 'pipe-separator', 'decorative-gradient']) {
+    assert.ok(flagged.some((item) => item.rule === rule), 'scanner must flag ' + rule);
+  }
+  assert.equal(scanSourceText('site-v2/src/pages/fake.tsx', '<Badge variant="destructive">Unpriced</Badge>').length, 0);
+  assert.equal(scanSourceText('site-v2/src/pages/fake.tsx', '<div className="checkerboard" />').length, 0);
+  const chartFlagged = scanSourceText('site-v2/src/components/cost-curve.tsx', '<circle cx="1" cy="1" r="2" />');
+  assert.ok(chartFlagged.some((item) => item.rule === 'chart-circle'));
+  const messageFlagged = scanMessages('en', { 'a.b': 'word · word', 'a.c': 'blocked localStorage' });
+  assert.ok(messageFlagged.some((item) => item.rule === 'middle-dot'));
+  assert.ok(messageFlagged.some((item) => item.rule === 'ui-jargon'));
+  const result = await run(ROOT);
+  assert.equal(result.locales, 12);
+  assert.deepEqual(result.violations, []);
+
+  const doc = await readFile(path.join(ROOT, 'docs', 'UI-DESIGN-GRAIL.md'), 'utf8');
+  const agents = await readFile(path.join(ROOT, 'AGENTS.md'), 'utf8');
+  const pr = await readFile(path.join(ROOT, '.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8');
+  assert.ok(doc.includes('Shift-left') && doc.includes('更少的 UI') && doc.includes('方形标记'));
+  assert.ok(agents.includes('docs/UI-DESIGN-GRAIL.md') && agents.includes('node scripts/ui-grail-check.mjs'));
+  assert.ok(pr.includes('node scripts/ui-grail-check.mjs'));
+});
+
+test('UI Design Grail checks are wired into PR, release and Pages gates', async () => {
+  const update = await readFile(path.join(ROOT, '.github', 'workflows', 'update.yml'), 'utf8');
+  const pages = await readFile(path.join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8');
+  const verifyStart = update.indexOf('  verify:');
+  const siteStart = update.indexOf('  site-v2:');
+  const updateStart = update.indexOf('  update:');
+  const verifyJob = update.slice(verifyStart, siteStart);
+  const siteJob = update.slice(siteStart, updateStart);
+  assert.ok(verifyJob.includes('node scripts/ui-grail-check.mjs'), 'PR verify runs UI grail check');
+  assert.ok(siteJob.includes('node scripts/ui-grail-check.mjs'), 'PR site-v2 job runs UI grail check');
+  assert.ok(pages.includes('node scripts/ui-grail-check.mjs'), 'Pages deploy runs UI grail check');
+  const pkg = JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(pkg.scripts['check:ui'], 'node scripts/ui-grail-check.mjs');
+  const sitePkg = JSON.parse(await readFile(path.join(ROOT, 'site-v2', 'package.json'), 'utf8'));
+  assert.equal(sitePkg.scripts['check:ui'], 'node ../scripts/ui-grail-check.mjs');
+});
+
 test('workflows are structured for PR check-only and main release/Pages deploys', async () => {
   const update = await readFile(path.join(ROOT, '.github', 'workflows', 'update.yml'), 'utf8');
   const pages = await readFile(path.join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8');

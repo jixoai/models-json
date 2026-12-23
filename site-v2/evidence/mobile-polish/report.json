@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-21T09:05:02.660Z",
+  "generatedAt": "2026-12-23T09:32:33.569Z",
   "checks": [
     {
       "width": 320,
@@ -719,6 +719,301 @@
     },
     {
       "width": 390,
+      "name": "UI grail home has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail home has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail browse has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail model has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail calculator has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail icons has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail docs has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "UI grail DOM checks: no console errors",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "browse Show more expands its group and flips to Show less",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "browse model cards are whole-row links",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "browse Show less collapses the group back",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "browse Show more: no console errors",
+      "pass": true
+    },
+    {
+      "width": 390,
       "name": "heading text stays inside the card",
       "pass": true
     },
@@ -920,6 +1215,301 @@
     {
       "width": 1280,
       "name": "price explorer touch targets: no console errors",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail home has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail browse has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail model has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail calculator has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail icons has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs has at most one solid primary button",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs has no nested dialogs",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs has no nested cards/panels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs has no uppercase labels",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs has no middle-dot separators",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs chart markers are square",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs h1 is visible in the first screen",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs inputs have a label or aria-label",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail docs has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "UI grail DOM checks: no console errors",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "browse Show more expands its group and flips to Show less",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "browse model cards are whole-row links",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "browse Show less collapses the group back",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "browse Show more: no console errors",
       "pass": true
     },
     {
@@ -1182,18 +1772,18 @@
         "panel": {
           "left": 0,
           "right": 320,
-          "top": 216.5,
+          "top": 210,
           "bottom": 800,
           "width": 320,
-          "height": 583.5
+          "height": 590
         },
         "controls": [
           {
             "id": "context-k",
             "left": 12,
             "right": 155,
-            "top": 246.109375,
-            "bottom": 282.109375,
+            "top": 239.609375,
+            "bottom": 275.609375,
             "width": 143,
             "height": 36,
             "visible": true
@@ -1202,8 +1792,8 @@
             "id": "out-per-turn",
             "left": 177.46875,
             "right": 308,
-            "top": 312.71875,
-            "bottom": 348.71875,
+            "top": 306.21875,
+            "bottom": 342.21875,
             "width": 130.53125,
             "height": 36,
             "visible": true
@@ -1212,8 +1802,8 @@
             "id": "start-context",
             "left": 12,
             "right": 155,
-            "top": 379.328125,
-            "bottom": 415.328125,
+            "top": 372.828125,
+            "bottom": 408.828125,
             "width": 143,
             "height": 36,
             "visible": true
@@ -1222,8 +1812,8 @@
             "id": "run-steps",
             "left": 165,
             "right": 308,
-            "top": 379.328125,
-            "bottom": 415.328125,
+            "top": 372.828125,
+            "bottom": 408.828125,
             "width": 143,
             "height": 36,
             "visible": true
@@ -1232,8 +1822,8 @@
             "id": "currency",
             "left": 12,
             "right": 155,
-            "top": 512.546875,
-            "bottom": 544.546875,
+            "top": 506.046875,
+            "bottom": 538.046875,
             "width": 143,
             "height": 32,
             "visible": true
@@ -1252,8 +1842,8 @@
             "id": "pricing-mode",
             "left": 165,
             "right": 308,
-            "top": 512.546875,
-            "bottom": 544.546875,
+            "top": 506.046875,
+            "bottom": 538.046875,
             "width": 143,
             "height": 32,
             "visible": true
@@ -1272,8 +1862,8 @@
             "id": "fx-rate",
             "left": 12,
             "right": 308,
-            "top": 574.15625,
-            "bottom": 610.15625,
+            "top": 567.65625,
+            "bottom": 603.65625,
             "width": 296,
             "height": 36,
             "visible": true
@@ -1282,8 +1872,8 @@
             "id": "time-tier",
             "left": 12,
             "right": 308,
-            "top": 639.765625,
-            "bottom": 671.765625,
+            "top": 633.265625,
+            "bottom": 665.265625,
             "width": 296,
             "height": 32,
             "visible": true
@@ -1303,16 +1893,16 @@
           {
             "left": 15,
             "right": 160,
-            "top": 447.9375,
-            "bottom": 479.9375,
+            "top": 441.4375,
+            "bottom": 473.4375,
             "width": 145,
             "height": 32
           },
           {
             "left": 160,
             "right": 305,
-            "top": 447.9375,
-            "bottom": 479.9375,
+            "top": 441.4375,
+            "bottom": 473.4375,
             "width": 145,
             "height": 32
           }
@@ -1320,8 +1910,8 @@
         "metricGroup": {
           "left": 12,
           "right": 308,
-          "top": 444.9375,
-          "bottom": 482.9375,
+          "top": 438.4375,
+          "bottom": 476.4375,
           "width": 296,
           "height": 38
         },
@@ -1332,8 +1922,8 @@
             "clientWidth": 143,
             "left": 12,
             "right": 155,
-            "top": 226.5,
-            "bottom": 242.109375,
+            "top": 220,
+            "bottom": 235.609375,
             "width": 143,
             "height": 15.609375
           },
@@ -1343,8 +1933,8 @@
             "clientWidth": 296,
             "left": 12,
             "right": 308,
-            "top": 292.109375,
-            "bottom": 307.71875,
+            "top": 285.609375,
+            "bottom": 301.21875,
             "width": 296,
             "height": 15.609375
           },
@@ -1354,8 +1944,8 @@
             "clientWidth": 143,
             "left": 12,
             "right": 155,
-            "top": 359.71875,
-            "bottom": 375.328125,
+            "top": 353.21875,
+            "bottom": 368.828125,
             "width": 143,
             "height": 15.609375
           },
@@ -1365,8 +1955,8 @@
             "clientWidth": 143,
             "left": 165,
             "right": 308,
-            "top": 359.71875,
-            "bottom": 375.328125,
+            "top": 353.21875,
+            "bottom": 368.828125,
             "width": 143,
             "height": 15.609375
           },
@@ -1376,8 +1966,8 @@
             "clientWidth": 143,
             "left": 12,
             "right": 155,
-            "top": 492.9375,
-            "bottom": 508.546875,
+            "top": 486.4375,
+            "bottom": 502.046875,
             "width": 143,
             "height": 15.609375
           },
@@ -1387,8 +1977,8 @@
             "clientWidth": 143,
             "left": 165,
             "right": 308,
-            "top": 492.9375,
-            "bottom": 508.546875,
+            "top": 486.4375,
+            "bottom": 502.046875,
             "width": 143,
             "height": 15.609375
           },
@@ -1398,8 +1988,8 @@
             "clientWidth": 296,
             "left": 12,
             "right": 308,
-            "top": 554.546875,
-            "bottom": 570.15625,
+            "top": 548.046875,
+            "bottom": 563.65625,
             "width": 296,
             "height": 15.609375
           },
@@ -1409,8 +1999,8 @@
             "clientWidth": 296,
             "left": 12,
             "right": 308,
-            "top": 620.15625,
-            "bottom": 635.765625,
+            "top": 613.65625,
+            "bottom": 629.265625,
             "width": 296,
             "height": 15.609375
           }
@@ -1419,152 +2009,152 @@
       },
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
-        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=90.7&out=4&cur=CNY&mode=auto&tt=off-peak"
+        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=99&out=4&cur=CNY&mode=auto&tt=off-peak"
       },
       "comparison": {
         "missing": false,
         "pageOverflow": 0,
         "rows": [
           {
-            "height": 219.625,
-            "width": 262,
-            "left": 29,
-            "right": 291,
+            "height": 200.15625,
+            "width": 264,
+            "left": 28,
+            "right": 292,
             "leaves": [
               {
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1655.9375,
-                "left": 85,
+                "top": 1515.578125,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "当前",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1681.9375,
-                "left": 85,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1541.578125,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "最低",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1681.9375,
-                "left": 120.609375,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1541.578125,
+                "left": 121.203125,
                 "visible": true
               },
               {
                 "text": "deepseek/deepseek-flash",
-                "width": 194,
+                "width": 184,
                 "height": 14.171875,
-                "top": 1703.9375,
-                "left": 85,
+                "top": 1557.28125,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "会话累计成本",
-                "width": 54.125,
-                "height": 12.5625,
-                "top": 1735.109375,
-                "left": 53,
+                "width": 62.40625,
+                "height": 14.859375,
+                "top": 1586.453125,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1726.109375,
-                "left": 222.96875,
+                "top": 1579.453125,
+                "left": 223.96875,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 226,
+                "width": 228,
                 "height": 27.28125,
-                "top": 1752.109375,
-                "left": 53,
+                "top": 1605.453125,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "输入成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1790.390625,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1640.734375,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥2.905",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1790.390625,
-                "left": 103.6875,
+                "width": 39.875,
+                "height": 14,
+                "top": 1640.734375,
+                "left": 100.8125,
                 "visible": true
               },
               {
                 "text": "输出成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1790.390625,
-                "left": 159.453125,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1640.734375,
+                "left": 146.6875,
                 "visible": true
               },
               {
                 "text": "¥2.237",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1790.390625,
-                "left": 203.140625,
+                "width": 39.875,
+                "height": 14,
+                "top": 1640.734375,
+                "left": 195.5,
                 "visible": true
               },
               {
                 "text": "混合输入 / 1M",
-                "width": 62.171875,
-                "height": 12.390625,
-                "top": 1814.78125,
-                "left": 60,
+                "width": 69.765625,
+                "height": 14,
+                "top": 1660.734375,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥0.0287",
-                "width": 42.28125,
-                "height": 12.390625,
-                "top": 1814.78125,
-                "left": 126.171875,
+                "width": 47.140625,
+                "height": 14,
+                "top": 1660.734375,
+                "left": 125.765625,
                 "visible": true
               },
               {
                 "text": "缓存命中率 %",
-                "width": 61.8125,
-                "height": 12.390625,
-                "top": 1839.171875,
-                "left": 60,
+                "width": 69.625,
+                "height": 14,
+                "top": 1680.734375,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "99.11%",
-                "width": 38.9375,
-                "height": 12.390625,
-                "top": 1839.171875,
-                "left": 125.8125,
+                "width": 43.4375,
+                "height": 14,
+                "top": 1680.734375,
+                "left": 125.625,
                 "visible": true
               },
               {
                 "text": "生效阶梯",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1839.171875,
-                "left": 184.75,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1680.734375,
+                "left": 175.0625,
                 "visible": true
               },
               {
                 "text": "非高峰",
-                "width": 29.765625,
-                "height": 12.390625,
-                "top": 1839.171875,
-                "left": 228.4375,
+                "width": 33.609375,
+                "height": 14,
+                "top": 1680.734375,
+                "left": 223.875,
                 "visible": true
               }
             ],
@@ -1573,129 +2163,129 @@
             "buttons": []
           },
           {
-            "height": 192.625,
-            "width": 262,
-            "left": 29,
-            "right": 291,
+            "height": 179.453125,
+            "width": 264,
+            "left": 28,
+            "right": 292,
             "leaves": [
               {
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1875.5625,
-                "left": 85,
+                "top": 1715.734375,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "minimax/MiniMax-M3",
-                "width": 150,
+                "width": 140,
                 "height": 14.171875,
-                "top": 1897.5625,
-                "left": 85,
+                "top": 1737.734375,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "会话累计成本",
-                "width": 54.125,
-                "height": 12.5625,
-                "top": 1928.734375,
-                "left": 53,
+                "width": 62.40625,
+                "height": 14.859375,
+                "top": 1766.90625,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥142.9",
+                "text": "¥118.0",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1919.734375,
-                "left": 222.96875,
+                "top": 1759.90625,
+                "left": 223.96875,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 226,
+                "width": 228,
                 "height": 27.28125,
-                "top": 1945.734375,
-                "left": 53,
+                "top": 1785.90625,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "输入成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1984.015625,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1821.1875,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥136.7",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1984.015625,
-                "left": 103.6875,
+                "text": "¥111.8",
+                "width": 39.875,
+                "height": 14,
+                "top": 1821.1875,
+                "left": 100.8125,
                 "visible": true
               },
               {
                 "text": "输出成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1984.015625,
-                "left": 159.453125,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1821.1875,
+                "left": 146.6875,
                 "visible": true
               },
               {
                 "text": "¥6.197",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1984.015625,
-                "left": 203.140625,
+                "width": 39.875,
+                "height": 14,
+                "top": 1821.1875,
+                "left": 195.5,
                 "visible": true
               },
               {
                 "text": "混合输入 / 1M",
-                "width": 62.171875,
-                "height": 12.390625,
-                "top": 2008.40625,
-                "left": 60,
+                "width": 69.765625,
+                "height": 14,
+                "top": 1841.1875,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥1.772",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 2008.40625,
-                "left": 126.171875,
+                "text": "¥1.450",
+                "width": 39.875,
+                "height": 14,
+                "top": 1841.1875,
+                "left": 125.765625,
                 "visible": true
               },
               {
                 "text": "缓存命中率 %",
-                "width": 61.8125,
-                "height": 12.390625,
-                "top": 2008.40625,
-                "left": 181.9375,
+                "width": 69.625,
+                "height": 14,
+                "top": 1841.1875,
+                "left": 171.640625,
                 "visible": true
               },
               {
-                "text": "70%",
-                "width": 22.6875,
-                "height": 12.390625,
-                "top": 2008.40625,
-                "left": 247.75,
+                "text": "80%",
+                "width": 25.359375,
+                "height": 14,
+                "top": 1841.1875,
+                "left": 245.265625,
                 "visible": true
               },
               {
                 "text": "生效阶梯",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 2032.796875,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1861.1875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "≥ 512K tokens 阶梯",
-                "width": 93.9375,
-                "height": 12.390625,
-                "top": 2032.796875,
-                "left": 103.6875,
+                "width": 104.875,
+                "height": 14,
+                "top": 1861.1875,
+                "left": 100.8125,
                 "visible": true
               }
             ],
@@ -1750,6 +2340,8 @@
           }
         ]
       },
+      "grail": null,
+      "showMore": null,
       "consoleErrors": [],
       "screenshots": {
         "heading": "heading-320.png"
@@ -1993,18 +2585,18 @@
         "panel": {
           "left": 0,
           "right": 360,
-          "top": 216.5,
+          "top": 210,
           "bottom": 800,
           "width": 360,
-          "height": 583.5
+          "height": 590
         },
         "controls": [
           {
             "id": "context-k",
             "left": 12,
             "right": 175,
-            "top": 246.109375,
-            "bottom": 282.109375,
+            "top": 239.609375,
+            "bottom": 275.609375,
             "width": 163,
             "height": 36,
             "visible": true
@@ -2013,8 +2605,8 @@
             "id": "out-per-turn",
             "left": 177.46875,
             "right": 348,
-            "top": 312.71875,
-            "bottom": 348.71875,
+            "top": 306.21875,
+            "bottom": 342.21875,
             "width": 170.53125,
             "height": 36,
             "visible": true
@@ -2023,8 +2615,8 @@
             "id": "start-context",
             "left": 12,
             "right": 175,
-            "top": 379.328125,
-            "bottom": 415.328125,
+            "top": 372.828125,
+            "bottom": 408.828125,
             "width": 163,
             "height": 36,
             "visible": true
@@ -2033,8 +2625,8 @@
             "id": "run-steps",
             "left": 185,
             "right": 348,
-            "top": 379.328125,
-            "bottom": 415.328125,
+            "top": 372.828125,
+            "bottom": 408.828125,
             "width": 163,
             "height": 36,
             "visible": true
@@ -2043,8 +2635,8 @@
             "id": "currency",
             "left": 12,
             "right": 175,
-            "top": 512.546875,
-            "bottom": 544.546875,
+            "top": 506.046875,
+            "bottom": 538.046875,
             "width": 163,
             "height": 32,
             "visible": true
@@ -2063,8 +2655,8 @@
             "id": "pricing-mode",
             "left": 185,
             "right": 348,
-            "top": 512.546875,
-            "bottom": 544.546875,
+            "top": 506.046875,
+            "bottom": 538.046875,
             "width": 163,
             "height": 32,
             "visible": true
@@ -2083,8 +2675,8 @@
             "id": "fx-rate",
             "left": 12,
             "right": 348,
-            "top": 574.15625,
-            "bottom": 610.15625,
+            "top": 567.65625,
+            "bottom": 603.65625,
             "width": 336,
             "height": 36,
             "visible": true
@@ -2093,8 +2685,8 @@
             "id": "time-tier",
             "left": 12,
             "right": 348,
-            "top": 639.765625,
-            "bottom": 671.765625,
+            "top": 633.265625,
+            "bottom": 665.265625,
             "width": 336,
             "height": 32,
             "visible": true
@@ -2114,16 +2706,16 @@
           {
             "left": 15,
             "right": 180,
-            "top": 447.9375,
-            "bottom": 479.9375,
+            "top": 441.4375,
+            "bottom": 473.4375,
             "width": 165,
             "height": 32
           },
           {
             "left": 180,
             "right": 345,
-            "top": 447.9375,
-            "bottom": 479.9375,
+            "top": 441.4375,
+            "bottom": 473.4375,
             "width": 165,
             "height": 32
           }
@@ -2131,8 +2723,8 @@
         "metricGroup": {
           "left": 12,
           "right": 348,
-          "top": 444.9375,
-          "bottom": 482.9375,
+          "top": 438.4375,
+          "bottom": 476.4375,
           "width": 336,
           "height": 38
         },
@@ -2143,8 +2735,8 @@
             "clientWidth": 163,
             "left": 12,
             "right": 175,
-            "top": 226.5,
-            "bottom": 242.109375,
+            "top": 220,
+            "bottom": 235.609375,
             "width": 163,
             "height": 15.609375
           },
@@ -2154,8 +2746,8 @@
             "clientWidth": 336,
             "left": 12,
             "right": 348,
-            "top": 292.109375,
-            "bottom": 307.71875,
+            "top": 285.609375,
+            "bottom": 301.21875,
             "width": 336,
             "height": 15.609375
           },
@@ -2165,8 +2757,8 @@
             "clientWidth": 163,
             "left": 12,
             "right": 175,
-            "top": 359.71875,
-            "bottom": 375.328125,
+            "top": 353.21875,
+            "bottom": 368.828125,
             "width": 163,
             "height": 15.609375
           },
@@ -2176,8 +2768,8 @@
             "clientWidth": 163,
             "left": 185,
             "right": 348,
-            "top": 359.71875,
-            "bottom": 375.328125,
+            "top": 353.21875,
+            "bottom": 368.828125,
             "width": 163,
             "height": 15.609375
           },
@@ -2187,8 +2779,8 @@
             "clientWidth": 163,
             "left": 12,
             "right": 175,
-            "top": 492.9375,
-            "bottom": 508.546875,
+            "top": 486.4375,
+            "bottom": 502.046875,
             "width": 163,
             "height": 15.609375
           },
@@ -2198,8 +2790,8 @@
             "clientWidth": 163,
             "left": 185,
             "right": 348,
-            "top": 492.9375,
-            "bottom": 508.546875,
+            "top": 486.4375,
+            "bottom": 502.046875,
             "width": 163,
             "height": 15.609375
           },
@@ -2209,8 +2801,8 @@
             "clientWidth": 336,
             "left": 12,
             "right": 348,
-            "top": 554.546875,
-            "bottom": 570.15625,
+            "top": 548.046875,
+            "bottom": 563.65625,
             "width": 336,
             "height": 15.609375
           },
@@ -2220,8 +2812,8 @@
             "clientWidth": 336,
             "left": 12,
             "right": 348,
-            "top": 620.15625,
-            "bottom": 635.765625,
+            "top": 613.65625,
+            "bottom": 629.265625,
             "width": 336,
             "height": 15.609375
           }
@@ -2230,152 +2822,152 @@
       },
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
-        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=90.7&out=4&cur=CNY&mode=auto&tt=off-peak"
+        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=99&out=4&cur=CNY&mode=auto&tt=off-peak"
       },
       "comparison": {
         "missing": false,
         "pageOverflow": 0,
         "rows": [
           {
-            "height": 205.984375,
-            "width": 302,
-            "left": 29,
-            "right": 331,
+            "height": 166.8125,
+            "width": 304,
+            "left": 28,
+            "right": 332,
             "leaves": [
               {
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1572.015625,
-                "left": 85,
+                "top": 1447.65625,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "当前",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1572.015625,
-                "left": 259.453125,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1450.796875,
+                "left": 270.453125,
                 "visible": true
               },
               {
                 "text": "最低",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1598.015625,
-                "left": 85,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1450.796875,
+                "left": 295.65625,
                 "visible": true
               },
               {
                 "text": "deepseek/deepseek-flash",
-                "width": 234,
+                "width": 224,
                 "height": 14.171875,
-                "top": 1620.015625,
-                "left": 85,
+                "top": 1469.65625,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "会话累计成本",
-                "width": 54.125,
-                "height": 12.5625,
-                "top": 1651.1875,
-                "left": 53,
+                "width": 62.40625,
+                "height": 14.859375,
+                "top": 1498.828125,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1642.1875,
-                "left": 262.96875,
+                "top": 1491.828125,
+                "left": 263.96875,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 266,
+                "width": 268,
                 "height": 13.640625,
-                "top": 1668.1875,
-                "left": 53,
+                "top": 1517.828125,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "输入成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1692.828125,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1539.46875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥2.905",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1692.828125,
-                "left": 103.6875,
+                "width": 39.875,
+                "height": 14,
+                "top": 1539.46875,
+                "left": 100.8125,
                 "visible": true
               },
               {
                 "text": "输出成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1692.828125,
-                "left": 159.453125,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1539.46875,
+                "left": 146.6875,
                 "visible": true
               },
               {
                 "text": "¥2.237",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1692.828125,
-                "left": 203.140625,
+                "width": 39.875,
+                "height": 14,
+                "top": 1539.46875,
+                "left": 195.5,
                 "visible": true
               },
               {
                 "text": "混合输入 / 1M",
-                "width": 62.171875,
-                "height": 12.390625,
-                "top": 1717.21875,
-                "left": 60,
+                "width": 69.765625,
+                "height": 14,
+                "top": 1559.46875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥0.0287",
-                "width": 42.28125,
-                "height": 12.390625,
-                "top": 1717.21875,
-                "left": 126.171875,
+                "width": 47.140625,
+                "height": 14,
+                "top": 1559.46875,
+                "left": 125.765625,
                 "visible": true
               },
               {
                 "text": "缓存命中率 %",
-                "width": 61.8125,
-                "height": 12.390625,
-                "top": 1717.21875,
-                "left": 188.453125,
+                "width": 69.625,
+                "height": 14,
+                "top": 1559.46875,
+                "left": 178.90625,
                 "visible": true
               },
               {
                 "text": "99.11%",
-                "width": 38.9375,
-                "height": 12.390625,
-                "top": 1717.21875,
-                "left": 254.265625,
+                "width": 43.4375,
+                "height": 14,
+                "top": 1559.46875,
+                "left": 252.53125,
                 "visible": true
               },
               {
                 "text": "生效阶梯",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1741.609375,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1579.46875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "非高峰",
-                "width": 29.765625,
-                "height": 12.390625,
-                "top": 1741.609375,
-                "left": 103.6875,
+                "width": 33.609375,
+                "height": 14,
+                "top": 1579.46875,
+                "left": 100.8125,
                 "visible": true
               }
             ],
@@ -2384,129 +2976,129 @@
             "buttons": []
           },
           {
-            "height": 178.984375,
-            "width": 302,
-            "left": 29,
-            "right": 331,
+            "height": 165.8125,
+            "width": 304,
+            "left": 28,
+            "right": 332,
             "leaves": [
               {
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1778,
-                "left": 85,
+                "top": 1614.46875,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "minimax/MiniMax-M3",
-                "width": 190,
+                "width": 180,
                 "height": 14.171875,
-                "top": 1800,
-                "left": 85,
+                "top": 1636.46875,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "会话累计成本",
-                "width": 54.125,
-                "height": 12.5625,
-                "top": 1831.171875,
-                "left": 53,
+                "width": 62.40625,
+                "height": 14.859375,
+                "top": 1665.640625,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥142.9",
+                "text": "¥118.0",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1822.171875,
-                "left": 262.96875,
+                "top": 1658.640625,
+                "left": 263.96875,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 266,
+                "width": 268,
                 "height": 13.640625,
-                "top": 1848.171875,
-                "left": 53,
+                "top": 1684.640625,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "输入成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1872.8125,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1706.28125,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥136.7",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1872.8125,
-                "left": 103.6875,
+                "text": "¥111.8",
+                "width": 39.875,
+                "height": 14,
+                "top": 1706.28125,
+                "left": 100.8125,
                 "visible": true
               },
               {
                 "text": "输出成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1872.8125,
-                "left": 159.453125,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1706.28125,
+                "left": 146.6875,
                 "visible": true
               },
               {
                 "text": "¥6.197",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1872.8125,
-                "left": 203.140625,
+                "width": 39.875,
+                "height": 14,
+                "top": 1706.28125,
+                "left": 195.5,
                 "visible": true
               },
               {
                 "text": "混合输入 / 1M",
-                "width": 62.171875,
-                "height": 12.390625,
-                "top": 1897.203125,
-                "left": 60,
+                "width": 69.765625,
+                "height": 14,
+                "top": 1726.28125,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥1.772",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1897.203125,
-                "left": 126.171875,
+                "text": "¥1.450",
+                "width": 39.875,
+                "height": 14,
+                "top": 1726.28125,
+                "left": 125.765625,
                 "visible": true
               },
               {
                 "text": "缓存命中率 %",
-                "width": 61.8125,
-                "height": 12.390625,
-                "top": 1897.203125,
-                "left": 181.9375,
+                "width": 69.625,
+                "height": 14,
+                "top": 1726.28125,
+                "left": 171.640625,
                 "visible": true
               },
               {
-                "text": "70%",
-                "width": 22.6875,
-                "height": 12.390625,
-                "top": 1897.203125,
-                "left": 247.75,
+                "text": "80%",
+                "width": 25.359375,
+                "height": 14,
+                "top": 1726.28125,
+                "left": 245.265625,
                 "visible": true
               },
               {
                 "text": "生效阶梯",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1921.59375,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1746.28125,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "≥ 512K tokens 阶梯",
-                "width": 93.9375,
-                "height": 12.390625,
-                "top": 1921.59375,
-                "left": 103.6875,
+                "width": 104.875,
+                "height": 14,
+                "top": 1746.28125,
+                "left": 100.8125,
                 "visible": true
               }
             ],
@@ -2561,6 +3153,8 @@
           }
         ]
       },
+      "grail": null,
+      "showMore": null,
       "consoleErrors": [],
       "screenshots": {
         "heading": "heading-360.png"
@@ -2804,18 +3398,18 @@
         "panel": {
           "left": 0,
           "right": 390,
-          "top": 216.5,
+          "top": 210,
           "bottom": 844,
           "width": 390,
-          "height": 627.5
+          "height": 634
         },
         "controls": [
           {
             "id": "context-k",
             "left": 12,
             "right": 190,
-            "top": 246.109375,
-            "bottom": 282.109375,
+            "top": 239.609375,
+            "bottom": 275.609375,
             "width": 178,
             "height": 36,
             "visible": true
@@ -2824,8 +3418,8 @@
             "id": "out-per-turn",
             "left": 177.46875,
             "right": 378,
-            "top": 312.71875,
-            "bottom": 348.71875,
+            "top": 306.21875,
+            "bottom": 342.21875,
             "width": 200.53125,
             "height": 36,
             "visible": true
@@ -2834,8 +3428,8 @@
             "id": "start-context",
             "left": 12,
             "right": 190,
-            "top": 379.328125,
-            "bottom": 415.328125,
+            "top": 372.828125,
+            "bottom": 408.828125,
             "width": 178,
             "height": 36,
             "visible": true
@@ -2844,8 +3438,8 @@
             "id": "run-steps",
             "left": 200,
             "right": 378,
-            "top": 379.328125,
-            "bottom": 415.328125,
+            "top": 372.828125,
+            "bottom": 408.828125,
             "width": 178,
             "height": 36,
             "visible": true
@@ -2854,8 +3448,8 @@
             "id": "currency",
             "left": 12,
             "right": 190,
-            "top": 512.546875,
-            "bottom": 544.546875,
+            "top": 506.046875,
+            "bottom": 538.046875,
             "width": 178,
             "height": 32,
             "visible": true
@@ -2874,8 +3468,8 @@
             "id": "pricing-mode",
             "left": 200,
             "right": 378,
-            "top": 512.546875,
-            "bottom": 544.546875,
+            "top": 506.046875,
+            "bottom": 538.046875,
             "width": 178,
             "height": 32,
             "visible": true
@@ -2894,8 +3488,8 @@
             "id": "fx-rate",
             "left": 12,
             "right": 378,
-            "top": 574.15625,
-            "bottom": 610.15625,
+            "top": 567.65625,
+            "bottom": 603.65625,
             "width": 366,
             "height": 36,
             "visible": true
@@ -2904,8 +3498,8 @@
             "id": "time-tier",
             "left": 12,
             "right": 378,
-            "top": 639.765625,
-            "bottom": 671.765625,
+            "top": 633.265625,
+            "bottom": 665.265625,
             "width": 366,
             "height": 32,
             "visible": true
@@ -2925,16 +3519,16 @@
           {
             "left": 15,
             "right": 195,
-            "top": 447.9375,
-            "bottom": 479.9375,
+            "top": 441.4375,
+            "bottom": 473.4375,
             "width": 180,
             "height": 32
           },
           {
             "left": 195,
             "right": 375,
-            "top": 447.9375,
-            "bottom": 479.9375,
+            "top": 441.4375,
+            "bottom": 473.4375,
             "width": 180,
             "height": 32
           }
@@ -2942,8 +3536,8 @@
         "metricGroup": {
           "left": 12,
           "right": 378,
-          "top": 444.9375,
-          "bottom": 482.9375,
+          "top": 438.4375,
+          "bottom": 476.4375,
           "width": 366,
           "height": 38
         },
@@ -2954,8 +3548,8 @@
             "clientWidth": 178,
             "left": 12,
             "right": 190,
-            "top": 226.5,
-            "bottom": 242.109375,
+            "top": 220,
+            "bottom": 235.609375,
             "width": 178,
             "height": 15.609375
           },
@@ -2965,8 +3559,8 @@
             "clientWidth": 366,
             "left": 12,
             "right": 378,
-            "top": 292.109375,
-            "bottom": 307.71875,
+            "top": 285.609375,
+            "bottom": 301.21875,
             "width": 366,
             "height": 15.609375
           },
@@ -2976,8 +3570,8 @@
             "clientWidth": 178,
             "left": 12,
             "right": 190,
-            "top": 359.71875,
-            "bottom": 375.328125,
+            "top": 353.21875,
+            "bottom": 368.828125,
             "width": 178,
             "height": 15.609375
           },
@@ -2987,8 +3581,8 @@
             "clientWidth": 178,
             "left": 200,
             "right": 378,
-            "top": 359.71875,
-            "bottom": 375.328125,
+            "top": 353.21875,
+            "bottom": 368.828125,
             "width": 178,
             "height": 15.609375
           },
@@ -2998,8 +3592,8 @@
             "clientWidth": 178,
             "left": 12,
             "right": 190,
-            "top": 492.9375,
-            "bottom": 508.546875,
+            "top": 486.4375,
+            "bottom": 502.046875,
             "width": 178,
             "height": 15.609375
           },
@@ -3009,8 +3603,8 @@
             "clientWidth": 178,
             "left": 200,
             "right": 378,
-            "top": 492.9375,
-            "bottom": 508.546875,
+            "top": 486.4375,
+            "bottom": 502.046875,
             "width": 178,
             "height": 15.609375
           },
@@ -3020,8 +3614,8 @@
             "clientWidth": 366,
             "left": 12,
             "right": 378,
-            "top": 554.546875,
-            "bottom": 570.15625,
+            "top": 548.046875,
+            "bottom": 563.65625,
             "width": 366,
             "height": 15.609375
           },
@@ -3031,8 +3625,8 @@
             "clientWidth": 366,
             "left": 12,
             "right": 378,
-            "top": 620.15625,
-            "bottom": 635.765625,
+            "top": 613.65625,
+            "bottom": 629.265625,
             "width": 366,
             "height": 15.609375
           }
@@ -3041,152 +3635,152 @@
       },
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
-        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=90.7&out=4&cur=CNY&mode=auto&tt=off-peak"
+        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=99&out=4&cur=CNY&mode=auto&tt=off-peak"
       },
       "comparison": {
         "missing": false,
         "pageOverflow": 0,
         "rows": [
           {
-            "height": 179.984375,
-            "width": 332,
-            "left": 29,
-            "right": 361,
+            "height": 166.8125,
+            "width": 334,
+            "left": 28,
+            "right": 362,
             "leaves": [
               {
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1523.15625,
-                "left": 85,
+                "top": 1396.796875,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "当前",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1523.15625,
-                "left": 259.453125,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1399.9375,
+                "left": 270.453125,
                 "visible": true
               },
               {
                 "text": "最低",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1523.15625,
-                "left": 295.0625,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1399.9375,
+                "left": 295.65625,
                 "visible": true
               },
               {
                 "text": "deepseek/deepseek-flash",
-                "width": 264,
+                "width": 254,
                 "height": 14.171875,
-                "top": 1545.15625,
-                "left": 85,
+                "top": 1418.796875,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "会话累计成本",
-                "width": 54.125,
-                "height": 12.5625,
-                "top": 1576.328125,
-                "left": 53,
+                "width": 62.40625,
+                "height": 14.859375,
+                "top": 1447.96875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1567.328125,
-                "left": 292.96875,
+                "top": 1440.96875,
+                "left": 293.96875,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 296,
+                "width": 298,
                 "height": 13.640625,
-                "top": 1593.328125,
-                "left": 53,
+                "top": 1466.96875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "输入成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1617.96875,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1488.609375,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥2.905",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1617.96875,
-                "left": 103.6875,
+                "width": 39.875,
+                "height": 14,
+                "top": 1488.609375,
+                "left": 100.8125,
                 "visible": true
               },
               {
                 "text": "输出成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1617.96875,
-                "left": 159.453125,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1488.609375,
+                "left": 146.6875,
                 "visible": true
               },
               {
                 "text": "¥2.237",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1617.96875,
-                "left": 203.140625,
+                "width": 39.875,
+                "height": 14,
+                "top": 1488.609375,
+                "left": 195.5,
                 "visible": true
               },
               {
                 "text": "混合输入 / 1M",
-                "width": 62.171875,
-                "height": 12.390625,
-                "top": 1642.359375,
-                "left": 60,
+                "width": 69.765625,
+                "height": 14,
+                "top": 1508.609375,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "¥0.0287",
-                "width": 42.28125,
-                "height": 12.390625,
-                "top": 1642.359375,
-                "left": 126.171875,
+                "width": 47.140625,
+                "height": 14,
+                "top": 1508.609375,
+                "left": 125.765625,
                 "visible": true
               },
               {
                 "text": "缓存命中率 %",
-                "width": 61.8125,
-                "height": 12.390625,
-                "top": 1642.359375,
-                "left": 188.453125,
+                "width": 69.625,
+                "height": 14,
+                "top": 1508.609375,
+                "left": 178.90625,
                 "visible": true
               },
               {
                 "text": "99.11%",
-                "width": 38.9375,
-                "height": 12.390625,
-                "top": 1642.359375,
-                "left": 254.265625,
+                "width": 43.4375,
+                "height": 14,
+                "top": 1508.609375,
+                "left": 252.53125,
                 "visible": true
               },
               {
                 "text": "生效阶梯",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1666.75,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1528.609375,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "非高峰",
-                "width": 29.765625,
-                "height": 12.390625,
-                "top": 1666.75,
-                "left": 103.6875,
+                "width": 33.609375,
+                "height": 14,
+                "top": 1528.609375,
+                "left": 100.8125,
                 "visible": true
               }
             ],
@@ -3195,129 +3789,129 @@
             "buttons": []
           },
           {
-            "height": 178.984375,
-            "width": 332,
-            "left": 29,
-            "right": 361,
+            "height": 165.8125,
+            "width": 334,
+            "left": 28,
+            "right": 362,
             "leaves": [
               {
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1703.140625,
-                "left": 85,
+                "top": 1563.609375,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "minimax/MiniMax-M3",
-                "width": 220,
+                "width": 210,
                 "height": 14.171875,
-                "top": 1725.140625,
-                "left": 85,
+                "top": 1585.609375,
+                "left": 96,
                 "visible": true
               },
               {
                 "text": "会话累计成本",
-                "width": 54.125,
-                "height": 12.5625,
-                "top": 1756.3125,
-                "left": 53,
+                "width": 62.40625,
+                "height": 14.859375,
+                "top": 1614.78125,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥142.9",
+                "text": "¥118.0",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1747.3125,
-                "left": 292.96875,
+                "top": 1607.78125,
+                "left": 293.96875,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 296,
+                "width": 298,
                 "height": 13.640625,
-                "top": 1773.3125,
-                "left": 53,
+                "top": 1633.78125,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "输入成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1797.953125,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1655.421875,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥136.7",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1797.953125,
-                "left": 103.6875,
+                "text": "¥111.8",
+                "width": 39.875,
+                "height": 14,
+                "top": 1655.421875,
+                "left": 100.8125,
                 "visible": true
               },
               {
                 "text": "输出成本",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1797.953125,
-                "left": 159.453125,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1655.421875,
+                "left": 146.6875,
                 "visible": true
               },
               {
                 "text": "¥6.197",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1797.953125,
-                "left": 203.140625,
+                "width": 39.875,
+                "height": 14,
+                "top": 1655.421875,
+                "left": 195.5,
                 "visible": true
               },
               {
                 "text": "混合输入 / 1M",
-                "width": 62.171875,
-                "height": 12.390625,
-                "top": 1822.34375,
-                "left": 60,
+                "width": 69.765625,
+                "height": 14,
+                "top": 1675.421875,
+                "left": 52,
                 "visible": true
               },
               {
-                "text": "¥1.772",
-                "width": 35.765625,
-                "height": 12.390625,
-                "top": 1822.34375,
-                "left": 126.171875,
+                "text": "¥1.450",
+                "width": 39.875,
+                "height": 14,
+                "top": 1675.421875,
+                "left": 125.765625,
                 "visible": true
               },
               {
                 "text": "缓存命中率 %",
-                "width": 61.8125,
-                "height": 12.390625,
-                "top": 1822.34375,
-                "left": 181.9375,
+                "width": 69.625,
+                "height": 14,
+                "top": 1675.421875,
+                "left": 171.640625,
                 "visible": true
               },
               {
-                "text": "70%",
-                "width": 22.6875,
-                "height": 12.390625,
-                "top": 1822.34375,
-                "left": 247.75,
+                "text": "80%",
+                "width": 25.359375,
+                "height": 14,
+                "top": 1675.421875,
+                "left": 245.265625,
                 "visible": true
               },
               {
                 "text": "生效阶梯",
-                "width": 39.6875,
-                "height": 12.390625,
-                "top": 1846.734375,
-                "left": 60,
+                "width": 44.8125,
+                "height": 14,
+                "top": 1695.421875,
+                "left": 52,
                 "visible": true
               },
               {
                 "text": "≥ 512K tokens 阶梯",
-                "width": 93.9375,
-                "height": 12.390625,
-                "top": 1846.734375,
-                "left": 103.6875,
+                "width": 104.875,
+                "height": 14,
+                "top": 1695.421875,
+                "left": 100.8125,
                 "visible": true
               }
             ],
@@ -3371,6 +3965,107 @@
             "height": 36
           }
         ]
+      },
+      "grail": [
+        {
+          "key": "home",
+          "path": "/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "browse",
+          "path": "/models/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "model",
+          "path": "/models/deepseek/deepseek-flash/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [
+            {
+              "circles": 0,
+              "squares": 3
+            }
+          ],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "calculator",
+          "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [
+            {
+              "circles": 0,
+              "squares": 2
+            }
+          ],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "icons",
+          "path": "/icons/?icon=deepseek",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 1,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "docs",
+          "path": "/docs/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        }
+      ],
+      "showMore": {
+        "groupBefore": 12,
+        "groupAfter": 80,
+        "groupRestored": 12
       },
       "consoleErrors": [],
       "screenshots": {
@@ -3615,8 +4310,8 @@
         "panel": {
           "left": 0,
           "right": 1280,
-          "top": 132.5,
-          "bottom": 243.609375,
+          "top": 122,
+          "bottom": 233.109375,
           "width": 1280,
           "height": 111.109375
         },
@@ -3625,8 +4320,8 @@
             "id": "context-k",
             "left": 124.03125,
             "right": 188.03125,
-            "top": 140.5,
-            "bottom": 172.5,
+            "top": 130,
+            "bottom": 162,
             "width": 64,
             "height": 32,
             "visible": true
@@ -3635,8 +4330,8 @@
             "id": "out-per-turn",
             "left": 440.890625,
             "right": 504.890625,
-            "top": 140.5,
-            "bottom": 172.5,
+            "top": 130,
+            "bottom": 162,
             "width": 64,
             "height": 32,
             "visible": true
@@ -3645,8 +4340,8 @@
             "id": "start-context",
             "left": 609.6875,
             "right": 673.6875,
-            "top": 140.5,
-            "bottom": 172.5,
+            "top": 130,
+            "bottom": 162,
             "width": 64,
             "height": 32,
             "visible": true
@@ -3655,8 +4350,8 @@
             "id": "run-steps",
             "left": 741.765625,
             "right": 805.765625,
-            "top": 140.5,
-            "bottom": 172.5,
+            "top": 130,
+            "bottom": 162,
             "width": 64,
             "height": 32,
             "visible": true
@@ -3665,8 +4360,8 @@
             "id": "currency",
             "left": 1097.140625,
             "right": 1185.140625,
-            "top": 140.5,
-            "bottom": 172.5,
+            "top": 130,
+            "bottom": 162,
             "width": 88,
             "height": 32,
             "visible": true
@@ -3685,8 +4380,8 @@
             "id": "pricing-mode",
             "left": 93.515625,
             "right": 189.515625,
-            "top": 180.5,
-            "bottom": 212.5,
+            "top": 170,
+            "bottom": 202,
             "width": 96,
             "height": 32,
             "visible": true
@@ -3705,8 +4400,8 @@
             "id": "fx-rate",
             "left": 293.078125,
             "right": 389.078125,
-            "top": 180.5,
-            "bottom": 212.5,
+            "top": 170,
+            "bottom": 202,
             "width": 96,
             "height": 32,
             "visible": true
@@ -3715,8 +4410,8 @@
             "id": "time-tier",
             "left": 511.75,
             "right": 671.75,
-            "top": 180.5,
-            "bottom": 212.5,
+            "top": 170,
+            "bottom": 202,
             "width": 160,
             "height": 32,
             "visible": true
@@ -3736,16 +4431,16 @@
           {
             "left": 856.640625,
             "right": 911,
-            "top": 144.5,
-            "bottom": 168.5,
+            "top": 134,
+            "bottom": 158,
             "width": 54.359375,
             "height": 24
           },
           {
             "left": 911,
             "right": 988.90625,
-            "top": 144.5,
-            "bottom": 168.5,
+            "top": 134,
+            "bottom": 158,
             "width": 77.90625,
             "height": 24
           }
@@ -3753,8 +4448,8 @@
         "metricGroup": {
           "left": 853.640625,
           "right": 991.90625,
-          "top": 141.5,
-          "bottom": 171.5,
+          "top": 131,
+          "bottom": 161,
           "width": 138.265625,
           "height": 30
         },
@@ -3765,8 +4460,8 @@
             "clientWidth": 102,
             "left": 16,
             "right": 118.03125,
-            "top": 148.09375,
-            "bottom": 164.890625,
+            "top": 137.59375,
+            "bottom": 154.390625,
             "width": 102.03125,
             "height": 16.796875
           },
@@ -3776,8 +4471,8 @@
             "clientWidth": 86,
             "left": 196.03125,
             "right": 282.125,
-            "top": 148.09375,
-            "bottom": 164.890625,
+            "top": 137.59375,
+            "bottom": 154.390625,
             "width": 86.09375,
             "height": 16.796875
           },
@@ -3787,8 +4482,8 @@
             "clientWidth": 91,
             "left": 512.890625,
             "right": 603.6875,
-            "top": 148.09375,
-            "bottom": 164.890625,
+            "top": 137.59375,
+            "bottom": 154.390625,
             "width": 90.796875,
             "height": 16.796875
           },
@@ -3798,8 +4493,8 @@
             "clientWidth": 54,
             "left": 681.6875,
             "right": 735.765625,
-            "top": 148.09375,
-            "bottom": 164.890625,
+            "top": 137.59375,
+            "bottom": 154.390625,
             "width": 54.078125,
             "height": 16.796875
           },
@@ -3809,8 +4504,8 @@
             "clientWidth": 91,
             "left": 999.90625,
             "right": 1091.140625,
-            "top": 148.09375,
-            "bottom": 164.890625,
+            "top": 137.59375,
+            "bottom": 154.390625,
             "width": 91.234375,
             "height": 16.796875
           },
@@ -3820,8 +4515,8 @@
             "clientWidth": 72,
             "left": 16,
             "right": 87.515625,
-            "top": 188.09375,
-            "bottom": 204.890625,
+            "top": 177.59375,
+            "bottom": 194.390625,
             "width": 71.515625,
             "height": 16.796875
           },
@@ -3831,8 +4526,8 @@
             "clientWidth": 90,
             "left": 197.515625,
             "right": 287.078125,
-            "top": 188.09375,
-            "bottom": 204.890625,
+            "top": 177.59375,
+            "bottom": 194.390625,
             "width": 89.5625,
             "height": 16.796875
           },
@@ -3842,8 +4537,8 @@
             "clientWidth": 109,
             "left": 397.078125,
             "right": 505.75,
-            "top": 188.09375,
-            "bottom": 204.890625,
+            "top": 177.59375,
+            "bottom": 194.390625,
             "width": 108.671875,
             "height": 16.796875
           }
@@ -3852,7 +4547,7 @@
       },
       "defaultModel": {
         "label": "Model: DeepSeek V4.1 Flash 1214",
-        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=90.7&out=4&cur=CNY&mode=auto&tt=off-peak"
+        "url": "http://127.0.0.1:13681/calculator/?model=deepseek%2Fdeepseek-flash&ctx=200&hit=99&out=4&cur=CNY&mode=auto&tt=off-peak"
       },
       "comparison": {
         "missing": false,
@@ -3860,96 +4555,96 @@
         "rows": [
           {
             "height": 66.125,
-            "width": 1214,
-            "left": 33,
-            "right": 1247,
+            "width": 1216,
+            "left": 32,
+            "right": 1248,
             "leaves": [
               {
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1049.1875,
-                "left": 89,
+                "top": 1002.65625,
+                "left": 100,
                 "visible": true
               },
               {
                 "text": "当前",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1049.1875,
-                "left": 263.453125,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1005.796875,
+                "left": 274.453125,
                 "visible": true
               },
               {
                 "text": "最低",
-                "width": 29.609375,
-                "height": 20,
-                "top": 1049.1875,
-                "left": 299.0625,
+                "width": 19.203125,
+                "height": 13.703125,
+                "top": 1005.796875,
+                "left": 299.65625,
                 "visible": true
               },
               {
                 "text": "deepseek/deepseek-flash",
-                "width": 291.375,
+                "width": 280.0625,
                 "height": 14.171875,
-                "top": 1071.1875,
-                "left": 89,
+                "top": 1024.65625,
+                "left": 100,
                 "visible": true
               },
               {
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 18,
-                "top": 1045.71875,
-                "left": 459.890625,
+                "top": 999.1875,
+                "left": 459.84375,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 123.546875,
+                "width": 123.8125,
                 "height": 25.125,
-                "top": 1066.71875,
-                "left": 392.375,
+                "top": 1020.1875,
+                "left": 392.0625,
                 "visible": true
               },
               {
                 "text": "¥2.905",
-                "width": 114.734375,
+                "width": 114.984375,
                 "height": 16,
-                "top": 1059.28125,
-                "left": 527.921875,
+                "top": 1012.75,
+                "left": 527.875,
                 "visible": true
               },
               {
                 "text": "¥2.237",
-                "width": 114.734375,
+                "width": 114.96875,
                 "height": 16,
-                "top": 1059.28125,
-                "left": 654.65625,
+                "top": 1012.75,
+                "left": 654.859375,
                 "visible": true
               },
               {
                 "text": "¥0.0287",
-                "width": 114.734375,
+                "width": 114.96875,
                 "height": 16,
-                "top": 1059.28125,
-                "left": 781.390625,
+                "top": 1012.75,
+                "left": 781.828125,
                 "visible": true
               },
               {
                 "text": "99.11%",
                 "width": 72,
                 "height": 16,
-                "top": 1059.28125,
-                "left": 908.125,
+                "top": 1012.75,
+                "left": 908.796875,
                 "visible": true
               },
               {
                 "text": "非高峰",
-                "width": 158.859375,
+                "width": 159.1875,
                 "height": 14.859375,
-                "top": 1059.84375,
-                "left": 992.125,
+                "top": 1013.3125,
+                "left": 992.796875,
                 "visible": true
               }
             ],
@@ -3959,80 +4654,80 @@
           },
           {
             "height": 65.125,
-            "width": 1214,
-            "left": 33,
-            "right": 1247,
+            "width": 1216,
+            "left": 32,
+            "right": 1248,
             "leaves": [
               {
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1115.3125,
-                "left": 89,
+                "top": 1068.78125,
+                "left": 100,
                 "visible": true
               },
               {
                 "text": "minimax/MiniMax-M3",
-                "width": 291.375,
+                "width": 280.0625,
                 "height": 14.171875,
-                "top": 1137.3125,
-                "left": 89,
+                "top": 1090.78125,
+                "left": 100,
                 "visible": true
               },
               {
-                "text": "¥142.9",
+                "text": "¥118.0",
                 "width": 56.03125,
                 "height": 18,
-                "top": 1111.84375,
-                "left": 459.890625,
+                "top": 1065.3125,
+                "left": 459.84375,
                 "visible": true
               },
               {
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
-                "width": 123.546875,
+                "width": 123.8125,
                 "height": 25.125,
-                "top": 1132.84375,
-                "left": 392.375,
+                "top": 1086.3125,
+                "left": 392.0625,
                 "visible": true
               },
               {
-                "text": "¥136.7",
-                "width": 114.734375,
+                "text": "¥111.8",
+                "width": 114.984375,
                 "height": 16,
-                "top": 1125.40625,
-                "left": 527.921875,
+                "top": 1078.875,
+                "left": 527.875,
                 "visible": true
               },
               {
                 "text": "¥6.197",
-                "width": 114.734375,
+                "width": 114.96875,
                 "height": 16,
-                "top": 1125.40625,
-                "left": 654.65625,
+                "top": 1078.875,
+                "left": 654.859375,
                 "visible": true
               },
               {
-                "text": "¥1.772",
-                "width": 114.734375,
+                "text": "¥1.450",
+                "width": 114.96875,
                 "height": 16,
-                "top": 1125.40625,
-                "left": 781.390625,
+                "top": 1078.875,
+                "left": 781.828125,
                 "visible": true
               },
               {
-                "text": "70%",
+                "text": "80%",
                 "width": 72,
                 "height": 16,
-                "top": 1125.40625,
-                "left": 908.125,
+                "top": 1078.875,
+                "left": 908.796875,
                 "visible": true
               },
               {
                 "text": "≥ 512K tokens 阶梯",
-                "width": 158.859375,
+                "width": 159.1875,
                 "height": 14.859375,
-                "top": 1125.96875,
-                "left": 992.125,
+                "top": 1079.4375,
+                "left": 992.796875,
                 "visible": true
               }
             ],
@@ -4086,6 +4781,107 @@
             "height": 36
           }
         ]
+      },
+      "grail": [
+        {
+          "key": "home",
+          "path": "/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "browse",
+          "path": "/models/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "model",
+          "path": "/models/deepseek/deepseek-flash/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [
+            {
+              "circles": 0,
+              "squares": 3
+            }
+          ],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "calculator",
+          "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [
+            {
+              "circles": 0,
+              "squares": 2
+            }
+          ],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "icons",
+          "path": "/icons/?icon=deepseek",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 1,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        },
+        {
+          "key": "docs",
+          "path": "/docs/",
+          "nestedDialogs": 0,
+          "dialogCount": 0,
+          "nestedCards": 0,
+          "primaryButtons": 0,
+          "uppercase": 0,
+          "hasMiddleDot": false,
+          "charts": [],
+          "h1InFirstScreen": true,
+          "inputWithoutLabel": 0,
+          "pageOverflow": 0
+        }
+      ],
+      "showMore": {
+        "groupBefore": 12,
+        "groupAfter": 80,
+        "groupRestored": 12
       },
       "consoleErrors": [],
       "screenshots": {

@@ -481,7 +481,7 @@ async function measure(browser) {
     return { display: getComputedStyle(nav).display, links, actions };
   });
   out.p2_2 = await page.evaluate(() => ({
-    snapshotCards: [...document.querySelectorAll(".hero-glow [data-slot='card']")].length,
+    snapshotCards: [...document.querySelectorAll("[data-slot='card']")].length,
     snapshotHeadings: [...document.querySelectorAll("[data-slot='card-title']")].filter(
       (element) => element.textContent === "Snapshot",
     ).length,
@@ -780,7 +780,7 @@ async function main() {
     {
       id: "P2-2",
       title: "Home snapshot hierarchy",
-      before: "Three cards: duplicated Snapshot totals / Catalog at a glance plus Lite and Schema cards.",
+      before: "Three cards: duplicated Snapshot totals, Catalog at a glance and Lite/Schema metadata.",
       after:
         "Snapshot cards " + measured.p2_2.snapshotCards +
         "; Snapshot headings " + measured.p2_2.snapshotHeadings +

@@ -555,7 +555,7 @@ export function normalizeImportedModel(
     normalizeModelConfig(raw, {
       custom: true,
       provider,
-      sourceLabel: sourceLabel ?? "Imported catalog · " + (provider || "imported"),
+      sourceLabel: sourceLabel ?? "Imported catalog: " + (provider || "imported"),
     }).model || null
   );
 }

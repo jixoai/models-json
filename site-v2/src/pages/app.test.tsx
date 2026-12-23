@@ -69,14 +69,16 @@ describe("site routes", () => {
     expect((await screen.findAllByText(/2026-12-16/)).length).toBeGreaterThan(0);
   });
 
-  it("shows release asset sizes and the last update time in the footer", async () => {
+  it("keeps the footer free of release asset noise and redundant timestamps", async () => {
     renderApp("/");
     await screen.findByRole("heading", { level: 1, name: /Every model/ });
-    expect(await screen.findByText("594 KB")).toBeInTheDocument();
-    expect(screen.getByText("112 KB")).toBeInTheDocument();
-    expect(screen.getByText("143 KB")).toBeInTheDocument();
-    expect(screen.getByText("25.7 KB")).toBeInTheDocument();
-    expect(screen.getByText(/^Updated /)).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toHaveTextContent("JixoAI Models");
+    expect(screen.getByRole("link", { name: "All releases" })).toHaveAttribute(
+      "href",
+      "https://github.com/jixoai/models-json/releases/latest",
+    );
+    expect(screen.queryByText(/594 KB/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Updated /)).not.toBeInTheDocument();
   });
 
   it("applies ?lang=ja, localizes chrome and preserves lang on navigation", async () => {
@@ -103,7 +105,7 @@ describe("site routes", () => {
     expect(document.documentElement.lang).toBe("ar");
     expect(document.documentElement.dir).toBe("rtl");
     expect(router.state.location.search).toContain("lang=ar");
-    expect(await screen.findByText(/3 من 3 شعار منشئين/)).toBeInTheDocument();
+    expect(screen.queryByText(/شعار منشئين/)).not.toBeInTheDocument();
   });
 
   it("canonicalizes ?lang=en to the unprefixed URL", async () => {
@@ -239,7 +241,7 @@ describe("site routes", () => {
     renderApp("/models/deepseek/deepseek-flash/");
     expect(await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" })).toBeInTheDocument();
     expect(screen.getByText(/Official time-of-day pricing is published/)).toBeInTheDocument();
-    expect(screen.getByText(/Peak · ×2/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Peak ×2/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Chinese public holidays/)).toBeInTheDocument();
     expect(screen.getAllByText("¥2.000").length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /Official pricing source/ })).toHaveAttribute(
@@ -328,17 +330,17 @@ describe("site routes", () => {
     const user = userEvent.setup();
     renderApp("/icons/?icon=deepseek");
     expect(await screen.findByRole("heading", { level: 1, name: "Brand icon service" })).toBeInTheDocument();
-    expect(screen.getByText(/3 of 3 creator marks/)).toBeInTheDocument();
+    expect(screen.queryByText(/creator marks/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: "Static matrix" }));
     expect(await screen.findByText(/Static matrix files/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "SVG 32 px" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText(/4 files · 500 bytes selected/)).toBeInTheDocument();
+    expect(screen.getByText(/4 files, 500 bytes selected/)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Favicon set" }));
-    expect(await screen.findByText(/3 files · 300 bytes selected/)).toBeInTheDocument();
+    expect(await screen.findByText(/3 files, 300 bytes selected/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "PNG 32 px" }));
-    expect(await screen.findByText(/2 files · 200 bytes selected/)).toBeInTheDocument();
+    expect(await screen.findByText(/2 files, 200 bytes selected/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "PNG 32 px" })).toHaveAttribute("aria-pressed", "false");
 
     await user.click(screen.getByRole("button", { name: /openai/i }));
@@ -869,7 +871,7 @@ describe("redesigned surfaces", () => {
     fireEvent.change(screen.getByLabelText("Output per step"), { target: { value: "2.442087" } });
     expect((await screen.findAllByText(/over 229 steps/)).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("¥5.142")).length).toBeGreaterThan(0);
-    expect((await screen.findAllByText("Context 163.6K → 722.9K · avg 442.0K")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("Context 163.6K → 722.9K, avg 442.0K")).length).toBeGreaterThan(0);
     expect(screen.getAllByText("99.11%").length).toBeGreaterThan(0);
     await waitFor(() => {
       const search = new URLSearchParams(router.state.location.search);
@@ -1213,12 +1215,12 @@ describe("calculator custom models", () => {
     first.unmount();
 
     const second = renderApp("/calculator/?cfg=not-base64!");
-    expect(await screen.findByText(/not a valid shared configuration/)).toBeInTheDocument();
+    expect(await screen.findByText(/not a valid configuration/)).toBeInTheDocument();
     await waitFor(
       () => expect(second.router.state.location.search).not.toContain("cfg=not-base64"),
       { timeout: 1000 },
     );
-    expect(screen.getByText(/not a valid shared configuration/)).toBeInTheDocument();
+    expect(screen.getByText(/not a valid configuration/)).toBeInTheDocument();
   });
 
   it("falls back to a valid cfg model when the requested catalog model is unavailable", async () => {
@@ -1278,13 +1280,13 @@ describe("calculator custom models", () => {
       throw new Error("blocked");
     });
     await user.click(screen.getByRole("button", { name: "New custom model" }));
-    expect(await screen.findByText(/blocked localStorage/)).toBeInTheDocument();
+    expect(await screen.findByText(/blocked site storage/)).toBeInTheDocument();
     spy.mockRestore();
 
     const name = screen.getByLabelText("Display name");
     await user.clear(name);
     await user.type(name, "Saved again");
-    await waitFor(() => expect(screen.queryByText(/blocked localStorage/)).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/blocked site storage/)).not.toBeInTheDocument());
   });
 
   it("deletes a custom model and clears its stored payload", async () => {

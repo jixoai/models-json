@@ -1,5 +1,5 @@
 import { RotateCcwIcon } from "lucide-react";
-import { useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useI18n } from "@/i18n";
 import { currencyLabel, formatCurrency, formatTokens, percent } from "@/lib/format";
 import { FxRateInput } from "@/components/fx-rate-input";
@@ -20,9 +20,8 @@ import {
   type NormalizedModel,
   type PricingMode,
 } from "@/pricing/pricing";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -85,7 +84,7 @@ function appliedTierLabel(result: ModelCost, t: Translate) {
     tier.kind === "catalog-tier"
       ? t("model.atLeastTokens", { tokens: formatTokens(tier.minContextTokens) }) + " " + t("model.tier")
       : "×" + tier.inputMultiplier + " / ×" + tier.outputMultiplier;
-  return timeLabel ? timeLabel + " · " + baseLabel : baseLabel;
+  return timeLabel ? timeLabel + ", " + baseLabel : baseLabel;
 }
 
 function CurveTooltip({
@@ -175,7 +174,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const [hoverContextK, setHoverContextK] = useState<number | null>(null);
   const draggingRef = useRef(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const areaId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   const safeContextK = maxContextK
     ? clamp(parseDraft(contextDraft, 0), 0, maxContextK)
@@ -290,21 +288,10 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
         .map((point, index) => (index === 0 ? "M" : "L") + xFor(point.x).toFixed(2) + "," + yFor(point.y).toFixed(2))
         .join(" ");
     const line = pathFor(points);
-    const area =
-      line +
-      " L" +
-      xFor(points[points.length - 1]!.x).toFixed(2) +
-      "," +
-      (PAD.top + PLOT_H).toFixed(2) +
-      " L" +
-      xFor(points[0]!.x).toFixed(2) +
-      "," +
-      (PAD.top + PLOT_H).toFixed(2) +
-      " Z";
     const others = tierCurves
       .filter((curve) => curve.id !== primaryCurve?.id && curve.points.length > 0)
       .map((curve) => ({ id: curve.id, label: curve.label, line: pathFor(curve.points) }));
-    return { xFor, yFor, maxY, line, area, others };
+    return { xFor, yFor, maxY, line, others };
   }, [maxContextK, points, tierCurves, primaryCurve?.id, activeCostValue]);
 
   const activeContextK =
@@ -401,13 +388,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2">
-              {t("model.explorerTitle")}
-              <Badge variant="outline" className="text-[0.625rem] uppercase tracking-wide">
-                {t("model.explorerBadge")}
-              </Badge>
-            </CardTitle>
-            <CardDescription className="mt-1">{t("model.explorerDesc")}</CardDescription>
+            <CardTitle>{t("model.explorerTitle")}</CardTitle>
           </div>
           <Button type="button" variant="ghost" size="sm" className="h-9 sm:h-7" onClick={reset}>
             <RotateCcwIcon aria-hidden="true" />
@@ -417,7 +398,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.9fr)]">
-          <div className="min-w-0 rounded-xl border border-border/70 bg-background/40 p-4">
+          <div className="min-w-0 rounded-xl bg-muted/20 p-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -479,7 +460,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                 ) : null}
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-muted-foreground">
-                <Badge variant="outline">{appliedTierLabel(result, t)}</Badge>
+                <span className="text-xs text-muted-foreground">{appliedTierLabel(result, t)}</span>
                 <span className="font-mono" dir="ltr">
                   {t("model.explorerAtContext", { tokens: formatTokens(activeContextK * 1000) })}
                 </span>
@@ -487,7 +468,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
             </div>
 
             {!maxContextK || !chart ? (
-              <p className="mt-6 rounded-lg border border-dashed border-border/80 px-4 py-8 text-center text-sm text-muted-foreground">
+              <p className="mt-6 rounded-lg bg-muted/20 px-4 py-8 text-center text-sm text-muted-foreground">
                 {t("calc.noMaxCurve")}
               </p>
             ) : (
@@ -517,12 +498,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     if (!draggingRef.current) setHoverContextK(null);
                   }}
                 >
-                  <defs>
-                    <linearGradient id={areaId} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="var(--brand)" stopOpacity="0.28" />
-                      <stop offset="100%" stopColor="var(--brand)" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
                   {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
                     const value = chart.maxY * fraction;
                     const lineY = chart.yFor(value);
@@ -564,7 +539,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       style={{ stroke: "var(--brand)", strokeDasharray: "6 4", strokeWidth: 2, opacity: 0.72 }}
                     />
                   ))}
-                  <path d={chart.area} fill={"url(#" + areaId + ")"} />
                   <path
                     className="cost-line"
                     data-tier-id={reservedTimeTier || undefined}
@@ -592,33 +566,38 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                           metric === "session"
                             ? calcSessionCost(model, tierOptions).totalCost
                             : calcModelCost(model, tierOptions).metrics.totalCost;
+                        const x = chart.xFor(safeContextK);
+                        const y = chart.yFor(cost);
                         return (
-                          <circle
+                          <rect
                             key={"tier-dot-" + tier.id}
                             className="cost-point"
                             data-tier-id={tier.id}
-                            cx={chart.xFor(safeContextK)}
-                            cy={chart.yFor(cost)}
-                            r={4}
+                            x={x - 4}
+                            y={y - 4}
+                            width={8}
+                            height={8}
                             style={{ fill: "var(--brand)", opacity: 0.72 }}
                           />
                         );
                       })
                     : null}
                   {markerPoint ? (
-                    <circle
+                    <rect
                       className="cost-point"
-                      cx={markerPoint.x}
-                      cy={markerPoint.y}
-                      r={5}
+                      x={markerPoint.x - 5}
+                      y={markerPoint.y - 5}
+                      width={10}
+                      height={10}
                     />
                   ) : null}
                   {hoverPoint && activePoint ? (
-                    <circle
+                    <rect
                       className="cost-point hover-point"
-                      cx={hoverPoint.x}
-                      cy={hoverPoint.y}
-                      r={6}
+                      x={hoverPoint.x - 6}
+                      y={hoverPoint.y - 6}
+                      width={12}
+                      height={12}
                     />
                   ) : null}
                   {[0, 0.25, 0.5, 0.75, 1].map((fraction) => (
@@ -676,10 +655,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               </div>
             )}
 
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span>{t("model.curveHint")}</span>
-              {thresholdSet.size > 0 ? <span>{t("model.curveTierHint")}</span> : null}
-            </div>
           </div>
 
           <div className="min-w-0 space-y-4">
@@ -715,7 +690,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               action={
                 <button
                   type="button"
-                  className="rounded-md border border-border/60 bg-background/40 px-1.5 py-0.5 text-[0.62rem] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+                  className="rounded-md px-1.5 py-0.5 text-[0.62rem] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
                   onClick={() => setHitRateDraft(String(Number(defaultHitRatePct.toFixed(1))))}
                   title={t("calc.cacheHitEstimateNote")}
                 >
@@ -734,9 +709,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
               rangeStep={0.1}
               onRangeChange={(value) => setHitRateDraft(String(Math.round(value * 10) / 10))}
             />
-            <p className="-mt-3 text-[0.65rem] leading-relaxed text-muted-foreground">
-              {t("calc.cacheHitEstimateNote")}
-            </p>
 
             <RangeControl
               id="explorer-output"
@@ -894,7 +866,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
           </div>
         </div>
 
-        <div className="grid gap-3 border-t border-border/60 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           <ExplorerStat
             label={metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
             value={formatCurrency(activeResult.totalCost, result.displayCurrency)}
@@ -1010,7 +982,7 @@ function ExplorerStat({
   emphasis?: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-border/70 px-3 py-2">
+    <div className="px-0.5 py-1">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className={"price-figure mt-0.5 " + (emphasis ? "text-lg font-semibold" : "text-base font-medium")}>
         {value}

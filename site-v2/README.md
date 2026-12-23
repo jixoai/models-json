@@ -109,10 +109,12 @@ compact name index. Data budgets are enforced by
   top-level and model URLs. Calculator transient status/error messages,
   custom-model captions, model cards, icon-service statuses and the price
   explorer are localized across all twelve catalogs.
-- Redesign (2026-12-18): the brand is JixoAI Models with a superellipse
-  liquid-glass logo; the home page uses React Bits DotGrid + SpotlightCard
-  (MIT + Commons Clause, `src/components/reactbits/`) with redundant sections
-  removed; the header search uses an `InputGroup`; browse lists every model
+- UI Design Grail (2026-12-23): the canonical UI rules and shift-left checks
+  live in [`docs/UI-DESIGN-GRAIL.md`](../docs/UI-DESIGN-GRAIL.md), enforced by
+  `scripts/ui-grail-check.mjs`, i18n checks, Vitest and Playwright DOM
+  assertions. The home page is a plain `glass-panel` hero with Logo/search/lead
+  and a two-metric snapshot card; decorative React Bits components and hero
+  gradients were removed. The header search uses an `InputGroup`; browse lists every model
   with vendor/provider/kind/month/letter/family grouping, sorting and sticky
   jump navigation; the model page leads with an interactive price explorer
   (draggable curve, sliders, currency, pricing mode and time-of-day tiers).

@@ -1,7 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { Link } from "react-router";
 import { ModelIcon } from "@/components/model-icon";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { SearchIndexRow } from "@/data/types";
 import { useI18n } from "@/i18n";
@@ -38,7 +37,7 @@ export function ModelCard({
   const tierLabel = !priced
     ? t("model.unpriced")
     : timingParts.length > 0
-      ? timingParts.join(" · ")
+      ? timingParts.join(", ")
       : t("model.cardBaselineOnly");
   const offPeakDefault = model.pricing?.defaultTimeTier === "off-peak";
   const currency = model.pricing?.currency || "USD";
@@ -55,19 +54,17 @@ export function ModelCard({
       />
       <div className="min-w-0">
         <CardTitle className="line-clamp-2 text-sm leading-snug">{model.displayName}</CardTitle>
-        <p className="mt-0.5 truncate font-mono text-[0.6875rem] text-muted-foreground">
-          {model.provider}/{model.id}
-          {model.releaseDate ? " · " + model.releaseDate : ""}
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 font-mono text-[0.6875rem] text-muted-foreground">
+          <span>{model.provider}/{model.id}</span>
+          {model.releaseDate ? <span className="font-sans">{model.releaseDate}</span> : null}
         </p>
       </div>
       <div className="flex shrink-0 flex-col items-end gap-1">
-        <Badge variant="outline" className="shrink-0 text-[0.625rem] uppercase tracking-wide">
-          {model.kind}
-        </Badge>
+        <span className="text-[0.625rem] text-muted-foreground">{model.kind}</span>
         {model.pricing?.peak ? (
-          <Badge variant="secondary" className="shrink-0 text-[0.625rem]">
+          <span className="text-[0.625rem] text-muted-foreground">
             Peak ×{model.pricing.peakMultiplier ?? 2}
-          </Badge>
+          </span>
         ) : null}
         <ArrowUpRightIcon
           className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
@@ -78,32 +75,17 @@ export function ModelCard({
   );
 
   const modalities = model.modalities ? (
-    <div
-      className="flex flex-wrap items-center gap-1 text-[0.65rem] text-muted-foreground"
-      aria-label={t("model.inputModalities")}
-    >
-      {model.modalities.input.map((modality) => (
-        <Badge key={"in-" + modality} variant="outline" className="h-5 px-1.5 font-mono text-[0.6rem] uppercase">
-          {modality}
-        </Badge>
-      ))}
+    <div className="flex flex-wrap items-center gap-x-2 text-[0.65rem] text-muted-foreground" aria-label={t("model.inputModalities")}>
+      <span>{model.modalities.input.join(", ")}</span>
       <span aria-hidden="true">→</span>
-      {model.modalities.output.map((modality) => (
-        <Badge key={"out-" + modality} variant="secondary" className="h-5 px-1.5 font-mono text-[0.6rem] uppercase">
-          {modality}
-        </Badge>
-      ))}
+      <span>{model.modalities.output.join(", ")}</span>
     </div>
   ) : null;
 
   const capabilities = model.capabilities?.length ? (
-    <div className="flex flex-wrap gap-1">
-      {model.capabilities.slice(0, 6).map((capability) => (
-        <Badge key={capability} variant="secondary" className="h-5 px-1.5 text-[0.6rem] font-normal">
-          {t(CAPABILITY_KEYS[capability] || "model.temperature")}
-        </Badge>
-      ))}
-    </div>
+    <p className="text-[0.65rem] text-muted-foreground">
+      {model.capabilities.slice(0, 6).map((capability) => t(CAPABILITY_KEYS[capability] || "model.temperature")).join(", ")}
+    </p>
   ) : null;
 
   const stats = (
@@ -159,14 +141,14 @@ export function ModelCard({
       >
         <Card className="model-card transition-shadow group-hover:ring-foreground/20">
           <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:gap-6">
-            <div className="min-w-0 flex-1 space-y-2.5">
+            <div className="min-w-0 flex-1 space-y-2">
               {header}
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {modalities}
                 {capabilities}
               </div>
             </div>
-            <div className="grid shrink-0 grid-cols-2 gap-x-5 gap-y-2 border-t border-border/60 pt-3 text-sm sm:grid-cols-4 md:w-[25rem] md:grid-cols-2 md:border-s md:border-t-0 md:ps-5 md:pt-0 xl:w-[30rem] xl:grid-cols-4">
+            <div className="grid shrink-0 grid-cols-2 gap-x-5 gap-y-2 border-t border-border/60 pt-3 text-sm sm:grid-cols-4 md:w-[25rem] md:grid-cols-2 md:border-s md:border-t-0 md:ps-5 md:pt-0  xl:grid-cols-4">
               {stats}
             </div>
           </CardContent>

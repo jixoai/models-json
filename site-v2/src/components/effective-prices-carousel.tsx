@@ -1,9 +1,8 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
 import { ModelIdentity } from "@/components/model-identity";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/i18n";
@@ -49,7 +48,7 @@ function appliedTierLabel(result: ModelCost, t: Translate): string {
           input: tier.inputMultiplier ?? 1,
           output: tier.outputMultiplier ?? 1,
         });
-  return timeLabel ? timeLabel + " · " + baseLabel : baseLabel;
+  return timeLabel ? timeLabel + ", " + baseLabel : baseLabel;
 }
 
 export function EffectivePricesCarousel({
@@ -137,7 +136,7 @@ export function EffectivePricesCarousel({
 
   return (
     <Card
-      className="min-w-0 border-border/60 bg-card/60 shadow-none"
+      className="min-w-0 shadow-none"
       data-testid="effective-prices-carousel"
     >
       <CardHeader className="pb-2">
@@ -145,13 +144,7 @@ export function EffectivePricesCarousel({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <CardTitle className="text-sm">{t("calc.effectivePrices")}</CardTitle>
-              <Badge variant="outline" className="shrink-0 text-[0.6rem] uppercase tracking-wide">
-                {viewModel.kind}
-              </Badge>
             </div>
-            <CardDescription className="mt-1 text-xs">
-              {t("calc.effectivePricesDesc")}
-            </CardDescription>
           </div>
           {items.length > 1 ? (
             <div className="flex shrink-0 items-center gap-0.5">
@@ -262,9 +255,9 @@ export function EffectivePricesCarousel({
             })}
           </div>
         ) : null}
-        <div className="flex flex-wrap items-end justify-between gap-2 rounded-xl border border-border/60 bg-background/40 px-3 py-2">
+        <div className="flex flex-wrap items-end justify-between gap-2 px-1 py-1">
           <div className="min-w-0">
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {metric === "session" ? t("calc.sessionTotal") : t("calc.totalPerTurn")}
             </p>
             <p className="price-figure mt-0.5 text-2xl font-semibold leading-tight tracking-tight">
@@ -284,13 +277,13 @@ export function EffectivePricesCarousel({
             ) : null}
           </div>
           <p
-            className="max-w-[55%] truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
+            className="min-w-0 truncate pb-0.5 text-end text-[0.65rem] text-muted-foreground"
             title={appliedTierLabel(result, t)}
           >
             {appliedTierLabel(result, t)}
           </p>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/60 bg-background/35 px-2.5 py-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 py-1">
           <Label htmlFor={hitInputId} className="text-[0.65rem] text-muted-foreground">
             {t("calc.hitRate")}
           </Label>
@@ -328,9 +321,6 @@ export function EffectivePricesCarousel({
             )}
           </div>
         </div>
-        <p className="-mt-1 text-[0.6rem] leading-relaxed text-muted-foreground">
-          {t("calc.cacheHitEstimateNote")}
-        </p>
         <div className="grid grid-cols-2 gap-2 text-sm">
           {[
             [t("calc.inputCost"), formatCurrency(activeInputCost, currency)],
@@ -347,10 +337,7 @@ export function EffectivePricesCarousel({
                 : "—",
             ],
           ].map(([label, value]) => (
-            <div
-              key={label}
-              className="min-w-0 rounded-lg border border-border/60 bg-background/35 px-2.5 py-1.5"
-            >
+            <div key={label} className="min-w-0 px-0.5 py-1">
               <p className="truncate text-[0.62rem] text-muted-foreground">{label}</p>
               <p className="price-figure mt-0.5 truncate text-xs font-medium" title={value}>
                 {value}
