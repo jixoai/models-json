@@ -154,7 +154,7 @@
       ],
       "allowMissingCanonical": true,
       "homepage": "https://www.deepseek.com/",
-      "pricingFacts": "fixtures/creators/deepseek/deepseek-pricing-facts-2026-12-23.json"
+      "pricingFacts": "fixtures/creators/deepseek/deepseek-pricing-facts-2026-12-25.json"
     },
     {
       "id": "elevenlabs",
@@ -334,7 +334,7 @@
       ],
       "allowMissingCanonical": true,
       "homepage": "https://www.moonshot.ai/",
-      "officialModels": "fixtures/creators/moonshot/moonshot-official-models-2026-12-23.json"
+      "officialModels": "fixtures/creators/moonshot/moonshot-official-models-2026-12-25.json"
     },
     {
       "id": "nvidia",

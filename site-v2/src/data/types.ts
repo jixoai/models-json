@@ -52,6 +52,19 @@ export interface CatalogCapabilities {
   reasoning?: boolean | null;
   toolCall?: boolean | null;
   structuredOutput?: boolean | null;
+  webSearch?: boolean | null;
+  systemMessages?: boolean | null;
+  midConversationSystemMessages?: boolean | null;
+  reasoningModes?: string[];
+  reasoningEffort?: {
+    values: string[];
+    default?: string;
+    mandatory?: boolean;
+  };
+  reasoningBudget?: {
+    min?: number;
+    max?: number;
+  };
   attachment?: boolean | null;
   temperature?: boolean | null;
   openWeights?: boolean | null;

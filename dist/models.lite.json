@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/v1/models-catalog.schema.json",
   "schemaVersion": "1",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-25",
   "selection": {
     "policy": "top-per-provider",
     "windowMonths": null,
@@ -30,9 +30,9 @@
       "zhipuai"
     ],
     "counts": {
-      "candidates": 692,
+      "candidates": 696,
       "included": 97,
-      "excludedNoDate": 215,
+      "excludedNoDate": 219,
       "excludedFuture": 0,
       "excludedBeyondTop": 380
     }
@@ -51,7 +51,7 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "2af039b655bec94c95c5cffd20d926653a1049a56c42ee41338116c6e8015f87",
+      "sha256": "355f20d0d6794db13a39c8f2cd86830eb988881d350fe65ee2bfe044c3fe755e",
       "bytes": 665035,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
@@ -61,8 +61,8 @@
       "id": "moonshot-pricing",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
       "status": "available",
-      "sha256": "c8314a8b4a12c6e34885ba92e33136703bd4121d8e8db8fa59ea23331e97ef57",
-      "bytes": 254102,
+      "sha256": "817c7279f9e7a24c248e590d7b5b5ff38159e721f5fe8c21068e6a87e26997cf",
+      "bytes": 254119,
       "license": "Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
     },
@@ -70,8 +70,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "4ecf93bc3dd5d9044af3845481c572d4684dbabda82e237efd17c55e58db4e9f",
-      "bytes": 656744,
+      "sha256": "52834da64b0eb0a22bc23314bed8b4f459cc4cf148d357cc3e15b290d436ab7e",
+      "bytes": 730170,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -526,6 +526,22 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort",
+          "budget_tokens"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ]
+        },
+        "reasoningBudget": {
+          "min": 1,
+          "max": 262144
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -666,6 +682,20 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "xhigh",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -717,6 +747,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -765,6 +798,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": false,
         "temperature": true,
         "openWeights": true,
@@ -815,6 +851,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -861,6 +900,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": false,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -911,6 +953,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -962,6 +1007,23 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "midConversationSystemMessages": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "high",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -1014,6 +1076,23 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "midConversationSystemMessages": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -1066,6 +1145,23 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "midConversationSystemMessages": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -1521,6 +1617,20 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -1572,6 +1682,20 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": false,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -1634,6 +1758,20 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -1697,6 +1835,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -1751,6 +1900,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -1805,6 +1965,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -1856,6 +2027,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -1992,6 +2166,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle",
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -2043,6 +2228,19 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "high",
+          "mandatory": false
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -2093,6 +2291,19 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "high",
+          "mandatory": false
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -2107,7 +2318,7 @@
         "baseline": {
           "input": 0.098,
           "output": 0.29400000000000004,
-          "cacheRead": 0.0029400000000000003
+          "cacheRead": 0.0029
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -2146,6 +2357,22 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -2555,6 +2782,19 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -2828,6 +3068,20 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": false,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "max",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -2879,6 +3133,18 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": false,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
@@ -2974,6 +3240,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -3025,6 +3301,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -3117,6 +3403,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "high"
+          ],
+          "default": "high",
+          "mandatory": false
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -3167,6 +3464,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "high"
+          ],
+          "default": "high",
+          "mandatory": false
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -3264,6 +3572,18 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max",
+          "mandatory": false
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": true,
@@ -3316,6 +3636,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": true,
@@ -3368,12 +3698,27 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "max",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-22",
-        "lastUpdated": "2026-12-22",
+        "releaseDate": "2026-12-24",
+        "lastUpdated": "2026-12-24",
         "status": "beta"
       },
       "pricing": {
@@ -3464,6 +3809,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -3511,6 +3859,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": false,
         "temperature": true,
         "openWeights": true,
@@ -3561,6 +3912,22 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "midConversationSystemMessages": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -3624,6 +3991,22 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "midConversationSystemMessages": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -3684,6 +4067,12 @@
         "reasoning": true,
         "toolCall": false,
         "structuredOutput": true,
+        "webSearch": true,
+        "systemMessages": true,
+        "midConversationSystemMessages": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": false,
         "temperature": false,
         "openWeights": false,
@@ -3732,6 +4121,10 @@
         "reasoning": true,
         "toolCall": false,
         "structuredOutput": false,
+        "webSearch": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": false,
         "temperature": true,
         "openWeights": false,
@@ -3779,6 +4172,7 @@
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": false,
+        "webSearch": true,
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -3827,6 +4221,10 @@
         "reasoning": true,
         "toolCall": false,
         "structuredOutput": true,
+        "webSearch": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -4224,6 +4622,20 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "max",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -4275,6 +4687,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -4509,6 +4931,10 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -4560,6 +4986,20 @@
         "reasoning": true,
         "toolCall": false,
         "structuredOutput": true,
+        "webSearch": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "medium",
+          "mandatory": true
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -4655,6 +5095,17 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -4799,6 +5250,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": false,
         "temperature": true,
         "openWeights": true,
@@ -4847,6 +5301,9 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "toggle"
+        ],
         "attachment": false,
         "temperature": true,
         "openWeights": false,
@@ -4895,6 +5352,18 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default": "max",
+          "mandatory": true
+        },
         "attachment": false,
         "temperature": true,
         "openWeights": false,
@@ -4947,6 +5416,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,
@@ -5000,6 +5479,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": false,
@@ -5053,6 +5542,16 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "reasoningModes": [
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
         "attachment": true,
         "temperature": true,
         "openWeights": true,

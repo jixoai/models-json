@@ -53,6 +53,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         ],
       },
       {
+        heading: "Capabilities and reasoning",
+        body: "The catalog records web search, top-level system messages, mid-conversation system messages, structured output, tool calling and reasoning controls per model. Upstream facts come from models.dev and OpenRouter; provider standards for OpenAI, Anthropic and Google are documented in config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages and midConversationSystemMessages are booleans; unknown means not published, not false.",
+          "reasoningModes lists toggle / effort / budget_tokens; reasoningEffort lists supported levels and optional default/mandatory; reasoningBudget holds min/max tokens.",
+        ],
+      },
+      {
         heading: "Agents and APIs",
         body: "The site is static and same-origin only. Agents can read /llms.txt and /llms-full.txt, fetch the JSON data files directly, or use WebMCP tools when the browser exposes document.modelContext.",
         points: [
@@ -93,6 +101,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         points: [
           "iconName 表示创作者标志，绝不从 API provider 推断。",
           "每个模型页面都使用创作者图标，缺失时回退为中性字母标识。",
+        ],
+      },
+      {
+        heading: "能力与思考等级",
+        body: "目录会记录每个模型的联网搜索、顶层系统消息、对话中系统消息、结构化输出、工具调用与推理控制。上游事实来自 models.dev 与 OpenRouter；OpenAI、Anthropic、Google 的厂商标准记录在 config/provider-capabilities.json。",
+        points: [
+          "webSearch、systemMessages 与 midConversationSystemMessages 为布尔值；缺失表示上游未发布，不代表 false。",
+          "reasoningModes 列出 toggle / effort / budget_tokens；reasoningEffort 列出支持等级及可选 default/mandatory；reasoningBudget 记录 min/max tokens。",
         ],
       },
       {
@@ -139,6 +155,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         ],
       },
       {
+        heading: "能力與思考等級",
+        body: "目錄會記錄每個模型的聯網搜尋、頂層系統訊息、對話中系統訊息、結構化輸出、工具呼叫與推理控制。上游事實來自 models.dev 與 OpenRouter；OpenAI、Anthropic、Google 的廠商標準記錄在 config/provider-capabilities.json。",
+        points: [
+          "webSearch、systemMessages 與 midConversationSystemMessages 為布林值；缺失表示上游未發布，不代表 false。",
+          "reasoningModes 列出 toggle / effort / budget_tokens；reasoningEffort 列出支援等級及可選 default/mandatory；reasoningBudget 記錄 min/max tokens。",
+        ],
+      },
+      {
         heading: "智慧體與介面",
         body: "網站是純靜態、同源資料。智慧體可讀取 /llms.txt 與 /llms-full.txt，直接取得 JSON 資料檔，或在瀏覽器支援 document.modelContext 時使用 WebMCP 工具。",
         points: [
@@ -179,6 +203,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         points: [
           "iconName はクリエイターのマークを表し、API provider から推測しません。",
           "モデルページは常にクリエイターマークを使い、欠落時はニュートラルな文字にフォールバックします。",
+        ],
+      },
+      {
+        heading: "能力と推論の強さ",
+        body: "カタログはモデルごとにウェブ検索、トップレベルのシステムメッセージ、会話中のシステムメッセージ、構造化出力、ツール呼び出し、推論制御を記録します。上流の事実は models.dev と OpenRouter に由来し、OpenAI・Anthropic・Google の標準は config/provider-capabilities.json に文書化されます。",
+        points: [
+          "webSearch、systemMessages、midConversationSystemMessages は真偽値で、欠落は未公開を意味し false ではありません。",
+          "reasoningModes は toggle / effort / budget_tokens、reasoningEffort は対応レベルと任意の default/mandatory、reasoningBudget は min/max トークンを示します。",
         ],
       },
       {
@@ -225,6 +257,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         ],
       },
       {
+        heading: "능력과 추론 노력",
+        body: "카탈로그는 모델별 웹 검색, 최상위 시스템 메시지, 대화 중 시스템 메시지, 구조화 출력, 도구 호출, 추론 제어를 기록합니다. 업스트림 사실은 models.dev와 OpenRouter에서 오며 OpenAI, Anthropic, Google 표준은 config/provider-capabilities.json에 문서화됩니다.",
+        points: [
+          "webSearch, systemMessages, midConversationSystemMessages는 불리언이며 누락은 미공개를 뜻하며 false가 아닙니다.",
+          "reasoningModes는 toggle / effort / budget_tokens, reasoningEffort는 지원 수준과 선택적 default/mandatory, reasoningBudget은 min/max 토큰을 기록합니다.",
+        ],
+      },
+      {
         heading: "에이전트와 API",
         body: "사이트는 정적이며 동일 출처만 사용합니다. 에이전트는 /llms.txt와 /llms-full.txt를 읽고 JSON 데이터를 직접 가져오거나, 브라우저가 document.modelContext를 제공하면 WebMCP 도구를 사용할 수 있습니다.",
         points: [
@@ -265,6 +305,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         points: [
           "iconName identifie la marque du créateur, jamais le fournisseur d’API.",
           "Chaque page modèle affiche la marque, avec repli sur un monogramme neutre.",
+        ],
+      },
+      {
+        heading: "Capacités et effort de raisonnement",
+        body: "Le catalogue enregistre par modèle la recherche web, les messages système de premier niveau, les messages système en cours de conversation, la sortie structurée, l’appel d’outils et les contrôles de raisonnement. Les faits proviennent de models.dev et OpenRouter ; les standards OpenAI, Anthropic et Google sont documentés dans config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages et midConversationSystemMessages sont des booléens ; absent signifie non publié, pas false.",
+          "reasoningModes liste toggle / effort / budget_tokens ; reasoningEffort donne les niveaux et default/mandatory optionnels ; reasoningBudget donne min/max tokens.",
         ],
       },
       {
@@ -311,6 +359,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         ],
       },
       {
+        heading: "Fähigkeiten und Denkaufwand",
+        body: "Der Katalog erfasst pro Modell Websuche, Systemnachrichten auf oberster Ebene, Systemnachrichten im Gesprächsverlauf, strukturierte Ausgabe, Tool-Aufrufe und Denksteuerung. Fakten stammen aus models.dev und OpenRouter; Standards für OpenAI, Anthropic und Google stehen in config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages und midConversationSystemMessages sind boolesch; fehlend heißt nicht veröffentlicht, nicht false.",
+          "reasoningModes listet toggle / effort / budget_tokens; reasoningEffort nennt Stufen und optional default/mandatory; reasoningBudget enthält min/max Tokens.",
+        ],
+      },
+      {
         heading: "Agenten und APIs",
         body: "Die Site ist statisch und same-origin. Agenten können /llms.txt und /llms-full.txt lesen, JSON-Dateien direkt laden oder WebMCP-Tools nutzen, wenn der Browser document.modelContext bereitstellt.",
         points: [
@@ -351,6 +407,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         points: [
           "iconName обозначает марку автора и никогда не выводится из API-провайдера.",
           "Каждая страница модели использует марку автора с нейтральным фолбэком.",
+        ],
+      },
+      {
+        heading: "Возможности и усилие рассуждения",
+        body: "Каталог фиксирует для каждой модели веб-поиск, системные сообщения верхнего уровня, системные сообщения посреди диалога, структурированный вывод, вызов инструментов и управление рассуждениями. Факты берутся из models.dev и OpenRouter; стандарты OpenAI, Anthropic и Google описаны в config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages и midConversationSystemMessages — булевы; отсутствие означает не опубликовано, а не false.",
+          "reasoningModes перечисляет toggle / effort / budget_tokens; reasoningEffort — уровни и необязательные default/mandatory; reasoningBudget — min/max токенов.",
         ],
       },
       {
@@ -397,6 +461,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         ],
       },
       {
+        heading: "Capacidades y esfuerzo de razonamiento",
+        body: "El catálogo registra por modelo búsqueda web, mensajes de sistema de nivel superior, mensajes de sistema a mitad de conversación, salida estructurada, llamadas a herramientas y controles de razonamiento. Los hechos provienen de models.dev y OpenRouter; los estándares de OpenAI, Anthropic y Google están documentados en config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages y midConversationSystemMessages son booleanos; ausente significa no publicado, no false.",
+          "reasoningModes lista toggle / effort / budget_tokens; reasoningEffort enumera niveles y default/mandatory opcionales; reasoningBudget contiene min/max tokens.",
+        ],
+      },
+      {
         heading: "Agentes y API",
         body: "El sitio es estático y solo same-origin. Los agentes pueden leer /llms.txt y /llms-full.txt, obtener los JSON directamente o usar herramientas WebMCP si el navegador expone document.modelContext.",
         points: [
@@ -437,6 +509,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         points: [
           "يُعرّف iconName علامة المنشئ ولا يُستنتج من مزود API إطلاقًا.",
           "تستخدم كل صفحة نموذج علامة المنشئ مع بديل محايد عند غيابها.",
+        ],
+      },
+      {
+        heading: "القدرات وجهد الاستدلال",
+        body: "يسجل الكتالوج لكل نموذج البحث على الويب ورسائل النظام العليا ورسائل النظام أثناء المحادثة والإخراج المنظم واستدعاء الأدوات وعناصر التحكم في الاستدلال. تأتي الحقائق من models.dev وOpenRouter، ومعايير OpenAI وAnthropic وGoogle موثقة في config/provider-capabilities.json.",
+        points: [
+          "webSearch وsystemMessages وmidConversationSystemMessages قيم منطقية؛ الغياب يعني غير منشور وليس false.",
+          "reasoningModes يسرد toggle / effort / budget_tokens؛ وreasoningEffort يسرد المستويات وdefault/mandatory الاختياريين؛ وreasoningBudget يحمل min/max.",
         ],
       },
       {
@@ -483,6 +563,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         ],
       },
       {
+        heading: "Capacidades e esforço de raciocínio",
+        body: "O catálogo registra por modelo pesquisa na web, mensagens de sistema de nível superior, mensagens de sistema no meio da conversa, saída estruturada, chamadas de ferramentas e controles de raciocínio. Os fatos vêm de models.dev e OpenRouter; os padrões de OpenAI, Anthropic e Google estão documentados em config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages e midConversationSystemMessages são booleanos; ausente significa não publicado, não false.",
+          "reasoningModes lista toggle / effort / budget_tokens; reasoningEffort lista níveis e default/mandatory opcionais; reasoningBudget contém min/max tokens.",
+        ],
+      },
+      {
         heading: "Agentes e APIs",
         body: "O site é estático e apenas same-origin. Agentes podem ler /llms.txt e /llms-full.txt, buscar os JSON diretamente ou usar ferramentas WebMCP quando o navegador expõe document.modelContext.",
         points: [
@@ -523,6 +611,14 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
         points: [
           "iconName identifica il marchio del creator e non viene mai dedotto dal provider API.",
           "Ogni pagina modello usa il marchio del creator con fallback a monogramma neutro.",
+        ],
+      },
+      {
+        heading: "Capacità e sforzo di ragionamento",
+        body: "Il catalogo registra per ogni modello ricerca web, messaggi di sistema di primo livello, messaggi di sistema a metà conversazione, output strutturato, chiamate a strumenti e controlli di ragionamento. I fatti provengono da models.dev e OpenRouter; gli standard di OpenAI, Anthropic e Google sono documentati in config/provider-capabilities.json.",
+        points: [
+          "webSearch, systemMessages e midConversationSystemMessages sono booleani; assente significa non pubblicato, non false.",
+          "reasoningModes elenca toggle / effort / budget_tokens; reasoningEffort elenca livelli e default/mandatory opzionali; reasoningBudget contiene min/max token.",
         ],
       },
       {

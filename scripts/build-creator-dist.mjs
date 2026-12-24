@@ -27,20 +27,50 @@ function projectModel(model) {
   const pricing = model.pricing;
   const rawBaseline = pricing.baseline === undefined ? null : pricing.baseline;
   const baseline = rawBaseline === null ? null : cleanPriceLine(rawBaseline);
+  const source = model.capabilities;
   const capabilities = {
-    modalities: model.capabilities.modalities,
-    contextWindow: model.capabilities.contextWindow ?? null,
-    maxOutput: model.capabilities.maxOutput ?? null,
-    reasoning: model.capabilities.reasoning,
-    toolCall: model.capabilities.toolCall,
-    structuredOutput: model.capabilities.structuredOutput,
-    attachment: model.capabilities.attachment,
-    temperature: model.capabilities.temperature,
-    openWeights: model.capabilities.openWeights,
-    knowledgeCutoff: model.capabilities.knowledgeCutoff ?? null,
-    releaseDate: model.capabilities.releaseDate ?? null,
-    lastUpdated: model.capabilities.lastUpdated ?? null,
-    status: model.capabilities.status ?? null,
+    modalities: source.modalities,
+    contextWindow: source.contextWindow ?? null,
+    maxOutput: source.maxOutput ?? null,
+    reasoning: source.reasoning,
+    toolCall: source.toolCall,
+    structuredOutput: source.structuredOutput,
+    ...(typeof source.webSearch === 'boolean' ? { webSearch: source.webSearch } : {}),
+    ...(typeof source.systemMessages === 'boolean' ? { systemMessages: source.systemMessages } : {}),
+    ...(typeof source.midConversationSystemMessages === 'boolean'
+      ? { midConversationSystemMessages: source.midConversationSystemMessages }
+      : {}),
+    ...(Array.isArray(source.reasoningModes) && source.reasoningModes.length > 0
+      ? { reasoningModes: source.reasoningModes.slice() }
+      : {}),
+    ...(source.reasoningEffort && typeof source.reasoningEffort === 'object'
+      ? {
+          reasoningEffort: {
+            values: Array.isArray(source.reasoningEffort.values) ? source.reasoningEffort.values.slice() : [],
+            ...(typeof source.reasoningEffort.default === 'string'
+              ? { default: source.reasoningEffort.default }
+              : {}),
+            ...(typeof source.reasoningEffort.mandatory === 'boolean'
+              ? { mandatory: source.reasoningEffort.mandatory }
+              : {}),
+          },
+        }
+      : {}),
+    ...(source.reasoningBudget && typeof source.reasoningBudget === 'object'
+      ? {
+          reasoningBudget: {
+            ...(Number.isInteger(source.reasoningBudget.min) ? { min: source.reasoningBudget.min } : {}),
+            ...(Number.isInteger(source.reasoningBudget.max) ? { max: source.reasoningBudget.max } : {}),
+          },
+        }
+      : {}),
+    attachment: source.attachment,
+    temperature: source.temperature,
+    openWeights: source.openWeights,
+    knowledgeCutoff: source.knowledgeCutoff ?? null,
+    releaseDate: source.releaseDate ?? null,
+    lastUpdated: source.lastUpdated ?? null,
+    status: source.status ?? null,
   };
   const projectedPricing = {
     currency: pricing.currency === 'CNY' ? 'CNY' : 'USD',

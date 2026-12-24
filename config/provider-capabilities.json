@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "asOf": "2026-12-25",
+  "description": "Official capability standards for OpenAI, Anthropic and Google model families. Rules only fill capability fields that upstream catalogs do not publish (web search, top-level system messages, and mid-conversation system instructions) or refine reasoning effort defaults. Model ids are normalized to lowercase with dots/underscores replaced by hyphens before matching; rules apply only to kind=llm.",
+  "sources": {
+    "openai": {
+      "models": "https://platform.openai.com/docs/models",
+      "reasoning": "https://developers.openai.com/api/docs/guides/reasoning",
+      "structuredOutputs": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "webSearch": "https://developers.openai.com/api/docs/guides/tools-web-search",
+      "developerMessages": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+      "notes": "Responses API exposes web_search; developer/system messages can appear in input; GPT-4.1, GPT-5.x and GPT-6.x support mid-conversation developer messages; reasoning effort values include none/minimal/low/medium/high/xhigh/max model-dependently."
+    },
+    "anthropic": {
+      "models": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "reasoning": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "structuredOutputs": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "webSearch": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+      "midConversation": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+      "notes": "Top-level system is supported on all Claude models; mid-conversation system messages are supported on Claude Fable/Mythos 5.x, Opus 4.8/5.x, Sonnet 5.5/5.6 and Haiku 5.5, but not Sonnet 5; effort values are low/medium/high/xhigh/max on effort-capable models."
+    },
+    "google": {
+      "models": "https://ai.google.dev/gemini-api/docs/models",
+      "reasoning": "https://ai.google.dev/gemini-api/docs/thinking",
+      "structuredOutputs": "https://ai.google.dev/gemini-api/docs/structured-output",
+      "webSearch": "https://ai.google.dev/gemini-api/docs/google-search",
+      "midConversation": "https://ai.google.dev/gemini-api/docs/mid-conversation-instructions",
+      "notes": "Gemini models use top-level systemInstruction and Google Search grounding; Gemini 4 carbon/neon/hydrogen expose preview mid-conversation system_input in the Interactions API; thinking levels include minimal/low/medium/high/xhigh or token budgets model-dependently."
+    }
+  },
+  "providers": {
+    "openai": {
+      "systemMessages": {
+        "match": ["^gpt-", "^o[1-9]"],
+        "value": true
+      },
+      "midConversationSystemMessages": {
+        "match": ["^gpt-(4-1|5|6)(-|$)", "^o[3-9]"],
+        "exclude": ["^gpt-oss-"],
+        "value": true
+      },
+      "webSearch": {
+        "match": ["^gpt-(4-1|4o|5|6)(-|$)", "^gpt-chat-latest$"],
+        "exclude": ["^gpt-oss-"],
+        "value": true
+      }
+    },
+    "anthropic": {
+      "systemMessages": {
+        "match": ["^claude-"],
+        "value": true
+      },
+      "midConversationSystemMessages": {
+        "match": [
+          "^claude-(fable|mythos)-5(-|$)",
+          "^claude-opus-(4-8|5)(-|$)",
+          "^claude-sonnet-5-(5|6)$",
+          "^claude-haiku-5-5$"
+        ],
+        "exclude": ["-fast$"],
+        "value": true
+      },
+      "webSearch": {
+        "match": ["^claude-"],
+        "exclude": ["-fast$"],
+        "value": true
+      }
+    },
+    "google": {
+      "systemMessages": {
+        "match": ["^(gemini|gemma|deep-research)-"],
+        "value": true
+      },
+      "midConversationSystemMessages": {
+        "match": ["^gemini-4-(carbon|hydrogen|neon)$"],
+        "value": true
+      },
+      "webSearch": {
+        "match": ["^gemini-(2-5|3|4|helium|flash|pro)", "^deep-research-"],
+        "exclude": ["^gemini-embedding-", "^lyria-"],
+        "value": true
+      }
+    }
+  }
+}

@@ -7,10 +7,13 @@
 // deterministic builders regenerate dist/ from the refreshed fixtures.
 //
 // Sources:
-//   - models.dev https://models.dev/api.json?type=all (official providers subset)
-//   - OpenRouter public model endpoints + author pages (creator-owned entries)
+//   - models.dev https://models.dev/api.json?type=all (official providers subset,
+//     including reasoning_options effort/toggle/budget facts)
+//   - OpenRouter public model endpoints + author pages (creator-owned entries,
+//     including reasoning effort levels and web-search billing/parameter signals)
 //   - DeepSeek official Chinese pricing page (facts-only JSON, no page markup)
-//   - Moonshot/Kimi official pricing page + Kimi K3.2 Flash guide (facts-only JSON)
+//   - Moonshot/Kimi official pricing page + Kimi K3.2 Flash guide (facts-only JSON,
+//     including reasoning_effort levels and official web-search support)
 
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
@@ -470,6 +473,15 @@ export function parseKimiFacts(pricingHtml, guideHtml, retrievedAt, pricingMeta,
   const reasoning = /always has thinking mode enabled/i.test(guideText);
   const toolCall = /tool calling/i.test(guideText);
   const structuredOutput = /Structured Output/i.test(guideText);
+  const webSearch = /web search/i.test(guideText);
+  const effortMatch = /Reasoning effort supports five levels:\s*(.+?)\(default\s*([a-z]+)/i.exec(guideText);
+  const effortValues = effortMatch
+    ? [...effortMatch[1].matchAll(/\b(none|minimal|low|medium|high|xhigh|max)\b/gi)].map((match) => match[1].toLowerCase())
+    : [];
+  const effortDefault = effortMatch ? effortMatch[2].toLowerCase() : null;
+  if (effortValues.length !== 5 || !effortDefault || !effortValues.includes(effortDefault)) {
+    throw new Error('Kimi K3.2 Flash reasoning effort levels were not found');
+  }
   const temperatureFixed = /temperature=1\.0/.test(guideText) && /are fixed; omit them from requests/i.test(guideText);
   const releaseMatch = /"dateModified":"(\d{4}-\d{2}-\d{2})T/.exec(guideHtml);
   const releaseDate = releaseMatch ? releaseMatch[1] : retrievedAt;
@@ -515,6 +527,13 @@ export function parseKimiFacts(pricingHtml, guideHtml, retrievedAt, pricingMeta,
           reasoning,
           toolCall,
           structuredOutput,
+          webSearch,
+          reasoningModes: ['effort'],
+          reasoningEffort: {
+            values: effortValues,
+            default: effortDefault,
+            mandatory: reasoning,
+          },
           attachment: videoImage,
           temperature: !temperatureFixed,
           openWeights: false,
@@ -595,6 +614,27 @@ function normalizeOpenRouterRecord(record, providerCreators = new Map()) {
   const topProvider = record.top_provider || {};
   const contextLength = record.context_length ?? record.contextLength ?? topProvider.context_length ?? null;
   const maxOutput = topProvider.max_completion_tokens ?? record.max_output ?? record.maxOutput ?? null;
+  const reasoningObject = record.reasoning && typeof record.reasoning === 'object' && !Array.isArray(record.reasoning)
+    ? record.reasoning
+    : null;
+  const supportedEfforts = Array.isArray(reasoningObject?.supported_efforts)
+    ? reasoningObject.supported_efforts.filter((value) => typeof value === 'string')
+    : [];
+  const reasoningOptions = reasoningObject
+    ? {
+        ...(typeof reasoningObject.mandatory === 'boolean' ? { mandatory: reasoningObject.mandatory } : {}),
+        ...(typeof reasoningObject.default_enabled === 'boolean' ? { defaultEnabled: reasoningObject.default_enabled } : {}),
+        ...(typeof reasoningObject.persistent === 'boolean' ? { persistent: reasoningObject.persistent } : {}),
+        ...(typeof reasoningObject.supports_max_tokens === 'boolean' ? { supportsMaxTokens: reasoningObject.supports_max_tokens } : {}),
+        ...(supportedEfforts.length > 0 ? { supportedEfforts } : {}),
+        ...(typeof reasoningObject.default_effort === 'string' && reasoningObject.default_effort !== ''
+          ? { defaultEffort: reasoningObject.default_effort }
+          : {}),
+      }
+    : null;
+  const webSearchPrice = normalizedPricing.web_search;
+  const webSearch = (webSearchPrice !== undefined && webSearchPrice !== '' && Number(webSearchPrice) >= 0) ||
+    supportedParameters.includes('web_search_options');
   return {
     id,
     provider,
@@ -609,7 +649,11 @@ function normalizeOpenRouterRecord(record, providerCreators = new Map()) {
     maxOutput: Number.isFinite(maxOutput) && maxOutput >= 0 ? maxOutput : null,
     pricing: normalizedPricing,
     supportedParameters,
-    reasoning: record.reasoning === true || (record.reasoning && record.reasoning.mandatory === true) || supportedParameters.includes('reasoning'),
+    reasoning: record.reasoning === true || reasoningObject?.mandatory === true ||
+      reasoningObject?.default_enabled === true || supportedEfforts.length > 0 ||
+      supportedParameters.includes('reasoning'),
+    ...(reasoningOptions && Object.keys(reasoningOptions).length > 0 ? { reasoningOptions } : {}),
+    webSearch,
     knowledgeCutoff: record.knowledge_cutoff ?? record.knowledgeCutoff ?? null,
     isOpenWeight: record.is_open_weight === true || record.isOpenWeight === true,
     huggingFaceId: record.hugging_face_id ?? record.huggingFaceId ?? null,

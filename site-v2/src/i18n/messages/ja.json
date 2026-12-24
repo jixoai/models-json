@@ -445,5 +445,19 @@
   "docs.metaTitle": "ドキュメント — JixoAI Models",
   "docs.metaDescription": "カタログ成果物、価格計算、データソース、アイコンサービス、エージェント連携。",
   "browse.showMore": "さらに表示",
-  "browse.showLess": "表示を減らす"
+  "browse.showLess": "表示を減らす",
+  "model.webSearch": "ウェブ検索",
+  "model.systemMessages": "システムメッセージ",
+  "model.midConversationSystemMessages": "会話中のシステムメッセージ",
+  "model.reasoningEffort": "推論の強さ",
+  "model.reasoningModes": "推論制御",
+  "model.reasoningBudget": "推論予算",
+  "model.reasoningMode.toggle": "トグル",
+  "model.reasoningMode.effort": "推論レベル",
+  "model.reasoningMode.budget_tokens": "トークン予算",
+  "model.reasoningEffortSummary": "{levels}（既定：{default}）",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} トークン",
+  "model.reasoningBudgetMin": "最大 {max} トークン",
+  "model.reasoningBudgetMax": "最低 {min} トークン"
 }

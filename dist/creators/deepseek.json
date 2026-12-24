@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v1/deepseek.schema.json",
   "schemaVersion": "1",
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-25",
   "creator": {
     "id": "deepseek",
     "name": "DeepSeek",
@@ -79,8 +79,19 @@
         "lastUpdated": "2026-12-14",
         "source": "deepseek-official+models.dev",
         "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-        "retrievedAt": "2026-12-23",
-        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
+        "retrievedAt": "2026-12-25",
+        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+        "reasoningModes": [
+          "toggle",
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
       },
       "pricing": {
         "currency": "CNY",
@@ -138,14 +149,14 @@
         ],
         "source": "deepseek-official",
         "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-        "retrievedAt": "2026-12-23",
+        "retrievedAt": "2026-12-25",
         "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
       },
       "identitySource": {
         "sourceId": "models.dev",
         "url": "https://models.dev/api.json?type=all",
-        "retrievedAt": "2026-12-23",
-        "sha256": "edebcb792ebf76434d2547efc2886fe6c4ed32040cb1faa29881584fa6ea00ca",
+        "retrievedAt": "2026-12-25",
+        "sha256": "0ae941b0908d9380809f8c0289f90dcc8866ca73af4171d4af3409aceb0fd91c",
         "bytes": 5727
       }
     },
@@ -185,8 +196,19 @@
         "lastUpdated": "2026-08-22",
         "source": "deepseek-official+models.dev",
         "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-        "retrievedAt": "2026-12-23",
-        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
+        "retrievedAt": "2026-12-25",
+        "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
+        "reasoningModes": [
+          "toggle",
+          "effort"
+        ],
+        "reasoningEffort": {
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
       },
       "pricing": {
         "currency": "CNY",
@@ -244,14 +266,14 @@
         ],
         "source": "deepseek-official",
         "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-        "retrievedAt": "2026-12-23",
+        "retrievedAt": "2026-12-25",
         "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b"
       },
       "identitySource": {
         "sourceId": "models.dev",
         "url": "https://models.dev/api.json?type=all",
-        "retrievedAt": "2026-12-23",
-        "sha256": "edebcb792ebf76434d2547efc2886fe6c4ed32040cb1faa29881584fa6ea00ca",
+        "retrievedAt": "2026-12-25",
+        "sha256": "0ae941b0908d9380809f8c0289f90dcc8866ca73af4171d4af3409aceb0fd91c",
         "bytes": 5727
       }
     }
@@ -261,7 +283,7 @@
       "id": "deepseek-pricing",
       "kind": "official-pricing",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
-      "retrievedAt": "2026-12-23",
+      "retrievedAt": "2026-12-25",
       "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
       "bytes": 29764,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply."
@@ -270,11 +292,11 @@
       "id": "models.dev",
       "kind": "identity-and-parameters",
       "url": "https://models.dev/api.json?type=all",
-      "retrievedAt": "2026-12-23",
-      "sha256": "edebcb792ebf76434d2547efc2886fe6c4ed32040cb1faa29881584fa6ea00ca",
+      "retrievedAt": "2026-12-25",
+      "sha256": "0ae941b0908d9380809f8c0289f90dcc8866ca73af4171d4af3409aceb0fd91c",
       "bytes": 5727,
-      "sourceSha256": "dc74fb3f23ad0eeb4181e63052aa46abe2763ae9bdd52f7e8a00080977502e37",
-      "sourceBytes": 7510743,
+      "sourceSha256": "d4fe4f4a663bacf8fd335e66b1565a19774d95cd9e6f377cc2916da972c30478",
+      "sourceBytes": 7526982,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
     }

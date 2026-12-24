@@ -152,10 +152,51 @@ export function ModelPage() {
               {caps.reasoning ? <span>{t("model.reasoning")}</span> : null}
               {caps.toolCall ? <span>{t("model.toolCall")}</span> : null}
               {caps.structuredOutput ? <span>{t("model.structuredOutput")}</span> : null}
+              {caps.webSearch ? <span>{t("model.webSearch")}</span> : null}
+              {caps.systemMessages ? <span>{t("model.systemMessages")}</span> : null}
+              {caps.midConversationSystemMessages ? <span>{t("model.midConversationSystemMessages")}</span> : null}
               {caps.attachment ? <span>{t("model.attachment")}</span> : null}
               {caps.temperature ? <span>{t("model.temperature")}</span> : null}
               {caps.openWeights ? <span>{t("model.openWeights")}</span> : null}
             </div>
+            {caps.reasoning && (caps.reasoningModes?.length || caps.reasoningEffort || caps.reasoningBudget) ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {caps.reasoningModes?.length ? (
+                  <Fact
+                    label={t("model.reasoningModes")}
+                    value={caps.reasoningModes.map((mode) => mode === "toggle" ? t("model.reasoningMode.toggle") : mode === "effort" ? t("model.reasoningMode.effort") : mode === "budget_tokens" ? t("model.reasoningMode.budget_tokens") : mode).join(", ")}
+                  />
+                ) : null}
+                {caps.reasoningEffort?.values?.length ? (
+                  <Fact
+                    label={t("model.reasoningEffort")}
+                    value={
+                      caps.reasoningEffort.default
+                        ? t("model.reasoningEffortSummary", {
+                            levels: caps.reasoningEffort.values.join(", "),
+                            default: caps.reasoningEffort.default,
+                          })
+                        : t("model.reasoningEffortValues", { levels: caps.reasoningEffort.values.join(", ") })
+                    }
+                  />
+                ) : null}
+                {caps.reasoningBudget ? (
+                  <Fact
+                    label={t("model.reasoningBudget")}
+                    value={
+                      caps.reasoningBudget.min !== undefined && caps.reasoningBudget.max !== undefined
+                        ? t("model.reasoningBudgetSummary", {
+                            min: String(caps.reasoningBudget.min),
+                            max: String(caps.reasoningBudget.max),
+                          })
+                        : caps.reasoningBudget.max !== undefined
+                          ? t("model.reasoningBudgetMin", { max: String(caps.reasoningBudget.max) })
+                          : t("model.reasoningBudgetMax", { min: String(caps.reasoningBudget.min) })
+                    }
+                  />
+                ) : null}
+              </div>
+            ) : null}
             {model.subcategories?.length ? (
               <p className="text-xs text-muted-foreground">
                 {t("model.subcategories")}: {model.subcategories.join(", ")}

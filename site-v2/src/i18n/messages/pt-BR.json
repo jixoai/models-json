@@ -449,5 +449,19 @@
   "docs.metaTitle": "Documentação — JixoAI Models",
   "docs.metaDescription": "Artefatos do catálogo, cálculo de preços, fontes de dados, serviço de ícones e acesso de agentes.",
   "browse.showMore": "Mostrar mais",
-  "browse.showLess": "Mostrar menos"
+  "browse.showLess": "Mostrar menos",
+  "model.webSearch": "Pesquisa na web",
+  "model.systemMessages": "Mensagens de sistema",
+  "model.midConversationSystemMessages": "Mensagens de sistema no meio da conversa",
+  "model.reasoningEffort": "Esforço de raciocínio",
+  "model.reasoningModes": "Controles de raciocínio",
+  "model.reasoningBudget": "Orçamento de raciocínio",
+  "model.reasoningMode.toggle": "Alternar",
+  "model.reasoningMode.effort": "Níveis de esforço",
+  "model.reasoningMode.budget_tokens": "Orçamento de tokens",
+  "model.reasoningEffortSummary": "{levels} (padrão: {default})",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} tokens",
+  "model.reasoningBudgetMin": "Até {max} tokens",
+  "model.reasoningBudgetMax": "Pelo menos {min} tokens"
 }

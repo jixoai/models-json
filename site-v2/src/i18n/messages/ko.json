@@ -445,5 +445,19 @@
   "docs.metaTitle": "문서 — JixoAI Models",
   "docs.metaDescription": "카탈로그 산출물, 가격 계산, 데이터 소스, 아이콘 서비스, 에이전트 연동.",
   "browse.showMore": "더 보기",
-  "browse.showLess": "접기"
+  "browse.showLess": "접기",
+  "model.webSearch": "웹 검색",
+  "model.systemMessages": "시스템 메시지",
+  "model.midConversationSystemMessages": "대화 중 시스템 메시지",
+  "model.reasoningEffort": "추론 노력",
+  "model.reasoningModes": "추론 제어",
+  "model.reasoningBudget": "추론 예산",
+  "model.reasoningMode.toggle": "토글",
+  "model.reasoningMode.effort": "추론 수준",
+  "model.reasoningMode.budget_tokens": "토큰 예산",
+  "model.reasoningEffortSummary": "{levels} (기본: {default})",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} 토큰",
+  "model.reasoningBudgetMin": "최대 {max} 토큰",
+  "model.reasoningBudgetMax": "최소 {min} 토큰"
 }

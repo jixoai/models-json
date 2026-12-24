@@ -451,5 +451,19 @@
   "docs.metaTitle": "Документация — JixoAI Models",
   "docs.metaDescription": "Артефакты каталога, расчёт цен, источники данных, сервис иконок и доступ агентов.",
   "browse.showMore": "Показать больше",
-  "browse.showLess": "Показать меньше"
+  "browse.showLess": "Показать меньше",
+  "model.webSearch": "Веб-поиск",
+  "model.systemMessages": "Системные сообщения",
+  "model.midConversationSystemMessages": "Системные сообщения в середине диалога",
+  "model.reasoningEffort": "Усилие рассуждения",
+  "model.reasoningModes": "Управление рассуждениями",
+  "model.reasoningBudget": "Бюджет рассуждений",
+  "model.reasoningMode.toggle": "Переключатель",
+  "model.reasoningMode.effort": "Уровни усилия",
+  "model.reasoningMode.budget_tokens": "Бюджет токенов",
+  "model.reasoningEffortSummary": "{levels} (по умолчанию: {default})",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} токенов",
+  "model.reasoningBudgetMin": "До {max} токенов",
+  "model.reasoningBudgetMax": "Не менее {min} токенов"
 }

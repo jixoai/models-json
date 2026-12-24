@@ -9,8 +9,12 @@ import { modelPath } from "@/lib/routes";
 
 const CAPABILITY_KEYS: Record<string, string> = {
   reasoning: "model.reasoning",
+  reasoningEffort: "model.reasoningEffort",
   toolCall: "model.toolCall",
   structuredOutput: "model.structuredOutput",
+  webSearch: "model.webSearch",
+  systemMessages: "model.systemMessages",
+  midConversationSystemMessages: "model.midConversationSystemMessages",
   attachment: "model.attachment",
   openWeights: "model.openWeights",
   temperature: "model.temperature",
@@ -84,7 +88,7 @@ export function ModelCard({
 
   const capabilities = model.capabilities?.length ? (
     <p className="text-[0.65rem] text-muted-foreground">
-      {model.capabilities.slice(0, 6).map((capability) => t(CAPABILITY_KEYS[capability] || "model.temperature")).join(", ")}
+      {model.capabilities.slice(0, 9).map((capability) => t(CAPABILITY_KEYS[capability] || "model.temperature")).join(", ")}
     </p>
   ) : null;
 

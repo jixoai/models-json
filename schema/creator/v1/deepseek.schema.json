@@ -213,6 +213,38 @@
         "reasoning": { "const": true },
         "toolCall": { "const": true },
         "structuredOutput": { "const": true },
+        "webSearch": { "type": "boolean" },
+        "systemMessages": { "type": "boolean" },
+        "midConversationSystemMessages": { "type": "boolean" },
+        "reasoningModes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["toggle", "effort", "budget_tokens"] }
+        },
+        "reasoningEffort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["values"],
+          "properties": {
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max"] }
+            },
+            "default": { "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max"] },
+            "mandatory": { "type": "boolean" }
+          }
+        },
+        "reasoningBudget": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "min": { "type": "integer", "minimum": 0 },
+            "max": { "type": "integer", "minimum": 0 }
+          }
+        },
         "attachment": { "type": "boolean" },
         "temperature": { "const": true },
         "openWeights": { "const": true },
