@@ -110,6 +110,16 @@ export function buildLlmsFullText(creatorCatalog, options = {}) {
       const baseline = pricing.baseline;
       const parts = [model.kind];
       if (model.capabilities?.releaseDate) parts.push(model.capabilities.releaseDate);
+      if (model.capabilities?.reasoning) {
+        const effort = model.capabilities.reasoningEffort?.values?.length
+          ? "effort " + model.capabilities.reasoningEffort.values.join("/")
+          : null;
+        parts.push(["reasoning", effort].filter(Boolean).join(" "));
+      }
+      if (model.capabilities?.webSearch === true) parts.push("web-search");
+      if (model.capabilities?.systemMessages === true) parts.push("system-messages");
+      if (model.capabilities?.midConversationSystemMessages === true) parts.push("mid-conversation-system");
+      if (model.capabilities?.structuredOutput === true) parts.push("structured-output");
       if (baseline) {
         const currency = pricing.currency || "USD";
         const fields = [];

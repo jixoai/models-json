@@ -320,11 +320,48 @@ function capabilitiesFromModelsDev(model, modalities) {
   for (const [sourceKey, targetKey] of booleanFields) {
     if (typeof model[sourceKey] === 'boolean') capabilities[targetKey] = model[sourceKey];
   }
+  const reasoning = reasoningControlsFromOptions(model.reasoning_options);
+  if (reasoning.reasoningModes.length > 0) capabilities.reasoningModes = reasoning.reasoningModes;
+  if (reasoning.reasoningEffortLevels.length > 0) capabilities.reasoningEffort = { values: reasoning.reasoningEffortLevels };
+  if (reasoning.reasoningBudget) capabilities.reasoningBudget = reasoning.reasoningBudget;
   capabilities.knowledgeCutoff = nullableString(model.knowledge);
   capabilities.releaseDate = nullableString(model.release_date);
   capabilities.lastUpdated = nullableString(model.last_updated);
   capabilities.status = nullableString(model.status);
   return capabilities;
+}
+
+const REASONING_EFFORT_ORDER = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+
+function reasoningControlsFromOptions(options) {
+  const modes = new Set();
+  let levels = [];
+  let budget = null;
+  for (const option of Array.isArray(options) ? options : []) {
+    if (!option || typeof option !== 'object') continue;
+    if (option.type === 'toggle') modes.add('toggle');
+    if (option.type === 'effort') {
+      const values = new Set(
+        (Array.isArray(option.values) ? option.values : [])
+          .filter((value) => typeof value === 'string')
+          .map((value) => value.toLowerCase()),
+      );
+      levels = REASONING_EFFORT_ORDER.filter((value) => values.has(value));
+      if (levels.length > 0) modes.add('effort');
+    }
+    if (option.type === 'budget_tokens') {
+      modes.add('budget_tokens');
+      budget = { ...(budget || {}) };
+      if (Number.isInteger(option.min) && option.min >= 0) budget.min = option.min;
+      if (Number.isInteger(option.max) && option.max >= 0) budget.max = option.max;
+      if (Object.keys(budget).length === 0) budget = null;
+    }
+  }
+  return {
+    reasoningModes: ['toggle', 'effort', 'budget_tokens'].filter((mode) => modes.has(mode)),
+    reasoningEffortLevels: levels,
+    reasoningBudget: budget,
+  };
 }
 
 function capabilitiesFromOpenRouter(record, modalities) {
@@ -355,6 +392,31 @@ function capabilitiesFromOpenRouter(record, modalities) {
   capabilities.releaseDate = unixSecondsToDate(record.created);
   capabilities.lastUpdated = null;
   capabilities.status = null;
+  const reasoningObject = record.reasoning && typeof record.reasoning === 'object' && !Array.isArray(record.reasoning)
+    ? record.reasoning
+    : null;
+  const effortValues = new Set(
+    Array.isArray(reasoningObject?.supported_efforts)
+      ? reasoningObject.supported_efforts.filter((value) => typeof value === 'string').map((value) => value.toLowerCase())
+      : [],
+  );
+  const effortLevels = REASONING_EFFORT_ORDER.filter((value) => effortValues.has(value));
+  if (effortLevels.length > 0) {
+    capabilities.reasoningModes = ['effort'];
+    capabilities.reasoningEffort = {
+      values: effortLevels,
+      ...(typeof reasoningObject.default_effort === 'string' && effortValues.has(reasoningObject.default_effort.toLowerCase())
+        ? { default: reasoningObject.default_effort.toLowerCase() }
+        : {}),
+    };
+  } else if (supportedSet.has('reasoning_effort')) {
+    capabilities.reasoningModes = ['effort'];
+  }
+  if (record.webSearch === true || (record.pricing && record.pricing.web_search !== undefined) || supportedSet.has('web_search_options')) {
+    capabilities.webSearch = true;
+  }
+  if (record.systemMessages === true) capabilities.systemMessages = true;
+  if (record.midConversationSystemMessages === true) capabilities.midConversationSystemMessages = true;
   if (supported.length > 0) {
     capabilities.supportedParameters = supported.slice().sort(compareStrings);
   }

@@ -176,6 +176,15 @@ describe("site routes", () => {
 
     await user.click(screen.getByRole("button", { name: "Clear" }));
     await screen.findByText("Showing 1–34 of 34 models");
+    await user.click(screen.getByLabelText("Capability"));
+    expect(await screen.findByRole("option", { name: "Web search" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "System messages" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Mid-conversation system messages" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Reasoning effort" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await screen.findByText("Showing 1–34 of 34 models");
     await user.click(screen.getByLabelText("Group by"));
     await user.click(await screen.findByRole("option", { name: "Output modality" }));
     await waitFor(() => expect(router.state.location.search).toContain("group=modality"));
@@ -446,6 +455,10 @@ describe("site routes", () => {
     expect(within(mainCard).getByText("Capabilities")).toBeInTheDocument();
     expect(within(mainCard).getByText("Input modalities")).toBeInTheDocument();
     expect(within(mainCard).getByText("Reasoning")).toBeInTheDocument();
+    expect(within(mainCard).getByText("Reasoning effort")).toBeInTheDocument();
+    expect(within(mainCard).getByText(/low, high, max/)).toBeInTheDocument();
+    expect(within(mainCard).getByText("Web search")).toBeInTheDocument();
+    expect(within(mainCard).getByText("System messages")).toBeInTheDocument();
     expect(screen.getAllByText("Capabilities")).toHaveLength(1);
     const compare = within(mainCard).getByRole("link", { name: "Compare" });
     expect(compare.getAttribute("href")).toContain("/calculator/?model=deepseek%2Fdeepseek-flash");

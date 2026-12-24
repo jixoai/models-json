@@ -445,5 +445,19 @@
   "docs.metaTitle": "文档 — JixoAI Models",
   "docs.metaDescription": "目录产物、计价语义、数据来源、图标服务与智能体接入。",
   "browse.showMore": "显示更多",
-  "browse.showLess": "收起"
+  "browse.showLess": "收起",
+  "model.webSearch": "联网搜索",
+  "model.systemMessages": "系统消息",
+  "model.midConversationSystemMessages": "对话中系统消息",
+  "model.reasoningEffort": "思考等级",
+  "model.reasoningModes": "推理控制",
+  "model.reasoningBudget": "推理预算",
+  "model.reasoningMode.toggle": "开关",
+  "model.reasoningMode.effort": "思考等级",
+  "model.reasoningMode.budget_tokens": "Token 预算",
+  "model.reasoningEffortSummary": "{levels}（默认：{default}）",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} tokens",
+  "model.reasoningBudgetMin": "最高 {max} tokens",
+  "model.reasoningBudgetMax": "至少 {min} tokens"
 }

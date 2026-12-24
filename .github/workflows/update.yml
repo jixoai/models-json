@@ -168,7 +168,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -n "$(git status --porcelain -- dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json)" ]; then
+          if [ -n "$(git status --porcelain -- dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json config/provider-capabilities.json)" ]; then
             CHANGED=true
           else
             CHANGED=false
@@ -182,7 +182,7 @@ jobs:
           set -euo pipefail
           git config user.name "jixoai-models-bot"
           git config user.email "jixoai-models-bot@users.noreply.github.com"
-          git add dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json
+          git add dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json config/provider-capabilities.json
           git commit -m "chore(catalog): daily snapshot refresh (asOf ${{ steps.asof.outputs.value }}) 🤖jixoai/keel@quarry49⌨️"
           git push origin HEAD:main
       - name: Decide whether a release is needed

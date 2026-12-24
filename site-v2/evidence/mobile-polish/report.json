@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-23T09:32:33.569Z",
+  "generatedAt": "2026-12-24T18:00:16.368Z",
   "checks": [
     {
       "width": 320,
@@ -4064,7 +4064,7 @@
       ],
       "showMore": {
         "groupBefore": 12,
-        "groupAfter": 80,
+        "groupAfter": 81,
         "groupRestored": 12
       },
       "consoleErrors": [],
@@ -4880,7 +4880,7 @@
       ],
       "showMore": {
         "groupBefore": 12,
-        "groupAfter": 80,
+        "groupAfter": 81,
         "groupRestored": 12
       },
       "consoleErrors": [],

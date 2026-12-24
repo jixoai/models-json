@@ -598,6 +598,84 @@
         "sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        },
+        "webSearch": {
+          "type": "boolean",
+          "description": "Native or first-party web-search tool/grounding supported by the model."
+        },
+        "systemMessages": {
+          "type": "boolean",
+          "description": "Top-level system instructions supported (OpenAI system/developer, Anthropic system, Gemini systemInstruction)."
+        },
+        "midConversationSystemMessages": {
+          "type": "boolean",
+          "description": "System/developer messages accepted mid-conversation (Anthropic role=system, OpenAI developer messages, Gemini Interactions system_input)."
+        },
+        "reasoningModes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "toggle",
+              "effort",
+              "budget_tokens"
+            ]
+          },
+          "description": "Reasoning controls exposed by the model."
+        },
+        "reasoningEffort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "values"
+          ],
+          "properties": {
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "none",
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
+              }
+            },
+            "default": {
+              "enum": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            },
+            "mandatory": {
+              "type": "boolean"
+            }
+          }
+        },
+        "reasoningBudget": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
     },

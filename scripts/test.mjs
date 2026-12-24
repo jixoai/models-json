@@ -1944,8 +1944,8 @@ test('daily workflow refreshes upstream fixtures before rebuilding and committin
   const rebuildIndex = update.indexOf('node scripts/build-creators.mjs\n');
   assert.ok(refreshIndex > 0, 'update workflow must refresh upstream fixtures');
   assert.ok(rebuildIndex > refreshIndex, 'upstream refresh must run before the creator rebuild');
-  assert.ok(update.includes('git add dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json'));
-  assert.ok(update.includes('config/creators.json)'), 'changed detection includes config');
+  assert.ok(update.includes('git add dist/ fixtures/creators/ fixtures/agents/ site-v2/public/agents/logos/ config/creators.json config/provider-capabilities.json'));
+  assert.ok(update.includes('config/creators.json config/provider-capabilities.json)'), 'changed detection includes config');
 });
 
 test('update schedule runs three times daily and release assets include agent catalogs', async () => {
@@ -1974,7 +1974,14 @@ test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availabil
   assert.equal(flash.capabilities.toolCall, true);
   assert.equal(flash.capabilities.structuredOutput, true);
   assert.equal(flash.capabilities.temperature, false);
-  assert.equal(flash.capabilities.releaseDate, '2026-12-22');
+  assert.equal(flash.capabilities.releaseDate, '2026-12-24');
+  assert.equal(flash.capabilities.webSearch, true);
+  assert.deepEqual(flash.capabilities.reasoningModes, ['effort']);
+  assert.deepEqual(flash.capabilities.reasoningEffort, {
+    values: ['low', 'medium', 'high', 'xhigh', 'max'],
+    default: 'max',
+    mandatory: true,
+  });
   assert.equal(flash.pricing.source, 'moonshot-official');
   assert.equal(flash.pricing.currency, 'USD');
   assert.deepEqual(flash.pricing.baseline, {
@@ -1988,6 +1995,83 @@ test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availabil
   assert.ok(v1, 'schema-v1 projection includes Kimi K3.2 Flash');
   assert.equal(v1.pricing.source, 'moonshot-pricing');
   assert.equal(v1.capabilities.status, 'beta');
+});
+
+test('capabilities cover web search, system messages and reasoning effort standards from OpenAI/Anthropic/Google', async () => {
+  const { artifact, schema } = await buildCreatorCatalog();
+  assert.equal(validateCreatorCatalog(artifact, schema).length, 0);
+  const findModel = (provider, id) => {
+    for (const creator of artifact.creators) {
+      const model = creator.models.find((entry) => entry.provider === provider && entry.id === id);
+      if (model) return model;
+    }
+    return null;
+  };
+
+  const astra = findModel('openai', 'gpt-6.3-astra');
+  assert.ok(astra, 'OpenAI GPT-6.3 Astra must be present');
+  assert.equal(astra.capabilities.webSearch, true);
+  assert.equal(astra.capabilities.systemMessages, true);
+  assert.equal(astra.capabilities.midConversationSystemMessages, true);
+  assert.ok(astra.capabilities.reasoningModes?.includes('effort'));
+  assert.deepEqual(astra.capabilities.reasoningEffort, {
+    values: ['low', 'medium', 'high', 'xhigh', 'max'],
+    default: 'medium',
+    mandatory: true,
+  });
+
+  const opus = findModel('anthropic', 'claude-opus-5-6');
+  assert.ok(opus, 'Anthropic Claude Opus 5.6 must be present');
+  assert.equal(opus.capabilities.webSearch, true);
+  assert.equal(opus.capabilities.systemMessages, true);
+  assert.equal(opus.capabilities.midConversationSystemMessages, true);
+  assert.deepEqual(opus.capabilities.reasoningEffort?.values, ['low', 'medium', 'high', 'xhigh', 'max']);
+
+  const haiku = findModel('anthropic', 'claude-haiku-4-5');
+  assert.ok(haiku, 'Anthropic Claude Haiku 4.5 must be present');
+  assert.equal(haiku.capabilities.midConversationSystemMessages, undefined);
+  assert.deepEqual(haiku.capabilities.reasoningModes, ['toggle', 'budget_tokens']);
+  assert.deepEqual(haiku.capabilities.reasoningBudget, { min: 1024 });
+
+  const helium = findModel('google', 'gemini-helium');
+  assert.ok(helium, 'Google Gemini Helium must be present');
+  assert.equal(helium.capabilities.webSearch, true);
+  assert.equal(helium.capabilities.systemMessages, true);
+  assert.deepEqual(helium.capabilities.reasoningEffort?.values, ['minimal', 'low', 'medium', 'high', 'xhigh']);
+
+  const neon = findModel('google', 'gemini-4-neon');
+  assert.ok(neon, 'Google Gemini 4 Neon must be present');
+  assert.equal(neon.capabilities.midConversationSystemMessages, true);
+
+  const gemma = findModel('google', 'gemma-4-31b-it');
+  assert.ok(gemma, 'Google Gemma 4 31B must be present');
+  assert.equal(gemma.capabilities.webSearch, undefined, 'Gemma is not covered by Google Search grounding rules');
+  assert.equal(gemma.capabilities.systemMessages, true);
+
+  // The schema-v1 projection carries the same facts.
+  const projected = FULL.models.find((entry) => entry.provider === 'openai' && entry.id === 'gpt-6.3-astra');
+  assert.ok(projected, 'projected OpenAI model must be present');
+  assert.equal(projected.capabilities.webSearch, true);
+  assert.equal(projected.capabilities.midConversationSystemMessages, true);
+  assert.deepEqual(projected.capabilities.reasoningEffort?.values, ['low', 'medium', 'high', 'xhigh', 'max']);
+
+  const capsConfig = JSON.parse(await readFile(path.join(ROOT, 'config', 'provider-capabilities.json'), 'utf8'));
+  for (const provider of ['openai', 'anthropic', 'google']) {
+    assert.ok(capsConfig.sources[provider]?.webSearch?.startsWith('https://'), provider + ' has a web search source');
+    assert.ok(capsConfig.providers[provider], provider + ' has capability rules');
+  }
+
+  const csvHeader = (await readFile(path.join(ROOT, 'dist', 'models.csv'), 'utf8')).split('\r\n')[0].split(',');
+  for (const column of [
+    'capabilities.webSearch',
+    'capabilities.systemMessages',
+    'capabilities.midConversationSystemMessages',
+    'capabilities.reasoningModes',
+    'capabilities.reasoningEffort',
+    'capabilities.reasoningBudget',
+  ]) {
+    assert.ok(csvHeader.includes(column), 'CSV has column ' + column);
+  }
 });
 
 test('agent catalog follows OpenSpec tools and reports logo coverage', async () => {

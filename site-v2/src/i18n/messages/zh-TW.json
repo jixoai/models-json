@@ -445,5 +445,19 @@
   "docs.metaTitle": "文件 — JixoAI Models",
   "docs.metaDescription": "目錄產物、計價語意、資料來源、圖示服務與智慧體接入。",
   "browse.showMore": "顯示更多",
-  "browse.showLess": "收起"
+  "browse.showLess": "收起",
+  "model.webSearch": "聯網搜尋",
+  "model.systemMessages": "系統訊息",
+  "model.midConversationSystemMessages": "對話中系統訊息",
+  "model.reasoningEffort": "思考等級",
+  "model.reasoningModes": "推理控制",
+  "model.reasoningBudget": "推理預算",
+  "model.reasoningMode.toggle": "開關",
+  "model.reasoningMode.effort": "思考等級",
+  "model.reasoningMode.budget_tokens": "Token 預算",
+  "model.reasoningEffortSummary": "{levels}（預設：{default}）",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} tokens",
+  "model.reasoningBudgetMin": "最高 {max} tokens",
+  "model.reasoningBudgetMax": "至少 {min} tokens"
 }

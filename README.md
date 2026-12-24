@@ -1,6 +1,6 @@
 # models-json
 
-A public, daily-built snapshot of AI models from their creators: capabilities, context window, max output, normalized token prices with context tiers and time-of-day tiers, plus a static explorer, price comparator and brand icon service.
+A public, daily-built snapshot of AI models from their creators: capabilities (web search, system messages, structured output, reasoning effort levels), context window, max output, normalized token prices with context tiers and time-of-day tiers, plus a static explorer, price comparator and brand icon service.
 
 - **Site:** https://models.jixoai.com/ — models, comparator, icons and localized docs at `/docs/`.
 - **Machine-readable:** https://models.jixoai.com/llms.txt · `/llms-full.txt`
@@ -37,6 +37,8 @@ Nothing is installed for the catalog pipeline; it uses only Node built-ins and g
 | `dist/agents.json` | Agent catalog aligned to OpenSpec supported tools, with logo availability and FrontierHarness metadata. |
 | `dist/agents.lite.json` | Curated 10–20 frontier agents from the agent catalog. |
 | GitHub Release | All data files, schemas and `SHA256SUMS.txt`; release notes include agent logo coverage. |
+
+Capabilities carry `webSearch`, `systemMessages`, `midConversationSystemMessages`, `reasoningModes` (`toggle` / `effort` / `budget_tokens`), `reasoningEffort` (`values` plus optional `default` / `mandatory`) and `reasoningBudget` alongside the existing flags. Upstream values come from models.dev `reasoning_options` and OpenRouter reasoning/web-search metadata; `config/provider-capabilities.json` records the documented OpenAI, Anthropic and Gemini standards (with source URLs) for gaps upstream leaves unset, and only LLM rows receive those rules.
 
 Each LLM row with a published cache-read price can carry `avgCacheHitRatePct` (optional): a curated session-level comparison estimate (OpenAI 96%, DeepSeek 99%, Anthropic 98%, MiniMax 80%, etc.), editable per model in the UI. It is not a provider SLA.
 

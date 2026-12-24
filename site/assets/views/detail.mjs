@@ -27,6 +27,22 @@ function boolLabel(value) {
   return '<span class="muted">—</span>';
 }
 
+function reasoningSummary(capabilities) {
+  const parts = [];
+  if (Array.isArray(capabilities.reasoningModes) && capabilities.reasoningModes.length) {
+    parts.push(capabilities.reasoningModes.join(', '));
+  }
+  const effort = capabilities.reasoningEffort;
+  if (effort && Array.isArray(effort.values) && effort.values.length) {
+    parts.push(effort.values.join(', ') + (effort.default ? ' (default: ' + effort.default + ')' : ''));
+  }
+  const budget = capabilities.reasoningBudget;
+  if (budget && (budget.min !== undefined || budget.max !== undefined)) {
+    parts.push('budget ' + (budget.min !== undefined ? budget.min : '0') + '–' + (budget.max !== undefined ? budget.max : '∞'));
+  }
+  return parts.length ? parts.join('; ') : '—';
+}
+
 function pricingTable(baseline, currency) {
   return `<div class="table-wrap"><table class="price-table">
     <thead><tr><th>Price facet</th><th>${escapeHtml(currency)} per 1M tokens</th></tr></thead>
@@ -159,6 +175,10 @@ export async function renderDetail({ root, route, meta, navigate, isCurrent }) {
               <div><dt>Reasoning</dt><dd>${boolLabel(capabilities.reasoning)}</dd></div>
               <div><dt>Tool calling</dt><dd>${boolLabel(capabilities.toolCall)}</dd></div>
               <div><dt>Structured output</dt><dd>${boolLabel(capabilities.structuredOutput)}</dd></div>
+              <div><dt>Web search</dt><dd>${boolLabel(capabilities.webSearch)}</dd></div>
+              <div><dt>System messages</dt><dd>${boolLabel(capabilities.systemMessages)}</dd></div>
+              <div><dt>Mid-conversation system messages</dt><dd>${boolLabel(capabilities.midConversationSystemMessages)}</dd></div>
+              <div><dt>Reasoning effort</dt><dd>${escapeHtml(reasoningSummary(capabilities))}</dd></div>
               <div><dt>Attachments</dt><dd>${boolLabel(capabilities.attachment)}</dd></div>
               <div><dt>Temperature</dt><dd>${boolLabel(capabilities.temperature)}</dd></div>
               <div><dt>Open weights</dt><dd>${boolLabel(capabilities.openWeights)}</dd></div>

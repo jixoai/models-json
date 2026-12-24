@@ -447,5 +447,19 @@
   "docs.metaTitle": "Docs — JixoAI Models",
   "docs.metaDescription": "Catalog artifacts, pricing semantics, data sources, icon service and agent integration.",
   "browse.showMore": "Show more",
-  "browse.showLess": "Show less"
+  "browse.showLess": "Show less",
+  "model.webSearch": "Web search",
+  "model.systemMessages": "System messages",
+  "model.midConversationSystemMessages": "Mid-conversation system messages",
+  "model.reasoningEffort": "Reasoning effort",
+  "model.reasoningModes": "Reasoning controls",
+  "model.reasoningBudget": "Reasoning budget",
+  "model.reasoningMode.toggle": "Toggle",
+  "model.reasoningMode.effort": "Effort levels",
+  "model.reasoningMode.budget_tokens": "Token budget",
+  "model.reasoningEffortSummary": "{levels} (default: {default})",
+  "model.reasoningEffortValues": "{levels}",
+  "model.reasoningBudgetSummary": "{min}–{max} tokens",
+  "model.reasoningBudgetMin": "Up to {max} tokens",
+  "model.reasoningBudgetMax": "At least {min} tokens"
 }

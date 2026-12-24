@@ -44,6 +44,10 @@ type CapabilityFilter =
   | "tools"
   | "vision"
   | "structured"
+  | "web"
+  | "system"
+  | "midSystem"
+  | "effort"
   | "open"
   | "tiers"
   | "time";
@@ -131,6 +135,10 @@ function hasCapability(row: SearchIndexRow, capability: CapabilityFilter): boole
   if (capability === "reasoning") return flags.has("reasoning");
   if (capability === "tools") return flags.has("toolCall");
   if (capability === "structured") return flags.has("structuredOutput");
+  if (capability === "web") return flags.has("webSearch");
+  if (capability === "system") return flags.has("systemMessages");
+  if (capability === "midSystem") return flags.has("midConversationSystemMessages");
+  if (capability === "effort") return flags.has("reasoningEffort");
   if (capability === "open") return flags.has("openWeights");
   return false;
 }
@@ -359,9 +367,13 @@ export function BrowsePage() {
     () => [
       { value: ALL, label: t("browse.allCapabilities") },
       { value: "reasoning", label: t("model.reasoning") },
+      { value: "effort", label: t("model.reasoningEffort") },
       { value: "tools", label: t("model.toolCall") },
       { value: "vision", label: t("browse.capVision") },
       { value: "structured", label: t("model.structuredOutput") },
+      { value: "web", label: t("model.webSearch") },
+      { value: "system", label: t("model.systemMessages") },
+      { value: "midSystem", label: t("model.midConversationSystemMessages") },
       { value: "open", label: t("model.openWeights") },
       { value: "tiers", label: t("browse.capTiered") },
       { value: "time", label: t("calc.timeOfDay") },

@@ -125,6 +125,9 @@ const SEARCH_CAPABILITY_KEYS = [
   'reasoning',
   'toolCall',
   'structuredOutput',
+  'webSearch',
+  'systemMessages',
+  'midConversationSystemMessages',
   'attachment',
   'temperature',
   'openWeights',
@@ -139,7 +142,11 @@ function searchModalities(model) {
 }
 
 function searchCapabilities(model) {
-  return SEARCH_CAPABILITY_KEYS.filter((key) => model.capabilities?.[key] === true);
+  const flags = SEARCH_CAPABILITY_KEYS.filter((key) => model.capabilities?.[key] === true);
+  if (Array.isArray(model.capabilities?.reasoningEffort?.values) && model.capabilities.reasoningEffort.values.length > 0) {
+    flags.push('reasoningEffort');
+  }
+  return flags;
 }
 
 export function buildSearchIndex(catalog, source = 'dist/models.json') {

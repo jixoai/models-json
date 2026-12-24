@@ -11,7 +11,7 @@
 // touched.
 
 import { createHash } from 'node:crypto';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -303,6 +303,24 @@ function applyOfficialModelsFacts(pricing, capabilities, model, facts) {
   capabilities.reasoning = official.capabilities.reasoning === true;
   capabilities.toolCall = official.capabilities.toolCall === true;
   capabilities.structuredOutput = official.capabilities.structuredOutput === true;
+  if (typeof official.capabilities.webSearch === 'boolean') capabilities.webSearch = official.capabilities.webSearch;
+  if (Array.isArray(official.capabilities.reasoningModes)) {
+    capabilities.reasoningModes = official.capabilities.reasoningModes.filter((mode) => REASONING_MODE_VALUES.includes(mode));
+    if (capabilities.reasoningModes.length === 0) delete capabilities.reasoningModes;
+  }
+  if (official.capabilities.reasoningEffort) {
+    const effort = official.capabilities.reasoningEffort;
+    const values = normalizeReasoningEffortValues(effort.values);
+    if (values.length > 0) {
+      capabilities.reasoningEffort = {
+        values,
+        ...(typeof effort.default === 'string' && values.includes(effort.default.toLowerCase())
+          ? { default: effort.default.toLowerCase() }
+          : {}),
+        ...(typeof effort.mandatory === 'boolean' ? { mandatory: effort.mandatory } : {}),
+      };
+    }
+  }
   capabilities.attachment = official.capabilities.attachment === true;
   capabilities.temperature = official.capabilities.temperature === true;
   capabilities.openWeights = official.capabilities.openWeights === true;
@@ -330,6 +348,7 @@ function buildOfficialModelsEntry({ creator, provider, facts, official }) {
     reasoning: official.capabilities.reasoning === true,
     toolCall: official.capabilities.toolCall === true,
     structuredOutput: official.capabilities.structuredOutput === true,
+    ...(typeof official.capabilities.webSearch === 'boolean' ? { webSearch: official.capabilities.webSearch } : {}),
     attachment: official.capabilities.attachment === true,
     temperature: official.capabilities.temperature === true,
     openWeights: official.capabilities.openWeights === true,
@@ -342,6 +361,23 @@ function buildOfficialModelsEntry({ creator, provider, facts, official }) {
     retrievedAt: facts.retrievedAt,
     sha256: facts.guideSha256,
   };
+  const officialModes = Array.isArray(official.capabilities.reasoningModes)
+    ? official.capabilities.reasoningModes.filter((mode) => REASONING_MODE_VALUES.includes(mode))
+    : [];
+  if (officialModes.length > 0) capabilities.reasoningModes = officialModes;
+  if (official.capabilities.reasoningEffort) {
+    const effort = official.capabilities.reasoningEffort;
+    const values = normalizeReasoningEffortValues(effort.values);
+    if (values.length > 0) {
+      capabilities.reasoningEffort = {
+        values,
+        ...(typeof effort.default === 'string' && values.includes(effort.default.toLowerCase())
+          ? { default: effort.default.toLowerCase() }
+          : {}),
+        ...(typeof effort.mandatory === 'boolean' ? { mandatory: effort.mandatory } : {}),
+      };
+    }
+  }
   const pricing = {
     currency: facts.currency,
     unit: 'per_1m_tokens',
@@ -446,6 +482,7 @@ function buildModel(canonicalId, rows, officialModel, provenance, avgCacheHitRat
     retrievedAt: provenance.official.retrievedAt,
     sha256: provenance.official.sha256,
   };
+  applyReasoningControls(capabilities, reasoningControlsFromModelsDev(active));
 
   const pricing = {
     currency: provenance.currency,
@@ -500,6 +537,7 @@ export function buildDeepSeekArtifact({
   modelsDevBytes,
   catalogScan,
   cacheHitDefaults = {},
+  root = ROOT,
 }) {
   const facts = validateOfficialFacts(officialFacts);
   const groups = groupModelsDevModels(modelsDev);
@@ -548,6 +586,10 @@ export function buildDeepSeekArtifact({
   }
   models.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   assertEqual(models.length, 2, 'creator model count');
+  const capabilityConfig = loadProviderCapabilityConfig(root);
+  for (const model of models) {
+    applyProviderCapabilityRules(model.capabilities, 'deepseek', model.id, capabilityConfig, 'llm');
+  }
 
   const catalogScanData = catalogScan;
   if (!catalogScanData || catalogScanData.catalogCommit === undefined) {
@@ -1007,7 +1049,162 @@ function deepSeekOfficialPricing(officialModel, facts) {
   };
 }
 
-function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) {
+const PROVIDER_CAPABILITIES_PATH = path.join(ROOT, 'config', 'provider-capabilities.json');
+const REASONING_EFFORT_VALUES = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+const REASONING_MODE_VALUES = ['toggle', 'effort', 'budget_tokens'];
+
+function normalizeCapabilityModelId(value) {
+  return String(value || '').toLowerCase().replace(/[._]+/g, '-');
+}
+
+function normalizeReasoningEffortValues(values) {
+  if (!Array.isArray(values)) return [];
+  const present = new Set(values.filter((value) => typeof value === 'string').map((value) => value.toLowerCase()));
+  return REASONING_EFFORT_VALUES.filter((value) => present.has(value));
+}
+
+function reasoningBudgetFromOption(option) {
+  if (!option || option.type !== 'budget_tokens') return null;
+  const out = {};
+  if (Number.isInteger(option.min) && option.min >= 0) out.min = option.min;
+  if (Number.isInteger(option.max) && option.max >= 0) out.max = option.max;
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+/** Extract reasoning controls from a models.dev model or reasoning_options list. */
+export function reasoningControlsFromModelsDev(model) {
+  const options = Array.isArray(model?.reasoning_options) ? model.reasoning_options : [];
+  const modes = new Set();
+  let values = [];
+  let budget = null;
+  for (const option of options) {
+    if (!option || typeof option !== 'object') continue;
+    if (option.type === 'toggle') modes.add('toggle');
+    if (option.type === 'effort') {
+      values = normalizeReasoningEffortValues(option.values);
+      if (values.length > 0) modes.add('effort');
+    }
+    if (option.type === 'budget_tokens') {
+      const candidate = reasoningBudgetFromOption(option);
+      if (candidate) {
+        modes.add('budget_tokens');
+        budget = { ...(budget || {}), ...candidate };
+      }
+    }
+  }
+  return {
+    reasoningModes: REASONING_MODE_VALUES.filter((mode) => modes.has(mode)),
+    reasoningEffortValues: values,
+    reasoningBudget: budget,
+  };
+}
+
+/** Extract reasoning controls from a normalized OpenRouter fixture record. */
+export function reasoningControlsFromOpenRouter(record) {
+  const source = record?.reasoningOptions && typeof record.reasoningOptions === 'object'
+    ? record.reasoningOptions
+    : {};
+  const modes = new Set();
+  const values = normalizeReasoningEffortValues(source.supportedEfforts);
+  if (values.length > 0) modes.add('effort');
+  if (source.supportsMaxTokens === true) modes.add('budget_tokens');
+  if (modes.size === 0 && record?.reasoning === true) modes.add('toggle');
+  const defaultEffort =
+    typeof source.defaultEffort === 'string' && values.includes(source.defaultEffort.toLowerCase())
+      ? source.defaultEffort.toLowerCase()
+      : null;
+  const mandatory = typeof source.mandatory === 'boolean' ? source.mandatory : null;
+  return {
+    reasoningModes: REASONING_MODE_VALUES.filter((mode) => modes.has(mode)),
+    reasoningEffortValues: values,
+    reasoningEffortDefault: defaultEffort,
+    reasoningEffortMandatory: mandatory,
+    reasoningBudget: null,
+  };
+}
+
+function applyReasoningControls(capabilities, controls, fallbackControls = null) {
+  const modes = [...new Set([
+    ...(controls.reasoningModes || []),
+    ...((fallbackControls && fallbackControls.reasoningModes) || []),
+  ])]
+    .filter((mode) => REASONING_MODE_VALUES.includes(mode))
+    .sort((a, b) => REASONING_MODE_VALUES.indexOf(a) - REASONING_MODE_VALUES.indexOf(b));
+  if (modes.length > 0) capabilities.reasoningModes = modes;
+  let values = controls.reasoningEffortValues || [];
+  if (values.length === 0 && fallbackControls) values = fallbackControls.reasoningEffortValues || [];
+  if (values.length > 0) {
+    const effort = { values: values.slice() };
+    const defaultEffort =
+      (controls.reasoningEffortDefault && values.includes(controls.reasoningEffortDefault) && controls.reasoningEffortDefault) ||
+      (fallbackControls?.reasoningEffortDefault && values.includes(fallbackControls.reasoningEffortDefault) && fallbackControls.reasoningEffortDefault);
+    if (defaultEffort) effort.default = defaultEffort;
+    const mandatory =
+      typeof controls.reasoningEffortMandatory === 'boolean'
+        ? controls.reasoningEffortMandatory
+        : typeof fallbackControls?.reasoningEffortMandatory === 'boolean'
+          ? fallbackControls.reasoningEffortMandatory
+          : null;
+    if (typeof mandatory === 'boolean') effort.mandatory = mandatory;
+    capabilities.reasoningEffort = effort;
+  }
+  const budget = controls.reasoningBudget || fallbackControls?.reasoningBudget;
+  if (budget && Object.keys(budget).length > 0) capabilities.reasoningBudget = { ...budget };
+  return capabilities;
+}
+
+export function loadProviderCapabilityConfig(root = ROOT) {
+  let raw;
+  try {
+    raw = readFileSync(path.join(root, path.relative(ROOT, PROVIDER_CAPABILITIES_PATH)), 'utf8');
+  } catch {
+    throw new Error('provider capability config is missing: ' + path.relative(ROOT, PROVIDER_CAPABILITIES_PATH));
+  }
+  const parsed = JSON.parse(raw);
+  if (!parsed || typeof parsed !== 'object' || !parsed.providers) {
+    throw new Error('provider capability config must include providers');
+  }
+  return parsed;
+}
+
+function regexList(value, label) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) {
+    throw new Error(label + ' must be an array of regex strings');
+  }
+  return value.map((entry) => {
+    try {
+      return new RegExp(entry);
+    } catch (error) {
+      throw new Error(label + ' has invalid regex ' + JSON.stringify(entry) + ': ' + error.message);
+    }
+  });
+}
+
+/** Apply documented provider standards when upstream metadata is silent. */
+export function applyProviderCapabilityRules(capabilities, provider, modelId, config, kind = 'llm') {
+  if (!config || !config.providers) return capabilities;
+  if (kind !== 'llm') return capabilities;
+  const providerRules = config.providers[provider];
+  if (!providerRules) return capabilities;
+  const normalized = normalizeCapabilityModelId(modelId);
+  for (const [field, rule] of Object.entries(providerRules)) {
+    if (!rule || typeof rule !== 'object') continue;
+    if (!['systemMessages', 'midConversationSystemMessages', 'webSearch'].includes(field)) continue;
+    if (capabilities[field] !== undefined) continue;
+    const include = regexList(rule.match, 'provider-capabilities ' + provider + '.' + field + '.match');
+    const exclude = regexList(rule.exclude, 'provider-capabilities ' + provider + '.' + field + '.exclude');
+    if (!include.some((regex) => regex.test(normalized))) continue;
+    if (exclude.some((regex) => regex.test(normalized))) continue;
+    if (typeof rule.value !== 'boolean') {
+      throw new Error('provider-capabilities ' + provider + '.' + field + '.value must be boolean');
+    }
+    capabilities[field] = rule.value;
+  }
+  return capabilities;
+}
+
+function buildCreatorModel({ creator, group, chosen, factsBundle, provenance, openRouterRecord = null, capabilityConfig = null }) {
   const model = chosen.model;
   const label = 'models.dev ' + chosen.provider + '/' + model.id;
   const modalities = modalitiesFromRecord(model.modalities, label + '.modalities');
@@ -1032,6 +1229,11 @@ function buildCreatorModel({ creator, group, chosen, factsBundle, provenance }) 
     retrievedAt: provenance.retrievedAt,
     sha256: provenance.sha256,
   };
+  const mdReasoning = reasoningControlsFromModelsDev(model);
+  const orReasoning = openRouterRecord ? reasoningControlsFromOpenRouter(openRouterRecord) : null;
+  applyReasoningControls(capabilities, mdReasoning, orReasoning);
+  if (openRouterRecord?.webSearch === true) capabilities.webSearch = true;
+  applyProviderCapabilityRules(capabilities, chosen.provider, model.id, capabilityConfig, kind);
 
   const pricing = {
     currency: 'USD',
@@ -1229,7 +1431,7 @@ function openRouterPriceLine(pricing) {
   return Object.keys(line).length > 0 ? line : null;
 }
 
-function buildOpenRouterModel({ creator, record, provenance }) {
+function buildOpenRouterModel({ creator, record, provenance, capabilityConfig = null }) {
   const modelId = record.id.split('/').slice(1).join('/');
   const label = 'openrouter ' + record.id;
   const modalities = openRouterModalities(record, label);
@@ -1249,6 +1451,7 @@ function buildOpenRouterModel({ creator, record, provenance }) {
     reasoning,
     toolCall: supported.includes('tools') || supported.includes('tool_choice'),
     structuredOutput: supported.includes('structured_outputs') || supported.includes('response_format'),
+    ...(record.webSearch === true ? { webSearch: true } : {}),
     attachment: modalities.input.some((m) => m !== 'text'),
     temperature: supported.includes('temperature'),
     openWeights: record.isOpenWeight === true,
@@ -1261,6 +1464,8 @@ function buildOpenRouterModel({ creator, record, provenance }) {
     retrievedAt: provenance.retrievedAt,
     sha256: provenance.sha256,
   };
+  applyReasoningControls(capabilities, reasoningControlsFromOpenRouter(record));
+  if (capabilityConfig) applyProviderCapabilityRules(capabilities, record.provider, modelId, capabilityConfig, kind);
   const pricing = {
     currency: 'USD',
     unit: 'per_1m_tokens',
@@ -1381,8 +1586,26 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
   ]);
   const config = parseCreatorConfig(JSON.parse(configRaw));
   const cacheConfig = cacheHitConfig(JSON.parse(cacheHitRaw));
+  const capabilityConfig = loadProviderCapabilityConfig(root);
   const fixture = JSON.parse(fixtureRaw.toString('utf8'));
   const openRouterFixture = JSON.parse(openRouterRaw.toString('utf8'));
+  const openRouterIndex = new Map();
+  for (const rec of openRouterFixture.models || []) {
+    if (typeof rec.id !== 'string' || rec.id.includes(':')) continue;
+    const slash = rec.id.indexOf('/');
+    if (slash <= 0) continue;
+    const provider = rec.id.slice(0, slash);
+    const modelId = rec.id.slice(slash + 1);
+    const key = provider + '\n' + normalizeCapabilityModelId(modelId);
+    if (!openRouterIndex.has(key)) openRouterIndex.set(key, []);
+    openRouterIndex.get(key).push(rec);
+  }
+  const matchOpenRouterRecord = (provider, modelId) => {
+    const exact = openRouterFixture.models?.find((rec) => rec.id === provider + '/' + modelId);
+    if (exact) return exact;
+    const candidates = openRouterIndex.get(provider + '\n' + normalizeCapabilityModelId(modelId)) || [];
+    return candidates.length === 1 ? candidates[0] : null;
+  };
   const scan = JSON.parse(scanRaw);
   const schema = JSON.parse(schemaText);
   if (fixture.sourceUrl !== MODELS_DEV_URL) {
@@ -1545,6 +1768,8 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
         chosen,
         factsBundle: factsBundles.get(creator.id) ?? null,
         provenance,
+        openRouterRecord: matchOpenRouterRecord(chosen.provider, chosen.model.id),
+        capabilityConfig,
       });
       aliasesFolded += built.aliases.length;
       providerOwners.set(chosen.provider, creator.id);
@@ -1565,6 +1790,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
           facts: officialModelsBundle.facts,
           official,
         });
+        applyProviderCapabilityRules(built.capabilities, providerId, official.id, capabilityConfig, 'llm');
         providerOwners.set(providerId, creator.id);
         models.push(built);
       }
@@ -1591,7 +1817,7 @@ export async function buildCreatorCatalog({ root = ROOT } = {}) {
       if (idDuplicate) continue;
       seenIds.add(modelId.toLowerCase());
       seenCanonical.add(normalizeCanonicalId(canonicalId));
-      const built = buildOpenRouterModel({ creator, record: rec, provenance: openRouterProvenance });
+      const built = buildOpenRouterModel({ creator, record: rec, provenance: openRouterProvenance, capabilityConfig });
       providerOwners.set(rec.provider, creator.id);
       models.push(built);
       openRouterAdded += 1;
@@ -1881,6 +2107,45 @@ export function validateCreatorCatalog(artifact, schema) {
   }
 
   const models = artifact.creators.flatMap((creator) => creator.models);
+  for (const creator of artifact.creators) {
+    for (const model of creator.models) {
+      const caps = model.capabilities;
+      const base = '/creators/' + creator.id + '/models/' + model.id + '/capabilities';
+      if (caps.reasoningModes !== undefined) {
+        if (!Array.isArray(caps.reasoningModes) || caps.reasoningModes.length === 0) {
+          push(base + '/reasoningModes', 'reasoningModes must be a non-empty array when present');
+        } else if (caps.reasoningModes.some((mode) => !['toggle', 'effort', 'budget_tokens'].includes(mode))) {
+          push(base + '/reasoningModes', 'unknown reasoning mode');
+        }
+      }
+      if (caps.reasoningEffort !== undefined) {
+        const values = caps.reasoningEffort?.values;
+        if (!Array.isArray(values) || values.length === 0) {
+          push(base + '/reasoningEffort/values', 'reasoningEffort.values must be non-empty');
+        } else if (values.some((value) => !['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].includes(value))) {
+          push(base + '/reasoningEffort/values', 'unknown reasoning effort level');
+        }
+        if (caps.reasoningEffort?.default !== undefined && !(values || []).includes(caps.reasoningEffort.default)) {
+          push(base + '/reasoningEffort/default', 'reasoningEffort.default must be one of values');
+        }
+        if (caps.reasoningEffort?.mandatory !== undefined && typeof caps.reasoningEffort.mandatory !== 'boolean') {
+          push(base + '/reasoningEffort/mandatory', 'reasoningEffort.mandatory must be boolean');
+        }
+      }
+      if (caps.reasoningBudget !== undefined) {
+        const min = caps.reasoningBudget?.min;
+        const max = caps.reasoningBudget?.max;
+        if (min === undefined && max === undefined) push(base + '/reasoningBudget', 'reasoningBudget needs min or max');
+        if (min !== undefined && max !== undefined && min > max) push(base + '/reasoningBudget', 'min must not exceed max');
+      }
+      if (caps.reasoningModes?.includes('effort') && caps.reasoningEffort === undefined) {
+        push(base + '/reasoningEffort', 'effort mode should publish reasoningEffort values');
+      }
+      if (caps.reasoningEffort !== undefined && !caps.reasoningModes?.includes('effort')) {
+        push(base + '/reasoningModes', 'reasoningEffort requires effort in reasoningModes');
+      }
+    }
+  }
   if (artifact.audit?.models !== models.length) push('/audit/models', 'audit does not match model count');
   if (artifact.audit?.providers !== (artifact.providers || []).length) {
     push('/audit/providers', 'audit does not match provider count');
