@@ -99,6 +99,19 @@ import { customModelToExport } from '../site/assets/lib/store.mjs';
 import { formatContext } from '../site/assets/lib/format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+async function latestFixtureFile(directory, prefix, suffix = '.json') {
+  const names = (await readdir(directory))
+    .filter((name) => name.startsWith(prefix) && name.endsWith(suffix))
+    .map((name) => {
+      const date = name.slice(prefix.length, name.length - suffix.length);
+      return /^\d{4}-\d{2}-\d{2}$/.test(date) ? { name, date } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  if (names.length === 0) throw new Error('fixture not found for ' + prefix + ' in ' + directory);
+  return path.join(directory, names[0].name);
+}
 const DIST = path.join(ROOT, 'dist');
 const SCHEMA = JSON.parse(await readFile(path.join(ROOT, 'schema', 'v1', 'models-catalog.schema.json'), 'utf8'));
 const PATCH_SCHEMA = JSON.parse(await readFile(path.join(ROOT, 'schema', 'v1', 'patch.schema.json'), 'utf8'));
@@ -1471,8 +1484,12 @@ test('DeepSeek creator artifact is official-priced, alias-folded and third-party
     assert.equal(peak.window.excludes, 'Chinese public holidays', label + ' peak holidays');
     assert.ok(!Object.prototype.hasOwnProperty.call(peak.window, 'sourceText'), label + ' peak has no page text');
   }
-  assert.equal(artifact.sources[0].sha256, 'c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b');
+  const factsFixturePath = await latestFixtureFile(path.join(ROOT, 'fixtures', 'creators', 'deepseek'), 'deepseek-pricing-facts-');
+  const factsFixture = JSON.parse(await readFile(factsFixturePath, 'utf8'));
+  assert.equal(artifact.sources[0].sha256, factsFixture.officialPageSha256);
+  assert.equal(artifact.sources[0].sha256, artifact.models[0].pricing.sha256);
   assert.ok(Number.isInteger(artifact.sources[0].bytes) && artifact.sources[0].bytes > 0);
+  assert.ok(Number.isInteger(artifact.sources[0].bytes) && artifact.sources[0].bytes === factsFixture.officialPageBytes);
 
   for (const model of artifact.models) {
     for (const section of ['capabilities', 'pricing']) {
@@ -1974,7 +1991,14 @@ test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availabil
   assert.equal(flash.capabilities.toolCall, true);
   assert.equal(flash.capabilities.structuredOutput, true);
   assert.equal(flash.capabilities.temperature, false);
-  assert.equal(flash.capabilities.releaseDate, '2026-12-24');
+  const moonshotFixture = JSON.parse(await readFile(
+    await latestFixtureFile(path.join(ROOT, 'fixtures', 'creators', 'moonshot'), 'moonshot-official-models-'),
+    'utf8',
+  ));
+  const moonshotModel = moonshotFixture.models.find((model) => model.id === 'kimi-k3.2-flash');
+  assert.ok(moonshotModel, 'official Moonshot fixture must include Kimi K3.2 Flash');
+  assert.equal(flash.capabilities.releaseDate, moonshotModel.releaseDate);
+  assert.match(flash.capabilities.releaseDate, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(flash.capabilities.webSearch, true);
   assert.deepEqual(flash.capabilities.reasoningModes, ['effort']);
   assert.deepEqual(flash.capabilities.reasoningEffort, {
@@ -2099,7 +2123,7 @@ test('agent catalog follows OpenSpec tools and reports logo coverage', async () 
   assert.ok(liteArtifact.selection.max === 20);
   const committed = await readFile(path.join(DIST, 'agents.json'), 'utf8');
   assert.equal(committed, text);
-  const frontier = JSON.parse(await readFile(path.join(ROOT, 'fixtures', 'agents', 'frontierharness-2026-12-23.json'), 'utf8'));
+  const frontier = JSON.parse(await readFile(await latestFixtureFile(path.join(ROOT, 'fixtures', 'agents'), 'frontierharness-'), 'utf8'));
   assert.ok(frontier.harnesses.length > 10);
   assert.ok(Object.keys(frontier.logos).length > 10);
 });
