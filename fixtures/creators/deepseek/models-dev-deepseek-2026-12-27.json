@@ -2,8 +2,8 @@
   "source": "models.dev",
   "sourceUrl": "https://models.dev/api.json?type=all",
   "retrievedAt": "2026-12-27",
-  "sourceSha256": "5fb61fa654599b689b32c0bfb634c1721fc4c24ddc6d7e9bcee52101c2f13b59",
-  "sourceBytes": 7589813,
+  "sourceSha256": "61f2e9284e81582910b0916040a0fc38ee94090a330d3986c5ab04e78c2c2160",
+  "sourceBytes": 7590873,
   "note": "DeepSeek provider subset used for identity, canonical_model_id, and parameters. cost is intentionally omitted: models.dev exposes only the off-peak baseline, not DeepSeek official peak pricing.",
   "provider": {
     "id": "deepseek",
