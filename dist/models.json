@@ -15,8 +15,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "07aaa154e575a5246348d09d6500d6ce68140c97f784aec3ddfea80dfbc13cb1",
-      "bytes": 673830,
+      "sha256": "816f6a47f87b1c72ac4d3aed21a657385b863b21b7f718c1dd65f94170435604",
+      "bytes": 673770,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
       "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
@@ -34,8 +34,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "048c3e4f155bf22de28903c1caf807dfa2964728a67fe967bc823f373c35d472",
-      "bytes": 745623,
+      "sha256": "ef653db21f56b0d77599b4052b96e6868b464726b4d1f9f25098166de6eb5ec6",
+      "bytes": 746339,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -9423,7 +9423,6 @@
         "toolCall": true,
         "structuredOutput": true,
         "reasoningModes": [
-          "toggle",
           "budget_tokens"
         ],
         "reasoningBudget": {

@@ -2,8 +2,8 @@
   "source": "models.dev",
   "sourceUrl": "https://models.dev/api.json?type=all",
   "retrievedAt": "2026-12-27",
-  "sourceSha256": "25383fc4d27a4f9a53630017f18fac80b482b20beb77899b617b99f5913d387c",
-  "sourceBytes": 7589240,
+  "sourceSha256": "5fb61fa654599b689b32c0bfb634c1721fc4c24ddc6d7e9bcee52101c2f13b59",
+  "sourceBytes": 7589813,
   "note": "DeepSeek provider subset used for identity, canonical_model_id, and parameters. cost is intentionally omitted: models.dev exposes only the off-peak baseline, not DeepSeek official peak pricing.",
   "provider": {
     "id": "deepseek",
@@ -64,57 +64,6 @@
         "cache_read": 0.022
       },
       "canonical_model_id": "deepseek/deepseek-v4-pro-0813"
-    },
-    "deepseek-flash": {
-      "id": "deepseek-flash",
-      "name": "DeepSeek V4.1 Flash 1214",
-      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
-      "family": "deepseek-flash",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2025-05",
-      "release_date": "2026-12-14",
-      "last_updated": "2026-12-14",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 393216
-      },
-      "cost": {
-        "input": 0.15,
-        "output": 0.6,
-        "reasoning": 0.6,
-        "cache_read": 0.003
-      },
-      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
     },
     "deepseek-v4-flash-vision-exp": {
       "id": "deepseek-v4-flash-vision-exp",
@@ -212,6 +161,57 @@
         "output": 393216
       },
       "status": "deprecated",
+      "cost": {
+        "input": 0.15,
+        "output": 0.6,
+        "reasoning": 0.6,
+        "cache_read": 0.003
+      },
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "deepseek-flash": {
+      "id": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "family": "deepseek-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-05",
+      "release_date": "2026-12-14",
+      "last_updated": "2026-12-14",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      },
       "cost": {
         "input": 0.15,
         "output": 0.6,
