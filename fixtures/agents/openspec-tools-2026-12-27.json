@@ -4,7 +4,7 @@
   "configSourceUrl": "https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/src/core/config.ts",
   "repository": "https://github.com/Fission-AI/OpenSpec",
   "license": "MIT",
-  "retrievedAt": "2026-12-23",
+  "retrievedAt": "2026-12-27",
   "docsSha256": "f8c7a2d30976ba1e925ebe6546d7df50081eaea7455c93a0e7829371c4350faf",
   "docsBytes": 18232,
   "configSha256": "700338cf08230aa5dad9c784f22da0fa65611b0abac8629ff1b15fa2f3742ab5",

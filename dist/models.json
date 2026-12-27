@@ -6,8 +6,8 @@
       "id": "deepseek-pricing",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "status": "available",
-      "sha256": "c6d16c2e547d00dd07afa29ec566e606829c0b89e0667f587529324d36bb9b7b",
-      "bytes": 29764,
+      "sha256": "ee96605e4f544e39919083e282456a783cc99786a68b505fb8c3442bc7892b39",
+      "bytes": 29799,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
     },
@@ -15,8 +15,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "355f20d0d6794db13a39c8f2cd86830eb988881d350fe65ee2bfe044c3fe755e",
-      "bytes": 665035,
+      "sha256": "07aaa154e575a5246348d09d6500d6ce68140c97f784aec3ddfea80dfbc13cb1",
+      "bytes": 673830,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
       "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
@@ -25,8 +25,8 @@
       "id": "moonshot-pricing",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
       "status": "available",
-      "sha256": "817c7279f9e7a24c248e590d7b5b5ff38159e721f5fe8c21068e6a87e26997cf",
-      "bytes": 254119,
+      "sha256": "80c89539c629a6fd5a4de04c41ffd2e2ed868c6928a2df3e2f2d3a72e6788be4",
+      "bytes": 254130,
       "license": "Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
     },
@@ -34,8 +34,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "52834da64b0eb0a22bc23314bed8b4f459cc4cf148d357cc3e15b290d436ab7e",
-      "bytes": 730170,
+      "sha256": "048c3e4f155bf22de28903c1caf807dfa2964728a67fe967bc823f373c35d472",
+      "bytes": 745623,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -2973,7 +2973,6 @@
       "id": "qwen3-30b-a3b-instruct-2507",
       "displayName": "Qwen: Qwen3 30B A3B Instruct 2507",
       "family": null,
-      "avgCacheHitRatePct": 90,
       "kind": "llm",
       "subcategories": [
         "chat"
@@ -3004,9 +3003,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.09999999999999999,
-          "output": 0.3,
-          "cacheRead": 0.09999999999999999
+          "input": 0.09,
+          "output": 0.3
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -3875,7 +3873,7 @@
           ]
         },
         "contextWindow": 262144,
-        "maxOutput": 81920,
+        "maxOutput": 235929,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -3894,9 +3892,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.44999999999999996,
-          "output": 3,
-          "cacheRead": 0.22
+          "input": 0.5,
+          "output": 3.5999999999999996,
+          "cacheRead": 0.3
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -4068,6 +4066,7 @@
       "id": "qwen3.5-plus-20260420",
       "displayName": "Qwen: Qwen3.5 Plus 2026-04-20",
       "family": null,
+      "avgCacheHitRatePct": 90,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -4107,6 +4106,7 @@
         "baseline": {
           "input": 0.3,
           "output": 1.7999999999999998,
+          "cacheRead": 0.03,
           "cacheWrite": 0.375
         },
         "tiers": [],
@@ -4229,9 +4229,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.06,
-          "output": 1.96,
-          "cacheRead": 0.059
+          "input": 0.04,
+          "output": 2.3,
+          "cacheRead": 0.02
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -11706,9 +11706,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.13,
-          "output": 0.59,
-          "cacheRead": 0.002
+          "input": 0.049999999999999996,
+          "output": 0.24,
+          "cacheRead": 0.018
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -11740,7 +11740,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 393216,
+        "maxOutput": 943718,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -11769,9 +11769,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.098,
-          "output": 0.29400000000000004,
-          "cacheRead": 0.0029
+          "input": 0.04,
+          "output": 0.3,
+          "cacheRead": 0.0111
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -14721,7 +14721,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 32768,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -15693,6 +15693,7 @@
       "id": "gemma-3-27b-it",
       "displayName": "Google: Gemma 3 27B",
       "family": null,
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -15709,7 +15710,7 @@
           ]
         },
         "contextWindow": 131072,
-        "maxOutput": 16384,
+        "maxOutput": 117964,
         "reasoning": false,
         "toolCall": true,
         "structuredOutput": true,
@@ -15727,7 +15728,8 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0.08,
-          "output": 0.16
+          "output": 0.44999999999999996,
+          "cacheRead": 0.04
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -17372,7 +17374,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 943718,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -17401,9 +17403,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.3,
+          "input": 0.29,
           "output": 1.2,
-          "cacheRead": 0.04
+          "cacheRead": 0.039
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -21181,7 +21183,6 @@
       "id": "mistral-large-2512",
       "displayName": "Mistral: Mistral Large 3 2512",
       "family": null,
-      "avgCacheHitRatePct": 85,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -21216,8 +21217,7 @@
         "unit": "per_1m_tokens",
         "baseline": {
           "input": 0.5,
-          "output": 1.5,
-          "cacheRead": 0.049999999999999996
+          "output": 1.5
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -21708,6 +21708,90 @@
       "provider": "mistralai",
       "id": "voxtral-mini-transcribe-3-1",
       "displayName": "Mistral: Voxtral Mini Transcribe 3.1",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "mistralai",
+      "id": "voxtral-mini-transcribe-realtime-3",
+      "displayName": "Mistral: Voxtral Mini Transcribe Realtime 3",
+      "family": null,
+      "kind": "audio",
+      "subcategories": [
+        "asr"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "mistralai",
+      "id": "voxtral-mini-transcribe-realtime-3-1",
+      "displayName": "Mistral: Voxtral Mini Transcribe Realtime 3.1",
       "family": null,
       "kind": "audio",
       "subcategories": [
@@ -22630,6 +22714,48 @@
     },
     {
       "provider": "nvidia",
+      "id": "llama-3.1-nemotron-70b-instruct",
+      "displayName": "NVIDIA: Llama 3.1 Nemotron 70B Instruct",
+      "family": null,
+      "kind": "llm",
+      "subcategories": [
+        "chat"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "nvidia",
       "id": "llama-3.1-nemotron-nano-8b-v1",
       "displayName": "NVIDIA: Llama 3.1 Nemotron Nano 8B v1",
       "family": null,
@@ -23318,6 +23444,48 @@
         "toolCall": false,
         "structuredOutput": false,
         "attachment": true,
+        "temperature": false,
+        "openWeights": false,
+        "knowledgeCutoff": null,
+        "releaseDate": null,
+        "lastUpdated": null,
+        "status": null
+      },
+      "pricing": {
+        "currency": "USD",
+        "unit": "per_1m_tokens",
+        "baseline": null,
+        "tiers": [],
+        "source": null
+      },
+      "sources": [
+        "openrouter"
+      ]
+    },
+    {
+      "provider": "nvidia",
+      "id": "nemotron-4-340b-instruct",
+      "displayName": "NVIDIA: Nemotron-4 340B Instruct",
+      "family": null,
+      "kind": "llm",
+      "subcategories": [
+        "chat"
+      ],
+      "capabilities": {
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "contextWindow": null,
+        "maxOutput": null,
+        "reasoning": false,
+        "toolCall": false,
+        "structuredOutput": false,
+        "attachment": false,
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
@@ -32858,7 +33026,7 @@
     {
       "provider": "tencent-tokenhub",
       "id": "hy4-flash",
-      "displayName": "Hy4 flash",
+      "displayName": "Hy4.1 flash",
       "family": "hy-flash",
       "avgCacheHitRatePct": 75,
       "kind": "llm",
@@ -32896,8 +33064,8 @@
         "temperature": true,
         "openWeights": true,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-11-16",
-        "lastUpdated": "2026-11-16",
+        "releaseDate": "2026-12-24",
+        "lastUpdated": "2026-12-24",
         "status": null
       },
       "pricing": {
