@@ -31,7 +31,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — full schema-v1 catalog with every creator model and price line.",
           "models.lite.json — newest three dated models per provider.",
           "models.csv / models.lite.csv — RFC 4180 CSV views with the column sidecar.",
-          "schemas and SHA256SUMS.txt are attached to each release.",
+          "schemas, transparent icon packs (SVG and WebP) and SHA256SUMS.txt are attached to each release.",
         ],
       },
       {
@@ -82,7 +82,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — 完整的 schema v1 目录，包含每个创作者模型与价格线。",
           "models.lite.json — 每个 provider 保留最新三个带日期的模型。",
           "models.csv / models.lite.csv — RFC 4180 CSV 与列说明文件。",
-          "Schema 与 SHA256SUMS.txt 随每个 release 附带。",
+          "Schema、透明图标包（SVG 与 WebP）和 SHA256SUMS.txt 随每个 release 附带。",
         ],
       },
       {
@@ -133,7 +133,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — 完整的 schema v1 目錄，包含每個創作者模型與價格線。",
           "models.lite.json — 每個 provider 保留最新三個帶日期的模型。",
           "models.csv / models.lite.csv — RFC 4180 CSV 與欄位說明檔。",
-          "Schema 與 SHA256SUMS.txt 隨每個 release 附帶。",
+          "Schema、透明圖示包（SVG 與 WebP）和 SHA256SUMS.txt 隨每個 release 附帶。",
         ],
       },
       {
@@ -184,7 +184,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — すべてのクリエイターのモデルと価格行を含む schema v1 カタログ。",
           "models.lite.json — 各プロバイダーの日付付き最新 3 モデル。",
           "models.csv / models.lite.csv — 列契約ファイル付きの RFC 4180 CSV。",
-          "Schema と SHA256SUMS.txt は各リリースに同梱されます。",
+          "Schema、透過アイコンパック（SVG と WebP）、SHA256SUMS.txt は各リリースに同梱されます。",
         ],
       },
       {
@@ -235,7 +235,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — 모든 크리에이터 모델과 가격 라인이 포함된 schema v1 카탈로그.",
           "models.lite.json — 공급자별 날짜가 있는 최신 3개 모델.",
           "models.csv / models.lite.csv — 열 계약 파일이 포함된 RFC 4180 CSV.",
-          "스키마와 SHA256SUMS.txt는 각 릴리스에 첨부됩니다.",
+          "스키마, 투명 아이콘 팩(SVG 및 WebP), SHA256SUMS.txt가 각 릴리스에 첨부됩니다.",
         ],
       },
       {
@@ -286,7 +286,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — catalogue schema v1 complet avec chaque modèle et ligne de prix.",
           "models.lite.json — les trois modèles datés les plus récents par fournisseur.",
           "models.csv / models.lite.csv — vues CSV RFC 4180 avec le descripteur de colonnes.",
-          "Les schémas et SHA256SUMS.txt sont joints à chaque release.",
+          "Les schémas, packs d’icônes transparents (SVG et WebP) et SHA256SUMS.txt sont joints à chaque release.",
         ],
       },
       {
@@ -337,7 +337,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — vollständiger schema-v1 Katalog mit allen Modellen und Preiszeilen.",
           "models.lite.json — die drei neuesten datierten Modelle pro Anbieter.",
           "models.csv / models.lite.csv — RFC-4180-CSV mit Spaltenbeschreibung.",
-          "Schemas und SHA256SUMS.txt liegen jedem Release bei.",
+          "Schemas, transparente Icon-Packs (SVG und WebP) und SHA256SUMS.txt liegen jedem Release bei.",
         ],
       },
       {
@@ -388,7 +388,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — полный каталог schema v1 с моделями и строками цен.",
           "models.lite.json — три самых новых датированных модели на провайдера.",
           "models.csv / models.lite.csv — CSV RFC 4180 с описанием колонок.",
-          "Схемы и SHA256SUMS.txt прикладываются к каждому релизу.",
+          "Схемы, прозрачные пакеты иконок (SVG и WebP) и SHA256SUMS.txt прикладываются к каждому релизу.",
         ],
       },
       {
@@ -439,7 +439,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — catálogo schema v1 completo con cada modelo y línea de precio.",
           "models.lite.json — los tres modelos fechados más recientes por proveedor.",
           "models.csv / models.lite.csv — vistas CSV RFC 4180 con el descriptor de columnas.",
-          "Los esquemas y SHA256SUMS.txt se adjuntan a cada release.",
+          "Los esquemas, paquetes de iconos transparentes (SVG y WebP) y SHA256SUMS.txt se adjuntan a cada release.",
         ],
       },
       {
@@ -490,7 +490,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — فهرس schema v1 الكامل لكل نموذج وسطر سعر.",
           "models.lite.json — أحدث ثلاثة نماذج مؤرخة لكل مزود.",
           "models.csv / models.lite.csv — ملفات CSV وفق RFC 4180 مع وصف الأعمدة.",
-          "المخططات و SHA256SUMS.txt مرفقة بكل إصدار.",
+          "المخططات وحزم الأيقونات الشفافة (SVG وWebP) و SHA256SUMS.txt مرفقة بكل إصدار.",
         ],
       },
       {
@@ -541,7 +541,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — catálogo schema v1 completo com cada modelo e linha de preço.",
           "models.lite.json — os três modelos datados mais recentes por provedor.",
           "models.csv / models.lite.csv — visões CSV RFC 4180 com o descritor de colunas.",
-          "Esquemas e SHA256SUMS.txt acompanham cada release.",
+          "Esquemas, pacotes de ícones transparentes (SVG e WebP) e SHA256SUMS.txt acompanham cada release.",
         ],
       },
       {
@@ -592,7 +592,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
           "models.json — catalogo schema v1 completo con ogni modello e riga di prezzo.",
           "models.lite.json — i tre modelli datati più recenti per provider.",
           "models.csv / models.lite.csv — viste CSV RFC 4180 con descrittore delle colonne.",
-          "Schema e SHA256SUMS.txt sono allegati a ogni release.",
+          "Schema, pacchetti di icone trasparenti (SVG e WebP) e SHA256SUMS.txt sono allegati a ogni release.",
         ],
       },
       {
@@ -684,6 +684,16 @@ export const DOCS_ARTIFACT_LINKS: DocsLink[] = [
     label: "patch.schema.json",
     href: "https://github.com/jixoai/models-json/releases/latest/download/patch.schema.json",
     note: "Consumer patch schema",
+  },
+  {
+    label: "models-json-icons-svg.zip",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/models-json-icons-svg.zip",
+    note: "Transparent SVG icon pack (creator and agent marks)",
+  },
+  {
+    label: "models-json-icons-webp.zip",
+    href: "https://github.com/jixoai/models-json/releases/latest/download/models-json-icons-webp.zip",
+    note: "Transparent 512 px WebP icon pack (creator and agent marks)",
   },
   {
     label: "SHA256SUMS.txt",

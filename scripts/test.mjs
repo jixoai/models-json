@@ -852,6 +852,8 @@ test('release notes include counts, source revisions, and asset digests', () => 
     assets: [
       { name: 'models.json', bytes: 123, sha256: 'a'.repeat(64) },
       { name: 'models.lite.json', bytes: 45, sha256: 'b'.repeat(64) },
+      { name: 'models-json-icons-svg.zip', bytes: 78, sha256: 'c'.repeat(64) },
+      { name: 'models-json-icons-webp.zip', bytes: 90, sha256: 'd'.repeat(64) },
     ],
   });
   assert.ok(notes.startsWith('# models-json v2026.12.16\n'));
@@ -864,6 +866,8 @@ test('release notes include counts, source revisions, and asset digests', () => 
   }
   assert.ok(notes.includes('`' + 'a'.repeat(64) + '`'));
   assert.ok(notes.includes('models.lite.json'));
+  assert.ok(notes.includes('models-json-icons-svg.zip'));
+  assert.ok(notes.includes('models-json-icons-webp.zip'));
   assert.ok(notes.includes('logo coverage **27/48**'));
   assert.ok(notes.includes('agents.lite.json'));
 });
@@ -2023,6 +2027,9 @@ test('update schedule runs three times daily and release assets include agent ca
   assert.ok(update.includes('release/agents.lite.json'));
   assert.ok(update.includes('release/agents.schema.json'));
   assert.ok(update.includes('--agents dist/agents.json'));
+  assert.ok(update.includes('release/models-json-icons-svg.zip'));
+  assert.ok(update.includes('release/models-json-icons-webp.zip'));
+  assert.ok(update.includes('node scripts/build-icons.mjs --packs'), 'release update builds static icon packs');
 });
 
 test('Moonshot Kimi K3.2 Flash is official-priced with availability-derived status', async () => {
@@ -2306,6 +2313,8 @@ test('workflows are structured for PR check-only and main release/Pages deploys'
   assert.ok(verifier.includes('models.jixoai.com'));
   assert.ok(verifier.includes('https://github.com/jixoai/models-json/releases/latest/download'));
   assert.ok(verifier.includes('SHA256SUMS.txt'));
+  assert.ok(verifier.includes('models-json-icons-svg.zip'));
+  assert.ok(verifier.includes('models-json-icons-webp.zip'));
   assert.ok(verifier.includes('no client bundle references'));
 });
 
