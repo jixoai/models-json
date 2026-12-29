@@ -117,7 +117,8 @@ compact name index. Data budgets are enforced by
   gradients were removed. The header search uses an `InputGroup`; browse lists every model
   with vendor/provider/kind/month/letter/family grouping, sorting and sticky
   jump navigation; the model page leads with an interactive price explorer
-  (draggable curve, sliders, currency, pricing mode and time-of-day tiers).
+  (zoom/pan curve with wheel, buttons, drag, pinch and adaptive y-axis,
+  sliders, currency, pricing mode and time-of-day tiers).
 
 ### Brand icons and the `/icons/` service
 
@@ -148,8 +149,10 @@ compact name index. Data budgets are enforced by
   manifests: search/filter, preview, row/column/cell selection, Shift-click and
   drag range, web/favicon/full/clear presets, URL state
   (`?icon=&formats=&sizes=`), single SVG/PNG download and copy with fallback,
-  browser ZIP via lazy-loaded `client-zip` (selection manifest + LICENSE +
-  NOTICE; confirmation above 512 files or 25 MB), and a canvas custom-size
+  an all-icons transparent pack (all creator and agent marks as SVG + 512 px
+  PNG with LICENSE, NOTICE and manifest), browser ZIP via lazy-loaded
+  `client-zip` (selection manifest + LICENSE + NOTICE; confirmation above 512
+  files or 25 MB), and a canvas custom-size
   re-render (PNG/WebP/AVIF-if-supported; checks `blob.type` and never labels a
   fallback as the requested format). No upload or third-party origin is used.
 - Licensing/trademark: nominative use, NOTICE with takedown process. Owner

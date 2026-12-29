@@ -461,5 +461,15 @@
   "model.reasoningEffortValues": "{levels}",
   "model.reasoningBudgetSummary": "{min}–{max} tokens",
   "model.reasoningBudgetMin": "Up to {max} tokens",
-  "model.reasoningBudgetMax": "At least {min} tokens"
+  "model.reasoningBudgetMax": "At least {min} tokens",
+  "chart.controls": "Chart controls",
+  "chart.zoomIn": "Zoom in",
+  "chart.zoomOut": "Zoom out",
+  "chart.resetView": "Reset zoom",
+  "chart.hint": "Scroll or pinch to zoom, drag to pan; the vertical axis fits the visible range.",
+  "icons.downloadAll": "Download all icons (ZIP)",
+  "icons.downloadAllTitle": "Download all creator and agent icons as transparent SVG and 512 px PNG",
+  "icons.allZipBuilding": "Building the all-icons ZIP in the browser…",
+  "icons.allZipBuilt": "All-icons ZIP built with {count} icons ({bytes} bytes).",
+  "icons.allZipFailed": "All-icons ZIP failed ({error}). Try again or download icons individually."
 }

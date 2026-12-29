@@ -1,7 +1,8 @@
 import { RotateCcwIcon } from "lucide-react";
-import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n";
 import { currencyLabel, formatCurrency, formatTokens, percent } from "@/lib/format";
+import { ChartZoomControls } from "@/components/chart-zoom-controls";
 import { FxRateInput } from "@/components/fx-rate-input";
 import {
   calcModelCost,
@@ -12,8 +13,6 @@ import {
   overrideRate,
   RATES_DATE,
   rateBetween,
-  sampleCostCurve,
-  sampleSessionCurve,
   type CostOptions,
   type CurveMetric,
   type ModelCost,
@@ -21,6 +20,8 @@ import {
   type PricingMode,
 } from "@/pricing/pricing";
 import { Button } from "@/components/ui/button";
+import { sampleCurveRange } from "@/lib/curve-range";
+import { useChartViewport, visibleYRange } from "@/lib/chart-viewport";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -172,8 +173,13 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const [metric, setMetric] = useState<CurveMetric>("session");
   const [customFx, setCustomFx] = useState("");
   const [hoverContextK, setHoverContextK] = useState<number | null>(null);
-  const draggingRef = useRef(false);
-  const svgRef = useRef<SVGSVGElement | null>(null);
+  const chartViewport = useChartViewport({
+    domainMax: maxContextK ?? 1,
+    resetKey: model.key + "|" + metric + "|" + timeTierId + "|" + displayCurrency,
+    geometry: { width: CHART_W, padLeft: PAD.left, plotW: PLOT_W },
+    onHover: setHoverContextK,
+    onTap: (contextK) => setContextDraft(roundDraft(contextK)),
+  });
 
   const safeContextK = maxContextK
     ? clamp(parseDraft(contextDraft, 0), 0, maxContextK)
@@ -233,32 +239,23 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
   const reservedTimeTier = timeTierOptions.some((option) => option.value === timeTierId)
     ? timeTierId
     : defaultTimeTierId(model);
-  const tierCurves = useMemo(
+  const tierCurveSpecs = useMemo(
     () =>
       timeTiers.length > 1
         ? timeTiers.map((tier) => ({
             id: tier.id,
             label: timeTierLabel(model, tier.id, t),
-            points:
-              metric === "session"
-                ? sampleSessionCurve(model, { ...curveOptions, timeTierId: tier.id }, 64)
-                : sampleCostCurve(model, { ...curveOptions, timeTierId: tier.id }, 140),
+            options: { ...curveOptions, timeTierId: tier.id },
           }))
         : [
             {
               id: reservedTimeTier || "",
               label: "",
-              points:
-                metric === "session"
-                  ? sampleSessionCurve(model, curveOptions, 64)
-                  : sampleCostCurve(model, curveOptions, 140),
+              options: curveOptions,
             },
           ],
-    [model, curveOptions, timeTiers, reservedTimeTier, t, metric],
+    [model, curveOptions, timeTiers, reservedTimeTier, t],
   );
-  const primaryCurve =
-    tierCurves.find((entry) => entry.id === reservedTimeTier) ?? tierCurves[0];
-  const points = primaryCurve?.points ?? [];
 
   const thresholdSet = useMemo(() => {
     const thresholds = new Set<number>();
@@ -274,25 +271,46 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     outputCost: metric === "session" ? session.outputCost : result.metrics.outputCost,
     totalCost: activeCostValue,
   };
+  const view = chartViewport.view;
   const chart = useMemo(() => {
-    if (!maxContextK || maxContextK <= 0 || points.length === 0) return null;
-    const peakCost = Math.max(
-      activeCostValue,
-      ...tierCurves.flatMap((curve) => curve.points.map((point) => point.y)),
+    if (!maxContextK || maxContextK <= 0) return null;
+    const sampledCurves = tierCurveSpecs.map((spec) => ({
+      ...spec,
+      points: sampleCurveRange(
+        model,
+        spec.options,
+        metric,
+        view.xMin,
+        view.xMax,
+        metric === "session" ? 72 : 110,
+      ),
+    }));
+    const primaryCurve = sampledCurves.find((entry) => entry.id === reservedTimeTier) ?? sampledCurves[0];
+    if (!primaryCurve || primaryCurve.points.length === 0) return null;
+    const markerInView = safeContextK >= view.xMin && safeContextK <= view.xMax;
+    const yRange = visibleYRange(
+      sampledCurves.map((curve) => curve.points),
+      view.xMin,
+      view.xMax,
+      markerInView ? [activeCostValue] : [],
     );
-    const maxY = Math.max(1e-9, peakCost * 1.12);
-    const xFor = (contextK: number) => PAD.left + (clamp(contextK, 0, maxContextK) / maxContextK) * PLOT_W;
-    const yFor = (cost: number) => PAD.top + PLOT_H - (cost / maxY) * PLOT_H;
-    const pathFor = (seriesPoints: typeof points) =>
+    const minY = yRange.min;
+    const maxY = Math.max(yRange.max, minY + 1e-12);
+    const viewSpan = Math.max(view.xMax - view.xMin, 1e-12);
+    const xFor = (contextK: number) =>
+      PAD.left + ((clamp(contextK, view.xMin, view.xMax) - view.xMin) / viewSpan) * PLOT_W;
+    const yFor = (cost: number) =>
+      PAD.top + PLOT_H - ((clamp(cost, minY, maxY) - minY) / (maxY - minY)) * PLOT_H;
+    const pathFor = (seriesPoints: typeof primaryCurve.points) =>
       seriesPoints
         .map((point, index) => (index === 0 ? "M" : "L") + xFor(point.x).toFixed(2) + "," + yFor(point.y).toFixed(2))
         .join(" ");
-    const line = pathFor(points);
-    const others = tierCurves
-      .filter((curve) => curve.id !== primaryCurve?.id && curve.points.length > 0)
+    const line = pathFor(primaryCurve.points);
+    const others = sampledCurves
+      .filter((curve) => curve.id !== primaryCurve.id && curve.points.length > 0)
       .map((curve) => ({ id: curve.id, label: curve.label, line: pathFor(curve.points) }));
-    return { xFor, yFor, maxY, line, others };
-  }, [maxContextK, points, tierCurves, primaryCurve?.id, activeCostValue]);
+    return { xFor, yFor, minY, maxY, line, others };
+  }, [maxContextK, tierCurveSpecs, metric, view.xMin, view.xMax, reservedTimeTier, model, activeCostValue, safeContextK]);
 
   const activeContextK =
     hoverContextK === null ? safeContextK : clamp(hoverContextK, 0, maxContextK ?? hoverContextK);
@@ -316,51 +334,6 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
             dashed: true,
           }));
 
-  const contextFromPointer = (event: ReactPointerEvent<SVGSVGElement>) => {
-    if (!svgRef.current || !maxContextK) return 0;
-    const rect = svgRef.current.getBoundingClientRect();
-    if (rect.width <= 0) return 0;
-    const svgX = clamp((event.clientX - rect.left) / rect.width, 0, 1) * CHART_W;
-    const fraction = clamp((svgX - PAD.left) / PLOT_W, 0, 1);
-    return fraction * maxContextK;
-  };
-
-  const handlePointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
-    if (!maxContextK || (event.pointerType === "mouse" && event.button !== 0)) return;
-    draggingRef.current = true;
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      // Pointer capture is best-effort; drag still works while the pointer is over the chart.
-    }
-    const nextContext = contextFromPointer(event);
-    setHoverContextK(nextContext);
-    setContextDraft(roundDraft(nextContext));
-  };
-
-  const handlePointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
-    if (!maxContextK) return;
-    if (draggingRef.current) {
-      const nextContext = contextFromPointer(event);
-      setHoverContextK(nextContext);
-      setContextDraft(roundDraft(nextContext));
-      return;
-    }
-    if (event.pointerType === "touch") return;
-    setHoverContextK(contextFromPointer(event));
-  };
-
-  const endDrag = (event: ReactPointerEvent<SVGSVGElement>) => {
-    if (!draggingRef.current) return;
-    draggingRef.current = false;
-    try {
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-        event.currentTarget.releasePointerCapture(event.pointerId);
-      }
-    } catch {
-      // Ignore browsers that drop capture on pointerup.
-    }
-  };
 
   const reset = () => {
     setContextDraft(roundDraft(initialContextK));
@@ -374,11 +347,14 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
     setMetric("session");
     setCustomFx("");
     setHoverContextK(null);
+    chartViewport.resetView();
   };
 
-  const activePoint = chart ? { x: chart.xFor(activeContextK), y: chart.yFor(activeCost) } : null;
-  const markerPoint = chart ? { x: chart.xFor(safeContextK), y: chart.yFor(activeCostValue) } : null;
-  const hoverPoint = chart ? { x: chart.xFor(activeContextK), y: chart.yFor(activeCost) } : null;
+  const activeInView = view.xMin <= activeContextK && activeContextK <= view.xMax;
+  const markerInView = view.xMin <= safeContextK && safeContextK <= view.xMax;
+  const activePoint = chart && activeInView ? { x: chart.xFor(activeContextK), y: chart.yFor(activeCost) } : null;
+  const markerPoint = chart && markerInView ? { x: chart.xFor(safeContextK), y: chart.yFor(activeCostValue) } : null;
+  const hoverPoint = chart && activeInView ? { x: chart.xFor(activeContextK), y: chart.yFor(activeCost) } : null;
   const contextStep = maxContextK ? Math.max(0.1, maxContextK / 200) : 1;
   const contextOverflow =
     maxContextK !== null && parseDraft(contextDraft, 0) > maxContextK + 1e-6;
@@ -472,11 +448,29 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                 {t("calc.noMaxCurve")}
               </p>
             ) : (
-              <div className="relative mt-4">
+              <div className="mt-4 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-muted-foreground">{t("chart.hint")}</span>
+                  <ChartZoomControls
+                    zoomIn={chartViewport.zoomIn}
+                    zoomOut={chartViewport.zoomOut}
+                    resetView={chartViewport.resetView}
+                    canZoomIn={chartViewport.canZoomIn}
+                    canZoomOut={chartViewport.canZoomOut}
+                    atDefault={!chartViewport.zoomed}
+                  />
+                </div>
+                <div className="relative">
                 <svg
-                  ref={svgRef}
-                  className="cost-chart cursor-crosshair select-none"
+                  ref={chartViewport.svgRef}
+                  className={
+                    "cost-chart select-none " + (chartViewport.dragging ? "cursor-grabbing" : "cursor-crosshair")
+                  }
                   viewBox={"0 0 " + CHART_W + " " + CHART_H}
+                  data-view-min={view.xMin.toFixed(3)}
+                  data-view-max={view.xMax.toFixed(3)}
+                  data-y-min={chart.minY.toFixed(6)}
+                  data-y-max={chart.maxY.toFixed(6)}
                   role="img"
                   aria-label={
                     metric === "session"
@@ -490,16 +484,10 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                         })
                   }
                   style={{ touchAction: "pan-y" }}
-                  onPointerDown={handlePointerDown}
-                  onPointerMove={handlePointerMove}
-                  onPointerUp={endDrag}
-                  onPointerCancel={endDrag}
-                  onPointerLeave={() => {
-                    if (!draggingRef.current) setHoverContextK(null);
-                  }}
+                  {...chartViewport.pointerHandlers}
                 >
                   {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
-                    const value = chart.maxY * fraction;
+                    const value = chart.minY + (chart.maxY - chart.minY) * fraction;
                     const lineY = chart.yFor(value);
                     return (
                       <g key={fraction}>
@@ -517,6 +505,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     );
                   })}
                   {[...thresholdSet].map((threshold) => {
+                    if (threshold <= view.xMin || threshold >= view.xMax) return null;
                     const lineX = chart.xFor(threshold);
                     return (
                       <line
@@ -554,7 +543,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       y2={PAD.top + PLOT_H}
                     />
                   ) : null}
-                  {timeTiers.length > 1 && primaryCurve
+                  {timeTiers.length > 1 && markerInView
                     ? timeTiers.map((tier) => {
                         if (tier.id === reservedTimeTier) return null;
                         const tierOptions = {
@@ -600,16 +589,19 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                       height={12}
                     />
                   ) : null}
-                  {[0, 0.25, 0.5, 0.75, 1].map((fraction) => (
-                    <text
-                      key={fraction}
-                      x={chart.xFor(maxContextK * fraction)}
-                      y={CHART_H - 20}
-                      textAnchor="middle"
-                    >
-                      {formatTokens(maxContextK * fraction * 1000)}
-                    </text>
-                  ))}
+                  {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
+                    const value = view.xMin + (view.xMax - view.xMin) * fraction;
+                    return (
+                      <text
+                        key={fraction}
+                        x={chart.xFor(value)}
+                        y={CHART_H - 20}
+                        textAnchor="middle"
+                      >
+                        {formatTokens(value * 1000)}
+                      </text>
+                    );
+                  })}
                   <text x={PAD.left + PLOT_W / 2} y={CHART_H - 4} textAnchor="middle">
                     {t("model.curveXAxis")}
                   </text>
@@ -652,6 +644,7 @@ export function PriceExplorer({ model }: { model: NormalizedModel }) {
                     t={t}
                   />
                 ) : null}
+                </div>
               </div>
             )}
 

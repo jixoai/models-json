@@ -459,5 +459,15 @@
   "model.reasoningEffortValues": "{levels}",
   "model.reasoningBudgetSummary": "{min}–{max} tokens",
   "model.reasoningBudgetMin": "最高 {max} tokens",
-  "model.reasoningBudgetMax": "至少 {min} tokens"
+  "model.reasoningBudgetMax": "至少 {min} tokens",
+  "chart.controls": "圖表控制項",
+  "chart.zoomIn": "放大",
+  "chart.zoomOut": "縮小",
+  "chart.resetView": "重設縮放",
+  "chart.hint": "滾動或雙指縮放，拖曳平移；縱軸跟隨可見範圍。",
+  "icons.downloadAll": "下載全部圖示（ZIP）",
+  "icons.downloadAllTitle": "以透明 SVG 和 512 px PNG 下載全部創作者與 Agent 圖示",
+  "icons.allZipBuilding": "正在瀏覽器中建置全部圖示 ZIP…",
+  "icons.allZipBuilt": "已產生全部圖示 ZIP，共 {count} 個圖示（{bytes} 位元組）。",
+  "icons.allZipFailed": "全部圖示 ZIP 產生失敗（{error}）。請重試或逐一加載圖示。"
 }

@@ -463,5 +463,15 @@
   "model.reasoningEffortValues": "{levels}",
   "model.reasoningBudgetSummary": "{min}–{max} token",
   "model.reasoningBudgetMin": "Fino a {max} token",
-  "model.reasoningBudgetMax": "Almeno {min} token"
+  "model.reasoningBudgetMax": "Almeno {min} token",
+  "chart.controls": "Controlli del grafico",
+  "chart.zoomIn": "Aumenta zoom",
+  "chart.zoomOut": "Riduci zoom",
+  "chart.resetView": "Reimposta zoom",
+  "chart.hint": "Scorri o pizzica per lo zoom, trascina per spostare; l’asse verticale si adatta all’intervallo visibile.",
+  "icons.downloadAll": "Scarica tutte le icone (ZIP)",
+  "icons.downloadAllTitle": "Scarica tutte le icone di creator e agenti come SVG trasparente e PNG 512 px",
+  "icons.allZipBuilding": "Creazione dello ZIP di tutte le icone nel browser…",
+  "icons.allZipBuilt": "ZIP di tutte le icone creato con {count} icone ({bytes} byte).",
+  "icons.allZipFailed": "ZIP di tutte le icone non riuscito ({error}). Riprova o scarica le icone singolarmente."
 }

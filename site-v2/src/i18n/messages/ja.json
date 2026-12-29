@@ -459,5 +459,15 @@
   "model.reasoningEffortValues": "{levels}",
   "model.reasoningBudgetSummary": "{min}–{max} トークン",
   "model.reasoningBudgetMin": "最大 {max} トークン",
-  "model.reasoningBudgetMax": "最低 {min} トークン"
+  "model.reasoningBudgetMax": "最低 {min} トークン",
+  "chart.controls": "グラフ操作",
+  "chart.zoomIn": "拡大",
+  "chart.zoomOut": "縮小",
+  "chart.resetView": "ズームをリセット",
+  "chart.hint": "スクロールまたはピンチでズーム、ドラッグで移動。縦軸は表示範囲に合わせます。",
+  "icons.downloadAll": "すべてのアイコンをダウンロード（ZIP）",
+  "icons.downloadAllTitle": "すべてのクリエイターと Agent アイコンを透明 SVG と 512 px PNG でダウンロード",
+  "icons.allZipBuilding": "ブラウザですべてのアイコンの ZIP を生成中…",
+  "icons.allZipBuilt": "すべてのアイコンの ZIP を生成しました（{count} 個、{bytes} バイト）。",
+  "icons.allZipFailed": "すべてのアイコンの ZIP 生成に失敗しました（{error}）。再試行するか、個別にダウンロードしてください。"
 }

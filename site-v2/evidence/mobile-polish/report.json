@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-24T18:00:16.368Z",
+  "generatedAt": "2026-12-29T06:06:21.284Z",
   "checks": [
     {
       "width": 320,
@@ -229,6 +229,51 @@
     },
     {
       "width": 320,
+      "name": "price-explorer chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "price-explorer chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "price-explorer chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "price-explorer chart controls meet 36px touch targets on mobile",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "cost-curve chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "cost-curve chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "cost-curve chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "cost-curve chart controls meet 36px touch targets on mobile",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "name": "chart controls: no console errors",
+      "pass": true
+    },
+    {
+      "width": 320,
       "name": "heading text stays inside the card",
       "pass": true
     },
@@ -474,6 +519,51 @@
     },
     {
       "width": 360,
+      "name": "price-explorer chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "price-explorer chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "price-explorer chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "price-explorer chart controls meet 36px touch targets on mobile",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "cost-curve chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "cost-curve chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "cost-curve chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "cost-curve chart controls meet 36px touch targets on mobile",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "name": "chart controls: no console errors",
+      "pass": true
+    },
+    {
+      "width": 360,
       "name": "heading text stays inside the card",
       "pass": true
     },
@@ -715,6 +805,51 @@
     {
       "width": 390,
       "name": "price explorer touch targets: no console errors",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "price-explorer chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "price-explorer chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "price-explorer chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "price-explorer chart controls meet 36px touch targets on mobile",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "cost-curve chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "cost-curve chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "cost-curve chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "cost-curve chart controls meet 36px touch targets on mobile",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "name": "chart controls: no console errors",
       "pass": true
     },
     {
@@ -1215,6 +1350,41 @@
     {
       "width": 1280,
       "name": "price explorer touch targets: no console errors",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "price-explorer chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "price-explorer chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "price-explorer chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "cost-curve chart exists with zoom controls",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "cost-curve chart stays inside the viewport",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "cost-curve chart controls stay inside the card",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "chart controls: no console errors",
       "pass": true
     },
     {
@@ -2025,7 +2195,7 @@
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1515.578125,
+                "top": 1599.578125,
                 "left": 96,
                 "visible": true
               },
@@ -2033,7 +2203,7 @@
                 "text": "当前",
                 "width": 19.203125,
                 "height": 13.703125,
-                "top": 1541.578125,
+                "top": 1625.578125,
                 "left": 96,
                 "visible": true
               },
@@ -2041,7 +2211,7 @@
                 "text": "最低",
                 "width": 19.203125,
                 "height": 13.703125,
-                "top": 1541.578125,
+                "top": 1625.578125,
                 "left": 121.203125,
                 "visible": true
               },
@@ -2049,7 +2219,7 @@
                 "text": "deepseek/deepseek-flash",
                 "width": 184,
                 "height": 14.171875,
-                "top": 1557.28125,
+                "top": 1641.28125,
                 "left": 96,
                 "visible": true
               },
@@ -2057,7 +2227,7 @@
                 "text": "会话累计成本",
                 "width": 62.40625,
                 "height": 14.859375,
-                "top": 1586.453125,
+                "top": 1670.453125,
                 "left": 52,
                 "visible": true
               },
@@ -2065,7 +2235,7 @@
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1579.453125,
+                "top": 1663.453125,
                 "left": 223.96875,
                 "visible": true
               },
@@ -2073,7 +2243,7 @@
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
                 "width": 228,
                 "height": 27.28125,
-                "top": 1605.453125,
+                "top": 1689.453125,
                 "left": 52,
                 "visible": true
               },
@@ -2081,7 +2251,7 @@
                 "text": "输入成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1640.734375,
+                "top": 1724.734375,
                 "left": 52,
                 "visible": true
               },
@@ -2089,7 +2259,7 @@
                 "text": "¥2.905",
                 "width": 39.875,
                 "height": 14,
-                "top": 1640.734375,
+                "top": 1724.734375,
                 "left": 100.8125,
                 "visible": true
               },
@@ -2097,7 +2267,7 @@
                 "text": "输出成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1640.734375,
+                "top": 1724.734375,
                 "left": 146.6875,
                 "visible": true
               },
@@ -2105,7 +2275,7 @@
                 "text": "¥2.237",
                 "width": 39.875,
                 "height": 14,
-                "top": 1640.734375,
+                "top": 1724.734375,
                 "left": 195.5,
                 "visible": true
               },
@@ -2113,7 +2283,7 @@
                 "text": "混合输入 / 1M",
                 "width": 69.765625,
                 "height": 14,
-                "top": 1660.734375,
+                "top": 1744.734375,
                 "left": 52,
                 "visible": true
               },
@@ -2121,7 +2291,7 @@
                 "text": "¥0.0287",
                 "width": 47.140625,
                 "height": 14,
-                "top": 1660.734375,
+                "top": 1744.734375,
                 "left": 125.765625,
                 "visible": true
               },
@@ -2129,7 +2299,7 @@
                 "text": "缓存命中率 %",
                 "width": 69.625,
                 "height": 14,
-                "top": 1680.734375,
+                "top": 1764.734375,
                 "left": 52,
                 "visible": true
               },
@@ -2137,7 +2307,7 @@
                 "text": "99.11%",
                 "width": 43.4375,
                 "height": 14,
-                "top": 1680.734375,
+                "top": 1764.734375,
                 "left": 125.625,
                 "visible": true
               },
@@ -2145,7 +2315,7 @@
                 "text": "生效阶梯",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1680.734375,
+                "top": 1764.734375,
                 "left": 175.0625,
                 "visible": true
               },
@@ -2153,7 +2323,7 @@
                 "text": "非高峰",
                 "width": 33.609375,
                 "height": 14,
-                "top": 1680.734375,
+                "top": 1764.734375,
                 "left": 223.875,
                 "visible": true
               }
@@ -2172,7 +2342,7 @@
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1715.734375,
+                "top": 1799.734375,
                 "left": 96,
                 "visible": true
               },
@@ -2180,7 +2350,7 @@
                 "text": "minimax/MiniMax-M3",
                 "width": 140,
                 "height": 14.171875,
-                "top": 1737.734375,
+                "top": 1821.734375,
                 "left": 96,
                 "visible": true
               },
@@ -2188,7 +2358,7 @@
                 "text": "会话累计成本",
                 "width": 62.40625,
                 "height": 14.859375,
-                "top": 1766.90625,
+                "top": 1850.90625,
                 "left": 52,
                 "visible": true
               },
@@ -2196,7 +2366,7 @@
                 "text": "¥118.0",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1759.90625,
+                "top": 1843.90625,
                 "left": 223.96875,
                 "visible": true
               },
@@ -2204,7 +2374,7 @@
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
                 "width": 228,
                 "height": 27.28125,
-                "top": 1785.90625,
+                "top": 1869.90625,
                 "left": 52,
                 "visible": true
               },
@@ -2212,7 +2382,7 @@
                 "text": "输入成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1821.1875,
+                "top": 1905.1875,
                 "left": 52,
                 "visible": true
               },
@@ -2220,7 +2390,7 @@
                 "text": "¥111.8",
                 "width": 39.875,
                 "height": 14,
-                "top": 1821.1875,
+                "top": 1905.1875,
                 "left": 100.8125,
                 "visible": true
               },
@@ -2228,7 +2398,7 @@
                 "text": "输出成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1821.1875,
+                "top": 1905.1875,
                 "left": 146.6875,
                 "visible": true
               },
@@ -2236,7 +2406,7 @@
                 "text": "¥6.197",
                 "width": 39.875,
                 "height": 14,
-                "top": 1821.1875,
+                "top": 1905.1875,
                 "left": 195.5,
                 "visible": true
               },
@@ -2244,7 +2414,7 @@
                 "text": "混合输入 / 1M",
                 "width": 69.765625,
                 "height": 14,
-                "top": 1841.1875,
+                "top": 1925.1875,
                 "left": 52,
                 "visible": true
               },
@@ -2252,7 +2422,7 @@
                 "text": "¥1.450",
                 "width": 39.875,
                 "height": 14,
-                "top": 1841.1875,
+                "top": 1925.1875,
                 "left": 125.765625,
                 "visible": true
               },
@@ -2260,7 +2430,7 @@
                 "text": "缓存命中率 %",
                 "width": 69.625,
                 "height": 14,
-                "top": 1841.1875,
+                "top": 1925.1875,
                 "left": 171.640625,
                 "visible": true
               },
@@ -2268,7 +2438,7 @@
                 "text": "80%",
                 "width": 25.359375,
                 "height": 14,
-                "top": 1841.1875,
+                "top": 1925.1875,
                 "left": 245.265625,
                 "visible": true
               },
@@ -2276,7 +2446,7 @@
                 "text": "生效阶梯",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1861.1875,
+                "top": 1945.1875,
                 "left": 52,
                 "visible": true
               },
@@ -2284,7 +2454,7 @@
                 "text": "≥ 512K tokens 阶梯",
                 "width": 104.875,
                 "height": 14,
-                "top": 1861.1875,
+                "top": 1945.1875,
                 "left": 100.8125,
                 "visible": true
               }
@@ -2340,6 +2510,72 @@
           }
         ]
       },
+      "chartControls": [
+        {
+          "key": "price-explorer",
+          "path": "/models/deepseek/deepseek-flash/",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 36,
+              "height": 36,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 224,
+          "chartHeight": 93.328125,
+          "cardLeft": 16,
+          "cardRight": 304,
+          "chartLeft": 48,
+          "chartRight": 272,
+          "pageOverflow": 0
+        },
+        {
+          "key": "cost-curve",
+          "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 36,
+              "height": 36,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 256,
+          "chartHeight": 240,
+          "cardLeft": 16,
+          "cardRight": 304,
+          "chartLeft": 32,
+          "chartRight": 288,
+          "pageOverflow": 0
+        }
+      ],
       "grail": null,
       "showMore": null,
       "consoleErrors": [],
@@ -2838,7 +3074,7 @@
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1447.65625,
+                "top": 1515.65625,
                 "left": 96,
                 "visible": true
               },
@@ -2846,7 +3082,7 @@
                 "text": "当前",
                 "width": 19.203125,
                 "height": 13.703125,
-                "top": 1450.796875,
+                "top": 1518.796875,
                 "left": 270.453125,
                 "visible": true
               },
@@ -2854,7 +3090,7 @@
                 "text": "最低",
                 "width": 19.203125,
                 "height": 13.703125,
-                "top": 1450.796875,
+                "top": 1518.796875,
                 "left": 295.65625,
                 "visible": true
               },
@@ -2862,7 +3098,7 @@
                 "text": "deepseek/deepseek-flash",
                 "width": 224,
                 "height": 14.171875,
-                "top": 1469.65625,
+                "top": 1537.65625,
                 "left": 96,
                 "visible": true
               },
@@ -2870,7 +3106,7 @@
                 "text": "会话累计成本",
                 "width": 62.40625,
                 "height": 14.859375,
-                "top": 1498.828125,
+                "top": 1566.828125,
                 "left": 52,
                 "visible": true
               },
@@ -2878,7 +3114,7 @@
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1491.828125,
+                "top": 1559.828125,
                 "left": 263.96875,
                 "visible": true
               },
@@ -2886,7 +3122,7 @@
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
                 "width": 268,
                 "height": 13.640625,
-                "top": 1517.828125,
+                "top": 1585.828125,
                 "left": 52,
                 "visible": true
               },
@@ -2894,7 +3130,7 @@
                 "text": "输入成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1539.46875,
+                "top": 1607.46875,
                 "left": 52,
                 "visible": true
               },
@@ -2902,7 +3138,7 @@
                 "text": "¥2.905",
                 "width": 39.875,
                 "height": 14,
-                "top": 1539.46875,
+                "top": 1607.46875,
                 "left": 100.8125,
                 "visible": true
               },
@@ -2910,7 +3146,7 @@
                 "text": "输出成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1539.46875,
+                "top": 1607.46875,
                 "left": 146.6875,
                 "visible": true
               },
@@ -2918,7 +3154,7 @@
                 "text": "¥2.237",
                 "width": 39.875,
                 "height": 14,
-                "top": 1539.46875,
+                "top": 1607.46875,
                 "left": 195.5,
                 "visible": true
               },
@@ -2926,7 +3162,7 @@
                 "text": "混合输入 / 1M",
                 "width": 69.765625,
                 "height": 14,
-                "top": 1559.46875,
+                "top": 1627.46875,
                 "left": 52,
                 "visible": true
               },
@@ -2934,7 +3170,7 @@
                 "text": "¥0.0287",
                 "width": 47.140625,
                 "height": 14,
-                "top": 1559.46875,
+                "top": 1627.46875,
                 "left": 125.765625,
                 "visible": true
               },
@@ -2942,7 +3178,7 @@
                 "text": "缓存命中率 %",
                 "width": 69.625,
                 "height": 14,
-                "top": 1559.46875,
+                "top": 1627.46875,
                 "left": 178.90625,
                 "visible": true
               },
@@ -2950,7 +3186,7 @@
                 "text": "99.11%",
                 "width": 43.4375,
                 "height": 14,
-                "top": 1559.46875,
+                "top": 1627.46875,
                 "left": 252.53125,
                 "visible": true
               },
@@ -2958,7 +3194,7 @@
                 "text": "生效阶梯",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1579.46875,
+                "top": 1647.46875,
                 "left": 52,
                 "visible": true
               },
@@ -2966,7 +3202,7 @@
                 "text": "非高峰",
                 "width": 33.609375,
                 "height": 14,
-                "top": 1579.46875,
+                "top": 1647.46875,
                 "left": 100.8125,
                 "visible": true
               }
@@ -2985,7 +3221,7 @@
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1614.46875,
+                "top": 1682.46875,
                 "left": 96,
                 "visible": true
               },
@@ -2993,7 +3229,7 @@
                 "text": "minimax/MiniMax-M3",
                 "width": 180,
                 "height": 14.171875,
-                "top": 1636.46875,
+                "top": 1704.46875,
                 "left": 96,
                 "visible": true
               },
@@ -3001,7 +3237,7 @@
                 "text": "会话累计成本",
                 "width": 62.40625,
                 "height": 14.859375,
-                "top": 1665.640625,
+                "top": 1733.640625,
                 "left": 52,
                 "visible": true
               },
@@ -3009,7 +3245,7 @@
                 "text": "¥118.0",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1658.640625,
+                "top": 1726.640625,
                 "left": 263.96875,
                 "visible": true
               },
@@ -3017,7 +3253,7 @@
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
                 "width": 268,
                 "height": 13.640625,
-                "top": 1684.640625,
+                "top": 1752.640625,
                 "left": 52,
                 "visible": true
               },
@@ -3025,7 +3261,7 @@
                 "text": "输入成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1706.28125,
+                "top": 1774.28125,
                 "left": 52,
                 "visible": true
               },
@@ -3033,7 +3269,7 @@
                 "text": "¥111.8",
                 "width": 39.875,
                 "height": 14,
-                "top": 1706.28125,
+                "top": 1774.28125,
                 "left": 100.8125,
                 "visible": true
               },
@@ -3041,7 +3277,7 @@
                 "text": "输出成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1706.28125,
+                "top": 1774.28125,
                 "left": 146.6875,
                 "visible": true
               },
@@ -3049,7 +3285,7 @@
                 "text": "¥6.197",
                 "width": 39.875,
                 "height": 14,
-                "top": 1706.28125,
+                "top": 1774.28125,
                 "left": 195.5,
                 "visible": true
               },
@@ -3057,7 +3293,7 @@
                 "text": "混合输入 / 1M",
                 "width": 69.765625,
                 "height": 14,
-                "top": 1726.28125,
+                "top": 1794.28125,
                 "left": 52,
                 "visible": true
               },
@@ -3065,7 +3301,7 @@
                 "text": "¥1.450",
                 "width": 39.875,
                 "height": 14,
-                "top": 1726.28125,
+                "top": 1794.28125,
                 "left": 125.765625,
                 "visible": true
               },
@@ -3073,7 +3309,7 @@
                 "text": "缓存命中率 %",
                 "width": 69.625,
                 "height": 14,
-                "top": 1726.28125,
+                "top": 1794.28125,
                 "left": 171.640625,
                 "visible": true
               },
@@ -3081,7 +3317,7 @@
                 "text": "80%",
                 "width": 25.359375,
                 "height": 14,
-                "top": 1726.28125,
+                "top": 1794.28125,
                 "left": 245.265625,
                 "visible": true
               },
@@ -3089,7 +3325,7 @@
                 "text": "生效阶梯",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1746.28125,
+                "top": 1814.28125,
                 "left": 52,
                 "visible": true
               },
@@ -3097,7 +3333,7 @@
                 "text": "≥ 512K tokens 阶梯",
                 "width": 104.875,
                 "height": 14,
-                "top": 1746.28125,
+                "top": 1814.28125,
                 "left": 100.8125,
                 "visible": true
               }
@@ -3153,6 +3389,72 @@
           }
         ]
       },
+      "chartControls": [
+        {
+          "key": "price-explorer",
+          "path": "/models/deepseek/deepseek-flash/",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 36,
+              "height": 36,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 264,
+          "chartHeight": 110,
+          "cardLeft": 16,
+          "cardRight": 344,
+          "chartLeft": 48,
+          "chartRight": 312,
+          "pageOverflow": 0
+        },
+        {
+          "key": "cost-curve",
+          "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 36,
+              "height": 36,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 296,
+          "chartHeight": 240,
+          "cardLeft": 16,
+          "cardRight": 344,
+          "chartLeft": 32,
+          "chartRight": 328,
+          "pageOverflow": 0
+        }
+      ],
       "grail": null,
       "showMore": null,
       "consoleErrors": [],
@@ -3651,7 +3953,7 @@
                 "text": "DeepSeek V4.1 Flash 1214",
                 "width": 168.453125,
                 "height": 20,
-                "top": 1396.796875,
+                "top": 1464.796875,
                 "left": 96,
                 "visible": true
               },
@@ -3659,7 +3961,7 @@
                 "text": "当前",
                 "width": 19.203125,
                 "height": 13.703125,
-                "top": 1399.9375,
+                "top": 1467.9375,
                 "left": 270.453125,
                 "visible": true
               },
@@ -3667,7 +3969,7 @@
                 "text": "最低",
                 "width": 19.203125,
                 "height": 13.703125,
-                "top": 1399.9375,
+                "top": 1467.9375,
                 "left": 295.65625,
                 "visible": true
               },
@@ -3675,7 +3977,7 @@
                 "text": "deepseek/deepseek-flash",
                 "width": 254,
                 "height": 14.171875,
-                "top": 1418.796875,
+                "top": 1486.796875,
                 "left": 96,
                 "visible": true
               },
@@ -3683,7 +3985,7 @@
                 "text": "会话累计成本",
                 "width": 62.40625,
                 "height": 14.859375,
-                "top": 1447.96875,
+                "top": 1515.96875,
                 "left": 52,
                 "visible": true
               },
@@ -3691,7 +3993,7 @@
                 "text": "¥5.142",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1440.96875,
+                "top": 1508.96875,
                 "left": 293.96875,
                 "visible": true
               },
@@ -3699,7 +4001,7 @@
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
                 "width": 298,
                 "height": 13.640625,
-                "top": 1466.96875,
+                "top": 1534.96875,
                 "left": 52,
                 "visible": true
               },
@@ -3707,7 +4009,7 @@
                 "text": "输入成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1488.609375,
+                "top": 1556.609375,
                 "left": 52,
                 "visible": true
               },
@@ -3715,7 +4017,7 @@
                 "text": "¥2.905",
                 "width": 39.875,
                 "height": 14,
-                "top": 1488.609375,
+                "top": 1556.609375,
                 "left": 100.8125,
                 "visible": true
               },
@@ -3723,7 +4025,7 @@
                 "text": "输出成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1488.609375,
+                "top": 1556.609375,
                 "left": 146.6875,
                 "visible": true
               },
@@ -3731,7 +4033,7 @@
                 "text": "¥2.237",
                 "width": 39.875,
                 "height": 14,
-                "top": 1488.609375,
+                "top": 1556.609375,
                 "left": 195.5,
                 "visible": true
               },
@@ -3739,7 +4041,7 @@
                 "text": "混合输入 / 1M",
                 "width": 69.765625,
                 "height": 14,
-                "top": 1508.609375,
+                "top": 1576.609375,
                 "left": 52,
                 "visible": true
               },
@@ -3747,7 +4049,7 @@
                 "text": "¥0.0287",
                 "width": 47.140625,
                 "height": 14,
-                "top": 1508.609375,
+                "top": 1576.609375,
                 "left": 125.765625,
                 "visible": true
               },
@@ -3755,7 +4057,7 @@
                 "text": "缓存命中率 %",
                 "width": 69.625,
                 "height": 14,
-                "top": 1508.609375,
+                "top": 1576.609375,
                 "left": 178.90625,
                 "visible": true
               },
@@ -3763,7 +4065,7 @@
                 "text": "99.11%",
                 "width": 43.4375,
                 "height": 14,
-                "top": 1508.609375,
+                "top": 1576.609375,
                 "left": 252.53125,
                 "visible": true
               },
@@ -3771,7 +4073,7 @@
                 "text": "生效阶梯",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1528.609375,
+                "top": 1596.609375,
                 "left": 52,
                 "visible": true
               },
@@ -3779,7 +4081,7 @@
                 "text": "非高峰",
                 "width": 33.609375,
                 "height": 14,
-                "top": 1528.609375,
+                "top": 1596.609375,
                 "left": 100.8125,
                 "visible": true
               }
@@ -3798,7 +4100,7 @@
                 "text": "MiniMax-M3",
                 "width": 80.46875,
                 "height": 20,
-                "top": 1563.609375,
+                "top": 1631.609375,
                 "left": 96,
                 "visible": true
               },
@@ -3806,7 +4108,7 @@
                 "text": "minimax/MiniMax-M3",
                 "width": 210,
                 "height": 14.171875,
-                "top": 1585.609375,
+                "top": 1653.609375,
                 "left": 96,
                 "visible": true
               },
@@ -3814,7 +4116,7 @@
                 "text": "会话累计成本",
                 "width": 62.40625,
                 "height": 14.859375,
-                "top": 1614.78125,
+                "top": 1682.78125,
                 "left": 52,
                 "visible": true
               },
@@ -3822,7 +4124,7 @@
                 "text": "¥118.0",
                 "width": 56.03125,
                 "height": 24,
-                "top": 1607.78125,
+                "top": 1675.78125,
                 "left": 293.96875,
                 "visible": true
               },
@@ -3830,7 +4132,7 @@
                 "text": "会话累计：随上下文增长共约 229 步（输出累加进上下文）",
                 "width": 298,
                 "height": 13.640625,
-                "top": 1633.78125,
+                "top": 1701.78125,
                 "left": 52,
                 "visible": true
               },
@@ -3838,7 +4140,7 @@
                 "text": "输入成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1655.421875,
+                "top": 1723.421875,
                 "left": 52,
                 "visible": true
               },
@@ -3846,7 +4148,7 @@
                 "text": "¥111.8",
                 "width": 39.875,
                 "height": 14,
-                "top": 1655.421875,
+                "top": 1723.421875,
                 "left": 100.8125,
                 "visible": true
               },
@@ -3854,7 +4156,7 @@
                 "text": "输出成本",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1655.421875,
+                "top": 1723.421875,
                 "left": 146.6875,
                 "visible": true
               },
@@ -3862,7 +4164,7 @@
                 "text": "¥6.197",
                 "width": 39.875,
                 "height": 14,
-                "top": 1655.421875,
+                "top": 1723.421875,
                 "left": 195.5,
                 "visible": true
               },
@@ -3870,7 +4172,7 @@
                 "text": "混合输入 / 1M",
                 "width": 69.765625,
                 "height": 14,
-                "top": 1675.421875,
+                "top": 1743.421875,
                 "left": 52,
                 "visible": true
               },
@@ -3878,7 +4180,7 @@
                 "text": "¥1.450",
                 "width": 39.875,
                 "height": 14,
-                "top": 1675.421875,
+                "top": 1743.421875,
                 "left": 125.765625,
                 "visible": true
               },
@@ -3886,7 +4188,7 @@
                 "text": "缓存命中率 %",
                 "width": 69.625,
                 "height": 14,
-                "top": 1675.421875,
+                "top": 1743.421875,
                 "left": 171.640625,
                 "visible": true
               },
@@ -3894,7 +4196,7 @@
                 "text": "80%",
                 "width": 25.359375,
                 "height": 14,
-                "top": 1675.421875,
+                "top": 1743.421875,
                 "left": 245.265625,
                 "visible": true
               },
@@ -3902,7 +4204,7 @@
                 "text": "生效阶梯",
                 "width": 44.8125,
                 "height": 14,
-                "top": 1695.421875,
+                "top": 1763.421875,
                 "left": 52,
                 "visible": true
               },
@@ -3910,7 +4212,7 @@
                 "text": "≥ 512K tokens 阶梯",
                 "width": 104.875,
                 "height": 14,
-                "top": 1695.421875,
+                "top": 1763.421875,
                 "left": 100.8125,
                 "visible": true
               }
@@ -3966,6 +4268,72 @@
           }
         ]
       },
+      "chartControls": [
+        {
+          "key": "price-explorer",
+          "path": "/models/deepseek/deepseek-flash/",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 36,
+              "height": 36,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 294,
+          "chartHeight": 122.5,
+          "cardLeft": 16,
+          "cardRight": 374,
+          "chartLeft": 48,
+          "chartRight": 342,
+          "pageOverflow": 0
+        },
+        {
+          "key": "cost-curve",
+          "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 36,
+              "height": 36,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 36,
+              "height": 36,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 326,
+          "chartHeight": 240,
+          "cardLeft": 16,
+          "cardRight": 374,
+          "chartLeft": 32,
+          "chartRight": 358,
+          "pageOverflow": 0
+        }
+      ],
       "grail": [
         {
           "key": "home",
@@ -4782,6 +5150,72 @@
           }
         ]
       },
+      "chartControls": [
+        {
+          "key": "price-explorer",
+          "path": "/models/deepseek/deepseek-flash/",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 28,
+              "height": 28,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 28,
+              "height": 28,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 28,
+              "height": 28,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 684.15625,
+          "chartHeight": 285.0625,
+          "cardLeft": 48,
+          "cardRight": 1232,
+          "chartLeft": 80,
+          "chartRight": 764.15625,
+          "pageOverflow": 0
+        },
+        {
+          "key": "cost-curve",
+          "path": "/calculator/?model=deepseek%2Fdeepseek-flash",
+          "missing": false,
+          "buttons": [
+            {
+              "label": "Zoom out",
+              "width": 28,
+              "height": 28,
+              "disabled": true
+            },
+            {
+              "label": "Zoom in",
+              "width": 28,
+              "height": 28,
+              "disabled": false
+            },
+            {
+              "label": "Reset zoom",
+              "width": 28,
+              "height": 28,
+              "disabled": true
+            }
+          ],
+          "chartWidth": 719.28125,
+          "chartHeight": 240,
+          "cardLeft": 16,
+          "cardRight": 767.28125,
+          "chartLeft": 32,
+          "chartRight": 751.28125,
+          "pageOverflow": 0
+        }
+      ],
       "grail": [
         {
           "key": "home",

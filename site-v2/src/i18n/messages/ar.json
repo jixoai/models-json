@@ -469,5 +469,15 @@
   "model.reasoningEffortValues": "{levels}",
   "model.reasoningBudgetSummary": "{min}–{max} رمزًا",
   "model.reasoningBudgetMin": "حتى {max} رمزًا",
-  "model.reasoningBudgetMax": "على الأقل {min} رمزًا"
+  "model.reasoningBudgetMax": "على الأقل {min} رمزًا",
+  "chart.controls": "عناصر تحكم الرسم البياني",
+  "chart.zoomIn": "تكبير",
+  "chart.zoomOut": "تصغير",
+  "chart.resetView": "إعادة ضبط التكبير",
+  "chart.hint": "مرّر أو اضغط بإصبعين للتكبير واسحب للتحريك؛ يتكيف المحور الرأسي مع النطاق الظاهر.",
+  "icons.downloadAll": "تنزيل جميع الأيقونات (ZIP)",
+  "icons.downloadAllTitle": "تنزيل جميع أيقونات المنشئين والوكلاء بصيغة SVG شفافة وPNG بحجم 512 px",
+  "icons.allZipBuilding": "يتم إنشاء ZIP لجميع الأيقونات في المتصفح…",
+  "icons.allZipBuilt": "تم إنشاء ZIP لجميع الأيقونات ({count} أيقونة، {bytes} بايت).",
+  "icons.allZipFailed": "فشل إنشاء ZIP لجميع الأيقونات ({error}). أعد المحاولة أو نزّل الأيقونات فردياً."
 }

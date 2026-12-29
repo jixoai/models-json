@@ -403,6 +403,22 @@ export function installFetchMock() {
       const detail = iconDetailFixture(iconMatch[1]);
       if (detail) return json(detail);
     }
+    if (
+      path === "/icons/LICENSE-lobe-icons" ||
+      path === "/icons/NOTICE" ||
+      /^\/icons\/[a-z0-9-]+\/(vector\.svg|512\.png)$/.test(path)
+    ) {
+      const mime = path.endsWith(".svg") ? "image/svg+xml" : path.endsWith(".png") ? "image/png" : "text/plain";
+      const body = path.endsWith(".svg")
+        ? new TextEncoder().encode("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"></svg>")
+        : new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+      return {
+        ok: true,
+        status: 200,
+        blob: async () => new Blob([body], { type: mime }),
+        text: async () => new TextDecoder().decode(body),
+      };
+    }
     void shardName;
     return json({ error: "not found" }, 404);
   });
