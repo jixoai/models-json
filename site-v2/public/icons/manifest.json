@@ -23,6 +23,31 @@
     "avif",
     "avif-q60"
   ],
+  "packs": [
+    {
+      "id": "svg",
+      "format": "svg",
+      "iconCount": 41,
+      "entries": 44,
+      "fileName": "models-json-icons-svg.zip",
+      "file": "/icons/packs/models-json-icons-svg.zip",
+      "bytes": 38193,
+      "sha256": "13e1ed74a3780ed9e607096cb75c1f009a6c7d0651eb8dad5f0ab3e44432b85f",
+      "background": "transparent"
+    },
+    {
+      "id": "webp",
+      "format": "webp",
+      "size": 512,
+      "iconCount": 41,
+      "entries": 44,
+      "fileName": "models-json-icons-webp.zip",
+      "file": "/icons/packs/models-json-icons-webp.zip",
+      "bytes": 270542,
+      "sha256": "9d007b65776d738c9eade4af18d7b2a80ee0a262b1026c2fef33a3f1d5370b1c",
+      "background": "transparent"
+    }
+  ],
   "icons": [
     {
       "iconName": "alibaba",

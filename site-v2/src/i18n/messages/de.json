@@ -467,9 +467,9 @@
   "chart.zoomOut": "Verkleinern",
   "chart.resetView": "Zoom zurücksetzen",
   "chart.hint": "Scrollen oder Ziehen zum Zoomen, ziehen zum Verschieben; die vertikale Achse passt sich dem sichtbaren Bereich an.",
-  "icons.downloadAll": "Alle Icons herunterladen (ZIP)",
-  "icons.downloadAllTitle": "Alle Creator- und Agent-Icons als transparentes SVG und 512-px-PNG herunterladen",
-  "icons.allZipBuilding": "Das ZIP aller Icons wird im Browser erstellt…",
-  "icons.allZipBuilt": "ZIP aller Icons mit {count} Icons erstellt ({bytes} Bytes).",
-  "icons.allZipFailed": "ZIP aller Icons fehlgeschlagen ({error}). Erneut versuchen oder Icons einzeln herunterladen."
+  "icons.packsLabel": "Alle-Icons-Pakete",
+  "icons.downloadSvgPack": "SVG-Paket",
+  "icons.downloadWebpPack": "WebP-Paket",
+  "icons.downloadSvgPackTitle": "Alle {count} Creator- und Agent-Icons als transparentes SVG herunterladen",
+  "icons.downloadWebpPackTitle": "Alle {count} Creator- und Agent-Icons als transparentes 512-px-WebP herunterladen"
 }

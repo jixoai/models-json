@@ -469,9 +469,9 @@
   "chart.zoomOut": "Alejar",
   "chart.resetView": "Restablecer zoom",
   "chart.hint": "Rueda o pellizco para acercar, arrastra para desplazar; el eje vertical se adapta al rango visible.",
-  "icons.downloadAll": "Descargar todos los iconos (ZIP)",
-  "icons.downloadAllTitle": "Descargar todos los iconos de creadores y agentes como SVG transparente y PNG de 512 px",
-  "icons.allZipBuilding": "Generando el ZIP de todos los iconos en el navegador…",
-  "icons.allZipBuilt": "ZIP de todos los iconos generado con {count} iconos ({bytes} bytes).",
-  "icons.allZipFailed": "Falló el ZIP de todos los iconos ({error}). Reintenta o descarga los iconos uno a uno."
+  "icons.packsLabel": "Paquetes de todos los iconos",
+  "icons.downloadSvgPack": "Paquete SVG",
+  "icons.downloadWebpPack": "Paquete WebP",
+  "icons.downloadSvgPackTitle": "Descargar todos los {count} iconos de creadores y agentes como SVG transparente",
+  "icons.downloadWebpPackTitle": "Descargar todos los {count} iconos de creadores y agentes como WebP transparente de 512 px"
 }

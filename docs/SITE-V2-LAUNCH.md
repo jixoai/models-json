@@ -16,7 +16,7 @@ twelve-locale i18n slice merged.
 | Brand icons | `site-v2/evidence/icons/` | 16 screenshots of `/icons/` (color + monochrome) and model/home marks |
 | i18n / RTL | `site-v2/evidence/i18n/` | 16 screenshots: Japanese home, German browse, Russian calculator, Arabic RTL icons; `lang`/`dir` verified per route |
 | Launch audit | `site-v2/evidence/launch-audit.json` | 24 route × theme × width cells, 0 failures |
-| Icon download smoke | `site-v2/evidence/launch-icons.json` | Real browser ZIP + canvas PNG/WebP downloads |
+| Icon download smoke | `site-v2/evidence/launch-icons.json` | Static SVG/WebP packs, real browser ZIP + canvas PNG/WebP downloads |
 
 ## Route × state matrix
 

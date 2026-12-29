@@ -15,16 +15,6 @@ import { formatTokens } from "@/lib/format";
 import { routes } from "@/router";
 import { installFetchMock } from "@/test/fixtures";
 
-const zipMockEntries: Array<{ name: string; input: unknown }> = [];
-vi.mock("client-zip", () => ({
-  downloadZip: (files: Array<{ name: string; input: unknown }>) => {
-    zipMockEntries.splice(0, zipMockEntries.length, ...files);
-    return {
-      blob: async () => new Blob([new Uint8Array([0x50, 0x4b, 0x03, 0x04])], { type: "application/zip" }),
-    };
-  },
-}));
-
 function renderApp(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   const view = render(<RouterProvider router={router} />);
@@ -410,76 +400,20 @@ describe("site routes", () => {
     expect(screen.getByLabelText("Custom")).toHaveAttribute("type", "color");
   });
 
-  it("downloads every creator and agent icon as a transparent SVG and 512 px PNG ZIP", async () => {
-    const user = userEvent.setup();
-    const createObjectURL = vi.fn((_blob: Blob) => "blob:models-json-icons");
-    const revokeObjectURL = vi.fn();
-    const originalCreate = URL.createObjectURL;
-    const originalRevoke = URL.revokeObjectURL;
-    URL.createObjectURL = createObjectURL;
-    URL.revokeObjectURL = revokeObjectURL;
-    let downloadName = "";
-    let downloadHref = "";
-    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
-      downloadName = this.download;
-      downloadHref = this.href;
+  it("links the static CI-built SVG and WebP icon packs with download attributes", async () => {
+    renderApp("/icons/?icon=deepseek");
+    await screen.findByRole("heading", { level: 1, name: "Brand icon service" });
+    const group = await screen.findByRole("group", { name: "All-icons packs" });
+    const svg = within(group).getByRole("link", {
+      name: "Download all 3 creator and agent icons as transparent SVG",
     });
-
-    zipMockEntries.length = 0;
-    try {
-      renderApp("/icons/?icon=deepseek");
-      await screen.findByRole("heading", { level: 1, name: "Brand icon service" });
-      await screen.findByRole("button", { name: /deepseek/i });
-      const button = screen.getByRole("button", {
-        name: "Download all creator and agent icons as transparent SVG and 512 px PNG",
-      });
-      expect(button).toBeEnabled();
-      await user.click(button);
-      await waitFor(() =>
-        expect(screen.getByText(/All-icons ZIP built with 3 icons/)).toBeInTheDocument(),
-      );
-      expect(downloadName).toBe("models-json-icons.zip");
-      expect(downloadHref).toBe("blob:models-json-icons");
-      expect(createObjectURL).toHaveBeenCalled();
-      const zipBlob = createObjectURL.mock.calls[0][0];
-      expect(zipBlob.size).toBeGreaterThan(0);
-
-      const fetchedPaths = fetchMock.mock.calls
-        .map((call) => (typeof call[0] === "string" ? call[0] : String(call[0])))
-        .filter((url) => url.startsWith("/icons/"));
-      for (const iconName of ["deepseek", "minimax", "openai"]) {
-        expect(fetchedPaths).toContain("/icons/" + iconName + "/vector.svg");
-        expect(fetchedPaths).toContain("/icons/" + iconName + "/512.png");
-      }
-      expect(fetchedPaths).toContain("/icons/LICENSE-lobe-icons");
-      expect(fetchedPaths).toContain("/icons/NOTICE");
-
-      const names = zipMockEntries.map((entry) => entry.name);
-      for (const iconName of ["deepseek", "minimax", "openai"]) {
-        expect(names).toContain(iconName + "/vector.svg");
-        expect(names).toContain(iconName + "/512.png");
-      }
-      expect(names).toContain("LICENSE-lobe-icons");
-      expect(names).toContain("NOTICE");
-      expect(names).toContain("manifest.json");
-      const packManifest = zipMockEntries.find((entry) => entry.name === "manifest.json")?.input as Blob;
-      const pack = JSON.parse(await packManifest.text()) as {
-        pack: string;
-        background: string;
-        formats: string[];
-        pngSize: number;
-      };
-      expect(pack).toMatchObject({
-        pack: "all-icons",
-        background: "transparent",
-        formats: ["svg", "png"],
-        pngSize: 512,
-      });
-    } finally {
-      clickSpy.mockRestore();
-      URL.createObjectURL = originalCreate;
-      URL.revokeObjectURL = originalRevoke;
-    }
+    expect(svg).toHaveAttribute("href", "/icons/packs/models-json-icons-svg.zip");
+    expect(svg).toHaveAttribute("download", "models-json-icons-svg.zip");
+    const webp = within(group).getByRole("link", {
+      name: "Download all 3 creator and agent icons as transparent 512 px WebP",
+    });
+    expect(webp).toHaveAttribute("href", "/icons/packs/models-json-icons-webp.zip");
+    expect(webp).toHaveAttribute("download", "models-json-icons-webp.zip");
   });
 
   it("supports superellipse backgrounds with corner radius and lets >100% foreground overflow", async () => {

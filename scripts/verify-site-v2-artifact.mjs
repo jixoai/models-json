@@ -6,6 +6,7 @@
 // the issue #8 deep links (URL text must equal the static directory text), route
 // canonicals, asset references, and the data budgets.
 
+import { createHash } from "node:crypto";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -196,6 +197,42 @@ async function main() {
       if (!(await pathExists(path.join(dir, "icons", icon.iconName, suffix)))) {
         throw new Error("missing icon asset /icons/" + icon.iconName + "/" + suffix);
       }
+    }
+  }
+  const packManifestPath = path.join(dir, "icons", "packs", "manifest.json");
+  if (!(await pathExists(packManifestPath))) throw new Error("missing static icon pack manifest icons/packs/manifest.json");
+  const packManifest = JSON.parse(await readFile(packManifestPath, "utf8"));
+  const expectedPackIds = ["svg", "webp"];
+  if (!Array.isArray(packManifest.packs) || packManifest.packs.length !== expectedPackIds.length) {
+    throw new Error("static icon pack manifest must list SVG and WebP packs");
+  }
+  for (const packId of expectedPackIds) {
+    const pack = packManifest.packs.find((entry) => entry.id === packId);
+    if (!pack) throw new Error("missing static icon pack " + packId);
+    if (pack.background !== "transparent" || pack.iconCount !== iconManifest.icons.length) {
+      throw new Error("static icon pack " + packId + " metadata mismatch");
+    }
+    if (packId === "svg" && (pack.format !== "svg" || pack.file !== "/icons/packs/models-json-icons-svg.zip")) {
+      throw new Error("static SVG pack format or URL mismatch");
+    }
+    if (
+      packId === "webp" &&
+      (pack.format !== "webp" || pack.size !== 512 || pack.file !== "/icons/packs/models-json-icons-webp.zip")
+    ) {
+      throw new Error("static WebP pack format, size or URL mismatch");
+    }
+    const packPath = path.join(dir, pack.file.replace(/^\//, ""));
+    if (!(await pathExists(packPath))) throw new Error("missing static icon pack file " + pack.file);
+    const packBytes = await readFile(packPath);
+    if (packBytes.length !== pack.bytes) throw new Error("static icon pack " + packId + " byte count mismatch");
+    if (createHash("sha256").update(packBytes).digest("hex") !== pack.sha256) {
+      throw new Error("static icon pack " + packId + " sha256 mismatch");
+    }
+    if (packBytes.length > 2 * 1024 * 1024) {
+      throw new Error("static icon pack " + packId + " exceeds the 2 MB budget");
+    }
+    if (!iconManifest.packs?.some((entry) => entry.id === packId && entry.file === pack.file)) {
+      throw new Error("icons/manifest.json does not link the " + packId + " pack");
     }
   }
 

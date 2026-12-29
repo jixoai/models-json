@@ -46,7 +46,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Icons and branding",
-        body: "Creator marks come from LobeHub Icons (MIT) and ship as a committed SVG, PNG, WebP and AVIF matrix. The icon service lets you select sizes and formats, preview them, and export a ZIP in the browser; a one-click pack downloads every creator and agent mark as transparent SVG plus 512 px PNG.",
+        body: "Creator marks come from LobeHub Icons (MIT) and ship as a committed SVG, PNG, WebP and AVIF matrix. The icon service lets you select sizes and formats, preview them, and export a ZIP in the browser. CI also publishes static full packs of every creator and agent mark as transparent SVG or 512 px WebP at /icons/packs/.",
         points: [
           "iconName identifies the creator mark; it is never inferred from the API provider.",
           "Every model page uses the creator mark with a neutral monogram fallback.",
@@ -97,7 +97,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "图标与品牌",
-        body: "创作者图标来自 LobeHub Icons（MIT），以 SVG、PNG、WebP、AVIF 矩阵提交。图标服务支持选择尺寸与格式、预览，并在浏览器中导出 ZIP；也可一键下载全部创作者与 Agent 图标的透明 SVG 和 512 px PNG 包。",
+        body: "创作者图标来自 LobeHub Icons（MIT），以 SVG、PNG、WebP、AVIF 矩阵提交。图标服务支持选择尺寸与格式、预览，并在浏览器中导出 ZIP。CI 还在 /icons/packs/ 发布全部创作者与 Agent 图标的静态透明包，提供 SVG 向量包和 512 px WebP 包。",
         points: [
           "iconName 表示创作者标志，绝不从 API provider 推断。",
           "每个模型页面都使用创作者图标，缺失时回退为中性字母标识。",
@@ -148,7 +148,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "圖示與品牌",
-        body: "創作者圖示來自 LobeHub Icons（MIT），以 SVG、PNG、WebP、AVIF 矩陣提交。圖示服務支援選擇尺寸與格式、預覽，並在瀏覽器中匯出 ZIP；也可一鍵下載全部創作者與 Agent 圖示的透明 SVG 和 512 px PNG 包。",
+        body: "創作者圖示來自 LobeHub Icons（MIT），以 SVG、PNG、WebP、AVIF 矩陣提交。圖示服務支援選擇尺寸與格式、預覽，並在瀏覽器中匯出 ZIP。CI 也在 /icons/packs/ 發佈全部創作者與 Agent 圖示的靜態透明包，提供 SVG 向量包和 512 px WebP 包。",
         points: [
           "iconName 表示創作者標誌，絕不從 API provider 推斷。",
           "每個模型頁面都使用創作者圖示，缺失時回退為中性字母標識。",
@@ -199,7 +199,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "アイコンとブランド",
-        body: "クリエイターのマークは LobeHub Icons（MIT）由来で、SVG・PNG・WebP・AVIF のマトリクスとして保存されます。アイコンサービスはサイズと形式を選び、プレビューし、ブラウザで ZIP を書き出せます。すべてのクリエイターとエージェントのマークを透明 SVG と 512 px PNG でまとめてダウンロードすることもできます。",
+        body: "クリエイターのマークは LobeHub Icons（MIT）由来で、SVG・PNG・WebP・AVIF のマトリクスとして保存されます。アイコンサービスはサイズと形式を選び、プレビューし、ブラウザで ZIP を書き出せます。CI はすべてのクリエイターとエージェントのマークを透明 SVG または 512 px WebP にまとめた静的パックを /icons/packs/ に公開します。",
         points: [
           "iconName はクリエイターのマークを表し、API provider から推測しません。",
           "モデルページは常にクリエイターマークを使い、欠落時はニュートラルな文字にフォールバックします。",
@@ -250,7 +250,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "아이콘과 브랜드",
-        body: "크리에이터 마크는 LobeHub Icons(MIT)에서 제공되며 SVG, PNG, WebP, AVIF 매트릭스로 커밋됩니다. 아이콘 서비스에서 크기와 형식을 고르고 미리보기한 뒤 브라우저에서 ZIP으로 내보낼 수 있습니다. 모든 크리에이터와 에이전트 마크를 투명 SVG와 512 px PNG로 한 번에 내려받는 팩도 제공합니다.",
+        body: "크리에이터 마크는 LobeHub Icons(MIT)에서 제공되며 SVG, PNG, WebP, AVIF 매트릭스로 커밋됩니다. 아이콘 서비스에서 크기와 형식을 고르고 미리보기한 뒤 브라우저에서 ZIP으로 내보낼 수 있습니다. CI는 모든 크리에이터와 에이전트 마크를 투명 SVG 또는 512 px WebP로 묶은 정적 팩을 /icons/packs/에 게시합니다.",
         points: [
           "iconName은 크리에이터 마크를 나타내며 API provider에서 추론하지 않습니다.",
           "모든 모델 페이지는 크리에이터 마크를 사용하고 없으면 중립 문자로 대체합니다.",
@@ -301,7 +301,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Icônes et marques",
-        body: "Les marques viennent de LobeHub Icons (MIT) et sont livrées en matrices SVG, PNG, WebP et AVIF. Le service d’icônes permet de choisir tailles et formats, de prévisualiser et d’exporter un ZIP dans le navigateur ; un pack unique télécharge toutes les marques créateurs et agents en SVG transparent et PNG 512 px.",
+        body: "Les marques viennent de LobeHub Icons (MIT) et sont livrées en matrices SVG, PNG, WebP et AVIF. Le service d’icônes permet de choisir tailles et formats, de prévisualiser et d’exporter un ZIP dans le navigateur. La CI publie aussi des packs statiques complets de toutes les marques créateurs et agents en SVG transparent ou WebP 512 px dans /icons/packs/.",
         points: [
           "iconName identifie la marque du créateur, jamais le fournisseur d’API.",
           "Chaque page modèle affiche la marque, avec repli sur un monogramme neutre.",
@@ -352,7 +352,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Icons und Marken",
-        body: "Creator-Marken stammen aus LobeHub Icons (MIT) und liegen als SVG-, PNG-, WebP- und AVIF-Matrix vor. Der Icon-Service erlaubt Größen- und Formatwahl, Vorschau und ZIP-Export im Browser; ein Paket lädt alle Creator- und Agent-Marken als transparentes SVG und 512-px-PNG herunter.",
+        body: "Creator-Marken stammen aus LobeHub Icons (MIT) und liegen als SVG-, PNG-, WebP- und AVIF-Matrix vor. Der Icon-Service erlaubt Größen- und Formatwahl, Vorschau und ZIP-Export im Browser. Die CI veröffentlicht außerdem statische Komplettpakete aller Creator- und Agent-Marken als transparentes SVG oder 512-px-WebP unter /icons/packs/.",
         points: [
           "iconName bezeichnet die Creator-Marke und wird nie vom API-Provider abgeleitet.",
           "Jede Modellseite nutzt die Creator-Marke mit neutralem Monogramm-Fallback.",
@@ -403,7 +403,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Иконки и бренды",
-        body: "Марки авторов взяты из LobeHub Icons (MIT) и поставляются матрицей SVG, PNG, WebP и AVIF. Сервис иконок позволяет выбирать размеры и форматы, просматривать и экспортировать ZIP в браузере; отдельный пакет скачивает все марки авторов и агентов в прозрачном SVG и PNG 512 px.",
+        body: "Марки авторов взяты из LobeHub Icons (MIT) и поставляются матрицей SVG, PNG, WebP и AVIF. Сервис иконок позволяет выбирать размеры и форматы, просматривать и экспортировать ZIP в браузере. CI также публикует статические полные пакеты всех марок авторов и агентов в прозрачном SVG или WebP 512 px в /icons/packs/.",
         points: [
           "iconName обозначает марку автора и никогда не выводится из API-провайдера.",
           "Каждая страница модели использует марку автора с нейтральным фолбэком.",
@@ -454,7 +454,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Iconos y marca",
-        body: "Las marcas provienen de LobeHub Icons (MIT) y se distribuyen en matrices SVG, PNG, WebP y AVIF. El servicio de iconos permite elegir tamaños y formatos, previsualizar y exportar un ZIP en el navegador; un paquete descarga todas las marcas de creadores y agentes como SVG transparente y PNG de 512 px.",
+        body: "Las marcas provienen de LobeHub Icons (MIT) y se distribuyen en matrices SVG, PNG, WebP y AVIF. El servicio de iconos permite elegir tamaños y formatos, previsualizar y exportar un ZIP en el navegador. La CI también publica paquetes estáticos completos de todas las marcas de creadores y agentes como SVG transparente o WebP de 512 px en /icons/packs/.",
         points: [
           "iconName identifica la marca del creador y nunca se infiere del proveedor de API.",
           "Cada página de modelo usa la marca del creador con un monograma neutro como respaldo.",
@@ -505,7 +505,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "الأيقونات والعلامات",
-        body: "علامات المنشئين من LobeHub Icons (MIT) وتُشحن كمصفوفة SVG وPNG وWebP وAVIF. تتيح خدمة الأيقونات اختيار الأحجام والصيغ والمعاينة وتصدير ZIP من المتصفح؛ وتوفر حزمة بنقرة واحدة لتنزيل جميع علامات المنشئين والوكلاء بصيغة SVG شفافة وPNG بدقة 512 بكسل.",
+        body: "علامات المنشئين من LobeHub Icons (MIT) وتُشحن كمصفوفة SVG وPNG وWebP وAVIF. تتيح خدمة الأيقونات اختيار الأحجام والصيغ والمعاينة وتصدير ZIP من المتصفح. وتنشر CI أيضاً حزماً ثابتة كاملة لجميع علامات المنشئين والوكلاء بصيغة SVG شفافة أو WebP بدقة 512 بكسل في ‎/icons/packs/‎.",
         points: [
           "يُعرّف iconName علامة المنشئ ولا يُستنتج من مزود API إطلاقًا.",
           "تستخدم كل صفحة نموذج علامة المنشئ مع بديل محايد عند غيابها.",
@@ -556,7 +556,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Ícones e marcas",
-        body: "As marcas vêm do LobeHub Icons (MIT) e são entregues em matrizes SVG, PNG, WebP e AVIF. O serviço de ícones permite escolher tamanhos e formatos, visualizar e exportar um ZIP no navegador; um pacote baixa todas as marcas de criadores e agentes em SVG transparente e PNG 512 px.",
+        body: "As marcas vêm do LobeHub Icons (MIT) e são entregues em matrizes SVG, PNG, WebP e AVIF. O serviço de ícones permite escolher tamanhos e formatos, visualizar e exportar um ZIP no navegador. A CI também publica pacotes estáticos completos de todas as marcas de criadores e agentes em SVG transparente ou WebP 512 px em /icons/packs/.",
         points: [
           "iconName identifica a marca do criador e nunca é inferido do provedor de API.",
           "Cada página de modelo usa a marca do criador com fallback em monograma neutro.",
@@ -607,7 +607,7 @@ export const DOCS_CONTENT: Record<string, DocsContent> = {
       },
       {
         heading: "Icone e marchi",
-        body: "I marchi provengono da LobeHub Icons (MIT) e sono distribuiti come matrici SVG, PNG, WebP e AVIF. Il servizio icone consente di scegliere dimensioni e formati, visualizzare in anteprima ed esportare uno ZIP dal browser; un pacchetto scarica tutti i marchi di creator e agent come SVG trasparente e PNG 512 px.",
+        body: "I marchi provengono da LobeHub Icons (MIT) e sono distribuiti come matrici SVG, PNG, WebP e AVIF. Il servizio icone consente di scegliere dimensioni e formati, visualizzare in anteprima ed esportare uno ZIP dal browser. La CI pubblica anche pacchetti statici completi di tutti i marchi di creator e agent come SVG trasparente o WebP 512 px in /icons/packs/.",
         points: [
           "iconName identifica il marchio del creator e non viene mai dedotto dal provider API.",
           "Ogni pagina modello usa il marchio del creator con fallback a monogramma neutro.",

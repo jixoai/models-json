@@ -471,9 +471,9 @@
   "chart.zoomOut": "Уменьшить",
   "chart.resetView": "Сбросить масштаб",
   "chart.hint": "Прокрутка или щипок для масштабирования, перетаскивание для сдвига; вертикальная ось подстраивается под видимый диапазон.",
-  "icons.downloadAll": "Скачать все иконки (ZIP)",
-  "icons.downloadAllTitle": "Скачать все иконки создателей и агентов в прозрачном SVG и PNG 512 px",
-  "icons.allZipBuilding": "Сборка ZIP со всеми иконками в браузере…",
-  "icons.allZipBuilt": "ZIP со всеми иконками собран: {count} иконок ({bytes} байт).",
-  "icons.allZipFailed": "Ошибка ZIP со всеми иконками ({error}). Повторите попытку или скачайте иконки по отдельности."
+  "icons.packsLabel": "Пакеты всех иконок",
+  "icons.downloadSvgPack": "Пакет SVG",
+  "icons.downloadWebpPack": "Пакет WebP",
+  "icons.downloadSvgPackTitle": "Скачать все {count} иконок создателей и агентов в прозрачном SVG",
+  "icons.downloadWebpPackTitle": "Скачать все {count} иконок создателей и агентов в прозрачном WebP 512 px"
 }

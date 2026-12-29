@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Build the committed brand-icon matrix from the vendored LobeHub sources.
+// Build the committed brand-icon matrix and static full-pack ZIPs from the
+// vendored LobeHub sources.
 //
 //   node scripts/build-icons.mjs           # regenerate site-v2/public/icons + TS module
 //   node scripts/build-icons.mjs --check   # verify files, hashes, magic bytes, sizes, manifests
@@ -10,6 +11,7 @@
 // generated matrix is committed; the Pages deploy never runs the encoder.
 
 import { createHash } from 'node:crypto';
+import { buildZip, readZipEntries } from './lib/zip.mjs';
 import { createRequire } from 'node:module';
 import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -22,6 +24,8 @@ const SRC_DIR = path.join(ROOT, 'site-v2', 'icons', 'src');
 const LICENSE_SOURCE = path.join(ROOT, 'site-v2', 'icons', 'LICENSE-lobe-icons');
 const NOTICE_SOURCE = path.join(ROOT, 'site-v2', 'icons', 'NOTICE');
 const OUT_DIR = path.join(ROOT, 'site-v2', 'public', 'icons');
+const PACKS_DIR = path.join(OUT_DIR, 'packs');
+const WEBP_PACK_SIZE = 512;
 const GENERATED_TS = path.join(ROOT, 'site-v2', 'src', 'data', 'icons.generated.ts');
 const RASTER_INK = '#18181b';
 const MAX_ICON_BYTES = 80 * 1024;
@@ -116,7 +120,7 @@ async function renderRaster(svgBuffer, size, format) {
   throw new Error('unknown raster format: ' + format);
 }
 
-function expectedManifest(registry, icons) {
+function expectedManifest(registry, icons, packs = []) {
   return {
     schemaVersion: 1,
     sourceVersion: registry.sourcePackage + '@' + registry.sourceVersion,
@@ -127,6 +131,7 @@ function expectedManifest(registry, icons) {
     trademarkNotice: registry.trademarkNotice,
     sizes: registry.sizes,
     formats: registry.formats,
+    packs,
     icons: icons.map((icon) => ({
       iconName: icon.iconName,
       displayName: icon.displayName,
@@ -178,6 +183,112 @@ async function loadRegistry() {
     names.add(icon.iconName);
   }
   return registry;
+}
+
+function packFileName(id) {
+  return 'models-json-icons-' + id + '.zip';
+}
+
+function packInternalManifest(registry, icons, pack) {
+  return {
+    schemaVersion: 1,
+    pack: 'icons-' + pack.id,
+    sourceVersion: registry.sourcePackage + '@' + registry.sourceVersion,
+    generatedAt: registry.generatedAt,
+    background: 'transparent',
+    license: '/icons/LICENSE-lobe-icons',
+    notice: '/icons/NOTICE',
+    format: pack.format,
+    ...(pack.size ? { size: pack.size } : {}),
+    icons: icons.map((icon) => ({
+      iconName: icon.iconName,
+      displayName: icon.displayName,
+      vendorIds: icon.vendorIds,
+      kind: icon.kind,
+      ink: icon.ink,
+      license: icon.license,
+      viewBox: icon.viewBox,
+      sourceHash: icon.sourceHash,
+      files: [icon.iconName + '/' + pack.fileName],
+    })),
+  };
+}
+
+async function buildPacks(registry, icons, sourceDir = OUT_DIR) {
+  const packs = [];
+  const license = await readFile(LICENSE_SOURCE);
+  const notice = await readFile(NOTICE_SOURCE);
+  for (const pack of [
+    { id: 'svg', format: 'svg', fileName: 'vector.svg', compress: true },
+    { id: 'webp', format: 'webp', size: WEBP_PACK_SIZE, fileName: WEBP_PACK_SIZE + '.webp', compress: false },
+  ]) {
+    const entries = [];
+    for (const icon of icons) {
+      const bytes = await readFile(path.join(sourceDir, icon.iconName, pack.fileName));
+      entries.push({
+        name: icon.iconName + '/' + pack.fileName,
+        data: bytes,
+        compress: pack.compress,
+      });
+    }
+    entries.push({ name: 'LICENSE-lobe-icons', data: license, compress: true });
+    entries.push({ name: 'NOTICE', data: notice, compress: true });
+    entries.push({
+      name: 'manifest.json',
+      data: JSON.stringify(packInternalManifest(registry, icons, pack), null, 2) + '\n',
+      compress: true,
+    });
+    const zip = buildZip(entries, { date: registry.generatedAt });
+    const fileName = packFileName(pack.id);
+    const file = '/icons/packs/' + fileName;
+    packs.push({
+      id: pack.id,
+      format: pack.format,
+      ...(pack.size ? { size: pack.size } : {}),
+      iconCount: icons.length,
+      entries: entries.length,
+      fileName,
+      file,
+      bytes: zip.length,
+      sha256: sha256(zip),
+      background: 'transparent',
+      zip,
+    });
+  }
+  return packs;
+}
+
+async function writePacks(packs, packsDir = PACKS_DIR) {
+  await mkdir(packsDir, { recursive: true });
+  for (const pack of packs) {
+    await writeFile(path.join(packsDir, pack.fileName), pack.zip);
+  }
+  return {
+    schemaVersion: 1,
+    generatedAt: null,
+    packs: packs.map(({ zip: _zip, ...pack }) => pack),
+  };
+}
+
+export async function generateStaticPacks({ outDir = PACKS_DIR } = {}) {
+  const registry = await loadRegistry();
+  const manifestPath = path.join(OUT_DIR, 'manifest.json');
+  if (!existsSync(manifestPath)) throw new Error('icons/manifest.json is missing; run node scripts/build-icons.mjs');
+  const current = JSON.parse(await readFile(manifestPath, 'utf8'));
+  const icons = registry.icons.map((entry) => {
+    const existing = current.icons.find((icon) => icon.iconName === entry.iconName);
+    if (!existing) throw new Error('icons/manifest.json missing ' + entry.iconName);
+    return { ...entry, ...existing, sourceHash: existing.sourceHash };
+  });
+  const packs = await buildPacks(registry, icons, OUT_DIR);
+  const packManifest = await writePacks(packs, outDir);
+  packManifest.generatedAt = registry.generatedAt;
+  if (outDir === PACKS_DIR) {
+    await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(packManifest, null, 2) + '\n');
+    current.packs = packManifest.packs;
+    await writeFile(manifestPath, JSON.stringify(current, null, 2) + '\n');
+  }
+  return { packs: packManifest.packs, outDir };
 }
 
 export async function generateIcons() {
@@ -266,7 +377,11 @@ export async function generateIcons() {
       'generated ' + icon.iconName.padEnd(12) + ' ' + variants.length + ' variants, source ' + icon.sourceBytes + ' bytes\n',
     );
   }
-  const manifest = expectedManifest(registry, icons);
+  const builtPacks = await buildPacks(registry, icons);
+  const packManifest = await writePacks(builtPacks);
+  packManifest.generatedAt = registry.generatedAt;
+  await writeFile(path.join(PACKS_DIR, 'manifest.json'), JSON.stringify(packManifest, null, 2) + '\n');
+  const manifest = expectedManifest(registry, icons, packManifest.packs);
   await writeFile(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   await writeFile(GENERATED_TS, renderGeneratedTs(compactRecords));
   console.log(
@@ -275,6 +390,7 @@ export async function generateIcons() {
         icons: icons.length,
         variantsPerIcon: 1 + registry.sizes.length * (registry.formats.length - 1),
         files: fileCount + icons.length + 3,
+        packs: packManifest.packs.map((pack) => ({ file: pack.file, bytes: pack.bytes, entries: pack.entries })),
         totalBytes,
       },
       null,
@@ -332,6 +448,7 @@ export async function checkIcons() {
 
   const expectedFiles = new Set(['manifest.json', 'LICENSE-lobe-icons', 'NOTICE']);
   const expectedCompact = {};
+  const iconSourceHashes = new Map();
   let sharpModule = null;
   try {
     sharpModule = { default: loadSharp() };
@@ -345,6 +462,7 @@ export async function checkIcons() {
     const normalizedBuffer = Buffer.from(normalized, 'utf8');
     const sourceSha256 = sha256(normalizedBuffer);
     const sourceHash = sourceSha256.slice(0, 8);
+    iconSourceHashes.set(entry.iconName, sourceHash);
     const viewBox = viewBoxOf(normalized);
     if (!entry.license || !entry.trademark || !entry.source) {
       failures.push(entry.iconName + ': registry attribution is incomplete');
@@ -432,6 +550,99 @@ export async function checkIcons() {
     );
   }
 
+  const packManifestPath = path.join(PACKS_DIR, 'manifest.json');
+  if (!existsSync(packManifestPath)) {
+    failures.push('icons/packs/manifest.json is missing; run node scripts/build-icons.mjs');
+  } else {
+    const packManifest = JSON.parse(await readFile(packManifestPath, 'utf8'));
+    const expectedPacks = [
+      { id: 'svg', format: 'svg', fileName: 'vector.svg', compress: true },
+      { id: 'webp', format: 'webp', size: WEBP_PACK_SIZE, fileName: WEBP_PACK_SIZE + '.webp', compress: false },
+    ];
+    expectedFiles.add('packs/manifest.json');
+    if (packManifest.generatedAt !== registry.generatedAt) failures.push('icons/packs/manifest.json generatedAt mismatch');
+    if ((packManifest.packs || []).length !== expectedPacks.length) {
+      failures.push('icons/packs/manifest.json pack count mismatch');
+    }
+    for (const expected of expectedPacks) {
+      const fileName = packFileName(expected.id);
+      const file = '/icons/packs/' + fileName;
+      expectedFiles.add('packs/' + fileName);
+      const entry = (packManifest.packs || []).find((pack) => pack.id === expected.id);
+      if (!entry) {
+        failures.push('icons/packs/manifest.json missing pack ' + expected.id);
+        continue;
+      }
+      if (entry.file !== file) failures.push('pack ' + expected.id + ': manifest URL mismatch');
+      if (entry.format !== expected.format || entry.size !== expected.size) {
+        failures.push('pack ' + expected.id + ': format/size mismatch');
+      }
+      if (entry.iconCount !== registry.icons.length) failures.push('pack ' + expected.id + ': icon count mismatch');
+      const zipPath = path.join(PACKS_DIR, fileName);
+      if (!existsSync(zipPath)) {
+        failures.push('pack ' + expected.id + ': missing ' + file);
+        continue;
+      }
+      const zipBytes = await readFile(zipPath);
+      if (zipBytes.length !== entry.bytes) failures.push('pack ' + expected.id + ': byte count mismatch');
+      if (sha256(zipBytes) !== entry.sha256) failures.push('pack ' + expected.id + ': sha256 mismatch');
+      let zipEntries;
+      try {
+        zipEntries = readZipEntries(zipBytes);
+      } catch (error) {
+        failures.push('pack ' + expected.id + ': invalid ZIP (' + error.message + ')');
+        continue;
+      }
+      const expectedEntryNames = new Set([
+        ...registry.icons.map((icon) => icon.iconName + '/' + expected.fileName),
+        'LICENSE-lobe-icons',
+        'NOTICE',
+        'manifest.json',
+      ]);
+      if (zipEntries.length !== expectedEntryNames.size) {
+        failures.push('pack ' + expected.id + ': entry count ' + zipEntries.length + ' != ' + expectedEntryNames.size);
+      }
+      for (const zipEntry of zipEntries) {
+        if (!expectedEntryNames.has(zipEntry.name)) failures.push('pack ' + expected.id + ': unexpected entry ' + zipEntry.name);
+        if (expectedEntryNames.has(zipEntry.name)) expectedEntryNames.delete(zipEntry.name);
+      }
+      for (const missing of expectedEntryNames) failures.push('pack ' + expected.id + ': missing entry ' + missing);
+      const licenseEntry = zipEntries.find((zipEntry) => zipEntry.name === 'LICENSE-lobe-icons');
+      if (!licenseEntry || !licenseEntry.data.equals(license)) failures.push('pack ' + expected.id + ': LICENSE mismatch');
+      const noticeEntry = zipEntries.find((zipEntry) => zipEntry.name === 'NOTICE');
+      if (!noticeEntry || !noticeEntry.data.equals(notice)) failures.push('pack ' + expected.id + ': NOTICE mismatch');
+      const internal = zipEntries.find((zipEntry) => zipEntry.name === 'manifest.json');
+      const parsed = internal ? JSON.parse(internal.data.toString('utf8')) : null;
+      if (!parsed || parsed.pack !== 'icons-' + expected.id || parsed.background !== 'transparent') {
+        failures.push('pack ' + expected.id + ': internal manifest metadata mismatch');
+      }
+      if (!parsed || parsed.format !== expected.format || parsed.size !== expected.size) {
+        failures.push('pack ' + expected.id + ': internal manifest format/size mismatch');
+      }
+      if (!parsed || parsed.icons.length !== registry.icons.length) {
+        failures.push('pack ' + expected.id + ': internal manifest icon count mismatch');
+      }
+      if (parsed) {
+        for (const icon of registry.icons) {
+          const iconEntry = zipEntries.find((zipEntry) => zipEntry.name === icon.iconName + '/' + expected.fileName);
+          if (!iconEntry) continue;
+          if (!magicOk(expected.format, iconEntry.data)) {
+            failures.push('pack ' + expected.id + ': magic mismatch for ' + icon.iconName);
+          }
+          const manifestIcon = parsed.icons.find((row) => row.iconName === icon.iconName);
+          if (!manifestIcon || manifestIcon.sourceHash !== iconSourceHashes.get(icon.iconName)) {
+            failures.push('pack ' + expected.id + ': internal manifest icon mismatch for ' + icon.iconName);
+          }
+        }
+      }
+    }
+    const linkedPacks = (manifest.packs || []).map((pack) => pack.id + ':' + pack.file + ':' + pack.bytes + ':' + pack.sha256);
+    const packLines = (packManifest.packs || []).map((pack) => pack.id + ':' + pack.file + ':' + pack.bytes + ':' + pack.sha256);
+    if (JSON.stringify(linkedPacks) !== JSON.stringify(packLines)) {
+      failures.push('icons/manifest.json pack links are stale');
+    }
+  }
+
   const actualFiles = await walkFiles(OUT_DIR);
   for (const file of actualFiles) {
     if (!expectedFiles.has(file)) failures.push('orphan icon file: ' + file);
@@ -454,6 +665,11 @@ export async function checkIcons() {
 }
 
 async function main() {
+  if (process.argv.includes('--packs')) {
+    const result = await generateStaticPacks();
+    console.log(JSON.stringify({ packs: result.packs.map((pack) => ({ file: pack.file, bytes: pack.bytes })) }, null, 2));
+    return;
+  }
   const mode = process.argv.includes('--check') ? 'check' : 'generate';
   if (mode === 'check') await checkIcons();
   else await generateIcons();

@@ -467,9 +467,9 @@
   "chart.zoomOut": "Zoom out",
   "chart.resetView": "Reset zoom",
   "chart.hint": "Scroll or pinch to zoom, drag to pan; the vertical axis fits the visible range.",
-  "icons.downloadAll": "Download all icons (ZIP)",
-  "icons.downloadAllTitle": "Download all creator and agent icons as transparent SVG and 512 px PNG",
-  "icons.allZipBuilding": "Building the all-icons ZIP in the browser…",
-  "icons.allZipBuilt": "All-icons ZIP built with {count} icons ({bytes} bytes).",
-  "icons.allZipFailed": "All-icons ZIP failed ({error}). Try again or download icons individually."
+  "icons.packsLabel": "All-icons packs",
+  "icons.downloadSvgPack": "SVG pack",
+  "icons.downloadWebpPack": "WebP pack",
+  "icons.downloadSvgPackTitle": "Download all {count} creator and agent icons as transparent SVG",
+  "icons.downloadWebpPackTitle": "Download all {count} creator and agent icons as transparent 512 px WebP"
 }

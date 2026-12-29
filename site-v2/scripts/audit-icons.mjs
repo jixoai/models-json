@@ -1,6 +1,7 @@
-// Browser smoke for the /icons/ download paths: builds a real ZIP from the
-// current selection in the page, validates its listing, and exercises the
-// canvas custom-size re-render (PNG + WebP) checking the downloaded magic.
+// Browser smoke for the /icons/ download paths: downloads the static SVG and
+// WebP packs linked from the page, validates their listings, builds a real ZIP
+// from the current selection, and exercises the canvas custom-size re-render
+// (PNG + WebP) checking the downloaded magic.
 // Writes site-v2/evidence/launch-icons.json.
 
 import { execFileSync } from "node:child_process";
@@ -48,8 +49,46 @@ async function main() {
   });
   page.on("pageerror", (error) => consoleErrors.push(String(error)));
   await page.goto(BASE_URL + "/icons/?icon=deepseek", { waitUntil: "domcontentloaded" });
+  const manifest = JSON.parse(
+    await readFile(path.join(SITE_ROOT, "public", "icons", "manifest.json"), "utf8"),
+  );
+  const iconCount = manifest.icons.length;
+  const staticPacks = [];
+  const links = page.getByRole("link", { name: /Download all/ });
+  await links.first().waitFor({ timeout: 30000 });
+  for (const expectedSuffix of ["vector.svg", "512.webp"]) {
+    const count = await links.count();
+    if (count !== 2) throw new Error("expected 2 static pack links, found " + count);
+    const link = expectedSuffix === "vector.svg" ? links.nth(0) : links.nth(1);
+    const href = await link.getAttribute("href");
+    const downloadAttr = await link.getAttribute("download");
+    if (!href || !href.startsWith("/icons/packs/") || !downloadAttr) {
+      throw new Error("static pack link missing href/download for " + expectedSuffix);
+    }
+    const packDownloadPromise = page.waitForEvent("download");
+    await link.click();
+    const packDownload = await packDownloadPromise;
+    const packPath = await packDownload.path();
+    const listing = execFileSync("unzip", ["-Z1", packPath], { encoding: "utf8" })
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const hasFormat = listing.filter((entry) => entry.endsWith("/" + expectedSuffix)).length === iconCount;
+    if (!hasFormat) throw new Error("static pack " + href + " missing " + iconCount + " " + expectedSuffix + " entries");
+    if (listing.length !== iconCount + 3) {
+      throw new Error("static pack " + href + " has " + listing.length + " entries, expected " + (iconCount + 3));
+    }
+    staticPacks.push({
+      href,
+      suggestedFilename: packDownload.suggestedFilename(),
+      entries: listing.length,
+      bytes: (await readFile(packPath)).length,
+    });
+  }
+  const matrixTab = page.getByRole("tab", { name: "Static matrix" });
+  await matrixTab.waitFor({ timeout: 30000 });
+  await matrixTab.click();
   await page.waitForFunction(() => document.body.innerText.includes("bytes selected"), null, { timeout: 30000 });
-
   const zipDownloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: /Download ZIP/ }).click();
   const zipDownload = await zipDownloadPromise;
@@ -63,12 +102,14 @@ async function main() {
   const missingZip = expectedZipEntries.filter((entry) => !zipListing.includes(entry));
 
   const customResults = [];
+  await page.getByRole("tab", { name: "Export studio" }).click();
+  await page.waitForTimeout(200);
   for (const format of ["png", "webp"]) {
     await page.getByLabel("Format", { exact: true }).click();
     await page.getByRole("option", { name: format === "png" ? "PNG" : "WebP", exact: true }).click();
     await page.getByLabel("Size (px)", { exact: true }).fill("96");
     const downloadPromise = page.waitForEvent("download");
-    await page.getByRole("button", { name: /Download re-render/ }).click();
+    await page.getByRole("button", { name: /Download customized icon/ }).click();
     const download = await downloadPromise;
     const bytes = await readFile(await download.path());
     const magic =
@@ -97,6 +138,7 @@ async function main() {
     baseUrl: BASE_URL,
     generatedAt: new Date().toISOString(),
     zip: { suggestedFilename: zipName, entries: zipListing.length, listing: zipListing, missing: missingZip },
+    staticPacks,
     customRenders: customResults,
     consoleErrors,
     failures,

@@ -1,7 +1,7 @@
 {
-  "codeHead": "47ac91b4b393d2df2051064a1806a212337a6888",
+  "codeHead": "5d5cf7869b8ca232cb98d5e4e9fcf59067c7f4b2",
   "baseUrl": "http://127.0.0.1:13681",
-  "generatedAt": "2026-12-18T11:48:25.014Z",
+  "generatedAt": "2026-12-29T07:25:24.762Z",
   "zip": {
     "suggestedFilename": "deepseek-icons.zip",
     "entries": 7,
@@ -16,6 +16,20 @@
     ],
     "missing": []
   },
+  "staticPacks": [
+    {
+      "href": "/icons/packs/models-json-icons-svg.zip",
+      "suggestedFilename": "models-json-icons-svg.zip",
+      "entries": 44,
+      "bytes": 38193
+    },
+    {
+      "href": "/icons/packs/models-json-icons-webp.zip",
+      "suggestedFilename": "models-json-icons-webp.zip",
+      "entries": 44,
+      "bytes": 270542
+    }
+  ],
   "customRenders": [
     {
       "format": "png",
