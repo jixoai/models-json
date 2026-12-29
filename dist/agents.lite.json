@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/agents.schema.json",
   "schemaVersion": "1",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-29",
   "kind": "lite",
   "selection": {
     "policy": "frontier-curated-plus-ranked",

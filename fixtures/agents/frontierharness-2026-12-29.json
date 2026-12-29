@@ -4,7 +4,7 @@
   "summaryUrl": "https://frontierharness.org/api/summary",
   "evalUrl": "https://frontierharness.org/leaderboard/eval-data.json",
   "repository": "https://github.com/frontier-harness-eval/eval",
-  "retrievedAt": "2026-12-27",
+  "retrievedAt": "2026-12-29",
   "harnesses": [
     {
       "id": "alma",
@@ -273,126 +273,126 @@
       "file": "alma.now.png",
       "sha256": "89803106084fa0eafca55d7b2371ca13fd855387b1d75fe8e2e5e5c5369e963a",
       "bytes": 1212,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/antigravity.google.png": {
       "source": "https://frontierharness.org/logos/antigravity.google.png",
       "file": "antigravity.google.png",
       "sha256": "3a64d812e426fbf0e7f1eaf9293e0a85db6ab51b5bbb9e82ac3f221d041ef872",
       "bytes": 1267,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/claude.ai.png": {
       "source": "https://frontierharness.org/logos/claude.ai.png",
       "file": "claude.ai.png",
       "sha256": "ebecb1947234b3c71ecd3ca54125cdc287b24a312bef0fd473d78a0bab491956",
       "bytes": 1103,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/cline.bot.png": {
       "source": "https://frontierharness.org/logos/cline.bot.png",
       "file": "cline.bot.png",
       "sha256": "1c43d91290bd14ced6f9fc9b5ac28ca50c67d27bd8f5a0c9e750a1ace12f61fd",
       "bytes": 1278,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/openai.com.png": {
       "source": "https://frontierharness.org/logos/openai.com.png",
       "file": "openai.com.png",
       "sha256": "2ff9b8cfca7058061442eb0fbf62141a1c15ebc64f4d4fc17137cbfdd4f753a5",
       "bytes": 821,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/gh-github.png": {
       "source": "https://frontierharness.org/logos/gh-github.png",
       "file": "gh-github.png",
       "sha256": "1bbda51b0f2c9da9ee1f346a00375ab1bc201dd0ce282e0ed7079bbfc36906f5",
       "bytes": 1600,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/deepseek.com.png": {
       "source": "https://frontierharness.org/logos/deepseek.com.png",
       "file": "deepseek.com.png",
       "sha256": "8b56b0e4a07cd0fd48c21ef61f0ad9373dc824bc4c8a1da7234ae6b410dd4a1a",
       "bytes": 654,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/exoharness.ai.png": {
       "source": "https://frontierharness.org/logos/exoharness.ai.png",
       "file": "exoharness.ai.png",
       "sha256": "4b63b7c3f44f9fd08b72aea2a88806de650bc7ae2705875e7fecd6cbd3afbdf1",
       "bytes": 591,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/grok.com.png": {
       "source": "https://frontierharness.org/logos/grok.com.png",
       "file": "grok.com.png",
       "sha256": "750a591dab42ff96d8f8d4bd3fa89e3ad159bbb3d9d04850a333e813f40f7aac",
       "bytes": 1006,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/nousresearch.com.png": {
       "source": "https://frontierharness.org/logos/nousresearch.com.png",
       "file": "nousresearch.com.png",
       "sha256": "e98359f8ebfc411aa0162fcacf8cd02bd20cd349ece9840c503995bc2f0ee793",
       "bytes": 1278,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/kimi.com.jpg": {
       "source": "https://frontierharness.org/logos/kimi.com.jpg",
       "file": "kimi.com.jpg",
       "sha256": "b1b734c5032296b3ed2ee027e034784ec3ccf30fd0be335ab6af227aef91465c",
       "bytes": 1366,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/gh-Maka-Agent.png": {
       "source": "https://frontierharness.org/logos/gh-Maka-Agent.png",
       "file": "gh-Maka-Agent.png",
       "sha256": "1c96c654917da92e7435652a78b35592193cc151deba07ac0ad80c1e729e278c",
       "bytes": 5589,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/gh-SWE-agent.png": {
       "source": "https://frontierharness.org/logos/gh-SWE-agent.png",
       "file": "gh-SWE-agent.png",
       "sha256": "1b6d4e5dd04a9d85e0d7396feaa2d35af61f28a15ddc7081ac9560d9781f15be",
       "bytes": 4181,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/minimax.io.png": {
       "source": "https://frontierharness.org/logos/minimax.io.png",
       "file": "minimax.io.png",
       "sha256": "b56a9594c74534fa4ff335965fdb6f22c59723dabbe8fecededdc21193bb354d",
       "bytes": 1525,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/omp.sh.png": {
       "source": "https://frontierharness.org/logos/omp.sh.png",
       "file": "omp.sh.png",
       "sha256": "69ee8281fa9e4b567f92b5dd7eaa744fe04025688b6cb2ed5eb943bec557e764",
       "bytes": 2158,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/opencode.ai.png": {
       "source": "https://frontierharness.org/logos/opencode.ai.png",
       "file": "opencode.ai.png",
       "sha256": "c76c2913b058e2fde9a694d305356bc3bb48e68f46f73169d20e7ce2d3aafc41",
       "bytes": 181,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/pi.dev.png": {
       "source": "https://frontierharness.org/logos/pi.dev.png",
       "file": "pi.dev.png",
       "sha256": "6f2b0200af5e21c9fb21e7cb8cf6d3560f85f6e5a97f9a5c4c43df8808a9bc9d",
       "bytes": 361,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     },
     "logos/z.ai.png": {
       "source": "https://frontierharness.org/logos/z.ai.png",
       "file": "z.ai.png",
       "sha256": "1f2b54ad3b2d14b0cf0f5b8a09677894a4b6145cdbd502c430603808864a23cd",
       "bytes": 2940,
-      "retrievedAt": "2026-12-27"
+      "retrievedAt": "2026-12-29"
     }
   },
   "summarySha256": "3e675ac950b61968afb75fc6cf61c120ed13b2f13c7d4c0f9970c4526b5008e1",

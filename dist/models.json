@@ -6,7 +6,7 @@
       "id": "deepseek-pricing",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "status": "available",
-      "sha256": "ee96605e4f544e39919083e282456a783cc99786a68b505fb8c3442bc7892b39",
+      "sha256": "8324189b141d1faba155435088b26783d25444486ca672acdbf68ac8edd2b9a5",
       "bytes": 29799,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
@@ -15,8 +15,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "6a4dd0ac852178d6f49e0b99fd26952370b474089eb41386efb12e3eb02e5028",
-      "bytes": 673770,
+      "sha256": "a771f5fecf4ced75321dea478aadcb83b76717b43e72f2c2510e5e92f6d956be",
+      "bytes": 676669,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
       "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
@@ -25,8 +25,8 @@
       "id": "moonshot-pricing",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
       "status": "available",
-      "sha256": "aa6b9151847c89678911a1c9616d4c8145c883584b36309d764ec89e383802a3",
-      "bytes": 254130,
+      "sha256": "d13fc1a47823da22426c3eae0f1cbfed23f760f699dec089bb40f92fcd2eeee5",
+      "bytes": 253717,
       "license": "Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
     },
@@ -34,8 +34,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "4853600b08eec6a68f3a51380ce9c6f0f97999055aa08c54b46d0bdff5bfee1b",
-      "bytes": 747923,
+      "sha256": "8842dcb794c38c76ab09ff1e26c769ad18bad4ad2cd7746f4e3d39655f9ffda6",
+      "bytes": 748743,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -2877,7 +2877,6 @@
       "id": "qwen3-235b-a22b-2507",
       "displayName": "Qwen: Qwen3 235B A22B Instruct 2507",
       "family": null,
-      "avgCacheHitRatePct": 90,
       "kind": "llm",
       "subcategories": [
         "chat"
@@ -2892,7 +2891,7 @@
           ]
         },
         "contextWindow": 262144,
-        "maxOutput": 235929,
+        "maxOutput": 16384,
         "reasoning": false,
         "toolCall": true,
         "structuredOutput": true,
@@ -2908,9 +2907,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.14,
-          "output": 0.7999999999999999,
-          "cacheRead": 0.049999999999999996
+          "input": 0.09,
+          "output": 0.55
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -3228,8 +3226,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.15,
-          "output": 0.6
+          "input": 0.07,
+          "output": 0.28
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -4229,9 +4227,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.04,
-          "output": 2.3,
-          "cacheRead": 0.02
+          "input": 0.06,
+          "output": 1.96,
+          "cacheRead": 0.059
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -11739,7 +11737,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 393216,
+        "maxOutput": 943718,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -11768,9 +11766,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.098,
-          "output": 0.29400000000000004,
-          "cacheRead": 0.0029
+          "input": 0.04,
+          "output": 0.3,
+          "cacheRead": 0.0111
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -17373,7 +17371,7 @@
           ]
         },
         "contextWindow": 1048576,
-        "maxOutput": 65536,
+        "maxOutput": 943718,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -17402,9 +17400,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.29,
+          "input": 0.3,
           "output": 1.2,
-          "cacheRead": 0.039
+          "cacheRead": 0.04
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -17986,6 +17984,7 @@
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
+        "webSearch": true,
         "reasoningModes": [
           "effort"
         ],
@@ -22607,9 +22606,9 @@
         "temperature": false,
         "openWeights": false,
         "knowledgeCutoff": null,
-        "releaseDate": "2026-12-24",
-        "lastUpdated": "2026-12-24",
-        "status": "beta"
+        "releaseDate": "2026-12-29",
+        "lastUpdated": "2026-12-29",
+        "status": "active"
       },
       "pricing": {
         "currency": "USD",
@@ -22624,6 +22623,7 @@
         "source": "moonshot-pricing"
       },
       "sources": [
+        "models.dev",
         "moonshot-pricing"
       ]
     },
@@ -30493,7 +30493,7 @@
         "maxOutput": 114364,
         "reasoning": false,
         "toolCall": false,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "webSearch": true,
         "attachment": true,
         "temperature": true,
@@ -30540,7 +30540,7 @@
         "maxOutput": 115200,
         "reasoning": true,
         "toolCall": false,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "webSearch": true,
         "reasoningModes": [
           "toggle"
@@ -30734,7 +30734,7 @@
         "maxOutput": 115200,
         "reasoning": true,
         "toolCall": false,
-        "structuredOutput": false,
+        "structuredOutput": true,
         "webSearch": true,
         "reasoningModes": [
           "toggle"
