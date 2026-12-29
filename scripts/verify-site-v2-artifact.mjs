@@ -308,6 +308,8 @@ async function main() {
     "agents.json",
     "agents.lite.json",
     "agents.schema.json",
+    "models-json-icons-svg.zip",
+    "models-json-icons-webp.zip",
     "SHA256SUMS.txt",
   ];
   let releaseBundle = null;

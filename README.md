@@ -4,7 +4,7 @@ A public, daily-built snapshot of AI models from their creators: capabilities (w
 
 - **Site:** https://models.jixoai.com/ — models, comparator, icons and localized docs at `/docs/`.
 - **Machine-readable:** https://models.jixoai.com/llms.txt · `/llms-full.txt`
-- **Data:** `dist/models.json`, `dist/models.lite.json`, CSVs and schemas attached to every GitHub Release.
+- **Data:** `dist/models.json`, `dist/models.lite.json`, CSVs, schemas and transparent icon packs attached to every GitHub Release.
 - **Policy:** creator-only catalog — reseller/deployer gateways are excluded.
 
 ## Quick start
@@ -36,7 +36,7 @@ Nothing is installed for the catalog pipeline; it uses only Node built-ins and g
 | `dist/creators/deepseek.json` | Frozen DeepSeek official artifact (native CNY, off-peak/peak). |
 | `dist/agents.json` | Agent catalog aligned to OpenSpec supported tools, with logo availability and FrontierHarness metadata. |
 | `dist/agents.lite.json` | Curated 10–20 frontier agents from the agent catalog. |
-| GitHub Release | All data files, schemas and `SHA256SUMS.txt`; release notes include agent logo coverage. |
+| GitHub Release | All data files, schemas, agent catalogs, transparent icon packs (`models-json-icons-svg.zip`, `models-json-icons-webp.zip`) and `SHA256SUMS.txt`; release notes include agent logo coverage. |
 
 Capabilities carry `webSearch`, `systemMessages`, `midConversationSystemMessages`, `reasoningModes` (`toggle` / `effort` / `budget_tokens`), `reasoningEffort` (`values` plus optional `default` / `mandatory`) and `reasoningBudget` alongside the existing flags. Upstream values come from models.dev `reasoning_options` and OpenRouter reasoning/web-search metadata; `config/provider-capabilities.json` records the documented OpenAI, Anthropic and Gemini standards (with source URLs) for gaps upstream leaves unset, and only LLM rows receive those rules.
 

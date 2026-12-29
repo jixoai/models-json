@@ -9,5 +9,7 @@ export const RELEASE_ASSETS = [
   "models.csv.columns.json",
   "models-catalog.schema.json",
   "patch.schema.json",
+  "models-json-icons-svg.zip",
+  "models-json-icons-webp.zip",
   "SHA256SUMS.txt",
 ] as const;

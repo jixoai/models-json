@@ -137,8 +137,9 @@ compact name index. Data budgets are enforced by
   per-icon manifests at `/icons/<icon>/manifest.json`, the index
   `/icons/manifest.json`, deterministic static full packs
   `/icons/packs/models-json-icons-svg.zip` and
-  `/icons/packs/models-json-icons-webp.zip` (plus `packs/manifest.json`), and
-  compact `src/data/icons.generated.ts` records for `ModelIcon`.
+  `/icons/packs/models-json-icons-webp.zip` (plus `packs/manifest.json`; the
+  same two ZIPs are attached to every GitHub Release), and compact
+  `src/data/icons.generated.ts` records for `ModelIcon`.
   `node scripts/build-icons.mjs --check` verifies files, hashes, magic bytes,
   pixel sizes/alpha (when sharp is installed), pack entries/CRC/byte budgets
   (under 2 MB each), manifests, orphan files and the generated TS; CI runs it

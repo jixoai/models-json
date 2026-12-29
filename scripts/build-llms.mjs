@@ -63,6 +63,8 @@ export function buildLlmsText(creatorCatalog, options = {}) {
     "- [models-catalog.schema.json](https://github.com/jixoai/models-json/releases/latest/download/models-catalog.schema.json): JSON Schema for full and lite catalogs.",
     "- [agents.json](https://github.com/jixoai/models-json/releases/latest/download/agents.json): OpenSpec agent catalog with logo coverage.",
     "- [agents.lite.json](https://github.com/jixoai/models-json/releases/latest/download/agents.lite.json): 10-20 frontier agents.",
+    "- [models-json-icons-svg.zip](https://github.com/jixoai/models-json/releases/latest/download/models-json-icons-svg.zip): transparent SVG icon pack for creator and agent marks.",
+    "- [models-json-icons-webp.zip](https://github.com/jixoai/models-json/releases/latest/download/models-json-icons-webp.zip): transparent 512 px WebP icon pack for creator and agent marks.",
     "- [SHA256SUMS.txt](https://github.com/jixoai/models-json/releases/latest/download/SHA256SUMS.txt): checksums for all release assets.",
     "",
     "## WebMCP",

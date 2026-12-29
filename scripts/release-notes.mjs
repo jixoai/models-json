@@ -116,7 +116,7 @@ export function buildReleaseNotes({ catalog, lite, agents = null, agentsLite = n
     }
   }
   lines.push('');
-  lines.push('Assets include the full and lite JSON/CSV artifacts, agent catalogs (`agents.json`, `agents.lite.json`), schemas, and `SHA256SUMS.txt`.');
+  lines.push('Assets include the full and lite JSON/CSV artifacts, agent catalogs (`agents.json`, `agents.lite.json`), schemas, transparent icon packs (`models-json-icons-svg.zip`, `models-json-icons-webp.zip`), and `SHA256SUMS.txt`.');
   lines.push('');
   return lines.join('\n');
 }

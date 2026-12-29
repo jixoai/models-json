@@ -58,7 +58,7 @@ export function DocsPage() {
               key={link.label}
               href={link.href}
               {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="group flex items-center justify-between gap-3 rounded-lg bg-muted/25 px-3 py-2.5 transition-colors hover:bg-muted/50"
+              className="group flex min-w-0 items-center justify-between gap-3 rounded-lg bg-muted/25 px-3 py-2.5 transition-colors hover:bg-muted/50"
             >
               <span className="min-w-0">
                 <span className="block truncate font-mono text-xs font-medium">{link.label}</span>

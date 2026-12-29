@@ -43,6 +43,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: Check committed agent catalogs
         run: node scripts/build-agents.mjs --check
+      - name: Check static icon packs
+        run: node scripts/build-icons.mjs --check
       - name: Check the UI Design Grail rules
         run: node scripts/ui-grail-check.mjs
       - name: Validate the example consumer patch
@@ -163,6 +165,8 @@ jobs:
         run: node --test scripts/test.mjs
       - name: Build static site artifact
         run: node scripts/build-site.mjs --out _site
+      - name: Generate static icon packs and verify the icon matrix
+        run: node scripts/build-icons.mjs --packs && node scripts/build-icons.mjs --check
       - name: Detect changed dist artifacts
         id: change
         shell: bash
@@ -230,6 +234,8 @@ jobs:
           cp schema/v1/patch.schema.json release/patch.schema.json
           cp dist/agents.json dist/agents.lite.json release/
           cp schema/agents.schema.json release/agents.schema.json
+          cp site-v2/public/icons/packs/models-json-icons-svg.zip release/models-json-icons-svg.zip
+          cp site-v2/public/icons/packs/models-json-icons-webp.zip release/models-json-icons-webp.zip
           node scripts/checksums.mjs --out release/SHA256SUMS.txt \
             release/models.json \
             release/models.lite.json \
@@ -240,7 +246,9 @@ jobs:
             release/patch.schema.json \
             release/agents.json \
             release/agents.lite.json \
-            release/agents.schema.json
+            release/agents.schema.json \
+            release/models-json-icons-svg.zip \
+            release/models-json-icons-webp.zip
           ls -l release
       - name: Open issue for OpenSpec agent list changes
         if: steps.agents.outputs.changed == 'true' && github.ref == 'refs/heads/main'
@@ -286,6 +294,8 @@ jobs:
             release/agents.json \
             release/agents.lite.json \
             release/agents.schema.json \
+            release/models-json-icons-svg.zip \
+            release/models-json-icons-webp.zip \
             release/SHA256SUMS.txt \
             --target "$TARGET" \
             --title "models-json ${{ steps.tag.outputs.tag }}" \
