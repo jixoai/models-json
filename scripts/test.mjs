@@ -1975,14 +1975,13 @@ test('update schedule runs three times daily and release assets include agent ca
   assert.ok(update.includes('--agents dist/agents.json'));
 });
 
-test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availability caveat', async () => {
+test('Moonshot Kimi K3.2 Flash is official-priced with availability-derived status', async () => {
   const { artifact } = await buildCreatorCatalog();
   const moonshot = artifact.creators.find((creator) => creator.id === 'moonshot');
   const flash = moonshot.models.find((model) => model.id === 'kimi-k3.2-flash');
   assert.ok(flash, 'Kimi K3.2 Flash must be present');
   assert.equal(flash.provider, 'moonshotai');
   assert.equal(flash.canonicalId, 'moonshotai/kimi-k3.2-flash');
-  assert.equal(flash.status, 'beta');
   assert.deepEqual(flash.capabilities.modalities.input, ['text', 'image', 'video']);
   assert.equal(flash.capabilities.contextWindow, 1_048_576);
   assert.equal(flash.capabilities.maxOutput, 1_048_576);
@@ -1998,6 +1997,8 @@ test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availabil
   const moonshotModel = moonshotFixture.models.find((model) => model.id === 'kimi-k3.2-flash');
   assert.ok(moonshotModel, 'official Moonshot fixture must include Kimi K3.2 Flash');
   assert.equal(flash.capabilities.releaseDate, moonshotModel.releaseDate);
+  assert.equal(flash.status, moonshotModel.status);
+  assert.equal(flash.status, moonshotFixture.availabilityNote ? 'beta' : 'active');
   assert.match(flash.capabilities.releaseDate, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(flash.capabilities.webSearch, true);
   assert.deepEqual(flash.capabilities.reasoningModes, ['effort']);
@@ -2018,7 +2019,7 @@ test('Moonshot Kimi K3.2 Flash is official-priced and marked beta with availabil
   const v1 = FULL.models.find((model) => model.provider === 'moonshotai' && model.id === 'kimi-k3.2-flash');
   assert.ok(v1, 'schema-v1 projection includes Kimi K3.2 Flash');
   assert.equal(v1.pricing.source, 'moonshot-pricing');
-  assert.equal(v1.capabilities.status, 'beta');
+  assert.equal(v1.capabilities.status, flash.status);
 });
 
 test('capabilities cover web search, system messages and reasoning effort standards from OpenAI/Anthropic/Google', async () => {
