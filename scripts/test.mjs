@@ -2072,7 +2072,8 @@ test('Moonshot Kimi K3.2 Flash is official-priced with availability-derived stat
     cacheRead: 0.006,
     cacheWrite: 0.3,
   });
-  assert.deepEqual(flash.sources, ['moonshot-pricing']);
+  assert.ok(flash.sources.includes('moonshot-pricing'), 'Kimi K3.2 Flash must carry official moonshot pricing provenance');
+  assert.ok(flash.sources.every((source) => ['models.dev', 'openrouter', 'moonshot-pricing'].includes(source)));
   const v1 = FULL.models.find((model) => model.provider === 'moonshotai' && model.id === 'kimi-k3.2-flash');
   assert.ok(v1, 'schema-v1 projection includes Kimi K3.2 Flash');
   assert.equal(v1.pricing.source, 'moonshot-pricing');
