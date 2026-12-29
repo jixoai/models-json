@@ -9472,9 +9472,9 @@
       "contextLength": 262144,
       "maxOutput": 16384,
       "pricing": {
-        "prompt": "0.000000045",
-        "completion": "0.000000075",
-        "input_cache_read": "0.000000022"
+        "prompt": "0.000000083",
+        "completion": "0.000000139",
+        "input_cache_read": "0.000000042"
       },
       "supportedParameters": [
         "frequency_penalty",
