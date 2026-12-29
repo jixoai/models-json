@@ -397,6 +397,66 @@ async function measureMobileTouchTargets(page, width, pushCheck) {
   return data;
 }
 
+async function measureChartControls(page, width, pushCheck) {
+  const results = [];
+  for (const route of [
+    { key: "price-explorer", path: "/models/deepseek/deepseek-flash/" },
+    { key: "cost-curve", path: "/calculator/?model=deepseek%2Fdeepseek-flash" },
+  ]) {
+    await page.goto(BASE_URL + route.path, { waitUntil: "networkidle" });
+    if (route.key === "price-explorer") await waitForHeading(page, "DeepSeek");
+    await page.waitForSelector("svg.cost-chart", { state: "attached", timeout: 30000 });
+    const data = await page.evaluate(() => {
+      const chart = document.querySelector("svg.cost-chart");
+      if (!chart) return { missing: true };
+      const card = chart.closest('[data-slot="card"]');
+      const group = chart.parentElement?.parentElement?.querySelector('[role="group"]') ??
+        card?.querySelector('[role="group"][aria-label*="Chart"], [role="group"][aria-label*="图表"]');
+      const buttons = [...(group?.querySelectorAll("button") ?? [])].map((button) => {
+        const rect = button.getBoundingClientRect();
+        return {
+          label: button.getAttribute("aria-label") || "",
+          width: rect.width,
+          height: rect.height,
+          disabled: button.disabled,
+        };
+      });
+      const rect = chart.getBoundingClientRect();
+      const cardRect = card?.getBoundingClientRect();
+      return {
+        missing: false,
+        buttons,
+        chartWidth: rect.width,
+        chartHeight: rect.height,
+        cardLeft: cardRect?.left ?? null,
+        cardRight: cardRect?.right ?? null,
+        chartLeft: rect.left,
+        chartRight: rect.right,
+        pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    pushCheck(route.key + " chart exists with zoom controls", !data.missing && data.buttons.length === 3);
+    if (data.missing) continue;
+    pushCheck(route.key + " chart stays inside the viewport", data.pageOverflow <= 0);
+    pushCheck(
+      route.key + " chart controls stay inside the card",
+      data.cardLeft === null ||
+        data.buttons.every((button) => button.width > 0 && button.height > 0) &&
+          data.cardLeft !== null &&
+          data.chartLeft >= data.cardLeft - 0.5 &&
+          data.chartRight <= data.cardRight + 0.5,
+    );
+    if (width < 1024) {
+      pushCheck(
+        route.key + " chart controls meet 36px touch targets on mobile",
+        data.buttons.every((button) => button.width >= 36 && button.height >= 36),
+      );
+    }
+    results.push({ key: route.key, path: route.path, ...data });
+  }
+  return results;
+}
+
 async function measureComparisonRow(page, width, pushCheck) {
   await page.goto(
     BASE_URL +
@@ -657,6 +717,10 @@ async function main() {
       const touchTargets = await measureMobileTouchTargets(page, width, pushCheck);
       pushCheck("price explorer touch targets: no console errors", consoleErrors.length === 0);
 
+      consoleErrors.length = 0;
+      const chartControls = await measureChartControls(page, width, pushCheck);
+      pushCheck("chart controls: no console errors", consoleErrors.length === 0);
+
       let grail = null;
       let showMore = null;
       if (width === 390 || width === 1280) {
@@ -702,6 +766,7 @@ async function main() {
         defaultModel,
         comparison,
         touchTargets,
+        chartControls,
         grail,
         showMore,
         consoleErrors,

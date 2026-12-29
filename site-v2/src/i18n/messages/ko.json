@@ -459,5 +459,15 @@
   "model.reasoningEffortValues": "{levels}",
   "model.reasoningBudgetSummary": "{min}–{max} 토큰",
   "model.reasoningBudgetMin": "최대 {max} 토큰",
-  "model.reasoningBudgetMax": "최소 {min} 토큰"
+  "model.reasoningBudgetMax": "최소 {min} 토큰",
+  "chart.controls": "차트 컨트롤",
+  "chart.zoomIn": "확대",
+  "chart.zoomOut": "축소",
+  "chart.resetView": "확대/축소 초기화",
+  "chart.hint": "스크롤하거나 두 손가락으로 확대하고 드래그해 이동하세요. 세로축은 보이는 범위에 맞춰집니다.",
+  "icons.downloadAll": "모든 아이콘 다운로드 (ZIP)",
+  "icons.downloadAllTitle": "모든 크리에이터 및 Agent 아이콘을 투명 SVG와 512 px PNG로 다운로드",
+  "icons.allZipBuilding": "브라우저에서 모든 아이콘 ZIP 생성 중…",
+  "icons.allZipBuilt": "모든 아이콘 ZIP 생성 완료({count}개 아이콘, {bytes}바이트).",
+  "icons.allZipFailed": "모든 아이콘 ZIP 생성 실패({error}). 다시 시도하거나 개별 다운로드하세요."
 }

@@ -11,8 +11,19 @@ import {
   saveCustomModels,
 } from "@/calculator/storage";
 import { clearDataCache } from "@/data/catalog";
+import { formatTokens } from "@/lib/format";
 import { routes } from "@/router";
 import { installFetchMock } from "@/test/fixtures";
+
+const zipMockEntries: Array<{ name: string; input: unknown }> = [];
+vi.mock("client-zip", () => ({
+  downloadZip: (files: Array<{ name: string; input: unknown }>) => {
+    zipMockEntries.splice(0, zipMockEntries.length, ...files);
+    return {
+      blob: async () => new Blob([new Uint8Array([0x50, 0x4b, 0x03, 0x04])], { type: "application/zip" }),
+    };
+  },
+}));
 
 function renderApp(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -22,6 +33,23 @@ function renderApp(path: string) {
 
 function dialogContent(): HTMLElement | null {
   return document.querySelector<HTMLElement>('[data-slot="dialog-content"]');
+}
+
+function stubChartRect(chart: Element, width: number, height: number) {
+  Object.defineProperty(chart, "getBoundingClientRect", {
+    configurable: true,
+    value: () => ({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      width,
+      height,
+      right: width,
+      bottom: height,
+      toJSON: () => ({}),
+    }),
+  });
 }
 
 async function openSearchByClick(user: ReturnType<typeof userEvent.setup>) {
@@ -380,6 +408,78 @@ describe("site routes", () => {
     expect(scale).toHaveValue(70);
     expect(screen.getByText("70%")).toBeInTheDocument();
     expect(screen.getByLabelText("Custom")).toHaveAttribute("type", "color");
+  });
+
+  it("downloads every creator and agent icon as a transparent SVG and 512 px PNG ZIP", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn((_blob: Blob) => "blob:models-json-icons");
+    const revokeObjectURL = vi.fn();
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+    let downloadName = "";
+    let downloadHref = "";
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      downloadName = this.download;
+      downloadHref = this.href;
+    });
+
+    zipMockEntries.length = 0;
+    try {
+      renderApp("/icons/?icon=deepseek");
+      await screen.findByRole("heading", { level: 1, name: "Brand icon service" });
+      await screen.findByRole("button", { name: /deepseek/i });
+      const button = screen.getByRole("button", {
+        name: "Download all creator and agent icons as transparent SVG and 512 px PNG",
+      });
+      expect(button).toBeEnabled();
+      await user.click(button);
+      await waitFor(() =>
+        expect(screen.getByText(/All-icons ZIP built with 3 icons/)).toBeInTheDocument(),
+      );
+      expect(downloadName).toBe("models-json-icons.zip");
+      expect(downloadHref).toBe("blob:models-json-icons");
+      expect(createObjectURL).toHaveBeenCalled();
+      const zipBlob = createObjectURL.mock.calls[0][0];
+      expect(zipBlob.size).toBeGreaterThan(0);
+
+      const fetchedPaths = fetchMock.mock.calls
+        .map((call) => (typeof call[0] === "string" ? call[0] : String(call[0])))
+        .filter((url) => url.startsWith("/icons/"));
+      for (const iconName of ["deepseek", "minimax", "openai"]) {
+        expect(fetchedPaths).toContain("/icons/" + iconName + "/vector.svg");
+        expect(fetchedPaths).toContain("/icons/" + iconName + "/512.png");
+      }
+      expect(fetchedPaths).toContain("/icons/LICENSE-lobe-icons");
+      expect(fetchedPaths).toContain("/icons/NOTICE");
+
+      const names = zipMockEntries.map((entry) => entry.name);
+      for (const iconName of ["deepseek", "minimax", "openai"]) {
+        expect(names).toContain(iconName + "/vector.svg");
+        expect(names).toContain(iconName + "/512.png");
+      }
+      expect(names).toContain("LICENSE-lobe-icons");
+      expect(names).toContain("NOTICE");
+      expect(names).toContain("manifest.json");
+      const packManifest = zipMockEntries.find((entry) => entry.name === "manifest.json")?.input as Blob;
+      const pack = JSON.parse(await packManifest.text()) as {
+        pack: string;
+        background: string;
+        formats: string[];
+        pngSize: number;
+      };
+      expect(pack).toMatchObject({
+        pack: "all-icons",
+        background: "transparent",
+        formats: ["svg", "png"],
+        pngSize: 512,
+      });
+    } finally {
+      clickSpy.mockRestore();
+      URL.createObjectURL = originalCreate;
+      URL.revokeObjectURL = originalRevoke;
+    }
   });
 
   it("supports superellipse backgrounds with corner radius and lets >100% foreground overflow", async () => {
@@ -1016,6 +1116,135 @@ describe("redesigned surfaces", () => {
       expect(next.find((line) => line.dataset.dashed === "false")).toHaveAttribute("data-tier-id", "peak");
       expect(next.find((line) => line.dataset.dashed === "true")).toHaveAttribute("data-tier-id", "off-peak");
     });
+  });
+
+  it("zooms, pans and resets the detail price explorer with an adaptive y-axis", async () => {
+    const user = userEvent.setup();
+    renderApp("/models/deepseek/deepseek-flash/");
+    await screen.findByRole("heading", { level: 1, name: "DeepSeek V4.1 Flash" });
+    const panel = document.querySelector<HTMLElement>(".price-explorer") as HTMLElement;
+    const chart = within(panel).getByRole("img", {
+      name: /Cumulative cost from 0 to 1\.0M context tokens in CNY/,
+    });
+    const viewWidth = Number(chart.getAttribute("viewBox")?.split(" ")[2] ?? 720);
+    const viewHeight = Number(chart.getAttribute("viewBox")?.split(" ")[3] ?? 300);
+    stubChartRect(chart, viewWidth, viewHeight);
+
+    const readView = () => ({
+      min: Number(chart.getAttribute("data-view-min")),
+      max: Number(chart.getAttribute("data-view-max")),
+      yMin: Number(chart.getAttribute("data-y-min")),
+      yMax: Number(chart.getAttribute("data-y-max")),
+      leftLabel: chart.querySelector("text:last-of-type")?.textContent ?? "",
+    });
+    const full = readView();
+    expect(full.min).toBe(0);
+    expect(full.max).toBeCloseTo(1048.576, 2);
+    expect(full.yMax).toBeGreaterThan(full.yMin);
+
+    const reset = within(panel).getByRole("button", { name: "Reset zoom" });
+    const zoomIn = within(panel).getByRole("button", { name: "Zoom in" });
+    const zoomOut = within(panel).getByRole("button", { name: "Zoom out" });
+    expect(reset).toBeDisabled();
+    expect(zoomOut).toBeDisabled();
+
+    await user.click(zoomIn);
+    const zoomed = readView();
+    expect(zoomed.max - zoomed.min).toBeLessThan((full.max - full.min) * 0.9);
+    expect(reset).toBeEnabled();
+    expect(zoomOut).toBeEnabled();
+    expect(zoomed.yMax).not.toBeCloseTo(full.yMax, 6);
+    const xLabels = [...chart.querySelectorAll("text")].map((node) => node.textContent);
+    expect(xLabels).toContain(formatTokens(zoomed.min * 1000));
+    expect(xLabels.some((label) => label === formatTokens(zoomed.max * 1000))).toBe(true);
+
+    await user.click(reset);
+    expect(readView()).toMatchObject({ min: 0, max: full.max, yMin: full.yMin, yMax: full.yMax });
+    expect(reset).toBeDisabled();
+
+    // Wheel zoom anchors at the pointer and is cancelable.
+    const wheel = new WheelEvent("wheel", { deltaY: -80, clientX: viewWidth / 2, bubbles: true, cancelable: true });
+    act(() => {
+      chart.dispatchEvent(wheel);
+    });
+    expect(wheel.defaultPrevented).toBe(true);
+    const wheelView = readView();
+    expect(wheelView.max - wheelView.min).toBeLessThan(full.max * 0.95);
+
+    // Dragging left pans the visible window to the right.
+    act(() => {
+      fireEvent.pointerDown(chart, { pointerId: 1, pointerType: "mouse", button: 0, clientX: viewWidth / 2, clientY: 120 });
+      fireEvent.pointerMove(chart, { pointerId: 1, pointerType: "mouse", clientX: viewWidth / 2 - 80, clientY: 120 });
+      fireEvent.pointerUp(chart, { pointerId: 1, pointerType: "mouse", clientX: viewWidth / 2 - 80, clientY: 120 });
+    });
+    const panned = readView();
+    expect(panned.min).toBeGreaterThan(wheelView.min);
+    expect(panned.max - panned.min).toBeCloseTo(wheelView.max - wheelView.min, 3);
+
+    // A tap (no drag) selects the context under the pointer rather than panning.
+    const contextInput = within(panel).getByLabelText("Context (K tokens)") as HTMLInputElement;
+    const beforeTap = contextInput.value;
+    const midPlotX = 74 + (viewWidth - 74 - 18) * 0.5;
+    act(() => {
+      fireEvent.pointerDown(chart, { pointerId: 2, pointerType: "mouse", button: 0, clientX: midPlotX, clientY: 120 });
+      fireEvent.pointerUp(chart, { pointerId: 2, pointerType: "mouse", clientX: midPlotX, clientY: 120 });
+    });
+    expect(contextInput.value).not.toBe(beforeTap);
+    const tapValue = Number(contextInput.value);
+    expect(tapValue).toBeGreaterThanOrEqual(panned.min - 0.2);
+    expect(tapValue).toBeLessThanOrEqual(panned.max + 0.2);
+
+    // Two-pointer pinch zooms around the midpoint.
+    await user.click(reset);
+    const beforePinch = readView();
+    act(() => {
+      fireEvent.pointerDown(chart, { pointerId: 3, pointerType: "touch", clientX: 260, clientY: 120 });
+      fireEvent.pointerDown(chart, { pointerId: 4, pointerType: "touch", clientX: 460, clientY: 120 });
+      fireEvent.pointerMove(chart, { pointerId: 4, pointerType: "touch", clientX: 560, clientY: 120 });
+      fireEvent.pointerUp(chart, { pointerId: 3, pointerType: "touch", clientX: 260, clientY: 120 });
+      fireEvent.pointerUp(chart, { pointerId: 4, pointerType: "touch", clientX: 560, clientY: 120 });
+    });
+    const pinched = readView();
+    expect(pinched.max - pinched.min).toBeCloseTo((beforePinch.max - beforePinch.min) * (200 / 300), 2);
+  });
+
+  it("zooms and pans the comparator cost curve and refits its y-axis", async () => {
+    const user = userEvent.setup();
+    renderApp("/calculator/?model=deepseek/deepseek-flash&cmp=minimax%2FMiniMax-M3");
+    await screen.findAllByText("Session total");
+    const chart = await screen.findByRole("img", { name: /Cumulative session cost curves for/ });
+    const viewWidth = Number(chart.getAttribute("viewBox")?.split(" ")[2] ?? 680);
+    const viewHeight = Number(chart.getAttribute("viewBox")?.split(" ")[3] ?? 240);
+    stubChartRect(chart, viewWidth, viewHeight);
+    const curveCard = chart.closest('[data-slot="card"]') as HTMLElement;
+    const readView = () => ({
+      min: Number(chart.getAttribute("data-view-min")),
+      max: Number(chart.getAttribute("data-view-max")),
+      yMin: Number(chart.getAttribute("data-y-min")),
+      yMax: Number(chart.getAttribute("data-y-max")),
+    });
+    const full = readView();
+    expect(full.min).toBe(0);
+    expect(full.max).toBeGreaterThan(0);
+    expect(full.yMax).toBeGreaterThan(full.yMin);
+
+    await user.click(within(curveCard).getByRole("button", { name: "Zoom in" }));
+    const zoomed = readView();
+    expect(zoomed.max - zoomed.min).toBeCloseTo((full.max - full.min) * 0.75, 2);
+    expect(zoomed.yMax).toBeLessThan(full.yMax);
+    expect(chart.getAttribute("aria-label")).toMatch(/from .* to .* context tokens/);
+
+    act(() => {
+      fireEvent.pointerDown(chart, { pointerId: 1, pointerType: "mouse", button: 0, clientX: viewWidth / 2, clientY: 120 });
+      fireEvent.pointerMove(chart, { pointerId: 1, pointerType: "mouse", clientX: viewWidth / 2 - 60, clientY: 120 });
+      fireEvent.pointerUp(chart, { pointerId: 1, pointerType: "mouse", clientX: viewWidth / 2 - 60, clientY: 120 });
+    });
+    const panned = readView();
+    expect(panned.min).toBeGreaterThan(zoomed.min);
+    expect(panned.max - panned.min).toBeCloseTo(zoomed.max - zoomed.min, 3);
+
+    await user.click(within(curveCard).getByRole("button", { name: "Reset zoom" }));
+    expect(readView()).toMatchObject(full);
   });
 
   it("overlays both time-of-day price lines in the detail price explorer", async () => {

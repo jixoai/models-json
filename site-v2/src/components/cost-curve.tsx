@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChartZoomControls } from "@/components/chart-zoom-controls";
 import { ModelIdentity } from "@/components/model-identity";
 import { useI18n } from "@/i18n";
+import { sampleCurveRange } from "@/lib/curve-range";
+import { useChartViewport, visibleYRange } from "@/lib/chart-viewport";
 import { formatCurrency, formatTokens } from "@/lib/format";
 import {
   calcModelCost,
   calcSessionCost,
-  sampleCostCurve,
-  sampleSessionCurve,
   type CostOptions,
   type CurveMetric,
   type NormalizedModel,
@@ -28,7 +29,11 @@ export interface CostCurveSeries {
 
 interface PreparedSeries extends CostCurveSeries {
   maxK: number | null;
-  points: ReturnType<typeof sampleCostCurve>;
+  metric: CurveMetric;
+}
+
+interface VisibleSeries extends PreparedSeries {
+  points: Array<{ x: number; y: number }>;
 }
 
 function truncateLabel(label: string, maxUnits: number): string {
@@ -76,13 +81,7 @@ export function CostCurve({
       seriesList.map((entry) => {
         const maxK = entry.model.maxContextTokens ? entry.model.maxContextTokens / 1000 : null;
         const curveMetric = entry.metric ?? metric;
-        const points =
-          maxK && maxK > 0
-            ? curveMetric === "session"
-              ? sampleSessionCurve(entry.model, entry.options, 64)
-              : sampleCostCurve(entry.model, entry.options, 96)
-            : [];
-        return { ...entry, metric: curveMetric, maxK, points };
+        return { ...entry, metric: curveMetric, maxK };
       }),
     [seriesList, metric],
   );
@@ -114,11 +113,6 @@ export function CostCurve({
     setHoverContextK(null);
   }, [seriesList]);
 
-  if (!activeSeries || !activeSeries.maxK || activeSeries.maxK <= 0) {
-    return <p className="text-sm text-muted-foreground">{t("calc.noMaxCurve")}</p>;
-  }
-  if (activeSeries.points.length === 0) return null;
-
   const width = chartWidth;
   const height = 240;
   const pad =
@@ -127,8 +121,47 @@ export function CostCurve({
       : { left: 76, right: 18, top: 18, bottom: 40 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
-  const xMaxK = Math.max(activeSeries.maxK, ...prepared.map((entry) => entry.maxK ?? 0));
+  const xMaxK = Math.max(0, ...prepared.map((entry) => entry.maxK ?? 0));
+  const chartViewport = useChartViewport({
+    domainMax: xMaxK > 0 ? xMaxK : 1,
+    resetKey:
+      metric +
+      "|" +
+      seriesList
+        .map((entry, index) => (entry.id ?? entry.model.key + "-" + index) + ":" + (entry.options.timeTierId ?? ""))
+        .join(","),
+    geometry: { width, padLeft: pad.left, plotW },
+    onHover: setHoverContextK,
+    onTap: (contextK) => setHoverContextK(contextK),
+  });
+  const view = chartViewport.view;
   const currency = options.displayCurrency || "USD";
+
+  const visibleSeries = useMemo<VisibleSeries[]>(
+    () =>
+      prepared.map((entry) => {
+        if (entry.maxK === null || entry.maxK <= 0) return { ...entry, points: [] };
+        const endK = Math.min(view.xMax, entry.maxK);
+        const startK = Math.max(0, Math.min(view.xMin, endK));
+        if (endK - startK <= 1e-9) return { ...entry, points: [] };
+        return {
+          ...entry,
+          points: sampleCurveRange(
+            entry.model,
+            entry.options,
+            entry.metric,
+            startK,
+            endK,
+            entry.metric === "session" ? 72 : 96,
+          ),
+        };
+      }),
+    [prepared, view.xMin, view.xMax],
+  );
+
+  if (!activeSeries || !activeSeries.maxK || activeSeries.maxK <= 0) {
+    return <p className="text-sm text-muted-foreground">{t("calc.noMaxCurve")}</p>;
+  }
 
   function costAt(entry: PreparedSeries, contextK: number): number | null {
     if (entry.maxK === null || contextK > entry.maxK + 1e-9) return null;
@@ -137,25 +170,33 @@ export function CostCurve({
       : calcModelCost(entry.model, { ...entry.options, contextK }).metrics.totalCost;
   }
 
-  const currentMarkers = prepared
+  const currentMarkersAll = visibleSeries
     .map((entry) => {
       if (entry.active) return { entry, cost: currentCost };
       if (entry.maxK === null || currentContextK > entry.maxK + 1e-9) return null;
       const cost = costAt(entry, currentContextK);
       return cost === null ? null : { entry, cost };
     })
-    .filter((marker): marker is { entry: PreparedSeries; cost: number } => marker !== null);
-
-  const maxY =
-    Math.max(
-      1e-12,
-      ...prepared.flatMap((entry) => entry.points.map((point) => point.y)),
+    .filter((marker): marker is { entry: VisibleSeries; cost: number } => marker !== null);
+  const currentContextInView =
+    currentContextK >= view.xMin - 1e-9 && currentContextK <= view.xMax + 1e-9;
+  const currentMarkers = currentContextInView ? currentMarkersAll : [];
+  const yRange = visibleYRange(
+    visibleSeries.map((entry) => entry.points),
+    view.xMin,
+    view.xMax,
+    [
       ...currentMarkers.map((marker) => marker.cost),
-      currentCost,
-    ) * 1.12;
+      ...(currentContextInView ? [currentCost] : []),
+    ],
+  );
+  const minY = yRange.min;
+  const maxY = Math.max(yRange.max, minY + 1e-12);
+  const viewSpan = Math.max(view.xMax - view.xMin, 1e-12);
   const x = (value: number) =>
-    pad.left + (Math.min(xMaxK, Math.max(0, value)) / xMaxK) * plotW;
-  const y = (value: number) => pad.top + plotH - (value / maxY) * plotH;
+    pad.left + ((Math.max(view.xMin, Math.min(view.xMax, value)) - view.xMin) / viewSpan) * plotW;
+  const y = (value: number) =>
+    pad.top + plotH - ((Math.max(minY, Math.min(maxY, value)) - minY) / (maxY - minY)) * plotH;
 
   const thresholds = new Set<number>();
   for (const tier of activeSeries.model.tiers || []) thresholds.add(tier.minContextTokens / 1000);
@@ -163,25 +204,20 @@ export function CostCurve({
     thresholds.add(activeSeries.model.multiplier.thresholdTokens / 1000);
   }
 
-  const drawOrder = [...prepared].sort((a, b) => {
-    const rank = (entry: PreparedSeries) => (entry.active ? 2 : entry.dashed ? 0 : 1);
+  const drawOrder = [...visibleSeries].sort((a, b) => {
+    const rank = (entry: VisibleSeries) => (entry.active ? 2 : entry.dashed ? 0 : 1);
     return rank(a) - rank(b);
   });
+  const hoverInView =
+    hoverContextK !== null && hoverContextK >= view.xMin - 1e-9 && hoverContextK <= view.xMax + 1e-9;
   const hoverRows =
-    hoverContextK === null
+    !hoverInView
       ? []
-      : prepared.map((entry) => ({ entry, cost: costAt(entry, hoverContextK) }));
-
-  function handlePointerMove(event: ReactPointerEvent<SVGSVGElement>) {
-    if (event.pointerType && event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const svgX = ((event.clientX - rect.left) / rect.width) * width;
-    const clampedX = Math.max(pad.left, Math.min(pad.left + plotW, svgX));
-    setHoverContextK(((clampedX - pad.left) / plotW) * xMaxK);
-  }
+      : visibleSeries.map((entry) => ({ entry, cost: costAt(entry, hoverContextK!) }));
 
   const metricLabel = metric === "session" ? "Cumulative session cost" : "Single-step cost";
+  const viewStartLabel = formatTokens(view.xMin * 1000);
+  const viewEndLabel = formatTokens(view.xMax * 1000);
   const ariaLabel =
     prepared.length > 1
       ? metricLabel +
@@ -189,13 +225,17 @@ export function CostCurve({
         prepared
           .map((entry) => entry.label + (entry.tierLabel ? " (" + entry.tierLabel + ")" : ""))
           .join(", ") +
-        " from 0 to " +
-        formatTokens(xMaxK * 1000) +
+        " from " +
+        viewStartLabel +
+        " to " +
+        viewEndLabel +
         " context tokens in " +
         currency
       : metricLabel +
-        " curve from 0 to " +
-        formatTokens(xMaxK * 1000) +
+        " curve from " +
+        viewStartLabel +
+        " to " +
+        viewEndLabel +
         " context tokens in " +
         currency;
 
@@ -250,17 +290,34 @@ export function CostCurve({
           ))}
         </div>
       ) : null}
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-muted-foreground">{t("chart.hint")}</span>
+        <ChartZoomControls
+          zoomIn={chartViewport.zoomIn}
+          zoomOut={chartViewport.zoomOut}
+          resetView={chartViewport.resetView}
+          canZoomIn={chartViewport.canZoomIn}
+          canZoomOut={chartViewport.canZoomOut}
+          atDefault={!chartViewport.zoomed}
+        />
+      </div>
       <svg
-        className="cost-chart block w-full"
+        ref={chartViewport.svgRef}
+        className={
+          "cost-chart block w-full select-none " + (chartViewport.dragging ? "cursor-grabbing" : "cursor-crosshair")
+        }
         style={{ height }}
         viewBox={"0 0 " + width + " " + height}
+        data-view-min={view.xMin.toFixed(3)}
+        data-view-max={view.xMax.toFixed(3)}
+        data-y-min={minY.toFixed(6)}
+        data-y-max={maxY.toFixed(6)}
         role="img"
         aria-label={ariaLabel}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={() => setHoverContextK(null)}
+        {...chartViewport.pointerHandlers}
       >
         {[0, 0.25, 0.5, 0.75, 1].map((fraction) => {
-          const value = maxY * fraction;
+          const value = minY + (maxY - minY) * fraction;
           const lineY = y(value);
           return (
             <g key={fraction}>
@@ -272,7 +329,7 @@ export function CostCurve({
           );
         })}
         {[...thresholds].map((threshold) => {
-          if (threshold <= 0 || threshold > xMaxK) return null;
+          if (threshold <= view.xMin || threshold >= view.xMax) return null;
           const lineX = x(threshold);
           return (
             <line
@@ -327,7 +384,7 @@ export function CostCurve({
             />
           );
         })}
-        {hoverContextK !== null ? (
+        {hoverContextK !== null && hoverInView ? (
           <g aria-hidden="true">
             <line
               className="hover-line"
@@ -447,16 +504,22 @@ export function CostCurve({
             )}
           </g>
         ) : null}
-        {[0, 0.5, 1].map((fraction) => (
-          <text
-            key={fraction}
-            x={x(xMaxK * fraction)}
-            y={height - 14}
-            textAnchor="middle"
-          >
-            {formatTokens(xMaxK * fraction * 1000)}
-          </text>
-        ))}
+        {[0, 0.25, 0.5, 0.75, 1]
+          .map((fraction) => view.xMin + (view.xMax - view.xMin) * fraction)
+          .filter((value, index, values) => {
+            if (index === 0) return true;
+            return formatTokens(value * 1000) !== formatTokens(values[index - 1] * 1000);
+          })
+          .map((value) => (
+            <text
+              key={value}
+              x={x(value)}
+              y={height - 14}
+              textAnchor="middle"
+            >
+              {formatTokens(value * 1000)}
+            </text>
+          ))}
         <text x={width / 2} y={height - 1} textAnchor="middle">
           context tokens
         </text>
