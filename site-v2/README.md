@@ -135,10 +135,15 @@ compact name index. Data budgets are enforced by
   lossless and AVIF q60 directly from the vector, writing content-hashed paths
   `/icons/<icon>/<hash8>/…`, stable download aliases `/icons/<icon>/…`,
   per-icon manifests at `/icons/<icon>/manifest.json`, the index
-  `/icons/manifest.json`, and compact `src/data/icons.generated.ts` records for
-  `ModelIcon`. `node scripts/build-icons.mjs --check` verifies files, hashes,
-  magic bytes, pixel sizes/alpha (when sharp is installed), manifests, orphan
-  files and the generated TS; CI runs it after the frozen install.
+  `/icons/manifest.json`, deterministic static full packs
+  `/icons/packs/models-json-icons-svg.zip` and
+  `/icons/packs/models-json-icons-webp.zip` (plus `packs/manifest.json`), and
+  compact `src/data/icons.generated.ts` records for `ModelIcon`.
+  `node scripts/build-icons.mjs --check` verifies files, hashes, magic bytes,
+  pixel sizes/alpha (when sharp is installed), pack entries/CRC/byte budgets
+  (under 2 MB each), manifests, orphan files and the generated TS; CI runs it
+  after the frozen install and commits the packs, so Pages serves them as
+  static downloads with no browser-side packing.
 - `ModelIcon` renders color marks with `<picture>` (SVG → WebP `srcset`+`sizes`
   → PNG fallback), mono marks (`openai`, `xai`) with a CSS mask that inherits
   `currentColor`, fixed width/height and `loading`/`fetchPriority` from
@@ -149,10 +154,11 @@ compact name index. Data budgets are enforced by
   manifests: search/filter, preview, row/column/cell selection, Shift-click and
   drag range, web/favicon/full/clear presets, URL state
   (`?icon=&formats=&sizes=`), single SVG/PNG download and copy with fallback,
-  an all-icons transparent pack (all creator and agent marks as SVG + 512 px
-  PNG with LICENSE, NOTICE and manifest), browser ZIP via lazy-loaded
-  `client-zip` (selection manifest + LICENSE + NOTICE; confirmation above 512
-  files or 25 MB), and a canvas custom-size
+  two CI-built static packs at `/icons/packs/` (all creator and agent marks as
+  transparent SVG or 512 px WebP, each with LICENSE, NOTICE and manifest),
+  browser ZIP for a custom selection via lazy-loaded `client-zip` (selection
+  manifest + LICENSE + NOTICE; confirmation above 512 files or 25 MB), and a
+  canvas custom-size
   re-render (PNG/WebP/AVIF-if-supported; checks `blob.type` and never labels a
   fallback as the requested format). No upload or third-party origin is used.
 - Licensing/trademark: nominative use, NOTICE with takedown process. Owner

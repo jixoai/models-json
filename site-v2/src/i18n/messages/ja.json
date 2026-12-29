@@ -465,9 +465,9 @@
   "chart.zoomOut": "縮小",
   "chart.resetView": "ズームをリセット",
   "chart.hint": "スクロールまたはピンチでズーム、ドラッグで移動。縦軸は表示範囲に合わせます。",
-  "icons.downloadAll": "すべてのアイコンをダウンロード（ZIP）",
-  "icons.downloadAllTitle": "すべてのクリエイターと Agent アイコンを透明 SVG と 512 px PNG でダウンロード",
-  "icons.allZipBuilding": "ブラウザですべてのアイコンの ZIP を生成中…",
-  "icons.allZipBuilt": "すべてのアイコンの ZIP を生成しました（{count} 個、{bytes} バイト）。",
-  "icons.allZipFailed": "すべてのアイコンの ZIP 生成に失敗しました（{error}）。再試行するか、個別にダウンロードしてください。"
+  "icons.packsLabel": "全アイコンのパック",
+  "icons.downloadSvgPack": "SVG パック",
+  "icons.downloadWebpPack": "WebP パック",
+  "icons.downloadSvgPackTitle": "すべての {count} 個のクリエイターと Agent アイコンを透明 SVG でダウンロード",
+  "icons.downloadWebpPackTitle": "すべての {count} 個のクリエイターと Agent アイコンを透明 512 px WebP でダウンロード"
 }

@@ -40,8 +40,9 @@ Evidence labels: **[已验证]** official docs/package metadata read on 2026-12-
   PNG), mono marks (`openai`, `xai`) with a CSS mask, and a neutral monogram
   fallback when missing; used on model cards and the model detail header.
   `/icons/` implements search/filter, preview, row/column/cell/range selection,
-  presets, URL state, single download/copy, an all-icons transparent pack
-  (SVG + 512 px PNG + manifest + LICENSE + NOTICE), lazy `client-zip` ZIPs
+  presets, URL state, single download/copy, two CI-built static packs at
+  `/icons/packs/` (transparent SVG vector pack or 512 px WebP pack, each with
+  manifest + LICENSE + NOTICE), lazy `client-zip` ZIPs for custom selections
   with selection manifest + LICENSE + NOTICE, and a canvas custom-size
   re-render that checks `blob.type`. No upload or third-party origin.
 - Deferred: generation marks, usage audit/old hash cleanup, optional fixed
@@ -57,7 +58,7 @@ Evidence labels: **[已验证]** official docs/package metadata read on 2026-12-
 | 矩阵 | 32/48/64/96/128/192/256/512 × SVG/PNG/WebP lossless/AVIF lossless/AVIF q60；全部构建期预生成入库 |
 | 加载 | 预渲染 `<picture>`：SVG → WebP `srcset`+`sizes` → PNG；固定 width/height；首屏外 lazy；仅 LCP 图标 preload |
 | 构建 | 归一化 SVG → sharp 从矢量直接渲染每个尺寸 → 内容哈希 + 不可变路径/稳定别名 → `--check` |
-| 服务 | `/icons/` 搜索/过滤、行列/单元格选择、单图下载、复制 SVG/PNG、全部图标透明包（SVG + 512 PNG + 许可 + manifest）、懒加载 `client-zip` 客户端打包 |
+| 服务 | `/icons/` 搜索/过滤、行列/单元格选择、单图下载、复制 SVG/PNG、静态全部图标透明包（SVG 或 512 WebP + 许可 + manifest）、懒加载 `client-zip` 自定义选择打包 |
 | 正交 | `vendor` 与 `iconName` 解耦；manifest 不拥有 vendor；缺图回退字母块，不按 provider 猜图 |
 | 预算 | 40–64 个 iconName；64 个全套约 5.85 MB（双路径约 11.7 MB）；首页图标 ≤30 KB gzip、≤16 请求 |
 

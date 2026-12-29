@@ -40,6 +40,7 @@ import {
 import { buildCatalog, renderArtifacts } from './build.mjs';
 import { baseReleaseTag, nextReleaseTag, parseTagList } from './release-tag.mjs';
 import { buildChecksumText, formatChecksumLine, sha256Bytes } from './checksums.mjs';
+import { buildZip, crc32, readZipEntries } from './lib/zip.mjs';
 import { buildReleaseNotes } from './release-notes.mjs';
 import {
   buildDetailChunks,
@@ -763,6 +764,55 @@ test('release-tag CLI accepts an empty --tags list (first release, no tags yet)'
     { cwd: ROOT },
   );
   assert.equal(stdout.trim(), 'v2026.12.16');
+});
+
+test('deterministic ZIP helper stores, deflates, verifies CRCs and rejects traversal', () => {
+  assert.equal(crc32(Buffer.from('hello')), 907060870);
+  const entries = [
+    { name: 'a/vector.svg', data: '<svg></svg>', compress: true },
+    { name: 'b/512.webp', data: Buffer.from([0x52, 0x49, 0x46, 0x46]) },
+  ];
+  const first = buildZip(entries, { date: '2026-12-29' });
+  const second = buildZip(entries, { date: '2026-12-29' });
+  assert.deepEqual(first, second);
+  const parsed = readZipEntries(first);
+  assert.deepEqual(parsed.map((entry) => entry.name), ['a/vector.svg', 'b/512.webp']);
+  assert.equal(parsed[0].method, 8);
+  assert.equal(parsed[0].data.toString('utf8'), '<svg></svg>');
+  assert.equal(parsed[1].method, 0);
+  assert.throws(() => buildZip([{ name: '../escape', data: 'x' }]), /unsafe entry name/);
+  assert.throws(() => buildZip([{ name: '/abs', data: 'x' }]), /unsafe entry name/);
+});
+
+test('committed static icon packs cover every creator and agent mark with transparent SVG and 512 WebP', async () => {
+  const manifest = JSON.parse(await readFile(path.join(ROOT, 'site-v2', 'public', 'icons', 'manifest.json'), 'utf8'));
+  const packManifest = JSON.parse(
+    await readFile(path.join(ROOT, 'site-v2', 'public', 'icons', 'packs', 'manifest.json'), 'utf8'),
+  );
+  const names = manifest.icons.map((icon) => icon.iconName);
+  assert.ok(names.length >= 41);
+  assert.deepEqual(packManifest.packs.map((pack) => pack.id), ['svg', 'webp']);
+  for (const pack of packManifest.packs) {
+    const bytes = await readFile(path.join(ROOT, 'site-v2', 'public', pack.file.replace(/^\//, '')));
+    assert.equal(bytes.length, pack.bytes);
+    assert.equal(await sha256Bytes(bytes), pack.sha256);
+    assert.ok(bytes.length < 2 * 1024 * 1024, pack.id + ' pack exceeds 2 MB');
+    const entries = readZipEntries(bytes);
+    assert.equal(entries.length, names.length + 3);
+    const suffix = pack.id === 'svg' ? '/vector.svg' : '/512.webp';
+    for (const name of names) {
+      const entry = entries.find((candidate) => candidate.name === name + suffix);
+      assert.ok(entry, pack.id + ' pack missing ' + name + suffix);
+    }
+    for (const name of ['LICENSE-lobe-icons', 'NOTICE', 'manifest.json']) {
+      assert.ok(entries.some((entry) => entry.name === name), pack.id + ' pack missing ' + name);
+    }
+    const internal = JSON.parse(entries.find((entry) => entry.name === 'manifest.json').data.toString('utf8'));
+    assert.equal(internal.pack, 'icons-' + pack.id);
+    assert.equal(internal.background, 'transparent');
+    assert.equal(internal.format, pack.format);
+    if (pack.id === 'webp') assert.equal(internal.size, 512);
+  }
 });
 
 test('checksums are deterministic sha256sum-format lines', async () => {

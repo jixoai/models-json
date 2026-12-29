@@ -465,9 +465,9 @@
   "chart.zoomOut": "缩小",
   "chart.resetView": "重置缩放",
   "chart.hint": "滚动或双指缩放，拖动平移；纵轴跟随可见范围。",
-  "icons.downloadAll": "下载全部图标（ZIP）",
-  "icons.downloadAllTitle": "以透明 SVG 和 512 px PNG 下载全部创作者与 Agent 图标",
-  "icons.allZipBuilding": "正在浏览器中构建全部图标 ZIP…",
-  "icons.allZipBuilt": "已生成全部图标 ZIP，共 {count} 个图标（{bytes} 字节）。",
-  "icons.allZipFailed": "全部图标 ZIP 生成失败（{error}）。请重试或逐个下载图标。"
+  "icons.packsLabel": "全部图标包",
+  "icons.downloadSvgPack": "SVG 包",
+  "icons.downloadWebpPack": "WebP 包",
+  "icons.downloadSvgPackTitle": "下载全部 {count} 个创作者与 Agent 图标的透明 SVG",
+  "icons.downloadWebpPackTitle": "下载全部 {count} 个创作者与 Agent 图标的透明 512 px WebP"
 }

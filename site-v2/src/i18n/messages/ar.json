@@ -475,9 +475,9 @@
   "chart.zoomOut": "تصغير",
   "chart.resetView": "إعادة ضبط التكبير",
   "chart.hint": "مرّر أو اضغط بإصبعين للتكبير واسحب للتحريك؛ يتكيف المحور الرأسي مع النطاق الظاهر.",
-  "icons.downloadAll": "تنزيل جميع الأيقونات (ZIP)",
-  "icons.downloadAllTitle": "تنزيل جميع أيقونات المنشئين والوكلاء بصيغة SVG شفافة وPNG بحجم 512 px",
-  "icons.allZipBuilding": "يتم إنشاء ZIP لجميع الأيقونات في المتصفح…",
-  "icons.allZipBuilt": "تم إنشاء ZIP لجميع الأيقونات ({count} أيقونة، {bytes} بايت).",
-  "icons.allZipFailed": "فشل إنشاء ZIP لجميع الأيقونات ({error}). أعد المحاولة أو نزّل الأيقونات فردياً."
+  "icons.packsLabel": "حزم جميع الأيقونات",
+  "icons.downloadSvgPack": "حزمة SVG",
+  "icons.downloadWebpPack": "حزمة WebP",
+  "icons.downloadSvgPackTitle": "تنزيل جميع أيقونات المنشئين والوكلاء ({count}) بصيغة SVG شفافة",
+  "icons.downloadWebpPackTitle": "تنزيل جميع أيقونات المنشئين والوكلاء ({count}) بصيغة WebP شفافة بحجم 512 px"
 }

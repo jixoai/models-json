@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEven
 import { useSearchParams } from "react-router";
 import { ErrorPanel, LoadingPanel } from "@/components/state-panel";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,6 +41,19 @@ interface IconManifestIndexEntry {
   manifest: string;
 }
 
+interface IconPackEntry {
+  id: string;
+  format: string;
+  size?: number;
+  iconCount: number;
+  entries: number;
+  fileName: string;
+  file: string;
+  bytes: number;
+  sha256: string;
+  background: string;
+}
+
 interface IconManifestIndex {
   schemaVersion: number;
   sourceVersion: string;
@@ -51,6 +64,7 @@ interface IconManifestIndex {
   trademarkNotice: string;
   sizes: number[];
   formats: string[];
+  packs?: IconPackEntry[];
   icons: IconManifestIndexEntry[];
 }
 
@@ -251,7 +265,6 @@ export function IconsPage() {
   });
   const [status, setStatus] = useState<{ kind: "info" | "success" | "error"; text: string } | null>(null);
   const [copyFallback, setCopyFallback] = useState<string | null>(null);
-  const [allZipBuilding, setAllZipBuilding] = useState(false);
   const [previewInk, setPreviewInk] = useState<"light" | "dark">(() =>
     typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light",
   );
@@ -528,89 +541,6 @@ export function IconsPage() {
     }
   }
 
-  async function downloadAllIconsZip(): Promise<void> {
-    if (!manifest || allZipBuilding) return;
-    setAllZipBuilding(true);
-    setStatus({ kind: "info", text: t("icons.allZipBuilding") });
-    try {
-      const { downloadZip } = await import("client-zip");
-      const files: Array<{ name: string; input: Blob }> = [];
-      let variantBytes = 0;
-      for (const icon of manifest.icons) {
-        for (const suffix of ["vector.svg", "512.png"] as const) {
-          const path = "/icons/" + icon.iconName + "/" + suffix;
-          const response = await fetch(path, { credentials: "same-origin" });
-          if (!response.ok) throw new Error(t("icons.fileReadFailed", { path, status: response.status }));
-          const blob = await response.blob();
-          files.push({ name: icon.iconName + "/" + suffix, input: blob });
-          variantBytes += blob.size;
-        }
-      }
-      for (const [name, path] of [
-        ["LICENSE-lobe-icons", "/icons/LICENSE-lobe-icons"],
-        ["NOTICE", "/icons/NOTICE"],
-      ] as const) {
-        const response = await fetch(path, { credentials: "same-origin" });
-        if (!response.ok) throw new Error(t("icons.fileReadFailed", { path, status: response.status }));
-        files.push({ name, input: await response.blob() });
-      }
-      files.push({
-        name: "manifest.json",
-        input: new Blob(
-          [
-            JSON.stringify(
-              {
-                schemaVersion: 1,
-                pack: "all-icons",
-                sourceVersion: manifest.sourceVersion,
-                generatedAt: manifest.generatedAt,
-                background: "transparent",
-                formats: ["svg", "png"],
-                pngSize: 512,
-                license: manifest.license,
-                notice: manifest.notice,
-                icons: manifest.icons.map((icon) => ({
-                  iconName: icon.iconName,
-                  displayName: icon.displayName,
-                  vendorIds: icon.vendorIds,
-                  kind: icon.kind,
-                  ink: icon.ink,
-                  viewBox: icon.viewBox,
-                  sourceHash: icon.sourceHash,
-                  files: [icon.iconName + "/vector.svg", icon.iconName + "/512.png"],
-                })),
-              },
-              null,
-              2,
-            ),
-          ],
-          { type: "application/json" },
-        ),
-      });
-      const response = downloadZip(files);
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "models-json-icons.zip";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setStatus({
-        kind: "success",
-        text: t("icons.allZipBuilt", { count: manifest.icons.length, bytes: variantBytes }),
-      });
-    } catch (error) {
-      setStatus({
-        kind: "error",
-        text: t("icons.allZipFailed", { error: error instanceof Error ? error.message : String(error) }),
-      });
-    } finally {
-      setAllZipBuilding(false);
-    }
-  }
-
   async function downloadSelectionZip(): Promise<void> {
     if (!detail || selectedVariants.length === 0) return;
     if (
@@ -840,19 +770,34 @@ export function IconsPage() {
         <div className="min-w-0 flex-1">
           <h1 className="min-w-0 truncate text-lg font-semibold tracking-tight sm:text-xl md:text-2xl">{t("icons.title")}</h1>
         </div>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          className="h-9"
-          onClick={() => void downloadAllIconsZip()}
-          disabled={allZipBuilding}
-          aria-label={t("icons.downloadAllTitle")}
-          title={t("icons.downloadAllTitle")}
-        >
-          <DownloadIcon aria-hidden="true" />
-          <span className="hidden sm:inline">{t("icons.downloadAll", { count: manifest.icons.length })}</span>
-        </Button>
+        <div className="flex shrink-0 items-center gap-1.5" role="group" aria-label={t("icons.packsLabel")}>
+          {(["svg", "webp"] as const).map((packId) => {
+            const pack = manifest.packs?.find((entry) => entry.id === packId);
+            const file = pack?.file ?? "/icons/packs/models-json-icons-" + packId + ".zip";
+            const fileName = pack?.fileName ?? "models-json-icons-" + packId + ".zip";
+            const label =
+              packId === "svg"
+                ? t("icons.downloadSvgPackTitle", { count: manifest.icons.length })
+                : t("icons.downloadWebpPackTitle", { count: manifest.icons.length });
+            return (
+              <a
+                key={packId}
+                href={file}
+                download={fileName}
+                className={buttonVariants({ variant: "outline", size: "sm", className: "h-9" })}
+                aria-label={label}
+                title={label}
+              >
+                <DownloadIcon aria-hidden="true" />
+                {packId === "svg" ? (
+                  <span className="hidden sm:inline">{t("icons.downloadSvgPack")}</span>
+                ) : (
+                  <span className="hidden sm:inline">{t("icons.downloadWebpPack")}</span>
+                )}
+              </a>
+            );
+          })}
+        </div>
         <div
           role="tablist"
           aria-label={t("icons.viewSwitch")}
