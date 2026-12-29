@@ -51,8 +51,8 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "c7f8ae0e1961fc23e64163c3589a3aeff5221dfffcab746b16c44d72fdc10778",
-      "bytes": 676669,
+      "sha256": "1182f7b4faa0052d2d531d28b92e0f4c1e2c96fb9799a722ee9021aff2782e05",
+      "bytes": 679632,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
       "note": "Official-provider subset of the models.dev API used for creator-only identity, parameters and the official provider row baseline price. cost is the creator-published list price as mirrored by models.dev; it is not a reseller quote. The full response is not committed. Selected realtime/speech/transcription rows whose canonical_model_id belongs to an official creator provider were added from models.dev catalog mirrors (vercel/openrouter/zenmux/llmgateway) to cover realtime and voice APIs missing from the primary provider rows."
@@ -61,7 +61,7 @@
       "id": "moonshot-pricing",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
       "status": "available",
-      "sha256": "d13fc1a47823da22426c3eae0f1cbfed23f760f699dec089bb40f92fcd2eeee5",
+      "sha256": "c4b28d140a2b808d8bfdd2c6a054b6851859236aa7f248054352a014b87c9549",
       "bytes": 253717,
       "license": "Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
@@ -70,8 +70,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "90b165f50b7f34d2492746ef3d7fd60e7b6a4f25aaa4cd79f71265fc7df199ae",
-      "bytes": 748743,
+      "sha256": "43097fe8cb88b66381228e6982ab14659fd49ec3a409b6e994e9a03b77133f84",
+      "bytes": 748797,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
