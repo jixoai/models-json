@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/agents.schema.json",
   "schemaVersion": "1",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "source": {
     "openSpec": {
       "repository": "https://github.com/Fission-AI/OpenSpec",
@@ -10,7 +10,7 @@
       "license": "MIT",
       "docsSha256": "f8c7a2d30976ba1e925ebe6546d7df50081eaea7455c93a0e7829371c4350faf",
       "configSha256": "700338cf08230aa5dad9c784f22da0fa65611b0abac8629ff1b15fa2f3742ab5",
-      "retrievedAt": "2026-12-29",
+      "retrievedAt": "2026-12-30",
       "tools": 48
     },
     "frontierHarness": {
@@ -19,7 +19,7 @@
       "evalUrl": "https://frontierharness.org/leaderboard/eval-data.json",
       "repository": "https://github.com/frontier-harness-eval/eval",
       "license": "Benchmark assets; see upstream repository and site terms.",
-      "retrievedAt": "2026-12-29",
+      "retrievedAt": "2026-12-30",
       "harnesses": 22,
       "logos": 18,
       "error": null

@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v3/openrouter-fixture.schema.json",
   "source": "openrouter",
   "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-  "retrievedAt": "2026-12-29",
+  "retrievedAt": "2026-12-30",
   "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
   "licenseUrl": "https://openrouter.ai/docs",
   "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price.",
@@ -2165,7 +2165,7 @@
       "knowledgeCutoff": "2025-01-31",
       "isOpenWeight": false,
       "huggingFaceId": "",
-      "expirationDate": null
+      "expirationDate": "2027-03-30"
     },
     {
       "id": "anthropic/claude-sonnet-4.6",
@@ -5333,7 +5333,7 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.00000087894",
+        "prompt": "0.00000089",
         "completion": "0.0000015069",
         "input_cache_read": "0.0000002"
       },
@@ -5341,6 +5341,7 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_completion_tokens",
         "max_tokens",
         "min_p",
@@ -5357,6 +5358,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "reasoning": true,
@@ -5698,9 +5700,9 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.000000015",
-        "completion": "0.00000006",
-        "input_cache_read": "0.0000000003"
+        "prompt": "0.0000003",
+        "completion": "0.0000012",
+        "input_cache_read": "0.000000006"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -12953,9 +12955,9 @@
       "contextLength": 1048576,
       "maxOutput": 524288,
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.0000003",
-        "input_cache_read": "0.0000000075"
+        "prompt": "0.00000015",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000015"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -15240,6 +15242,7 @@
         "include_reasoning",
         "logprobs",
         "max_tokens",
+        "parallel_tool_calls",
         "presence_penalty",
         "reasoning",
         "reasoning_effort",
@@ -27239,11 +27242,11 @@
       ],
       "modality": "text+image->text",
       "contextLength": 1048576,
-      "maxOutput": 471859,
+      "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.000000035",
-        "completion": "0.0000001405",
-        "input_cache_read": "0.0000000015"
+        "prompt": "0.00000005",
+        "completion": "0.0000002",
+        "input_cache_read": "0.000000003"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -28997,9 +29000,9 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.00000062",
-        "completion": "0.00000242",
-        "input_cache_read": "0.00000014"
+        "prompt": "0.000000065",
+        "completion": "0.0000052",
+        "input_cache_read": "0.000000055"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -29058,9 +29061,9 @@
       "contextLength": 1048576,
       "maxOutput": 943718,
       "pricing": {
-        "prompt": "0.00000045",
-        "completion": "0.000002",
-        "input_cache_read": "0"
+        "prompt": "0.0000000774",
+        "completion": "0.000001554",
+        "input_cache_read": "0.0000000765"
       },
       "supportedParameters": [
         "frequency_penalty",
