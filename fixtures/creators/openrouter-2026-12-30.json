@@ -5333,9 +5333,9 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.0000009",
-        "completion": "0.0000017",
-        "input_cache_read": "0.00000008"
+        "prompt": "0.00000089908",
+        "completion": "0.00000179816",
+        "input_cache_read": "0.00000007448"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -9473,9 +9473,9 @@
       "contextLength": 262144,
       "maxOutput": 16384,
       "pricing": {
-        "prompt": "0.000000061",
-        "completion": "0.000000103",
-        "input_cache_read": "0.000000031"
+        "prompt": "0.000000087",
+        "completion": "0.000000146",
+        "input_cache_read": "0.000000044"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -12954,9 +12954,9 @@
       "contextLength": 1048576,
       "maxOutput": 524288,
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.0000006",
-        "input_cache_read": "0.000000015"
+        "prompt": "0.000000075",
+        "completion": "0.0000003",
+        "input_cache_read": "0.0000000075"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -16037,6 +16037,30 @@
       "expirationDate": null,
       "provider": "nvidia",
       "creator": "nvidia"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-embed-8b",
+      "provider": "nvidia",
+      "creator": "nvidia",
+      "name": "NVIDIA: Nemotron 3.5 Embed 8B",
+      "createdAt": null,
+      "canonicalSlug": "nvidia/nemotron-3.5-embed-8b",
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "modality": "text->text",
+      "contextLength": null,
+      "maxOutput": null,
+      "pricing": {},
+      "supportedParameters": [],
+      "reasoning": false,
+      "knowledgeCutoff": null,
+      "isOpenWeight": false,
+      "huggingFaceId": null,
+      "expirationDate": null
     },
     {
       "id": "nvidia/nemotron-3.5-embed-8b:free",
@@ -23234,10 +23258,11 @@
       ],
       "modality": "text->text",
       "contextLength": 262144,
-      "maxOutput": 235929,
+      "maxOutput": 65536,
       "pricing": {
-        "prompt": "0.00000009",
-        "completion": "0.0000003"
+        "prompt": "0.0000001",
+        "completion": "0.00000032",
+        "input_cache_read": "0.00000005"
       },
       "supportedParameters": [
         "frequency_penalty",
