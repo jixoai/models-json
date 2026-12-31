@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v3/openrouter-fixture.schema.json",
   "source": "openrouter",
   "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-  "retrievedAt": "2026-12-30",
+  "retrievedAt": "2026-12-31",
   "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
   "licenseUrl": "https://openrouter.ai/docs",
   "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price.",
@@ -5333,9 +5333,9 @@
       "contextLength": 1048576,
       "maxOutput": 393216,
       "pricing": {
-        "prompt": "0.00000089908",
-        "completion": "0.00000179816",
-        "input_cache_read": "0.00000007448"
+        "prompt": "0.0000009",
+        "completion": "0.0000017",
+        "input_cache_read": "0.00000008"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -5456,7 +5456,7 @@
       "pricing": {
         "prompt": "0.00000005",
         "completion": "0.00000024",
-        "input_cache_read": "0.000000018"
+        "input_cache_read": "0.000000024"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -9270,10 +9270,11 @@
       ],
       "modality": "text+image->text",
       "contextLength": 131072,
-      "maxOutput": 16384,
+      "maxOutput": 117964,
       "pricing": {
-        "prompt": "0.00000005",
-        "completion": "0.0000001"
+        "prompt": "0.00000004",
+        "completion": "0.00000005",
+        "input_cache_read": "0.00000002"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -21675,7 +21676,8 @@
       "maxOutput": 117964,
       "pricing": {
         "prompt": "0.0000000296",
-        "completion": "0.000000136"
+        "completion": "0.000000136",
+        "input_cache_read": "0.0000000148"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -21847,7 +21849,8 @@
       "maxOutput": 117964,
       "pricing": {
         "prompt": "0.000000024",
-        "completion": "0.000000112"
+        "completion": "0.000000112",
+        "input_cache_read": "0.000000012"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -25102,9 +25105,9 @@
       "contextLength": 262144,
       "maxOutput": 235929,
       "pricing": {
-        "prompt": "0.00000016",
-        "completion": "0.000002",
-        "input_cache_read": "0.00000004"
+        "prompt": "0.00000012",
+        "completion": "0.0000015",
+        "input_cache_read": "0.00000003"
       },
       "supportedParameters": [
         "frequency_penalty",

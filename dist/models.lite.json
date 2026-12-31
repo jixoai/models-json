@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/v1/models-catalog.schema.json",
   "schemaVersion": "1",
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "selection": {
     "policy": "top-per-provider",
     "windowMonths": null,
@@ -51,7 +51,7 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "a2114a7c480c2d90503b78638796ab55b3617d93cee61c4b8fc6adbdd4714bc0",
+      "sha256": "66e3144158c87624d5dff614ff7d6ca97102b3ba45dfa77f01f93fcdad43e3b8",
       "bytes": 679724,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
@@ -70,8 +70,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "68463654429c08c4e046398cfbfd9f37844f774c2a5fc58da5139b14110ceaf8",
-      "bytes": 749534,
+      "sha256": "2345459b75c32452b439b55e61e349840f8b232cd41589f6905f9a2198f48364",
+      "bytes": 749655,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -2255,7 +2255,7 @@
         "baseline": {
           "input": 0.049999999999999996,
           "output": 0.24,
-          "cacheRead": 0.018
+          "cacheRead": 0.024
         },
         "tiers": [],
         "source": "openrouter-models-json"
