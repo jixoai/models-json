@@ -15,7 +15,7 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "8ea897873fb20eb276f9ab592a5070fc7d7cd9088a015d6b5c78f5921d43b6d6",
+      "sha256": "f325b3f9220a49be8cee01df0aec72de5b176855ae728d7f69e3f897fbda0500",
       "bytes": 676216,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
@@ -34,8 +34,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "8202a732bffddb1ff01db12b3e983f94e727ede4828abbabed89228aebddbf91",
-      "bytes": 751113,
+      "sha256": "47bce79f8ebef6de614caaa503dfbb258ab5e93a5802e138f64d5934ca021bbd",
+      "bytes": 751206,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -3766,7 +3766,7 @@
           ]
         },
         "contextWindow": 262144,
-        "maxOutput": 81920,
+        "maxOutput": 65536,
         "reasoning": true,
         "toolCall": true,
         "structuredOutput": true,
@@ -3785,8 +3785,8 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.26,
-          "output": 2.6
+          "input": 0.195,
+          "output": 1.56
         },
         "tiers": [],
         "source": "openrouter-models-json"
@@ -15742,6 +15742,7 @@
       "id": "gemma-3-4b-it",
       "displayName": "Google: Gemma 3 4B",
       "family": null,
+      "avgCacheHitRatePct": 70,
       "kind": "llm",
       "subcategories": [
         "chat",
@@ -15758,7 +15759,7 @@
           ]
         },
         "contextWindow": 131072,
-        "maxOutput": 16384,
+        "maxOutput": 117964,
         "reasoning": false,
         "toolCall": false,
         "structuredOutput": true,
@@ -15775,8 +15776,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.049999999999999996,
-          "output": 0.09999999999999999
+          "input": 0.04,
+          "output": 0.049999999999999996,
+          "cacheRead": 0.02
         },
         "tiers": [],
         "source": "openrouter-models-json"

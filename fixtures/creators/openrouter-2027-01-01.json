@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jixoai/models-json/main/schema/creator/v3/openrouter-fixture.schema.json",
   "source": "openrouter",
   "sourceUrl": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
-  "retrievedAt": "2026-12-31",
+  "retrievedAt": "2027-01-01",
   "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
   "licenseUrl": "https://openrouter.ai/docs",
   "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price.",
@@ -4927,6 +4927,7 @@
         "frequency_penalty",
         "include_reasoning",
         "logit_bias",
+        "logprobs",
         "max_tokens",
         "min_p",
         "parallel_tool_calls",
@@ -4941,6 +4942,7 @@
         "tool_choice",
         "tools",
         "top_k",
+        "top_logprobs",
         "top_p"
       ],
       "reasoning": true,
@@ -9270,10 +9272,11 @@
       ],
       "modality": "text+image->text",
       "contextLength": 131072,
-      "maxOutput": 16384,
+      "maxOutput": 117964,
       "pricing": {
-        "prompt": "0.00000005",
-        "completion": "0.0000001"
+        "prompt": "0.00000004",
+        "completion": "0.00000005",
+        "input_cache_read": "0.00000002"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -9318,9 +9321,9 @@
       "contextLength": 262144,
       "maxOutput": 235929,
       "pricing": {
-        "prompt": "0.0000000455",
-        "completion": "0.000000221",
-        "input_cache_read": "0.00000002275"
+        "prompt": "0.000000032878",
+        "completion": "0.000000120553",
+        "input_cache_read": "0.000000009225"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -12954,9 +12957,9 @@
       "contextLength": 1048576,
       "maxOutput": 524288,
       "pricing": {
-        "prompt": "0.000000075",
-        "completion": "0.0000003",
-        "input_cache_read": "0.0000000075"
+        "prompt": "0.00000015",
+        "completion": "0.0000006",
+        "input_cache_read": "0.000000015"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -17291,7 +17294,7 @@
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": "",
-      "expirationDate": null
+      "expirationDate": "2027-04-01"
     },
     {
       "id": "openai/gpt-5.1-codex",
@@ -17496,7 +17499,7 @@
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": "",
-      "expirationDate": null
+      "expirationDate": "2027-04-01"
     },
     {
       "id": "openai/gpt-5.2",
@@ -17855,7 +17858,7 @@
       "knowledgeCutoff": null,
       "isOpenWeight": false,
       "huggingFaceId": "",
-      "expirationDate": null
+      "expirationDate": "2027-04-01"
     },
     {
       "id": "openai/gpt-5.4",
@@ -18117,7 +18120,7 @@
       "knowledgeCutoff": "2025-08-31",
       "isOpenWeight": false,
       "huggingFaceId": "",
-      "expirationDate": null
+      "expirationDate": "2027-04-01"
     },
     {
       "id": "openai/gpt-5.4-nano:batch",
@@ -18172,7 +18175,7 @@
       "knowledgeCutoff": "2025-08-31",
       "isOpenWeight": false,
       "huggingFaceId": "",
-      "expirationDate": null
+      "expirationDate": "2027-04-01"
     },
     {
       "id": "openai/gpt-5.4-pro",
@@ -24072,10 +24075,10 @@
       ],
       "modality": "text+image+video->text",
       "contextLength": 262144,
-      "maxOutput": 81920,
+      "maxOutput": 65536,
       "pricing": {
-        "prompt": "0.00000026",
-        "completion": "0.0000026"
+        "prompt": "0.000000195",
+        "completion": "0.00000156"
       },
       "supportedParameters": [
         "frequency_penalty",
@@ -24497,11 +24500,10 @@
       ],
       "modality": "text+image+video->text",
       "contextLength": 262144,
-      "maxOutput": 32768,
+      "maxOutput": 81920,
       "pricing": {
-        "prompt": "0.00000045",
-        "completion": "0.0000032",
-        "input_cache_read": "0.0000001"
+        "prompt": "0.00000032",
+        "completion": "0.0000032"
       },
       "supportedParameters": [
         "frequency_penalty",
