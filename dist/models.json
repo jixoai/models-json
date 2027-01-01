@@ -15,7 +15,7 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "6bd0e09db26c36559357502c4d0068c4e9269f69b070ef5a95f465f91ca041b5",
+      "sha256": "28ce742129ec14f884d3fb44a759c4af2db66db83f73efb6598ebd2ae794f6b8",
       "bytes": 676216,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
@@ -25,7 +25,7 @@
       "id": "moonshot-pricing",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
       "status": "available",
-      "sha256": "212bc4a5d1023a3e195c56363adb8541344ec10ad89e84ef70db3fd09c4a2f09",
+      "sha256": "9d05982c791e8e7d5c4ab24bdf5fd9dbe86480fedae6c56c4da85da23cba3bf4",
       "bytes": 253746,
       "license": "Moonshot AI API Docs and Kimi K3.2 Flash guide. Only factual values (prices, limits, capabilities, availability note) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
@@ -34,8 +34,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "97563032fced6d44108a9e4d589c73ea3a33701e7cb23014d7697043785d7aa2",
-      "bytes": 751128,
+      "sha256": "8412f76828528dda8802999fe68ab2faf652bdefe57ac7823ca9588e1bf362c0",
+      "bytes": 751123,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
