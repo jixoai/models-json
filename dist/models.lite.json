@@ -42,7 +42,7 @@
       "id": "deepseek-pricing",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "status": "available",
-      "sha256": "8324189b141d1faba155435088b26783d25444486ca672acdbf68ac8edd2b9a5",
+      "sha256": "619e05009e4ad4404f15ed07ffffb9a9d05f6a604aeda86cf4174aee68d637f0",
       "bytes": 29799,
       "license": "DeepSeek API Docs. Only factual values (prices, limits, peak window) are recorded with the source URL; the page text is not included or redistributed. Upstream terms continue to apply.",
       "licenseUrl": null
@@ -51,7 +51,7 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "f325b3f9220a49be8cee01df0aec72de5b176855ae728d7f69e3f897fbda0500",
+      "sha256": "6bd0e09db26c36559357502c4d0068c4e9269f69b070ef5a95f465f91ca041b5",
       "bytes": 676216,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
@@ -70,8 +70,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "47bce79f8ebef6de614caaa503dfbb258ab5e93a5802e138f64d5934ca021bbd",
-      "bytes": 751206,
+      "sha256": "97563032fced6d44108a9e4d589c73ea3a33701e7cb23014d7697043785d7aa2",
+      "bytes": 751128,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -2253,9 +2253,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.049999999999999996,
-          "output": 0.24,
-          "cacheRead": 0.024
+          "input": 0.13,
+          "output": 0.59,
+          "cacheRead": 0.002
         },
         "tiers": [],
         "source": "openrouter-models-json"

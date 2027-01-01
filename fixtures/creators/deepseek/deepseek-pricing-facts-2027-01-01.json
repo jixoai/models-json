@@ -2,7 +2,7 @@
   "source": "DeepSeek official pricing page (Chinese, native CNY)",
   "sourceUrl": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
   "retrievedAt": "2027-01-01",
-  "officialPageSha256": "8324189b141d1faba155435088b26783d25444486ca672acdbf68ac8edd2b9a5",
+  "officialPageSha256": "619e05009e4ad4404f15ed07ffffb9a9d05f6a604aeda86cf4174aee68d637f0",
   "officialPageBytes": 29799,
   "currency": "CNY",
   "currencyAssumption": "DeepSeek's Chinese official pricing page lists native CNY amounts (¥0.02 / ¥1 / ¥4 off-peak for deepseek-flash; ¥0.15 / ¥4.5 / ¥13.5 for deepseek-v4-pro). The English page shows rounded USD equivalents ($0.003 / $0.15 / $0.6) at an implicit ~7.2 fx; this record keeps the native CNY amounts so display conversion is exact.",
