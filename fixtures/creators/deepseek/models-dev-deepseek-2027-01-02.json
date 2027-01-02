@@ -2,8 +2,8 @@
   "source": "models.dev",
   "sourceUrl": "https://models.dev/api.json?type=all",
   "retrievedAt": "2027-01-02",
-  "sourceSha256": "73708a34dad7ad315f771f23212f00c31b89ebf4f1adc21d708373e8b02730c5",
-  "sourceBytes": 7676168,
+  "sourceSha256": "e92bab32d262c879bf72b6eb4bae94e14c493c4209db5cd77efbf3811c99bbbd",
+  "sourceBytes": 7678273,
   "note": "DeepSeek provider subset used for identity, canonical_model_id, and parameters. cost is intentionally omitted: models.dev exposes only the off-peak baseline, not DeepSeek official peak pricing.",
   "provider": {
     "id": "deepseek",
@@ -116,9 +116,9 @@
       },
       "canonical_model_id": "deepseek/deepseek-v4-pro-0813"
     },
-    "deepseek-v4-flash": {
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
+    "deepseek-v4-flash-vision-exp": {
+      "id": "deepseek-v4-flash-vision-exp",
+      "name": "DeepSeek V4 Flash Vision Exp",
       "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
       "family": "deepseek-flash",
       "attachment": true,
@@ -168,9 +168,9 @@
       },
       "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
     },
-    "deepseek-v4-flash-vision-exp": {
-      "id": "deepseek-v4-flash-vision-exp",
-      "name": "DeepSeek V4 Flash Vision Exp",
+    "deepseek-v4-flash": {
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
       "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
       "family": "deepseek-flash",
       "attachment": true,

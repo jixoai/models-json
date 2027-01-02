@@ -156,7 +156,7 @@
         "sourceId": "models.dev",
         "url": "https://models.dev/api.json?type=all",
         "retrievedAt": "2027-01-02",
-        "sha256": "7de94f504a6969ba2b32f501daf0ca3b4603b6689610e3d208b6ad05d4357ce5",
+        "sha256": "9924d273c3817ea153091679f6cd8ffe2c39d3890f39c55acc3454c889234949",
         "bytes": 5727
       }
     },
@@ -273,7 +273,7 @@
         "sourceId": "models.dev",
         "url": "https://models.dev/api.json?type=all",
         "retrievedAt": "2027-01-02",
-        "sha256": "7de94f504a6969ba2b32f501daf0ca3b4603b6689610e3d208b6ad05d4357ce5",
+        "sha256": "9924d273c3817ea153091679f6cd8ffe2c39d3890f39c55acc3454c889234949",
         "bytes": 5727
       }
     }
@@ -293,10 +293,10 @@
       "kind": "identity-and-parameters",
       "url": "https://models.dev/api.json?type=all",
       "retrievedAt": "2027-01-02",
-      "sha256": "7de94f504a6969ba2b32f501daf0ca3b4603b6689610e3d208b6ad05d4357ce5",
+      "sha256": "9924d273c3817ea153091679f6cd8ffe2c39d3890f39c55acc3454c889234949",
       "bytes": 5727,
-      "sourceSha256": "73708a34dad7ad315f771f23212f00c31b89ebf4f1adc21d708373e8b02730c5",
-      "sourceBytes": 7676168,
+      "sourceSha256": "e92bab32d262c879bf72b6eb4bae94e14c493c4209db5cd77efbf3811c99bbbd",
+      "sourceBytes": 7678273,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
     }

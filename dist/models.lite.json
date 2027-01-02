@@ -51,7 +51,7 @@
       "id": "models.dev",
       "url": "https://models.dev/api.json?type=all",
       "status": "available",
-      "sha256": "6b5f0924e24989f44d40abfdb54c0e0d95c674f02048e5266ee8cad0e52c284d",
+      "sha256": "17760de07c2aedba85fe02587a3823759983929a9c4da0424f1e8cd7f94ffed0",
       "bytes": 676216,
       "license": "MIT",
       "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE",
@@ -70,8 +70,8 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models + /api/v1/images/models + /api/v1/videos/models + author pages",
       "status": "available",
-      "sha256": "33ca568affddea2ab66df3435cb4525c1dd8ab0f4138703f29a8566b44a6102c",
-      "bytes": 751243,
+      "sha256": "efb2a8b0130eeb49dbb01138183839aad1507793bb0463f1df142ed689975c72",
+      "bytes": 751296,
       "license": "OpenRouter public model metadata; upstream model marks and prices remain property of their respective providers. Metadata is recorded for identification and pricing comparison. See https://openrouter.ai/docs.",
       "licenseUrl": "https://openrouter.ai/docs",
       "note": "Filtered to creator author prefixes in config/creators.json. Includes chat/completion models, image generation, video generation, audio/TTS/ASR and reranking models. Models absent from the public model endpoints are taken from their OpenRouter author pages with null pricing where no public token price is exposed. Author pages for qwen/stepfun/minimax/deepgram/assemblyai/openai/google/microsoft/x-ai/elevenlabs/fish-audio were scanned for realtime, TTS and ASR models; missing entries carry null pricing where OpenRouter exposes no public token price."
@@ -2253,9 +2253,9 @@
         "currency": "USD",
         "unit": "per_1m_tokens",
         "baseline": {
-          "input": 0.049999999999999996,
-          "output": 0.24,
-          "cacheRead": 0.024
+          "input": 0.13,
+          "output": 0.59,
+          "cacheRead": 0.002
         },
         "tiers": [],
         "source": "openrouter-models-json"
