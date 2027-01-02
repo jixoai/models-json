@@ -1,9 +1,9 @@
 {
   "source": "models.dev",
   "sourceUrl": "https://models.dev/api.json?type=all",
-  "retrievedAt": "2027-01-01",
-  "sourceSha256": "a6ad5f7a64801875fb3612200e12aceebd3070a2641be15bec1f3ba29e2aef65",
-  "sourceBytes": 7674396,
+  "retrievedAt": "2027-01-02",
+  "sourceSha256": "73708a34dad7ad315f771f23212f00c31b89ebf4f1adc21d708373e8b02730c5",
+  "sourceBytes": 7676168,
   "note": "DeepSeek provider subset used for identity, canonical_model_id, and parameters. cost is intentionally omitted: models.dev exposes only the off-peak baseline, not DeepSeek official peak pricing.",
   "provider": {
     "id": "deepseek",
@@ -66,6 +66,55 @@
         "cache_read": 0.003
       },
       "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "deepseek-v4-pro": {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "description": "DeepSeek V4 Pro snapshot with million-token context and support for thinking and non-thinking modes",
+      "family": "deepseek-pro",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-13",
+      "last_updated": "2026-08-22",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.66,
+        "output": 1.98,
+        "reasoning": 1.98,
+        "cache_read": 0.022
+      },
+      "canonical_model_id": "deepseek/deepseek-v4-pro-0813"
     },
     "deepseek-v4-flash": {
       "id": "deepseek-v4-flash",
@@ -170,55 +219,6 @@
         "cache_read": 0.003
       },
       "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
-    },
-    "deepseek-v4-pro": {
-      "id": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "description": "DeepSeek V4 Pro snapshot with million-token context and support for thinking and non-thinking modes",
-      "family": "deepseek-pro",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-13",
-      "last_updated": "2026-08-22",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 393216
-      },
-      "cost": {
-        "input": 0.66,
-        "output": 1.98,
-        "reasoning": 1.98,
-        "cache_read": 0.022
-      },
-      "canonical_model_id": "deepseek/deepseek-v4-pro-0813"
     }
   }
 }
